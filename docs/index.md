@@ -1,34 +1,74 @@
-# SLTK
+# Sign Language Toolkit (SLTK)
 
-**Sign Language Toolkit** — A Python library for sign language video processing. Complete pipeline from raw video to rich, multi-tier ELAN annotation files.
+**One command. Raw video in, multi-tier ELAN annotation out.**
 
-## What SLTK Does
+SLTK is a Python research toolkit that takes sign language video and produces rich, multi-tier ELAN annotation files — extracting 3D hand, body, and face poses, segmenting individual signs, spotting glosses from a dictionary, and detecting non-manual signals like blinks, head nods, and mouth movements.
+
+---
+
+## The Pipeline
 
 ```
-Video (.mp4)
-    │
-    ├─ WiLoR ──────► 3D hand keypoints + MANO rotations
-    ├─ NLF ────────► Full-body SMPL-X pose
-    ├─ TEASER ─────► FLAME face parameters
-    │
-    ├─ Segmenter ──► Sign boundaries
-    ├─ SignRep ────► Gloss spotting (dictionary matching)
-    ├─ NMS ────────► Blinks, nods, shakes, mouth, gaze
-    │
-    └─ All results ► Multi-tier ELAN file (.eaf)
+┌──────────┐
+│  Video   │
+│  (.mp4)  │
+└────┬─────┘
+     │
+     ├──► WiLoR ────────► 3D hand keypoints + MANO rotations       → _wilor.h5
+     ├──► NLF ──────────► 55 SMPL-X body joints + parameters       → _nlf.h5
+     ├──► TEASER ───────► FLAME face params (jaw, eyes, shape)     → _teaser.h5
+     │
+     ├──► Segmenter ────► Sign boundaries (BIO labels)
+     ├──► SignRep ──────► Gloss spotting (dictionary matching)
+     ├──► NMS ──────────► Blinks, nods, shakes, mouth, gaze
+     │
+     └──► ElanDocument ─► Multi-tier ELAN file (.eaf)
 ```
 
-## Installation
+The entire pipeline runs with a single CLI command:
 
 ```bash
-pip install signlangtk                    # Core library
-pip install "signlangtk[wilor,nlf,teaser]"  # With GPU extraction
-pip install "signlangtk[all]"             # Everything
+sltk pipeline video.mp4 -o output/
+# → output/video.eaf  (10+ tiers: segmentation, blinks, head nods, mouth, gaze, ...)
 ```
 
-See the [Installation Guide](getting-started/installation.md) for GPU setup and detailed instructions.
+---
 
-## Quick Example
+## Install
+
+```bash
+# Core library (ELAN I/O, datasets, analysis, CLI) — no GPU needed
+pip install signlangtk
+
+# With GPU extraction backends
+pip install "signlangtk[wilor,nlf,teaser]"
+
+# Everything
+pip install "signlangtk[all]"
+```
+
+> **Package name:** `signlangtk` on PyPI, `sltk` for Python imports.
+
+See the [Installation Guide](getting-started/installation.md) for GPU setup, weight management, and troubleshooting.
+
+---
+
+## Quick Start
+
+### From the Command Line
+
+```bash
+# Full pipeline: extract → segment → detect NMS → build ELAN
+sltk pipeline video.mp4 -o output/
+
+# Individual steps
+sltk extract wilor video.mp4 -o hands.h5
+sltk extract teaser video.mp4 -o face.h5
+sltk segment hands.h5 -o segments.eaf -f elan --video video.mp4
+sltk nms face.h5 -o nms_output/
+```
+
+### From Python
 
 ```python
 from sltk.extraction.wilor import WiLoRExtractor
@@ -36,92 +76,153 @@ from sltk.extraction.teaser import TeaserExtractor
 from sltk.segmentation.runner import get_runner
 from sltk.segmentation.h5_loader import h5_to_features
 from sltk.segmentation.postprocess import extract_segments
-from sltk.nms.runner import detect_nms, export_results
+from sltk.nms.runner import detect_nms
 from sltk.io.elan_roundtrip import ElanDocument
 
-# Extract hand poses
+VIDEO, FPS = "recording.mp4", 25.0
+
+# Extract 3D hand poses
 with WiLoRExtractor() as ext:
     ext.load_model()
-    ext.extract_from_video("video.mp4", "video_wilor.h5")
+    result = ext.extract_from_video(VIDEO, "recording_wilor.h5")
+    print(f"{result.num_detections} hand detections across {result.num_frames} frames")
 
 # Extract face parameters
 with TeaserExtractor() as ext:
     ext.load_model()
-    ext.extract_from_video("video.mp4", "video_teaser.h5")
+    ext.extract_from_video(VIDEO, "recording_teaser.h5")
 
-# Segment signs
-features = h5_to_features("video_wilor.h5")
-labels = get_runner().predict(features)
-segments = extract_segments(labels)
+# Segment signs from hand features
+features = h5_to_features("recording_wilor.h5")   # (T, 192) MANO features
+labels = get_runner().predict(features)             # 0=OUT, 1=IN, 2=BEGIN
+segments = extract_segments(labels)                 # [(start, end), ...]
 
-# Detect non-manual signals
-blinks, nms_events, quality = detect_nms("video_teaser.h5", detectors={"all"})
+# Detect non-manual signals from face data
+blinks, nms_events, quality = detect_nms("recording_teaser.h5", detectors={"all"})
 
-# Build multi-tier ELAN file
-doc = ElanDocument.new(video_path="video.mp4")
+# Assemble multi-tier ELAN file
+doc = ElanDocument.new(video_path=VIDEO)
 doc.add_tier("Segmentation")
 for s, e in segments:
-    doc.add_segment("Segmentation", s / 25.0, e / 25.0, "SIGN")
-for tier in ["BLINK", "HEAD-NOD", "HEAD-SHAKE"]:
+    doc.add_segment("Segmentation", s / FPS, e / FPS, "SIGN")
+
+for tier in ["BLINK", "HEAD-NOD", "HEAD-SHAKE", "HEAD-TILT", "MOUTH-MOVEMENT"]:
     doc.add_tier(tier)
 for b in blinks:
-    doc.add_segment("BLINK", b.start_frame / 25.0, b.end_frame / 25.0, "blink")
+    doc.add_segment("BLINK", b.start_frame / FPS, b.end_frame / FPS, "blink")
 for ev in nms_events:
-    doc.add_segment(ev.tier, ev.start_frame / 25.0, ev.end_frame / 25.0, ev.label)
-doc.save("video_annotated.eaf")
+    doc.add_segment(ev.tier, ev.start_frame / FPS, ev.end_frame / FPS, ev.label)
+
+doc.save("recording.eaf")
 ```
 
-## Tutorials
+---
 
-- **[End-to-End Pipeline](tutorials/full_pipeline.md)** — Video to multi-tier ELAN file
-- **[Pose Extraction](tutorials/extraction.md)** — WiLoR hands, NLF body, TEASER face
-- **[Sign Segmentation](tutorials/segmentation.md)** — Automatic sign boundary detection
-- **[Gloss Spotting](tutorials/similarity.md)** — Dictionary matching with SignRep
-- **[Non-Manual Signals](tutorials/nms.md)** — Blinks, nods, mouth, gaze detection
-- **[Feature Processing](tutorials/processing.md)** — Pose features and normalization
-- **[ELAN Files](tutorials/elan.md)** — Reading, writing, and merging annotations
+## What SLTK Produces
 
-## Getting Started
+Running the full pipeline on a video generates an ELAN file with these tiers:
 
-- [Installation](getting-started/installation.md)
-- [Quick Start](getting-started/quickstart.md)
-- [Configuration](getting-started/configuration.md)
-- [Frontend Setup](getting-started/frontend.md)
+| Tier | Source | Content |
+|------|--------|---------|
+| `Segmentation` | WiLoR + Transformer | Sign boundary regions |
+| `Gloss-Rank1` | SignRep + dictionary | Best-matching gloss per segment |
+| `BLINK` | TEASER eyelid | Eye closures |
+| `HEAD-NOD` | TEASER head pitch | Vertical head oscillation |
+| `HEAD-SHAKE` | TEASER head yaw | Horizontal head oscillation |
+| `HEAD-TILT` | TEASER head roll | Side-to-side tilt |
+| `MOUTH-MOVEMENT` | FLAME expression | Lip and mouth movement |
+| `EYEBROW-RAISE` | FLAME expression | Eyebrow raise or furrow |
+| `EYE-GAZE` | NLF eye pose | Gaze direction |
+| `EYE-SQUINT` | TEASER eyelid | Partial eye closure |
 
-## API Reference
+---
 
-- [Overview](api/overview.md)
-- [Extraction](api/extraction.md)
-- [Segmentation](api/segmentation.md)
-- [Embedding](api/embedding.md)
-- [I/O](api/io.md)
-- [Processing](api/processing.md)
-- [Analysis](api/analysis.md)
-- [Datasets](datasets/overview.md)
-- [REST API](api/rest-api.md)
+## Extraction Backends
 
-## Supported Pose Formats
+Five pose estimation backends share the same interface:
 
-| Format | Extractor | Output |
-|--------|-----------|--------|
-| WiLoR | `WiLoRExtractor` | 21 keypoints/hand + MANO rotations |
-| NLF/SMPL-X | `NLFExtractor` | 55 body joints + parameters |
-| TEASER/FLAME | `TeaserExtractor` | Face parameters (jaw, expression, eyelid) |
-| MediaPipe | `MediaPipeExtractor` | 33 body + 42 hands + 468 face |
-| RTMPose | `RTMPoseExtractor` | 133 COCO-WholeBody, multi-person |
+| Extractor | Output | GPU | Use Case |
+|-----------|--------|-----|----------|
+| **WiLoR** | 21 keypoints/hand + MANO rotations | Yes | Sign segmentation, hand analysis |
+| **NLF** | 55 SMPL-X body joints + parameters | Yes | Full-body pose, eye gaze (NMS) |
+| **TEASER** | FLAME face params (jaw, expression, eyelid) | Yes | Non-manual signal detection |
+| **MediaPipe** | 33 body + 42 hand + 468 face landmarks | No | Quick prototyping, CPU-only |
+| **RTMPose** | 133 COCO-WholeBody, multi-person | Yes | Multi-signer scenes |
+
+```python
+# All extractors follow the same pattern
+with SomeExtractor(config) as ext:
+    ext.load_model()
+    result = ext.extract_from_video("video.mp4", "output.h5")
+```
+
+Weights auto-download from HuggingFace Hub on first use (~3.4 GB total).
+
+---
 
 ## Supported Datasets
 
+Built-in loaders for major sign language datasets:
+
 | Dataset | Language | Type | Size |
 |---------|----------|------|------|
-| WLASL | ASL | Isolated | 2000 classes |
-| ASL-Citizen | ASL | Isolated | Community-sourced |
-| How2Sign | ASL | Continuous | 35K sentences |
-| BSLCP | BSL | Continuous | Multi-view corpus |
-| BOBSL | BSL | Continuous | BBC archive |
-| Phoenix-2014T | DGS | Continuous | Weather broadcasts |
-| CSL-Daily | CSL | Continuous | Daily conversations |
+| [WLASL](https://dxli94.github.io/WLASL/) | ASL | Isolated | 2,000 classes |
+| [ASL-Citizen](https://www.microsoft.com/en-us/research/project/asl-citizen/) | ASL | Isolated | Community-sourced |
+| [How2Sign](https://how2sign.github.io/) | ASL | Continuous | 35K sentences |
+| [BSLCP](https://bslcorpusproject.org/) | BSL | Continuous | Multi-view corpus |
+| [BOBSL](https://www.robots.ox.ac.uk/~vgg/data/bobsl/) | BSL | Continuous | BBC archive |
+| [Phoenix-2014T](https://www-i6.informatik.rwth-aachen.de/~koller/RWTH-PHOENIX-2014-T/) | DGS | Continuous | Weather broadcasts |
+| [CSL-Daily](https://ustc-slr.github.io/datasets/2021_csl_daily/) | CSL | Continuous | Daily conversations |
+
+```python
+from sltk.data.datasets import WLASLDataset
+
+dataset = WLASLDataset(root="/path/to/wlasl", split="train", num_classes=100)
+sample = dataset[0]
+print(f"{sample.glosses[0]}: {sample.video_path}")
+```
+
+---
+
+## Tutorials
+
+Step-by-step guides for every part of the toolkit:
+
+- **[End-to-End Pipeline](tutorials/full_pipeline.md)** — Video to multi-tier ELAN file in 5 steps
+- **[Pose Extraction](tutorials/extraction.md)** — WiLoR hands, NLF body, TEASER face, MediaPipe, RTMPose
+- **[Sign Segmentation](tutorials/segmentation.md)** — Automatic sign boundary detection with BIO labels
+- **[Gloss Spotting](tutorials/similarity.md)** — Dictionary matching with SignRep embeddings
+- **[Non-Manual Signals](tutorials/nms.md)** — Blinks, nods, shakes, mouth, gaze detection
+- **[Feature Processing](tutorials/processing.md)** — Pose features and normalization
+- **[ELAN Files](tutorials/elan.md)** — Reading, writing, and merging annotation files
+- **[Working with Datasets](tutorials/datasets.md)** — Loading and exploring sign language corpora
+- **[Concordance Analysis](tutorials/concordance.md)** — KWIC, n-grams, and collocations
+
+## Getting Started
+
+- [Installation](getting-started/installation.md) — Install options, GPU setup, weight management
+- [Quick Start](getting-started/quickstart.md) — Load a dataset, extract poses, run analysis
+- [Configuration](getting-started/configuration.md) — Environment variables and extractor configs
+- [Frontend](getting-started/frontend.md) — Web interface setup
+
+## API Reference
+
+- [Overview](api/overview.md) — Architecture and module map
+- [Extraction](api/extraction.md) — All extractor classes and configs
+- [Segmentation](api/segmentation.md) — Segmenter runner and post-processing
+- [Embedding](api/embedding.md) — SignRep pipeline and similarity search
+- [Processing](api/processing.md) — Feature computation and normalization
+- [Analysis](api/analysis.md) — Linguistic analysis tools
+- [I/O](api/io.md) — ELAN and H5 file handling
+- [Metrics](api/metrics.md) — Evaluation metrics
+- [CLI](api/cli.md) — Command-line interface reference
+- [REST API](api/rest-api.md) — FastAPI endpoint reference
+- [Datasets](datasets/overview.md) — Dataset loader reference
+
+---
 
 ## License
 
-CC-BY-NC-4.0
+**CC-BY-NC-ND-4.0** — See [LICENSE](https://github.com/ed-fish/Sign-Language-Toolkit/blob/main/LICENSE) for details.
+
+SLTK bundles models with their own license terms (MANO, SMPL-X, FLAME are non-commercial). See [Contributing](contributing.md) for third-party license details.

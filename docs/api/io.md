@@ -143,25 +143,22 @@ poses.save("output.h5")
 
 ### Sparse Frame Indexing
 
-WiLoR/NLF outputs use sparse indexing for variable detections per frame:
+WiLoR and NLF outputs use sparse indexing — each detection stores its frame index in `img_idx`:
 
 ```python
-from sltk.io import get_frame_detections
 import h5py
+import numpy as np
 
 with h5py.File("video_wilor.h5", "r") as f:
-    frame_idx = f["frame_idx"][:]
-    kpts_3d = f["kpts_3d"][:]
+    img_idx = f["img_idx"][:]       # (M,) — frame index per detection
+    kpts_3d = f["kpts_3d"][:]       # (M, 21, 3)
 
     # Get detections for frame 100
-    start, end = get_frame_detections(f, frame_num=100, frame_idx=frame_idx)
-
-    if start >= 0:
-        # Has detections
-        frame_keypoints = kpts_3d[start:end]
-        print(f"Frame 100 has {end - start} hand detections")
+    mask = img_idx == 100
+    if mask.any():
+        frame_keypoints = kpts_3d[mask]
+        print(f"Frame 100 has {mask.sum()} hand detections")
     else:
-        # No detections
         print("No hands detected in frame 100")
 ```
 

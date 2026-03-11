@@ -1,38 +1,196 @@
 # Command Line Interface
 
-SLTK provides a command-line interface for common operations.
+SLTK provides a comprehensive CLI for the full pipeline — from pose extraction to ELAN output — without writing any Python.
 
 ## Installation
 
-The CLI is installed automatically with SLTK:
+The `sltk` command is installed automatically:
 
 ```bash
-pip install sltk
-```
-
-Verify installation:
-
-```bash
+pip install signlangtk
 sltk --version
 ```
 
 ---
 
-## Commands
+## pipeline
 
-### convert
+Run the complete extraction → segmentation → NMS → ELAN pipeline in a single command.
+
+```bash
+# Full pipeline: all three extractors + segmentation + NMS
+sltk pipeline video.mp4 -o output/
+# → output/video.eaf  (10+ annotation tiers)
+
+# Skip body extraction for speed (hands + face only)
+sltk pipeline video.mp4 -o output/ --skip-nlf
+
+# Skip NMS detection (segmentation only)
+sltk pipeline video.mp4 -o output/ --skip-nms
+
+# Skip everything except extraction
+sltk pipeline video.mp4 -o output/ --skip-nms --skip-segment
+```
+
+**Options:**
+
+| Option | Description |
+|--------|-------------|
+| `-o, --output` | Output directory (required) |
+| `--skip-nlf` | Skip NLF body extraction |
+| `--skip-nms` | Skip non-manual signal detection |
+| `--skip-segment` | Skip sign segmentation |
+| `--device` | CUDA device (default: `cuda:0`) |
+
+**What it produces:**
+
+```
+output/
+├── video_wilor.h5       # 3D hand keypoints + MANO rotations
+├── video_nlf.h5         # 55-joint SMPL-X body pose
+├── video_teaser.h5      # FLAME face parameters
+└── video.eaf            # Multi-tier ELAN annotation file
+```
+
+---
+
+## extract
+
+Extract pose data from video using a specific backend.
+
+```bash
+# WiLoR — 3D hand reconstruction
+sltk extract wilor video.mp4 -o video_wilor.h5
+
+# NLF — full-body SMPL-X
+sltk extract nlf video.mp4 -o video_nlf.h5
+
+# TEASER — FLAME face parameters
+sltk extract teaser video.mp4 -o video_teaser.h5
+
+# MediaPipe — lightweight CPU-only holistic
+sltk extract mediapipe video.mp4 -o video_mediapipe.h5
+
+# With options
+sltk extract wilor video.mp4 -o video_wilor.h5 \
+    --device cuda:1 \
+    --batch-size 64
+```
+
+**Positional arguments:**
+
+| Argument | Description |
+|----------|-------------|
+| `backend` | Extraction backend: `wilor`, `nlf`, `teaser`, `mediapipe`, `rtmpose` |
+| `video` | Input video file |
+
+**Options:**
+
+| Option | Description |
+|--------|-------------|
+| `-o, --output` | Output H5 file path (required) |
+| `--device` | CUDA device (default: `cuda:0`) |
+| `--batch-size` | Frames per GPU batch |
+
+---
+
+## segment
+
+Detect sign boundaries from WiLoR hand features.
+
+```bash
+# From H5 file → ELAN
+sltk segment video_wilor.h5 -o segments.eaf -f elan --video video.mp4
+
+# From H5 file → JSON
+sltk segment video_wilor.h5 -o segments.json -f json
+
+# From video directly (auto-extracts WiLoR first)
+sltk segment video.mp4 -o segments.eaf -f elan
+```
+
+**Options:**
+
+| Option | Description |
+|--------|-------------|
+| `-o, --output` | Output file path (required) |
+| `-f, --format` | Output format: `elan` or `json` (default: `json`) |
+| `--video` | Source video to link in ELAN output |
+| `--fps` | Video frame rate (default: auto-detect from H5) |
+
+---
+
+## nms
+
+Detect non-manual signals (blinks, head nods, mouth movements, etc.) from TEASER face data.
+
+```bash
+# All NMS detectors
+sltk nms video_teaser.h5 -o nms_output/
+
+# With NLF data for gaze detection
+sltk nms video_teaser.h5 -o nms_output/ --smpl video_nlf.h5
+
+# Specific detectors only
+sltk nms video_teaser.h5 -o nms_output/ --detectors blink,nod,shake
+```
+
+**Options:**
+
+| Option | Description |
+|--------|-------------|
+| `-o, --output` | Output directory (required) |
+| `--smpl` | NLF H5 file for gaze detection |
+| `--detectors` | Comma-separated detector list (default: all) |
+| `--format` | Output formats: `elan`, `json`, `csv` (default: `elan`) |
+| `--video` | Source video to link in ELAN output |
+
+**Output:**
+
+```
+nms_output/
+├── video_teaser_nms.eaf   # ELAN file with NMS tiers
+└── video_teaser_nms.json  # JSON with blink and NMS event details
+```
+
+---
+
+## spot
+
+Match detected segments to a dictionary of known signs using SignRep embeddings.
+
+```bash
+sltk spot video.mp4 \
+    --segments segments.json \
+    --dictionary /data/dictionaries/bsldict/signrep/ \
+    -o spotted.eaf
+```
+
+**Options:**
+
+| Option | Description |
+|--------|-------------|
+| `--segments` | JSON file with segment boundaries |
+| `--dictionary` | Directory of .npz dictionary files |
+| `-o, --output` | Output ELAN file |
+| `--top-k` | Number of top matches per segment (default: 5) |
+
+---
+
+## convert
 
 Convert poses between formats.
 
 ```bash
-# Convert MediaPipe to WiLoR format
-sltk convert input.h5 output.h5 --from mediapipe --to wilor
+# Convert MediaPipe to H5
+sltk convert input.npy output.h5 --from mediapipe --to h5
 
 # Specify frame rate
 sltk convert input.npy output.h5 --from mediapipe --to h5 --fps 30.0
 ```
 
 **Options:**
+
 | Option | Description |
 |--------|-------------|
 | `--from` | Source pose format (required) |
@@ -41,18 +199,18 @@ sltk convert input.npy output.h5 --from mediapipe --to h5 --fps 30.0
 
 ---
 
-### evaluate
+## evaluate
 
 Evaluate predictions against ground truth.
 
 ```bash
-# Evaluate segmentation
+# Segmentation evaluation
 sltk evaluate predictions.eaf references.eaf --task segmentation
 
-# Evaluate translation
+# Translation evaluation
 sltk evaluate predictions.txt references.txt --task translation
 
-# Save results to file
+# Save results to JSON
 sltk evaluate preds.eaf refs.eaf --task segmentation -o results.json
 
 # Adjust boundary tolerance
@@ -60,6 +218,7 @@ sltk evaluate preds.eaf refs.eaf --task segmentation --tolerance 0.2
 ```
 
 **Options:**
+
 | Option | Description |
 |--------|-------------|
 | `--task` | Evaluation task: `segmentation` or `translation` (required) |
@@ -67,6 +226,7 @@ sltk evaluate preds.eaf refs.eaf --task segmentation --tolerance 0.2
 | `--tolerance` | Boundary tolerance in seconds (segmentation only, default: 0.1) |
 
 **Output example (segmentation):**
+
 ```
 Results:
   boundary_f1: 0.8523
@@ -77,7 +237,7 @@ Results:
 
 ---
 
-### to-elan
+## to-elan
 
 Export segments to ELAN format.
 
@@ -85,14 +245,12 @@ Export segments to ELAN format.
 # Basic export
 sltk to-elan segments.json -o output.eaf
 
-# Link to video
-sltk to-elan segments.json -o output.eaf --video source.mp4
-
-# Specify tier name
-sltk to-elan segments.json -o output.eaf --tier Gloss
+# Link to video and set tier name
+sltk to-elan segments.json -o output.eaf --video source.mp4 --tier Gloss
 ```
 
 **Input format (JSON):**
+
 ```json
 [
   {"start": 0.0, "end": 1.5, "label": "HELLO"},
@@ -101,78 +259,70 @@ sltk to-elan segments.json -o output.eaf --tier Gloss
 ```
 
 **Options:**
+
 | Option | Description |
 |--------|-------------|
 | `-o, --output` | Output .eaf file (required) |
 | `--video` | Source video to link |
-| `--tier` | ELAN tier name (default: "default") |
+| `--tier` | ELAN tier name (default: `"default"`) |
 
 ---
 
-### from-elan
+## from-elan
 
 Import segments from ELAN format.
 
 ```bash
-# View tiers and counts
+# View tiers and segment counts
 sltk from-elan annotations.eaf
 
-# Export to JSON
-sltk from-elan annotations.eaf -o segments.json
-
-# Filter specific tiers
-sltk from-elan annotations.eaf --tier Gloss --tier Translation -o output.json
-```
-
-**Output example:**
-```
-Loaded 245 segments from 3 tiers:
-  Gloss: 200 segments
-  Translation: 40 segments
-  NonManual: 5 segments
+# Export specific tiers to JSON
+sltk from-elan annotations.eaf --tier Gloss --tier Translation -o segments.json
 ```
 
 **Options:**
+
 | Option | Description |
 |--------|-------------|
 | `-o, --output` | Output JSON file |
-| `--tier` | Tiers to extract (can be specified multiple times) |
+| `--tier` | Tiers to extract (repeatable) |
 
 ---
 
-### info
+## info
 
-Show information about a file.
+Show information about a pose H5 or ELAN file.
 
 ```bash
-# H5 pose file
-sltk info poses.h5
-
-# ELAN file
+sltk info video_wilor.h5
 sltk info annotations.eaf
 ```
 
 **Output example (H5):**
+
 ```
-H5 File: video_mediapipe.h5
-  Format: mediapipe
+H5 File: video_wilor.h5
+  Format: wilor
   Frames: 2500
-  Features: body_pose, left_hand, right_hand, face
+  Detections: 857
+  FPS: 25.0
 ```
 
 **Output example (ELAN):**
+
 ```
 ELAN File: annotations.eaf
-  Author: researcher
-  Tiers: Gloss, Translation
-  Total segments: 150
-    Gloss: 120 segments
-    Translation: 30 segments
+  Tiers: Segmentation, BLINK, HEAD-NOD, HEAD-SHAKE
+  Total segments: 43
+    Segmentation: 12 segments
+    BLINK: 15 segments
+    HEAD-NOD: 8 segments
+    HEAD-SHAKE: 8 segments
 ```
 
 ---
 
-### formats
+## formats
 
 List supported pose formats.
 
@@ -180,63 +330,80 @@ List supported pose formats.
 sltk formats
 ```
 
-**Output:**
-```
-Supported pose formats:
+---
 
-  mediapipe
-    Google MediaPipe holistic landmarks
-    Capabilities: load, save
+## serve
 
-  wilor
-    WiLoR hand mesh keypoints
-    Capabilities: load, save
+Start the web interface (FastAPI + React frontend).
 
-  nlf
-    NLF SMPL-X body model
-    Capabilities: load, save
+```bash
+# Development mode
+sltk serve --host 0.0.0.0 --port 8000
 
-  openpose
-    OpenPose body/hand/face keypoints
-    Capabilities: load
+# Or use the dev script for hot-reload
+bash scripts/run_dev.sh
 ```
 
 ---
 
-## Examples
+## Usage Examples
 
-### Full Pipeline
+### Full Pipeline (One Command)
 
 ```bash
-# 1. Check input file
-sltk info source_video.h5
+sltk pipeline recording.mp4 -o output/
+# Creates: output/recording_wilor.h5, output/recording_teaser.h5,
+#          output/recording_nlf.h5, output/recording.eaf
+```
 
-# 2. Convert format if needed
-sltk convert source_video.h5 converted.h5 --from openpose --to mediapipe
+### Step-by-Step Processing
 
-# 3. Run segmentation (via Python, not CLI)
-# ...
+```bash
+# 1. Extract poses
+sltk extract wilor recording.mp4 -o poses/recording_wilor.h5
+sltk extract teaser recording.mp4 -o poses/recording_teaser.h5
 
-# 4. Export to ELAN
-sltk to-elan segments.json -o output.eaf --video source.mp4
+# 2. Segment signs
+sltk segment poses/recording_wilor.h5 -o segments/recording.eaf \
+    -f elan --video recording.mp4
 
-# 5. Evaluate results
-sltk evaluate output.eaf ground_truth.eaf --task segmentation -o results.json
+# 3. Detect non-manual signals
+sltk nms poses/recording_teaser.h5 -o nms/ --video recording.mp4
 ```
 
 ### Batch Processing
 
 ```bash
-# Convert multiple files
-for f in poses/*.npy; do
-    sltk convert "$f" "converted/$(basename ${f%.npy}.h5)" --from mediapipe --to h5
+# Extract all videos in a directory
+for f in videos/*.mp4; do
+    stem=$(basename "${f%.mp4}")
+    sltk extract wilor "$f" -o "poses/${stem}_wilor.h5"
+    sltk extract teaser "$f" -o "poses/${stem}_teaser.h5"
 done
 
-# Evaluate multiple predictions
-for f in predictions/*.eaf; do
-    name=$(basename "$f")
-    sltk evaluate "$f" "references/$name" --task segmentation -o "results/${name%.eaf}.json"
+# Segment all
+for f in poses/*_wilor.h5; do
+    stem=$(basename "${f%_wilor.h5}")
+    sltk segment "$f" -o "segments/${stem}.eaf" -f elan --video "videos/${stem}.mp4"
 done
+```
+
+---
+
+## Environment Variables
+
+```bash
+# Skip weight download confirmation
+export SLTK_AUTO_DOWNLOAD=1
+
+# Override weight cache location
+export SLTK_WEIGHTS_DIR=/path/to/weights
+
+# Per-model weight overrides
+export SLTK_WILOR_CHECKPOINT=/path/to/wilor_final.ckpt
+export SLTK_NLF_MODEL=/path/to/nlf_model.torchscript
+export SLTK_SIGNREP_CHECKPOINT=/path/to/signrep.pt
+export SLTK_SEGMENTOR_V2_CHECKPOINT=/path/to/segmentor.ckpt
 ```
 
 ---
@@ -253,10 +420,10 @@ done
 
 ## Help
 
-Get help for any command:
-
 ```bash
 sltk --help
-sltk convert --help
-sltk evaluate --help
+sltk pipeline --help
+sltk extract --help
+sltk segment --help
+sltk nms --help
 ```

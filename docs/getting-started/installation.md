@@ -70,7 +70,7 @@ Adds: PyTorch, SMPL-X body model.
 pip install "signlangtk[teaser]"
 ```
 
-Adds: PyTorch, FLAME face model, YOLOv8 face detector.
+Adds: PyTorch, FLAME face model, MediaPipe face detection, timm.
 
 ### With Analysis Tools
 

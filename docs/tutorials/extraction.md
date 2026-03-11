@@ -71,7 +71,7 @@ print(f"FPS: {result.fps}")
 
 ### H5 Output Structure
 
-WiLoR uses sparse frame indexing because the number of detected hands varies per frame:
+WiLoR uses sparse frame indexing — each detection stores which frame it belongs to via `img_idx`:
 
 ```
 video_wilor.h5
@@ -79,35 +79,37 @@ video_wilor.h5
 │   ├── fps              float
 │   ├── num_frames       int
 │   └── resolution       (H, W)
-├── frame_idx            (num_frames, 2)           # [start_idx, count] per frame
-├── kpts_3d              (num_detections, 21, 3)   # 3D hand keypoints
-├── right                (num_detections,)          # True = right hand
+├── img_idx              (M,)                      # frame index per detection
+├── kpts_3d              (M, 21, 3)                # 3D hand keypoints
+├── kpts_2d              (M, 21, 2)                # 2D projections
+├── right                (M,)                      # True = right hand
+├── confidence           (M,)                      # detection score
+├── bboxes               (M, 4)                    # hand bounding boxes
 └── mano/
-    ├── hand_pose        (num_detections, 15, 3, 3)  # joint rotation matrices
-    ├── global_orient    (num_detections, 1, 3, 3)   # wrist rotation
-    ├── hand_shape       (num_detections, 10)         # shape coefficients
-    └── ...
+    ├── hand_pose        (M, 15, 3, 3)             # joint rotation matrices
+    ├── global_orient    (M, 1, 3, 3)              # wrist rotation
+    └── betas            (M, 10)                   # shape coefficients
 ```
+
+Where `M` = total number of hand detections across all frames.
 
 To read detections for a specific frame:
 
 ```python
 import h5py
-from sltk.io.h5 import get_frame_detections
+import numpy as np
 
 with h5py.File("video_wilor.h5", "r") as f:
-    frame_idx = f["frame_idx"][:]
+    img_idx = f["img_idx"][:]
     kpts = f["kpts_3d"][:]
     right = f["right"][:]
 
     # Get hands visible at frame 100
-    start, end = get_frame_detections(f, 100, frame_idx)
-    if start >= 0:
-        frame_kpts = kpts[start:end]        # (N_hands, 21, 3)
-        frame_right = right[start:end]      # which are right hands
+    mask = img_idx == 100
+    frame_kpts = kpts[mask]          # (N_hands, 21, 3)
+    frame_right = right[mask]        # which are right hands
+    print(f"Frame 100: {mask.sum()} hands detected")
 ```
-
-`get_frame_detections()` returns `(-1, -1)` if no detections exist for that frame.
 
 ## NLF — Full-Body SMPL-X
 

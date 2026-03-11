@@ -117,7 +117,7 @@ sltk = "sltk.cli.main:main"
 
 [project.urls]
 Repository = "https://github.com/ed-fish/Sign-Language-Toolkit"
-Documentation = "https://ed-fish.github.io/Sign-Language-Toolkit/"
+Documentation = "https://sign-language-toolkit.readthedocs.io/"
 Issues = "https://github.com/ed-fish/Sign-Language-Toolkit/issues"
 Changelog = "https://github.com/ed-fish/Sign-Language-Toolkit/releases"
 

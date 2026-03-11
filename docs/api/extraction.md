@@ -102,9 +102,9 @@ config = WiLoRConfig(
     # Processing options
     device="cuda:0",
     img_batch_size=128,         # frames per GPU batch (~8 GB VRAM on 24 GB GPU)
-    det_batch_size=256,         # detections per YOLO batch
+    det_batch_size=256,         # detections per batch
     rescale_factor=2.0,         # hand bbox enlarged by 2x before cropping
-    detection_confidence=0.3,   # min YOLO confidence for hand boxes
+    detection_confidence=0.3,   # min confidence for hand detection
     use_compile=False,          # opt-in torch.compile (~20% faster after ~60s warmup)
     use_amp=True,               # mixed precision
 )
@@ -128,14 +128,14 @@ with WiLoRExtractor() as extractor:
 
 ### Output Format
 
-WiLoR saves data with sparse frame indexing for efficiency:
+WiLoR saves data with sparse frame indexing — each detection has an `img_idx` indicating which frame it belongs to:
 
 ```python
 import h5py
 
 with h5py.File("output_wilor.h5", "r") as f:
-    # Frame index: (frame_num, start_idx, count)
-    frame_idx = f["frame_idx"][:]
+    # Per-detection frame index: which video frame each detection belongs to
+    img_idx = f["img_idx"][:]         # (M,) int32
 
     # 3D keypoints: (num_detections, 21, 3)
     kpts_3d = f["kpts_3d"][:]
@@ -143,10 +143,17 @@ with h5py.File("output_wilor.h5", "r") as f:
     # Hand side: True for right hand
     right = f["right"][:]
 
-    # MANO parameters (if saved)
+    # MANO parameters
     if "mano" in f:
-        hand_pose = f["mano/hand_pose"][:]
-        betas = f["mano/betas"][:]
+        hand_pose = f["mano/hand_pose"][:]    # (M, 15, 3, 3)
+        global_orient = f["mano/global_orient"][:]  # (M, 1, 3, 3)
+        betas = f["mano/betas"][:]            # (M, 10)
+
+    # Get detections for a specific frame
+    frame = 100
+    mask = img_idx == frame
+    frame_kpts = kpts_3d[mask]        # (N_hands, 21, 3)
+    frame_right = right[mask]         # which are right hands
 ```
 
 ---
@@ -165,7 +172,7 @@ config = NLFConfig(
     smplx_path=None,              # auto-resolved from HF Hub if None
     device="cuda:0",
     img_batch_size=64,            # frames per GPU batch
-    detection_confidence=0.05,    # min YOLO confidence for person boxes
+    detection_confidence=0.05,    # min confidence for person detection
     num_betas=10,                 # SMPL-X shape coefficients
     fov=60.0,                     # camera field of view in degrees
     use_amp=True,                 # mixed precision
@@ -192,7 +199,7 @@ with NLFExtractor() as extractor:
 
 ## TEASER Extractor
 
-Extract FLAME 3D face parameters — jaw pose, expression, shape, eyelid, and head pose — using YOLOv8 face detection and a multi-branch MobileNetV3 encoder.
+Extract FLAME 3D face parameters — jaw pose, expression, shape, eyelid, and head pose — using MediaPipe face detection (full-range model) and a multi-branch MobileNetV3 encoder.
 
 ### Configuration
 
@@ -200,9 +207,8 @@ Extract FLAME 3D face parameters — jaw pose, expression, shape, eyelid, and he
 from sltk.extraction import TeaserExtractor, TeaserConfig
 
 config = TeaserConfig(
-    # Model paths (auto-resolved from HF Hub if None)
+    # Model path (auto-resolved from HF Hub if None)
     checkpoint_path=None,
-    face_detector_path=None,
 
     # Processing options
     device="cuda:0",
@@ -248,7 +254,7 @@ with h5py.File("output_teaser.h5", "r") as f:
     cam = f["cam"][:]                         # (N, 3)
 
     # Frame mapping
-    frame_idx = f["frame_idx"][:]             # (T, 2) -> (start_idx, count)
+    frame_idx = f["frame_idx"][:]             # (T, 2) — [start_idx, count] per video frame
 ```
 
 ---
