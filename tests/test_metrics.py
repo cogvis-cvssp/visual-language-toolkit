@@ -864,9 +864,7 @@ class TestLabelPrecisionRecallF1:
             ]
         )
 
-        result = comprehensive_segmentation_metrics(
-            predictions, references, match_labels=False
-        )
+        result = comprehensive_segmentation_metrics(predictions, references, match_labels=False)
 
         assert result.label_precision == 0.0
         assert result.label_recall == 0.0
@@ -1005,6 +1003,7 @@ class TestMeteorScore:
     def test_identical_strings(self):
         try:
             from nltk.corpus import wordnet
+
             wordnet.synsets("test")
         except LookupError:
             pytest.skip("WordNet not downloaded")
@@ -1017,6 +1016,7 @@ class TestMeteorScore:
     def test_different_strings(self):
         try:
             from nltk.corpus import wordnet
+
             wordnet.synsets("test")
         except LookupError:
             pytest.skip("WordNet not downloaded")
@@ -1029,6 +1029,7 @@ class TestMeteorScore:
     def test_via_translation_metrics(self):
         try:
             from nltk.corpus import wordnet
+
             wordnet.synsets("test")
         except LookupError:
             pytest.skip("WordNet not downloaded")
@@ -1186,8 +1187,8 @@ class TestPCK:
         pred = np.zeros((1, 4, 3))
         pred[0, 0, 0] = 0.01  # Close
         pred[0, 1, 0] = 0.01  # Close
-        pred[0, 2, 0] = 1.0   # Far
-        pred[0, 3, 0] = 1.0   # Far
+        pred[0, 2, 0] = 1.0  # Far
+        pred[0, 3, 0] = 1.0  # Far
 
         result = pck(pred, ref, threshold=0.05)
         assert abs(result - 0.5) < 1e-6

@@ -192,9 +192,9 @@ def bleurt_score(
     for i in range(0, len(predictions), batch_size):
         batch_refs = references[i : i + batch_size]
         batch_preds = predictions[i : i + batch_size]
-        inputs = tokenizer(
-            batch_refs, batch_preds, padding="longest", return_tensors="pt"
-        ).to(device)
+        inputs = tokenizer(batch_refs, batch_preds, padding="longest", return_tensors="pt").to(
+            device
+        )
         with torch.no_grad():
             scores = model(**inputs).logits.flatten().tolist()
         all_scores.extend(scores)
@@ -207,7 +207,7 @@ def chrf_score(
     references: list[str],
     char_order: int = 6,
     word_order: int = 2,
-    beta: float = 2.0,
+    beta: int = 2,
 ) -> float:
     """
     Compute chrF/chrF++ score.
@@ -217,7 +217,7 @@ def chrf_score(
         references: Ground truth
         char_order: Character n-gram order (default 6)
         word_order: Word n-gram order (0 for chrF, 2 for chrF++)
-        beta: Recall weight (default 2.0)
+        beta: Recall weight (default 2)
 
     Returns:
         chrF score (0-100)
@@ -294,9 +294,7 @@ def meteor_score(
 
         wordnet.synsets("test")
     except LookupError:
-        raise ImportError(
-            "METEOR requires WordNet: python -m nltk.downloader wordnet omw-1.4"
-        )
+        raise ImportError("METEOR requires WordNet: python -m nltk.downloader wordnet omw-1.4")
 
     scores = []
     for pred, ref in zip(predictions, references):

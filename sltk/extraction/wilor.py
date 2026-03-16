@@ -74,7 +74,7 @@ class WiLoRConfig(ExtractionConfig):
     config_path: str | None = None
     detector_path: str | None = None
 
-    rescale_factor: float = 2.0
+    rescale_factor: float = 2.5
     detection_confidence: float = 0.3
     img_batch_size: int = 128
     det_batch_size: int = 256
@@ -176,6 +176,8 @@ class WiLoRExtractor(PoseExtractor):
             checkpoint_path=checkpoint,
             cfg_path=config,
             detector_path=detector,
+            rescale_factor=self.config.rescale_factor,
+            detection_confidence=self.config.detection_confidence,
             img_batch_size=self.config.img_batch_size,
             det_batch_size=self.config.det_batch_size,
             use_compile=self.config.use_compile,

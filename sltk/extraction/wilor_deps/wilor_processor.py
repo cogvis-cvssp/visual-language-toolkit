@@ -47,8 +47,8 @@ class WiLORConfig:
     detector_path: str = "./pretrained_models/detector.pt"
 
     # Processing parameters
-    rescale_factor: float = 2.0
-    detection_confidence: float = 0.1
+    rescale_factor: float = 2.5
+    detection_confidence: float = 0.3
 
     # Batch sizes (tuned for H200)
     img_batch_size: int = 256  # Frames to decode at once

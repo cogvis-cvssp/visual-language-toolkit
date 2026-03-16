@@ -848,6 +848,24 @@ def annotation_info(path):
 EXTRACTOR_BACKENDS = ["wilor", "nlf", "teaser"]
 
 
+def _run_viz(viz: str, video_path: Path, h5_path: Path, backend: str) -> None:
+    """Run visualization after extraction based on --viz spec."""
+    from sltk.visualization.frames import parse_viz_spec, render_frames
+
+    mode, start, end = parse_viz_spec(viz)
+
+    if mode == "video":
+        from sltk.visualization.pipeline import generate_overlay_video
+
+        overlay_path = h5_path.with_suffix(".overlay.mp4")
+        generate_overlay_video(video_path, h5_path, overlay_path, backend)
+        click.echo(f"  Overlay:    {overlay_path}")
+    else:
+        frames_dir = h5_path.parent / f"{h5_path.stem}_frames"
+        saved = render_frames(video_path, h5_path, range(start, end), backend, frames_dir)
+        click.echo(f"  Viz frames: {len(saved)} PNGs in {frames_dir}/")
+
+
 @main.command("extract")
 @click.argument("backend", type=click.Choice(EXTRACTOR_BACKENDS))
 @click.argument("video", type=click.Path(exists=True))
@@ -863,7 +881,12 @@ EXTRACTOR_BACKENDS = ["wilor", "nlf", "teaser"]
 @click.option(
     "--compile", is_flag=True, default=False, help="Enable torch.compile (slow first run)"
 )
-def extract(backend, video, output, device, batch_size, compile):
+@click.option(
+    "--viz",
+    default=None,
+    help="Visualize: frame number (50), range (10:20), or 'video' for full overlay",
+)
+def extract(backend, video, output, device, batch_size, compile, viz):
     """Extract poses from video.
 
     \b
@@ -877,6 +900,9 @@ def extract(backend, video, output, device, batch_size, compile):
       sltk extract wilor video.mp4
       sltk extract wilor video.mp4 -o hands.h5
       sltk extract teaser video.mp4 --device cpu
+      sltk extract wilor video.mp4 --viz 50
+      sltk extract wilor video.mp4 --viz 10:20
+      sltk extract wilor video.mp4 --viz video
     """
     import torch
 
@@ -923,6 +949,10 @@ def extract(backend, video, output, device, batch_size, compile):
         click.echo(f"  Detections: {result.num_detections}")
         click.echo(f"  FPS:        {result.fps}")
         click.echo(f"  Output:     {output}")
+
+        # Visualization
+        if viz is not None:
+            _run_viz(viz, video_path, Path(output), backend)
 
     except FileNotFoundError as e:
         raise click.ClickException(str(e))
@@ -1277,7 +1307,12 @@ def nms(teaser_h5, output, formats, video, nlf, detectors, no_adaptive):
 @click.option(
     "--batch-size", "-b", type=int, default=None, help="Override batch size for all extractors"
 )
-def pipeline(video, output, device, skip_nlf, skip_teaser, skip_nms, batch_size):
+@click.option(
+    "--viz",
+    default=None,
+    help="Visualize each extraction: frame number (50), range (10:20), or 'video'",
+)
+def pipeline(video, output, device, skip_nlf, skip_teaser, skip_nms, batch_size, viz):
     """Run the full extraction-to-ELAN pipeline on a video.
 
     Runs all extractors (WiLoR, NLF, TEASER), sign segmentation,
@@ -1315,6 +1350,8 @@ def pipeline(video, output, device, skip_nlf, skip_teaser, skip_nms, batch_size)
         fps = wilor_result.fps
         torch.cuda.empty_cache()
         click.echo(f"  {wilor_result.num_frames} frames, {wilor_result.num_detections} detections")
+        if viz is not None:
+            _run_viz(viz, video_path, Path(wilor_h5), "wilor")
     except Exception as e:
         raise click.ClickException(f"WiLoR extraction failed: {e}")
 
@@ -1333,6 +1370,8 @@ def pipeline(video, output, device, skip_nlf, skip_teaser, skip_nms, batch_size)
                 nlf_result = ext.extract_from_video(video, nlf_h5)
             torch.cuda.empty_cache()
             click.echo(f"  {nlf_result.num_frames} frames, {nlf_result.num_detections} detections")
+            if viz is not None:
+                _run_viz(viz, video_path, Path(nlf_h5), "nlf")
         except Exception as e:
             raise click.ClickException(f"NLF extraction failed: {e}")
     else:
@@ -1356,6 +1395,8 @@ def pipeline(video, output, device, skip_nlf, skip_teaser, skip_nms, batch_size)
             click.echo(
                 f"  {teaser_result.num_frames} frames, {teaser_result.num_detections} detections"
             )
+            if viz is not None:
+                _run_viz(viz, video_path, Path(teaser_h5), "teaser")
         except Exception as e:
             raise click.ClickException(f"TEASER extraction failed: {e}")
     else:

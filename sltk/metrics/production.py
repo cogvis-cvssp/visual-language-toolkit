@@ -278,15 +278,17 @@ def ssim(image1: np.ndarray, image2: np.ndarray) -> float:
 
     multichannel = image1.ndim == 3
     # Use dtype-based data_range for robustness (avoids 0 range for uniform images)
+    data_range: float
     if image1.dtype == np.uint8:
-        data_range = 255
+        data_range = 255.0
     else:
-        data_range = image1.max() - image1.min()
+        data_range = float(image1.max() - image1.min())
         if data_range == 0:
             data_range = 1.0
     return float(
         structural_similarity(
-            image1, image2,
+            image1,
+            image2,
             channel_axis=2 if multichannel else None,
             data_range=data_range,
         )
@@ -305,9 +307,7 @@ def ssim_video(frames1: np.ndarray, frames2: np.ndarray) -> float:
         Mean SSIM across frames
     """
     if frames1.shape[0] != frames2.shape[0]:
-        raise ValueError(
-            f"Frame count mismatch: {frames1.shape[0]} vs {frames2.shape[0]}"
-        )
+        raise ValueError(f"Frame count mismatch: {frames1.shape[0]} vs {frames2.shape[0]}")
     scores = [ssim(frames1[t], frames2[t]) for t in range(frames1.shape[0])]
     return float(np.mean(scores))
 
@@ -349,9 +349,7 @@ def psnr_video(
         Mean PSNR across frames (dB)
     """
     if frames1.shape[0] != frames2.shape[0]:
-        raise ValueError(
-            f"Frame count mismatch: {frames1.shape[0]} vs {frames2.shape[0]}"
-        )
+        raise ValueError(f"Frame count mismatch: {frames1.shape[0]} vs {frames2.shape[0]}")
     scores = [psnr(frames1[t], frames2[t], data_range=data_range) for t in range(frames1.shape[0])]
     return float(np.mean(scores))
 
@@ -429,7 +427,9 @@ def production_metrics(
     dispatch = {
         "mpjpe": lambda: mpjpe(predictions, references, joint_weights=joint_weights),
         "pa_mpjpe": lambda: pa_mpjpe(predictions, references, joint_weights=joint_weights),
-        "pck": lambda: pck(predictions, references, threshold=pck_threshold, joint_weights=joint_weights),
+        "pck": lambda: pck(
+            predictions, references, threshold=pck_threshold, joint_weights=joint_weights
+        ),
         "dtw_mje": lambda: dtw_mje(predictions, references, joint_weights=joint_weights),
         "ape_mean": lambda: float(ape(predictions, references).mean()),
     }
@@ -461,9 +461,7 @@ def _validate_pose_inputs(
     if predictions.ndim != 3 or references.ndim != 3:
         raise ValueError("Expected (T, N, C) or (N, C) arrays")
     if predictions.shape != references.shape:
-        raise ValueError(
-            f"Shape mismatch: {predictions.shape} vs {references.shape}"
-        )
+        raise ValueError(f"Shape mismatch: {predictions.shape} vs {references.shape}")
 
     return predictions, references
 

@@ -11,7 +11,6 @@ segmenterv2/segmenter/model/temporal_conv.py.
 
 from __future__ import annotations
 
-import lightning as L
 import torch
 import torch.nn as nn
 
@@ -88,7 +87,7 @@ class _XentLossPlaceholder(nn.Module):
 # ---------------------------------------------------------------------------
 
 
-class Transformer_Encoder(L.LightningModule):
+class Transformer_Encoder(nn.Module):
     """Two-stream Transformer encoder for sign language segmentation.
 
     Takes 192-dim WiLoR hand pose features (96 left + 96 right) and produces
@@ -106,7 +105,14 @@ class Transformer_Encoder(L.LightningModule):
         make_model: bool = True,
     ):
         super().__init__()
-        self.save_hyperparameters(ignore=["text_vocab", "gloss_vocab", "dataset"])
+        self.hparams = {
+            "model_config": model_config,
+            "train_batch_size": train_batch_size,
+            "val_batch_size": val_batch_size,
+            "model_dir": model_dir,
+            "fps": fps,
+            "make_model": make_model,
+        }
 
         self.mixer = None
         self.encoder = None

@@ -28,6 +28,7 @@ ENV/
 
 # Data (never commit)
 *.mp4
+!examples/example.mp4
 *.avi
 *.mov
 *.mkv

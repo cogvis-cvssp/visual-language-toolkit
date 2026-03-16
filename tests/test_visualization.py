@@ -1557,3 +1557,295 @@ class TestRound3EdgeCases:
             f"exception, but _reencode_h264 only catches "
             f"(CalledProcessError, TimeoutExpired, OSError)"
         )
+
+
+# ============================================================================
+# Frame-Level Visualization Tests
+# ============================================================================
+
+
+class TestParseVizSpec:
+    """Tests for parse_viz_spec()."""
+
+    def test_single_frame(self):
+        from sltk.visualization.frames import parse_viz_spec
+
+        mode, start, end = parse_viz_spec("50")
+        assert mode == "frame"
+        assert start == 50
+        assert end == 51
+
+    def test_frame_range(self):
+        from sltk.visualization.frames import parse_viz_spec
+
+        mode, start, end = parse_viz_spec("10:20")
+        assert mode == "range"
+        assert start == 10
+        assert end == 20
+
+    def test_video_mode(self):
+        from sltk.visualization.frames import parse_viz_spec
+
+        mode, start, end = parse_viz_spec("video")
+        assert mode == "video"
+
+    def test_video_mode_case_insensitive(self):
+        from sltk.visualization.frames import parse_viz_spec
+
+        mode, _, _ = parse_viz_spec("Video")
+        assert mode == "video"
+
+    def test_frame_zero(self):
+        from sltk.visualization.frames import parse_viz_spec
+
+        mode, start, end = parse_viz_spec("0")
+        assert mode == "frame"
+        assert start == 0
+        assert end == 1
+
+
+class TestRenderFrame:
+    """Tests for render_frame() with synthetic data."""
+
+    def _make_test_video(self, path, n_frames=3, size=64):
+        fourcc = cv2.VideoWriter_fourcc(*"mp4v")
+        writer = cv2.VideoWriter(str(path), fourcc, 25.0, (size, size))
+        for _ in range(n_frames):
+            frame = np.random.randint(0, 255, (size, size, 3), dtype=np.uint8)
+            writer.write(frame)
+        writer.release()
+
+    def test_render_wilor_frame(self, tmp_path):
+        """Render a WiLoR frame with mock video and H5."""
+        h5py = pytest.importorskip("h5py")
+        from sltk.visualization.frames import render_frame
+
+        video_path = tmp_path / "test.mp4"
+        self._make_test_video(video_path)
+
+        h5_path = tmp_path / "test_wilor.h5"
+        with h5py.File(h5_path, "w") as f:
+            kpts = np.random.rand(2, 21, 2).astype(np.float32) * 64
+            f.create_dataset("kpts_2d", data=kpts)
+            f.create_dataset("img_idx", data=np.array([1, 1], dtype=np.int32))
+            f.create_dataset("right", data=np.array([True, False]))
+
+        result = render_frame(video_path, h5_path, 1, "wilor")
+        assert result.shape == (64, 64, 3)
+        assert result.dtype == np.uint8
+
+    def test_render_frame_no_detections(self, tmp_path):
+        """Frame with no detections returns a valid image."""
+        h5py = pytest.importorskip("h5py")
+        from sltk.visualization.frames import render_frame
+
+        video_path = tmp_path / "test.mp4"
+        self._make_test_video(video_path)
+
+        h5_path = tmp_path / "test_wilor.h5"
+        with h5py.File(h5_path, "w") as f:
+            f.create_dataset("kpts_2d", data=np.empty((0, 21, 2), dtype=np.float32))
+            f.create_dataset("img_idx", data=np.empty((0,), dtype=np.int32))
+
+        result = render_frame(video_path, h5_path, 0, "wilor")
+        assert result.shape == (64, 64, 3)
+
+    def test_render_teaser_frame(self, tmp_path):
+        """Render a TEASER frame with boxes and landmarks."""
+        h5py = pytest.importorskip("h5py")
+        from sltk.visualization.frames import render_frame
+
+        video_path = tmp_path / "test.mp4"
+        self._make_test_video(video_path)
+
+        h5_path = tmp_path / "test_teaser.h5"
+        with h5py.File(h5_path, "w") as f:
+            f.create_dataset("boxes", data=np.array([[10, 10, 50, 50]], dtype=np.float32))
+            f.create_dataset("boxes_scores", data=np.array([0.95], dtype=np.float32))
+            frame_idx = np.array([[0, 1], [-1, 0], [-1, 0]], dtype=np.int64)
+            f.create_dataset("frame_idx", data=frame_idx)
+            flame_grp = f.create_group("flame")
+            flame_grp.create_dataset("jaw_pose", data=np.zeros((1, 3), dtype=np.float32))
+            flame_grp.create_dataset("expression", data=np.zeros((1, 50), dtype=np.float32))
+            flame_grp.create_dataset("eyelid_params", data=np.zeros((1, 2), dtype=np.float32))
+
+        result = render_frame(video_path, h5_path, 0, "teaser")
+        assert result.shape == (64, 64, 3)
+
+
+class TestRenderFrames:
+    """Tests for render_frames() batch rendering."""
+
+    def test_saves_pngs(self, tmp_path):
+        """Verify PNG files are created for each frame in the range."""
+        h5py = pytest.importorskip("h5py")
+        from sltk.visualization.frames import render_frames
+
+        video_path = tmp_path / "test.mp4"
+        fourcc = cv2.VideoWriter_fourcc(*"mp4v")
+        writer = cv2.VideoWriter(str(video_path), fourcc, 25.0, (64, 64))
+        for _ in range(5):
+            writer.write(np.random.randint(0, 255, (64, 64, 3), dtype=np.uint8))
+        writer.release()
+
+        h5_path = tmp_path / "test_wilor.h5"
+        with h5py.File(h5_path, "w") as f:
+            kpts = np.random.rand(5, 21, 2).astype(np.float32) * 64
+            f.create_dataset("kpts_2d", data=kpts)
+            frame_idx = np.array([[i, 1] for i in range(5)], dtype=np.int64)
+            f.create_dataset("frame_idx", data=frame_idx)
+            f.create_dataset("right", data=np.ones(5, dtype=bool))
+
+        output_dir = tmp_path / "frames"
+        saved = render_frames(video_path, h5_path, range(1, 4), "wilor", output_dir)
+
+        assert len(saved) == 3
+        for p in saved:
+            assert p.exists()
+            assert p.suffix == ".png"
+
+
+class TestCompositeMeshRendering:
+    """Tests for composite mesh rendering mode parsing and validation."""
+
+    def test_valid_modes(self):
+        from sltk.visualization.frames import _VALID_MODES
+
+        assert "wilor" in _VALID_MODES
+        assert "smplx" in _VALID_MODES
+        assert "teaser" in _VALID_MODES
+        assert "smplx+wilor" in _VALID_MODES
+        assert "smplx+teaser" in _VALID_MODES
+        assert "all" in _VALID_MODES
+
+    def test_invalid_mode_raises(self, tmp_path):
+        """Invalid mode raises ValueError."""
+        from sltk.visualization.frames import render_composite_mesh_frame
+
+        video = self._make_video(tmp_path)
+        with pytest.raises(ValueError, match="Invalid mode"):
+            render_composite_mesh_frame(video, 0, mode="invalid")
+
+    def test_missing_wilor_h5_raises(self, tmp_path):
+        """Modes requiring wilor_h5 raise ValueError if not provided."""
+        from sltk.visualization.frames import render_composite_mesh_frame
+
+        video = self._make_video(tmp_path)
+        for mode in ["wilor", "smplx+wilor", "all"]:
+            with pytest.raises(ValueError, match="wilor_h5 is required"):
+                render_composite_mesh_frame(video, 0, mode=mode, nlf_h5="x.h5", teaser_h5="x.h5")
+
+    def test_missing_nlf_h5_raises(self, tmp_path):
+        """Modes requiring nlf_h5 raise ValueError if not provided."""
+        from sltk.visualization.frames import render_composite_mesh_frame
+
+        video = self._make_video(tmp_path)
+        for mode in ["smplx", "smplx+wilor", "smplx+teaser", "all"]:
+            with pytest.raises(ValueError, match="nlf_h5 is required"):
+                render_composite_mesh_frame(video, 0, mode=mode, wilor_h5="x.h5", teaser_h5="x.h5")
+
+    def test_missing_teaser_h5_raises(self, tmp_path):
+        """Modes requiring teaser_h5 raise ValueError if not provided."""
+        from sltk.visualization.frames import render_composite_mesh_frame
+
+        video = self._make_video(tmp_path)
+        for mode in ["teaser", "smplx+teaser", "all"]:
+            with pytest.raises(ValueError, match="teaser_h5 is required"):
+                render_composite_mesh_frame(video, 0, mode=mode, wilor_h5="x.h5", nlf_h5="x.h5")
+
+    def test_smplx_masked_faces_removes_hands(self):
+        """_get_smplx_masked_faces removes hand triangles using LBS weights."""
+        from sltk.visualization.frames import (
+            _SMPLX_MASKED_FACES_CACHE,
+            _get_smplx_model,
+            _get_smplx_masked_faces,
+        )
+
+        _SMPLX_MASKED_FACES_CACHE.clear()
+        model = _get_smplx_model()
+        faces = model.faces  # (20908, 3)
+
+        result = _get_smplx_masked_faces(faces, ["hands"])
+        _SMPLX_MASKED_FACES_CACHE.clear()
+
+        # Should remove ~3000+ faces (two hands worth of triangles)
+        removed = len(faces) - len(result)
+        assert removed > 2000, f"Expected >2000 faces removed, got {removed}"
+        assert len(result) < len(faces)
+
+    def test_smplx_masked_faces_removes_head(self):
+        """_get_smplx_masked_faces removes head triangles using LBS weights."""
+        from sltk.visualization.frames import (
+            _SMPLX_MASKED_FACES_CACHE,
+            _get_smplx_model,
+            _get_smplx_masked_faces,
+        )
+
+        _SMPLX_MASKED_FACES_CACHE.clear()
+        model = _get_smplx_model()
+        faces = model.faces
+
+        result = _get_smplx_masked_faces(faces, ["head"])
+        _SMPLX_MASKED_FACES_CACHE.clear()
+
+        # Should remove ~9000+ faces (head is large in SMPL-X)
+        removed = len(faces) - len(result)
+        assert removed > 8000, f"Expected >8000 faces removed, got {removed}"
+
+    def test_smplx_masked_faces_removes_both(self):
+        """Removing hands+head removes more faces than either alone."""
+        from sltk.visualization.frames import (
+            _SMPLX_MASKED_FACES_CACHE,
+            _get_smplx_model,
+            _get_smplx_masked_faces,
+        )
+
+        model = _get_smplx_model()
+        faces = model.faces
+
+        _SMPLX_MASKED_FACES_CACHE.clear()
+        hands_only = _get_smplx_masked_faces(faces, ["hands"])
+        _SMPLX_MASKED_FACES_CACHE.clear()
+        head_only = _get_smplx_masked_faces(faces, ["head"])
+        _SMPLX_MASKED_FACES_CACHE.clear()
+        both = _get_smplx_masked_faces(faces, ["hands", "head"])
+        _SMPLX_MASKED_FACES_CACHE.clear()
+
+        assert len(both) < len(hands_only)
+        assert len(both) < len(head_only)
+
+    def test_smplx_masked_faces_empty_exclude(self):
+        """Empty exclude_parts returns faces unchanged."""
+        from sltk.visualization.frames import _get_smplx_masked_faces
+
+        faces = np.array([[0, 1, 2], [3, 4, 5]])
+        result = _get_smplx_masked_faces(faces, [])
+        np.testing.assert_array_equal(result, faces)
+
+    def test_imports_work(self):
+        """render_composite_mesh_frame and render_smplx_body are importable."""
+        from sltk.visualization import render_composite_mesh_frame, render_smplx_body
+
+        assert callable(render_composite_mesh_frame)
+        assert callable(render_smplx_body)
+
+    def _make_video(self, tmp_path, n_frames=5, w=64, h=48):
+        """Create a small test video."""
+        video_path = tmp_path / "test.mp4"
+        fourcc = cv2.VideoWriter.fourcc(*"mp4v")
+        writer = cv2.VideoWriter(str(video_path), fourcc, 10, (w, h))
+        for i in range(n_frames):
+            frame = np.full((h, w, 3), i * 50, dtype=np.uint8)
+            writer.write(frame)
+        writer.release()
+        return str(video_path)
+
+
+class TestHasMeshDeps:
+    """Test the mesh dependency checker."""
+
+    def test_returns_bool(self):
+        from sltk.visualization.mesh import has_mesh_deps
+
+        result = has_mesh_deps()
+        assert isinstance(result, bool)

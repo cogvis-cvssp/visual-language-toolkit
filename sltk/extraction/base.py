@@ -299,10 +299,26 @@ def get_video_info(video_path: str | Path) -> dict[str, Any]:
     except ImportError:
         raise ImportError("opencv-python required: pip install opencv-python")
 
+    video_path = Path(video_path)
+    if not video_path.exists():
+        raise FileNotFoundError(f"Video file not found: {video_path}")
+
     cap = cv2.VideoCapture(str(video_path))
     try:
+        if not cap.isOpened():
+            raise ValueError(f"Could not open video: {video_path}")
+
+        fps = cap.get(cv2.CAP_PROP_FPS)
+        if fps <= 0:
+            logger.warning(
+                "Could not read FPS from %s (got %s), defaulting to 25.0",
+                video_path.name,
+                fps,
+            )
+            fps = 25.0
+
         info = {
-            "fps": cap.get(cv2.CAP_PROP_FPS),
+            "fps": fps,
             "num_frames": int(cap.get(cv2.CAP_PROP_FRAME_COUNT)),
             "width": int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)),
             "height": int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT)),

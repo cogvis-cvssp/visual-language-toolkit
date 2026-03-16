@@ -354,7 +354,7 @@ class ViTDetGPUProcessor:
         # Compute antialiasing blur sigma
         # Based on downsampling factor (original image -> patch size)
         downsample_factors = bbox_sizes / self.img_size
-        max_downsample = downsample_factors.max().item()
+        max_downsample = downsample_factors.max().item() / 2.0  # Match official WiLoR
         sigma = max(0, (max_downsample - 1) / 2)
 
         # Apply Gaussian blur for antialiasing if needed

@@ -79,10 +79,16 @@ nav:
     - Overview: api/overview.md
     - Data Structures: api/data.md
     - Extraction: api/extraction.md
+    - Cropping: api/cropping.md
     - Segmentation: api/segmentation.md
+    - Non-Manual Signals: api/nms.md
     - Embedding: api/embedding.md
     - Processing: api/processing.md
+    - Visualization: api/visualization.md
     - Analysis: api/analysis.md
+    - Corpus Database: api/corpus.md
+    - Linguistics: api/linguistics.md
+    - Glossing: api/glossing.md
     - I/O: api/io.md
     - Metrics: api/metrics.md
     - CLI: api/cli.md
