@@ -142,6 +142,14 @@ export SLTK_ENABLE_MPS=1
 pip install "signlangtk[all]"
 ```
 
+If `sltk` is not recognized after install, the Scripts directory isn't on your PATH.
+You can always use `python -m sltk` instead:
+
+```powershell
+python -m sltk --help
+python -m sltk pipeline video.mp4
+```
+
 For a smaller download (CPU-only PyTorch, no CUDA):
 
 ```bash
