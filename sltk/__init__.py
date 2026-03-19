@@ -13,7 +13,7 @@ Quick Start:
     from sltk.utils import compute_dataset_statistics, export_segments_for_training
 """
 
-__version__ = "0.1.3"
+__version__ = "0.1.11"
 
 # Core data structures
 from sltk.data.core import PoseSequence, Sample, Segment, SegmentList
