@@ -79,7 +79,8 @@ class NLFConfig(ExtractionConfig):
     use_gpu_decode: bool = True
 
     def __post_init__(self):
-        """Resolve bundled weights for any unset paths."""
+        """Resolve device and bundled weights for any unset paths."""
+        super().__post_init__()
         from sltk.extraction.weights import get_weight_path
 
         # Resolve model path
@@ -236,7 +237,18 @@ class NLFExtractor(PoseExtractor):
             )
 
     def _decode_video_gpu(self, video_path: Path) -> torch.Tensor:
-        """Decode video using GPU acceleration."""
+        """Decode video using GPU acceleration (falls back to CPU on non-CUDA)."""
+        from sltk.utils.device import is_cuda_device
+
+        if not is_cuda_device(self.config.device):
+            # Skip GPU decode entirely on non-CUDA devices
+            import torch
+
+            from sltk.extraction.base import read_video_frames
+
+            frames = read_video_frames(video_path)
+            return torch.from_numpy(frames).to(self.config.device)
+
         try:
             import decord
 
@@ -258,7 +270,6 @@ class NLFExtractor(PoseExtractor):
 
         except Exception as e:
             # Fallback to CPU decoding
-            # Note: decord raises DECORDError which isn't a standard exception type
             import logging
 
             import torch

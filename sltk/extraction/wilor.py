@@ -84,7 +84,8 @@ class WiLoRConfig(ExtractionConfig):
     use_gpu_decode: bool = True
 
     def __post_init__(self):
-        """Resolve bundled weights for any unset paths."""
+        """Resolve device and bundled weights for any unset paths."""
+        super().__post_init__()
         from sltk.extraction.weights import get_weight_path
 
         if self.checkpoint_path is None:
@@ -245,7 +246,8 @@ class WiLoRExtractor(PoseExtractor):
 
                 # Free GPU memory immediately
                 del chunk_gpu
-                torch.cuda.empty_cache()
+                if torch.cuda.is_available():
+                    torch.cuda.empty_cache()
 
                 if batch_result is not None:
                     all_results.append(batch_result)
@@ -317,7 +319,18 @@ class WiLoRExtractor(PoseExtractor):
         return merged
 
     def _decode_video_gpu(self, video_path: Path) -> torch.Tensor:
-        """Decode video using GPU acceleration."""
+        """Decode video using GPU acceleration (falls back to CPU on non-CUDA)."""
+        from sltk.utils.device import is_cuda_device
+
+        if not is_cuda_device(self.config.device):
+            # Skip GPU decode entirely on non-CUDA devices
+            import torch
+
+            from sltk.extraction.base import read_video_frames
+
+            frames = read_video_frames(video_path)
+            return torch.from_numpy(frames).to(self.config.device)
+
         try:
             import decord
 
@@ -339,7 +352,6 @@ class WiLoRExtractor(PoseExtractor):
 
         except Exception as e:
             # Fallback to CPU decoding
-            # Note: decord raises DECORDError which isn't a standard exception type
             import logging
 
             import torch

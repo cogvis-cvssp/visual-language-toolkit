@@ -1437,7 +1437,7 @@ class TestSignRepEmbedderBackwardCompat:
         assert config.segment_length == 16
         assert config.stride == 2
         assert config.mask_ratio == 0.0
-        assert config.device == "cuda"
+        assert config.device == "auto"
         assert config.batch_size == 8
         assert config.num_workers == 4
         assert config.amp is True

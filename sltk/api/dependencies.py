@@ -81,14 +81,20 @@ def rate_limit(limit: str) -> Callable[[F], F]:
 # ============================================================================
 
 # Security: Allowed root directories for file access
-# Configure via environment variable or default to common paths
-# Include /tmp for uploads, user home, and scratch storage
-_default_allowed = "/vol/research,/home,/tmp,/mnt/fast/nobackup"
-ALLOWED_ROOTS = [
-    Path(p).expanduser().resolve()
-    for p in os.environ.get("SLTK_ALLOWED_PATHS", _default_allowed).split(",")
-    if p.strip()
-]
+# Configure via environment variable or default to platform-appropriate paths
+import tempfile as _tempfile
+
+if "SLTK_ALLOWED_PATHS" in os.environ:
+    _default_allowed = os.environ["SLTK_ALLOWED_PATHS"]
+else:
+    _allowed_parts = [str(Path.home()), _tempfile.gettempdir()]
+    # Add research/cluster paths only if they actually exist on this system
+    for _p in ["/vol/research", "/mnt/fast/nobackup"]:
+        if Path(_p).exists():
+            _allowed_parts.append(_p)
+    _default_allowed = ",".join(_allowed_parts)
+
+ALLOWED_ROOTS = [Path(p).expanduser().resolve() for p in _default_allowed.split(",") if p.strip()]
 # Also add the user's home directory explicitly (handles ~ expansion)
 _user_home = Path.home()
 if _user_home not in ALLOWED_ROOTS:
@@ -113,7 +119,11 @@ def _redact_internal_paths(message: str) -> str:
             return f"<server-path>/{parts[-1]}"
         return "<server-path>"
 
-    return re.sub(r"/(?:vol|home|tmp|mnt|usr|etc|var|opt)/\S+", _replace_path, message)
+    # Match Unix paths
+    message = re.sub(r"/(?:vol|home|tmp|mnt|usr|etc|var|opt)/\S+", _replace_path, message)
+    # Match Windows paths (e.g., C:\Users\..., D:\data\...)
+    message = re.sub(r"[A-Z]:\\(?:Users|Windows|Program Files)[^\s,;\"']+", _replace_path, message)
+    return message
 
 
 def safe_error_detail(operation: str, exc: Exception) -> str:

@@ -692,8 +692,6 @@ def _reconstruct_teaser_for_frame(
     Returns:
         ``(vertices, faces, cam_t, focal_length)`` or ``None`` if no detection.
     """
-    import torch
-
     f = h5_file
 
     # TEASER uses frame_idx for sparse indexing
@@ -723,9 +721,13 @@ def _reconstruct_teaser_for_frame(
     if "flame/jaw_pose" in f:
         flame_params["jaw_pose"] = np.array(f["flame/jaw_pose"][idx : idx + 1], dtype=np.float32)
     if "flame/expression" in f:
-        flame_params["expression"] = np.array(f["flame/expression"][idx : idx + 1], dtype=np.float32)
+        flame_params["expression"] = np.array(
+            f["flame/expression"][idx : idx + 1], dtype=np.float32
+        )
     if "flame/eyelid_params" in f:
-        flame_params["eyelid_params"] = np.array(f["flame/eyelid_params"][idx : idx + 1], dtype=np.float32)
+        flame_params["eyelid_params"] = np.array(
+            f["flame/eyelid_params"][idx : idx + 1], dtype=np.float32
+        )
     if "flame/shape" in f:
         flame_params["shape_params"] = np.array(f["flame/shape"][idx : idx + 1], dtype=np.float32)
 
@@ -882,8 +884,12 @@ def render_composite_mesh_frame(
         if wilor_result is not None:
             verts_list, faces, cam_t_list, fl, is_right_list = wilor_result
             frame = render_mano_hands(
-                frame, verts_list, faces, cam_t_list,
-                focal_length=fl, is_right_list=is_right_list,
+                frame,
+                verts_list,
+                faces,
+                cam_t_list,
+                focal_length=fl,
+                is_right_list=is_right_list,
             )
 
     return frame
@@ -946,9 +952,7 @@ def render_mesh_frame(
             _draw_detections(frame, dets, "wilor")
             return frame
 
-        result = _reconstruct_wilor_for_frame(
-            f, frame_num, w, h, focal_length, model_img_size
-        )
+        result = _reconstruct_wilor_for_frame(f, frame_num, w, h, focal_length, model_img_size)
 
     if result is None:
         return frame

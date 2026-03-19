@@ -73,7 +73,7 @@ class DepthExtractionConfig:
         moge_intrinsic_frames: Number of frames sampled for stable intrinsic median.
     """
 
-    device: str = "cuda:0"
+    device: str = "auto"
     encoder: str = "vitl"  # 'vits', 'vitb', or 'vitl'
     checkpoint_path: str | None = None  # auto-resolved if None
     input_size: int = (
@@ -82,6 +82,11 @@ class DepthExtractionConfig:
     fp32: bool = False
     use_moge: bool = True
     moge_intrinsic_frames: int = 10
+
+    def __post_init__(self):
+        from sltk.utils.device import resolve_device
+
+        self.device = resolve_device(self.device)
 
 
 # Model architecture configs (from Video-Depth-Anything)
@@ -298,7 +303,8 @@ class DepthExtractor:
             )
             # Unload MoGe before loading VDA to avoid OOM (both are ~4-10 GB).
             self._moge_model = None
-            torch.cuda.empty_cache()
+            if torch.cuda.is_available():
+                torch.cuda.empty_cache()
             logger.info("MoGe unloaded, VRAM freed for Video Depth Anything")
         else:
             intrinsics = None
@@ -379,4 +385,5 @@ class DepthExtractor:
         """Release GPU resources."""
         self._model = None
         self._moge_model = None
-        torch.cuda.empty_cache()
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()

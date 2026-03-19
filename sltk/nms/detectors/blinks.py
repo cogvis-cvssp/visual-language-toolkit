@@ -10,7 +10,7 @@ from ..processing.utils import build_idx_to_frame
 
 
 def detect_blinks_in_segment(
-    signal, *, sigma=1.5, prominence=0.07, min_distance=5, min_width=1, max_width=18
+    signal, *, sigma=1.5, prominence=0.04, min_distance=5, min_width=1, max_width=18
 ):
     """Detect blinks in a single contiguous valid segment using peak-finding."""
     if len(signal) < 4:
@@ -110,11 +110,11 @@ def detect_blinks(
     segments,
     *,
     sigma=1.5,
-    prominence=0.07,
+    prominence=0.04,
     min_distance=5,
     min_width=1,
     max_width=18,
-    min_confidence=0.15,
+    min_confidence=0.10,
     expression=None,
     idx_to_frame=None,
     verbose=False,

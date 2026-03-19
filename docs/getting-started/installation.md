@@ -111,25 +111,84 @@ pip install "signlangtk[dev]"
 
 Adds: pytest, black, ruff, mypy.
 
-## GPU Support
+## Platform-Specific Setup
 
-For GPU-accelerated pose extraction:
-
-### CUDA (NVIDIA)
+### Linux (with NVIDIA GPU)
 
 ```bash
-# Install PyTorch with CUDA first
 pip install torch torchvision --index-url https://download.pytorch.org/whl/cu118
-
-# Then install SLTK with extraction support
-pip install "signlangtk[wilor,nlf,teaser]"
+pip install "signlangtk[all]"
 ```
 
-### ROCm (AMD)
+Extraction commands auto-detect the GPU — no `--device` flag needed.
+
+### macOS (Intel or Apple Silicon)
+
+```bash
+pip install "signlangtk[all]"
+```
+
+PyTorch installs CPU-only on macOS by default. Extraction backends (WiLoR, NLF, TEASER) will run on CPU, which is slower but functional.
+
+Apple Silicon MPS acceleration is experimental. To try it:
+
+```bash
+export SLTK_ENABLE_MPS=1
+```
+
+### Windows
+
+```bash
+pip install "signlangtk[all]"
+```
+
+For a smaller download (CPU-only PyTorch, no CUDA):
+
+```bash
+pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+pip install "signlangtk[all]"
+```
+
+If you have an NVIDIA GPU, install the CUDA version of PyTorch first:
+
+```bash
+pip install torch torchvision --index-url https://download.pytorch.org/whl/cu118
+pip install "signlangtk[all]"
+```
+
+### ROCm (AMD GPU, Linux only)
 
 ```bash
 pip install torch torchvision --index-url https://download.pytorch.org/whl/rocm5.4.2
-pip install "signlangtk[wilor,nlf,teaser]"
+pip install "signlangtk[all]"
+```
+
+### External Dependencies
+
+**ffmpeg** is required for video overlay generation and H.264 re-encoding:
+
+- **macOS**: `brew install ffmpeg`
+- **Windows**: `winget install ffmpeg` or download from [ffmpeg.org](https://ffmpeg.org/download.html)
+- **Linux**: `apt install ffmpeg` (Debian/Ubuntu) or equivalent
+
+SLTK will skip overlay encoding gracefully if ffmpeg is not found.
+
+## GPU Support
+
+### Device Auto-Detection
+
+SLTK auto-detects the best available device:
+
+1. **CUDA** (NVIDIA GPU) — used when available
+2. **MPS** (Apple Silicon) — used only if `SLTK_ENABLE_MPS=1` is set
+3. **CPU** — fallback on all platforms
+
+You can override the device for any command:
+
+```bash
+sltk extract wilor video.mp4 --device cpu       # Force CPU
+sltk extract wilor video.mp4 --device cuda:1     # Specific GPU
+sltk pipeline video.mp4 --device cpu             # Full pipeline on CPU
 ```
 
 ## Verify Installation

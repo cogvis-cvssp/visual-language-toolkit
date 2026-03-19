@@ -147,7 +147,7 @@ class TestAPIModels:
 
         config = ExtractionConfig()
         assert config.enable_mediapipe is True
-        assert config.device == "cuda:0"
+        assert config.device == "auto"
         assert config.skip_existing is True
 
     def test_video_discovery_request(self):

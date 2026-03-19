@@ -8,7 +8,7 @@ Usage::
 
     from sltk.extraction.teaser import TeaserExtractor, TeaserConfig
 
-    config = TeaserConfig(device="cuda:0")
+    config = TeaserConfig()  # auto-detects best device
     with TeaserExtractor(config) as ext:
         ext.load_model()
         result = ext.extract_from_video("video.mp4", "face.h5")
@@ -69,7 +69,8 @@ class TeaserConfig(ExtractionConfig):
     use_amp: bool = True
 
     def __post_init__(self) -> None:
-        """Resolve bundled weights for any unset paths."""
+        """Resolve device and bundled weights for any unset paths."""
+        super().__post_init__()
         from sltk.extraction.weights import get_weight_path
 
         if self.checkpoint_path is None:
@@ -461,7 +462,12 @@ class TeaserExtractor(PoseExtractor):
                 if hasattr(self._processor, "model") and self._processor.model is not None:
                     self._processor.model.cpu()
                 if hasattr(self._processor, "detector") and self._processor.detector is not None:
-                    self._processor.detector.cpu()
+                    det = self._processor.detector
+                    self._processor.detector = None  # prevent __del__ retry
+                    try:
+                        det.close()
+                    except Exception:
+                        pass  # may fail if C runtime already torn down
 
                 del self._processor
                 self._processor = None
@@ -494,7 +500,7 @@ class TeaserExtractor(PoseExtractor):
 def extract_teaser(
     video_path: str | Path,
     output_path: str | Path | None = None,
-    device: str = "cuda:0",
+    device: str = "auto",
 ) -> ExtractionResult:
     """Quick extraction using TEASER.
 

@@ -25,6 +25,7 @@ from fastapi import APIRouter, BackgroundTasks, HTTPException, Request
 from pydantic import BaseModel, Field
 
 from sltk.api.dependencies import rate_limit, safe_error_detail, validate_path
+from sltk.config import _get_feature_pool_root
 
 router = APIRouter(prefix="/api/signrep", tags=["signrep"])
 logger = logging.getLogger(__name__)
@@ -39,7 +40,7 @@ MAX_FEATURE_CACHE_SIZE = 20  # Max cached continuous results
 
 # Dictionary directories to scan for available dictionaries
 DICTIONARY_ROOTS = [
-    Path("/vol/research/SignFeaturePool/features2"),
+    _get_feature_pool_root() / "features2",
 ]
 
 # ============================================================================

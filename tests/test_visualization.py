@@ -12,6 +12,27 @@ cv2 = pytest.importorskip("cv2")
 pytestmark = pytest.mark.visualization
 
 
+def _check_mesh_deps():
+    try:
+        import pyrender  # noqa: F401
+        import trimesh  # noqa: F401
+        return True
+    except ImportError:
+        return False
+
+
+def _check_smplx():
+    try:
+        import smplx  # noqa: F401
+        return True
+    except ImportError:
+        return False
+
+
+requires_mesh_deps = pytest.mark.skipif(not _check_mesh_deps(), reason="pyrender/trimesh not installed")
+requires_smplx = pytest.mark.skipif(not _check_smplx(), reason="smplx not installed")
+
+
 # ============================================================================
 # Skeleton Drawing Tests
 # ============================================================================
@@ -1726,6 +1747,7 @@ class TestCompositeMeshRendering:
         with pytest.raises(ValueError, match="Invalid mode"):
             render_composite_mesh_frame(video, 0, mode="invalid")
 
+    @requires_mesh_deps
     def test_missing_wilor_h5_raises(self, tmp_path):
         """Modes requiring wilor_h5 raise ValueError if not provided."""
         from sltk.visualization.frames import render_composite_mesh_frame
@@ -1735,6 +1757,7 @@ class TestCompositeMeshRendering:
             with pytest.raises(ValueError, match="wilor_h5 is required"):
                 render_composite_mesh_frame(video, 0, mode=mode, nlf_h5="x.h5", teaser_h5="x.h5")
 
+    @requires_mesh_deps
     def test_missing_nlf_h5_raises(self, tmp_path):
         """Modes requiring nlf_h5 raise ValueError if not provided."""
         from sltk.visualization.frames import render_composite_mesh_frame
@@ -1744,6 +1767,7 @@ class TestCompositeMeshRendering:
             with pytest.raises(ValueError, match="nlf_h5 is required"):
                 render_composite_mesh_frame(video, 0, mode=mode, wilor_h5="x.h5", teaser_h5="x.h5")
 
+    @requires_mesh_deps
     def test_missing_teaser_h5_raises(self, tmp_path):
         """Modes requiring teaser_h5 raise ValueError if not provided."""
         from sltk.visualization.frames import render_composite_mesh_frame
@@ -1753,12 +1777,13 @@ class TestCompositeMeshRendering:
             with pytest.raises(ValueError, match="teaser_h5 is required"):
                 render_composite_mesh_frame(video, 0, mode=mode, wilor_h5="x.h5", nlf_h5="x.h5")
 
+    @requires_smplx
     def test_smplx_masked_faces_removes_hands(self):
         """_get_smplx_masked_faces removes hand triangles using LBS weights."""
         from sltk.visualization.frames import (
             _SMPLX_MASKED_FACES_CACHE,
-            _get_smplx_model,
             _get_smplx_masked_faces,
+            _get_smplx_model,
         )
 
         _SMPLX_MASKED_FACES_CACHE.clear()
@@ -1773,12 +1798,13 @@ class TestCompositeMeshRendering:
         assert removed > 2000, f"Expected >2000 faces removed, got {removed}"
         assert len(result) < len(faces)
 
+    @requires_smplx
     def test_smplx_masked_faces_removes_head(self):
         """_get_smplx_masked_faces removes head triangles using LBS weights."""
         from sltk.visualization.frames import (
             _SMPLX_MASKED_FACES_CACHE,
-            _get_smplx_model,
             _get_smplx_masked_faces,
+            _get_smplx_model,
         )
 
         _SMPLX_MASKED_FACES_CACHE.clear()
@@ -1792,12 +1818,13 @@ class TestCompositeMeshRendering:
         removed = len(faces) - len(result)
         assert removed > 8000, f"Expected >8000 faces removed, got {removed}"
 
+    @requires_smplx
     def test_smplx_masked_faces_removes_both(self):
         """Removing hands+head removes more faces than either alone."""
         from sltk.visualization.frames import (
             _SMPLX_MASKED_FACES_CACHE,
-            _get_smplx_model,
             _get_smplx_masked_faces,
+            _get_smplx_model,
         )
 
         model = _get_smplx_model()

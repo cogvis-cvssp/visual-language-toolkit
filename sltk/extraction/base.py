@@ -31,13 +31,18 @@ class ExtractionConfig:
         extra: Arbitrary key-value metadata passed through to processors.
     """
 
-    device: str = "cuda:0"
+    device: str = "auto"
     batch_size: int = 32
     confidence_threshold: float = 0.5
     output_format: str = "h5"
     compress: bool = True
     verbose: bool = True
     extra: dict[str, Any] = field(default_factory=dict)
+
+    def __post_init__(self):
+        from sltk.utils.device import resolve_device
+
+        self.device = resolve_device(self.device)
 
 
 @dataclass

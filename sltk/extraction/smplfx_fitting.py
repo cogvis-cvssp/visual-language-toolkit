@@ -50,7 +50,7 @@ def _align_smpl_translation(
 class SMPLFXFittingConfig:
     """Configuration for SMPLFX optimisation."""
 
-    device: str = "cuda:0"
+    device: str = "auto"
     max_iters: int = 350
     depth_weight_loss: float = 20.0
     mesh_intersection_weight: float = 200.0
@@ -68,6 +68,11 @@ class SMPLFXFittingConfig:
     scheduler_patience: int = 10
     print_every: int = 15
     verbose: bool = True
+
+    def __post_init__(self):
+        from sltk.utils.device import resolve_device
+
+        self.device = resolve_device(self.device)
 
 
 class FittingResult(NamedTuple):
@@ -549,7 +554,7 @@ class SMPLFXFitter:
         smplx_kwargs: dict,
         smplx_params: dict,
         output_path: Path,
-        device: str = "cuda:0",
+        device: str = "auto",
     ) -> Path | None:
         """Run SMPLFX forward passes and save 3D joints/features.
 
@@ -688,4 +693,5 @@ class SMPLFXFitter:
 
     def close(self) -> None:
         """Release GPU resources."""
-        torch.cuda.empty_cache()
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()

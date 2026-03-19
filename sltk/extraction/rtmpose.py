@@ -8,7 +8,7 @@ Usage::
 
     from sltk.extraction.rtmpose import RTMPoseExtractor, RTMPoseConfig
 
-    config = RTMPoseConfig(device="cuda:0", filter=True)
+    config = RTMPoseConfig(filter=True)  # auto-detects best device
     with RTMPoseExtractor(config) as ext:
         ext.load_model()
         result = ext.extract_from_video("video.mp4", "wholebody.h5")
@@ -607,7 +607,7 @@ class RTMPoseExtractor(PoseExtractor):
 def extract_rtmpose(
     video_path: str | Path,
     output_path: str | Path | None = None,
-    device: str = "cuda:0",
+    device: str = "auto",
     filter: bool = True,
 ) -> ExtractionResult:
     """Quick extraction using RTMPose.

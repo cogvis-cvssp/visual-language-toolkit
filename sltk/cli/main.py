@@ -14,9 +14,65 @@ Usage:
 """
 
 import json
+import logging
+import platform
+import shutil
+import subprocess
 from pathlib import Path
 
 import click
+
+logger = logging.getLogger(__name__)
+
+
+def _open_in_elan(eaf_path: str | Path) -> None:
+    """Launch ELAN with the given .eaf file.
+
+    ELAN reads ``<MEDIA_DESCRIPTOR>`` from the .eaf XML and loads
+    the linked video automatically.
+    """
+    eaf_path = Path(eaf_path).resolve()
+    system = platform.system()
+
+    if system == "Darwin":
+        # macOS: try 'open -a ELAN' first, fall back to 'open'
+        try:
+            subprocess.Popen(["open", "-a", "ELAN", str(eaf_path)])
+            return
+        except FileNotFoundError:
+            subprocess.Popen(["open", str(eaf_path)])
+            return
+    elif system == "Windows":
+        import os
+
+        os.startfile(str(eaf_path))  # noqa: S606
+        return
+    else:
+        # Linux: look for ELAN on PATH or common install locations
+        elan_bin = shutil.which("ELAN") or shutil.which("elan")
+        if elan_bin is None:
+            # Check common install paths
+            for candidate in [
+                Path.home() / "ELAN" / "ELAN",
+                Path("/opt/ELAN/ELAN"),
+                Path("/usr/local/bin/ELAN"),
+            ]:
+                if candidate.exists():
+                    elan_bin = str(candidate)
+                    break
+
+        if elan_bin is not None:
+            subprocess.Popen([elan_bin, str(eaf_path)])
+            return
+
+        # Last resort: xdg-open
+        xdg = shutil.which("xdg-open")
+        if xdg:
+            subprocess.Popen([xdg, str(eaf_path)])
+            return
+
+    click.echo("Could not find ELAN. Make sure ELAN is installed and on your PATH.")
+    click.echo(f"You can open the file manually: {eaf_path}")
 
 
 @click.group()
@@ -196,7 +252,10 @@ def evaluate(predictions, references, task, output, tolerance, encoding, metrics
 @click.option("--output", "-o", type=click.Path(), required=True, help="Output .eaf file")
 @click.option("--video", type=click.Path(), help="Source video to link")
 @click.option("--tier", default="default", help="ELAN tier name")
-def to_elan(input_path, output, video, tier):
+@click.option(
+    "--open", "open_elan", is_flag=True, default=False, help="Open the output .eaf in ELAN"
+)
+def to_elan(input_path, output, video, tier, open_elan):
     """Export segments to ELAN format.
 
     Input should be a JSON file with segments:
@@ -263,6 +322,10 @@ def to_elan(input_path, output, video, tier):
 
         segments.to_elan(output, video_path=video)
         click.echo(f"Exported {len(segments)} segments to {output}")
+
+        if open_elan:
+            click.echo("\nOpening in ELAN...")
+            _open_in_elan(output)
     except PermissionError:
         raise click.ClickException(f"Permission denied writing to: {output}")
     except Exception as e:
@@ -876,7 +939,7 @@ def _run_viz(viz: str, video_path: Path, h5_path: Path, backend: str) -> None:
     default=None,
     help="Output H5 path (default: <stem>_<backend>.h5)",
 )
-@click.option("--device", "-d", default="cuda:0", help="Torch device (default: cuda:0)")
+@click.option("--device", "-d", default="auto", help="Torch device (default: auto-detect)")
 @click.option("--batch-size", "-b", type=int, default=None, help="Frames per GPU batch")
 @click.option(
     "--compile", is_flag=True, default=False, help="Enable torch.compile (slow first run)"
@@ -943,7 +1006,8 @@ def extract(backend, video, output, device, batch_size, compile, viz):
                 ext.load_model()
                 result = ext.extract_from_video(video, output)
 
-        torch.cuda.empty_cache()
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
 
         click.echo(f"  Frames:     {result.num_frames}")
         click.echo(f"  Detections: {result.num_detections}")
@@ -1002,7 +1066,10 @@ _VIDEO_EXTENSIONS = {".mp4", ".avi", ".mov", ".mkv", ".webm", ".mpg", ".mpeg"}
 @click.option(
     "--keep-h5/--no-keep-h5", default=True, help="Keep intermediate WiLoR H5 when input is a video"
 )
-def segment(input_path, output, output_format, fps, video, device, batch_size, keep_h5):
+@click.option(
+    "--open", "open_elan", is_flag=True, default=False, help="Open the output .eaf in ELAN"
+)
+def segment(input_path, output, output_format, fps, video, device, batch_size, keep_h5, open_elan):
     """Segment signs from WiLoR H5 features or directly from video.
 
     INPUT_PATH can be a .h5 file, a directory of .h5 files, or a video file.
@@ -1037,8 +1104,7 @@ def segment(input_path, output, output_format, fps, video, device, batch_size, k
         try:
             from sltk.extraction.wilor import WiLoRConfig, WiLoRExtractor
 
-            wilor_device = "cuda:0" if device == "auto" else device
-            config = WiLoRConfig(device=wilor_device)
+            config = WiLoRConfig(device=device)
             if batch_size is not None:
                 config.img_batch_size = batch_size
 
@@ -1049,7 +1115,8 @@ def segment(input_path, output, output_format, fps, video, device, batch_size, k
                 wilor_result = ext.extract_from_video(str(input_p), wilor_h5)
 
             extracted_fps = wilor_result.fps
-            torch.cuda.empty_cache()
+            if torch.cuda.is_available():
+                torch.cuda.empty_cache()
 
             click.echo(
                 f"  Done: {wilor_result.num_frames} frames, "
@@ -1062,8 +1129,7 @@ def segment(input_path, output, output_format, fps, video, device, batch_size, k
             if "CUDA" in str(e) or "out of memory" in str(e):
                 raise click.ClickException(
                     f"GPU error during WiLoR extraction: {e}\n"
-                    "Try reducing --batch-size or pre-extracting with: "
-                    "sltk extract wilor video.mp4 --device cpu"
+                    "Try reducing --batch-size or using --device cpu"
                 )
             raise click.ClickException(f"WiLoR extraction failed: {e}")
         except Exception as e:
@@ -1116,6 +1182,10 @@ def segment(input_path, output, output_format, fps, video, device, batch_size, k
         if is_video and not keep_h5:
             Path(wilor_h5).unlink(missing_ok=True)
             click.echo(f"  Removed intermediate: {wilor_h5}")
+
+        if open_elan and output_format == "elan":
+            click.echo("\nOpening in ELAN...")
+            _open_in_elan(output)
 
     except FileNotFoundError as e:
         raise click.ClickException(str(e))
@@ -1224,7 +1294,10 @@ def spot(video, segments, dictionary, output, top_k, stride, pooling):
     "--detectors", type=str, default="all", help="Comma-separated detector names or 'all'"
 )
 @click.option("--no-adaptive", is_flag=True, default=False, help="Disable adaptive thresholds")
-def nms(teaser_h5, output, formats, video, nlf, detectors, no_adaptive):
+@click.option(
+    "--open", "open_elan", is_flag=True, default=False, help="Open the output .eaf in ELAN"
+)
+def nms(teaser_h5, output, formats, video, nlf, detectors, no_adaptive, open_elan):
     """Detect non-manual signals from TEASER face data.
 
     Detects blinks, head nods/shakes/tilts, mouth movements,
@@ -1280,6 +1353,10 @@ def nms(teaser_h5, output, formats, video, nlf, detectors, no_adaptive):
         for fmt, path in paths.items():
             click.echo(f"  {fmt}: {path}")
 
+        if open_elan and "elan" in paths:
+            click.echo("\nOpening in ELAN...")
+            _open_in_elan(paths["elan"])
+
     except FileNotFoundError as e:
         raise click.ClickException(str(e))
     except Exception as e:
@@ -1296,7 +1373,7 @@ def nms(teaser_h5, output, formats, video, nlf, detectors, no_adaptive):
 @click.option(
     "--output", "-o", type=click.Path(), default=None, help="Output directory (default: ./output)"
 )
-@click.option("--device", "-d", default="cuda:0", help="Torch device")
+@click.option("--device", "-d", default="auto", help="Torch device (default: auto-detect)")
 @click.option("--skip-nlf", is_flag=True, default=False, help="Skip NLF body extraction")
 @click.option(
     "--skip-teaser", is_flag=True, default=False, help="Skip TEASER face extraction and NMS"
@@ -1312,7 +1389,10 @@ def nms(teaser_h5, output, formats, video, nlf, detectors, no_adaptive):
     default=None,
     help="Visualize each extraction: frame number (50), range (10:20), or 'video'",
 )
-def pipeline(video, output, device, skip_nlf, skip_teaser, skip_nms, batch_size, viz):
+@click.option(
+    "--open", "open_elan", is_flag=True, default=False, help="Open the output .eaf in ELAN"
+)
+def pipeline(video, output, device, skip_nlf, skip_teaser, skip_nms, batch_size, viz, open_elan):
     """Run the full extraction-to-ELAN pipeline on a video.
 
     Runs all extractors (WiLoR, NLF, TEASER), sign segmentation,
@@ -1348,7 +1428,8 @@ def pipeline(video, output, device, skip_nlf, skip_teaser, skip_nms, batch_size,
             ext.load_model()
             wilor_result = ext.extract_from_video(video, wilor_h5)
         fps = wilor_result.fps
-        torch.cuda.empty_cache()
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
         click.echo(f"  {wilor_result.num_frames} frames, {wilor_result.num_detections} detections")
         if viz is not None:
             _run_viz(viz, video_path, Path(wilor_h5), "wilor")
@@ -1368,7 +1449,8 @@ def pipeline(video, output, device, skip_nlf, skip_teaser, skip_nms, batch_size,
             with NLFExtractor(config) as ext:
                 ext.load_model()
                 nlf_result = ext.extract_from_video(video, nlf_h5)
-            torch.cuda.empty_cache()
+            if torch.cuda.is_available():
+                torch.cuda.empty_cache()
             click.echo(f"  {nlf_result.num_frames} frames, {nlf_result.num_detections} detections")
             if viz is not None:
                 _run_viz(viz, video_path, Path(nlf_h5), "nlf")
@@ -1391,7 +1473,8 @@ def pipeline(video, output, device, skip_nlf, skip_teaser, skip_nms, batch_size,
             with TeaserExtractor(config) as ext:
                 ext.load_model()
                 teaser_result = ext.extract_from_video(video, teaser_h5)
-            torch.cuda.empty_cache()
+            if torch.cuda.is_available():
+                torch.cuda.empty_cache()
             click.echo(
                 f"  {teaser_result.num_frames} frames, {teaser_result.num_detections} detections"
             )
@@ -1483,6 +1566,10 @@ def pipeline(video, output, device, skip_nlf, skip_teaser, skip_nms, batch_size,
         for t in tiers:
             if t.segment_count > 0:
                 click.echo(f"    {t.name:25s} {t.segment_count:4d}")
+
+        if open_elan:
+            click.echo("\nOpening in ELAN...")
+            _open_in_elan(eaf_path)
 
     except Exception as e:
         raise click.ClickException(f"ELAN file generation failed: {e}")

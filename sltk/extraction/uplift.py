@@ -51,8 +51,13 @@ class UpliftConfig:
     joint_angle_constraint: bool = True
 
     # Processing
-    device: str = "cuda:0"
+    device: str = "auto"
     verbose: bool = True
+
+    def __post_init__(self):
+        from sltk.utils.device import resolve_device
+
+        self.device = resolve_device(self.device)
 
 
 class PoseUplifter:

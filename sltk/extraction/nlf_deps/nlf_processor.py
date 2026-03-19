@@ -20,6 +20,7 @@ Target Hardware: NVIDIA H200 (141GB HBM3)
 
 import logging
 import warnings
+from contextlib import nullcontext
 
 # Suppress YOLO false positive warnings
 warnings.filterwarnings("ignore", message=".*torch.Tensor inputs should be normalized.*")
@@ -110,8 +111,9 @@ class NLFProcessorOptimized:
         self.config = config
         self.device = device
 
-        # Set CUDA device
-        torch.cuda.set_device(device)
+        # Set CUDA device (skip on non-CUDA)
+        if device.type == "cuda":
+            torch.cuda.set_device(device)
 
         # Load NLF model
         self._load_nlf_model()
@@ -119,9 +121,13 @@ class NLFProcessorOptimized:
         # Load YOLO detector
         self._load_detector()
 
-        # Create CUDA streams for overlapped execution
-        self.detection_stream = torch.cuda.Stream(device=device)
-        self.inference_stream = torch.cuda.Stream(device=device)
+        # Create CUDA streams for overlapped execution (skip on non-CUDA)
+        if device.type == "cuda":
+            self.detection_stream = torch.cuda.Stream(device=device)
+            self.inference_stream = torch.cuda.Stream(device=device)
+        else:
+            self.detection_stream = None
+            self.inference_stream = None
 
         logger.info("NLF processor initialized on %s", device)
         logger.info("NLF batch sizes: img=%d, det=%d", config.img_batch_size, config.det_batch_size)
@@ -219,7 +225,7 @@ class NLFProcessorOptimized:
         )
 
         # Run detection
-        with torch.cuda.stream(self.detection_stream):
+        with torch.cuda.stream(self.detection_stream) if self.detection_stream else nullcontext():
             detections = self.detector(
                 frames_padded,
                 conf=self.config.detection_confidence,
@@ -229,7 +235,8 @@ class NLFProcessorOptimized:
             )
 
         # Synchronize detection stream
-        self.detection_stream.synchronize()
+        if self.detection_stream:
+            self.detection_stream.synchronize()
 
         # Collect all detections and scale boxes back to original coordinates
         all_boxes = []
@@ -400,10 +407,10 @@ class NLFProcessorOptimized:
             batch_imgs = preprocessed["img"][batch_start:batch_end]
 
             # Run NLF inference with AMP
-            with torch.cuda.stream(self.inference_stream):
+            with torch.cuda.stream(self.inference_stream) if self.inference_stream else nullcontext():
                 try:
-                    if self.config.use_amp:
-                        with torch.cuda.amp.autocast():
+                    if self.config.use_amp and self.device.type != "mps":
+                        with torch.amp.autocast(self.device.type):
                             # NLF expects (N, 3, H, W) float32 normalized images
                             preds = self.nlf_model.detect_smpl_batched(
                                 batch_imgs, model_name="smplx"
@@ -422,7 +429,8 @@ class NLFProcessorOptimized:
                     return None
 
             # Wait for inference to complete
-            self.inference_stream.synchronize()
+            if self.inference_stream:
+                self.inference_stream.synchronize()
 
             # Accumulate results (stay on GPU)
             # NLF returns dict with keys: pose, betas, trans, joints3d, joints2d, joint_uncertainties, etc.

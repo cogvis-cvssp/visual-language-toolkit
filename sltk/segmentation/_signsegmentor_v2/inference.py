@@ -38,7 +38,7 @@ def inference_windowed(
     features: torch.Tensor,
     window_size: int = 50,
     subsample: int = 2,
-    device: str = "cuda",
+    device: str = "auto",
 ) -> torch.Tensor:
     """Run windowed inference on WiLoR features.
 
@@ -55,6 +55,9 @@ def inference_windowed(
     Returns:
         Predicted class labels of shape (T,)
     """
+    from sltk.utils.device import resolve_device
+
+    device = resolve_device(device)
     model.eval()
     temp_pad = (model.temp_conv_kernel - 1) // 2
 

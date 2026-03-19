@@ -43,7 +43,7 @@ class SignRepConfig:
     """Configuration for SignRep model."""
 
     checkpoint_path: str | Path = field(default_factory=lambda: DEFAULT_CHECKPOINT)
-    device: str = "cuda"
+    device: str = "auto"
     segment_length: int = 16  # Number of frames per segment
     stride: int = 2  # Stride between segments
     out_dim: int = 768
@@ -237,7 +237,7 @@ class SignRepEmbedder:
                 segment = segment.to(self._pipeline.device)
 
                 if self._pipeline.amp:
-                    with torch.amp.autocast("cuda"):
+                    with torch.amp.autocast(self._pipeline.device.type):
                         output = self._pipeline.model.inference_forward(segment)
                 else:
                     output = self._pipeline.model.inference_forward(segment)

@@ -13,12 +13,12 @@ ALL_DETECTORS = {"nod", "shake", "tilt", "mouth", "eyebrow", "gaze", "squint", "
 
 # Default threshold values (used to detect when user explicitly overrides)
 THRESHOLD_DEFAULTS = {
-    "prominence": 0.055,
-    "nod_amplitude": 0.030,
-    "shake_amplitude": 0.040,
-    "tilt_threshold": 0.10,
+    "prominence": 0.040,
+    "nod_amplitude": 0.055,
+    "shake_amplitude": 0.065,
+    "tilt_threshold": 0.12,
     "mouth_threshold": 0.06,
-    "eyebrow_threshold": 1.2,
-    "squint_threshold": 0.03,
+    "eyebrow_threshold": 0.8,
+    "squint_threshold": 0.025,
     "lip_threshold": 0.15,
 }

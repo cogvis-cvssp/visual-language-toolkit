@@ -915,10 +915,13 @@ def _find_feature_files(dataset_name: str, feature_type: str) -> dict[str, Path]
     """Find feature files for a dataset."""
     result = {}
 
-    # Check common feature locations
+    # Check common feature locations (config-driven, not hardcoded)
+    from sltk.config import _get_feature_pool_root
+
+    _fpool = _get_feature_pool_root() / "features2"
     feature_roots = [
-        Path(f"/vol/research/SignFeaturePool/features2/{dataset_name.lower()}/{feature_type}"),
-        Path(f"/vol/research/SignFeaturePool/features2/{dataset_name}/{feature_type}"),
+        _fpool / dataset_name.lower() / feature_type,
+        _fpool / dataset_name / feature_type,
     ]
 
     for root in feature_roots:

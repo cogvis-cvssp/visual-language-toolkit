@@ -35,7 +35,10 @@ SETTINGS_DIR = Path.home() / ".sltk"
 SETTINGS_FILE = SETTINGS_DIR / "settings.json"
 
 # Upload directory - configurable via environment variable
-UPLOAD_DIR = Path(os.environ.get("SLTK_UPLOAD_DIR", "/tmp/sltk_uploads"))
+import tempfile
+
+_default_upload_dir = str(Path(tempfile.gettempdir()) / "sltk_uploads")
+UPLOAD_DIR = Path(os.environ.get("SLTK_UPLOAD_DIR", _default_upload_dir))
 UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 
 # ============================================================================
@@ -122,7 +125,12 @@ async def save_user_settings(settings: UserSettings) -> dict[str, str]:
             json.dump(data, f, indent=2)
 
         # Restrict file permissions if it contains an API key (owner rw only)
-        if data.get("openai_api_key") or data.get("anthropic_api_key"):
+        # Windows ignores POSIX permission bits, so skip there
+        import sys
+
+        if sys.platform != "win32" and (
+            data.get("openai_api_key") or data.get("anthropic_api_key")
+        ):
             os.chmod(SETTINGS_FILE, stat.S_IRUSR | stat.S_IWUSR)
 
         add_server_log("INFO", "Settings saved successfully", "settings")

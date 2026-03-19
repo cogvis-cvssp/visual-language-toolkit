@@ -81,7 +81,7 @@ class ExtractionConfig(BaseModel):
     segmentor_checkpoint: str | None = None  # Path to segmentation model checkpoint (.ckpt)
 
     # Processing options
-    device: str = "cuda:0"
+    device: str = "auto"
     batch_size: int = 32
     skip_existing: bool = True
 
@@ -847,7 +847,7 @@ class UserSettings(BaseModel):
     default_output_dir: str | None = None
 
     # Processing defaults
-    default_device: str = "cuda:0"
+    default_device: str = "auto"
     batch_size: int = 32
     compress_output: bool = True
     skip_existing: bool = True

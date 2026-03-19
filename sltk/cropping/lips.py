@@ -255,7 +255,9 @@ def crop_lips_from_video(
             np.stack([frames_rgb[idx] for idx in batch_indices]),
             dtype=torch.float32,
             device=torch_device,
-        ).permute(0, 3, 1, 2)  # (B, 3, H, W)
+        ).permute(
+            0, 3, 1, 2
+        )  # (B, 3, H, W)
 
         lip_lm = extract_lip_landmarks(batch_lms)
         bboxes = landmarks_to_bboxes(lip_lm)

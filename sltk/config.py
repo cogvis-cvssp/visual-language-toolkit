@@ -22,11 +22,14 @@ All paths can be configured via environment variables:
 
 from __future__ import annotations
 
+import logging
 import os
 import threading
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
+
+logger = logging.getLogger(__name__)
 
 # Environment variable names
 ENV_ANNOTATION_ROOT = "SLTK_ANNOTATION_ROOT"
@@ -49,7 +52,14 @@ ENV_NLF_ROOT = "SLTK_NLF_ROOT"
 
 def _get_research_data_root() -> Path:
     """Get the research data root from environment or default."""
-    return Path(os.environ.get(ENV_RESEARCH_DATA_ROOT, "/vol/research"))
+    p = Path(os.environ.get(ENV_RESEARCH_DATA_ROOT, "/vol/research"))
+    if not p.exists() and ENV_RESEARCH_DATA_ROOT not in os.environ:
+        logger.debug(
+            "Default research data root %s not found; set %s to configure",
+            p,
+            ENV_RESEARCH_DATA_ROOT,
+        )
+    return p
 
 
 def _get_datasets_root() -> Path:

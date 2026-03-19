@@ -14,17 +14,24 @@ Key principles:
 
 from __future__ import annotations
 
-import fcntl
 import logging
 import os
 import re
 import shutil
+import sys
 import tempfile
 from collections.abc import Callable
 from contextlib import contextmanager
 from datetime import datetime
 from pathlib import Path
 from typing import Any
+
+# Platform-conditional file locking
+_HAS_FCNTL = sys.platform != "win32"
+if _HAS_FCNTL:
+    import fcntl
+else:
+    import msvcrt
 
 logger = logging.getLogger(__name__)
 
@@ -89,38 +96,49 @@ def file_lock(path: Path, exclusive: bool = True, timeout: float = 10.0):
         # Create parent directory if needed
         lock_path.parent.mkdir(parents=True, exist_ok=True)
 
-        # Open lock file
-        lock_file = open(lock_path, "w")
+        # Open lock file (binary mode needed for msvcrt.locking on Windows)
+        lock_file = open(lock_path, "wb" if not _HAS_FCNTL else "w")
+        if not _HAS_FCNTL:
+            lock_file.write(b"\0")  # msvcrt.locking needs >=1 byte
+            lock_file.seek(0)
 
-        # Determine lock type
-        lock_type = fcntl.LOCK_EX if exclusive else fcntl.LOCK_SH
+        # Try to acquire lock with retry up to timeout
+        import time
 
-        # Try to acquire lock with non-blocking first to check availability
-        try:
-            fcntl.flock(lock_file.fileno(), lock_type | fcntl.LOCK_NB)
-        except OSError:
-            # Lock not available, wait with timeout
-            import time
-
-            start_time = time.time()
-            while time.time() - start_time < timeout:
-                try:
+        start_time = time.time()
+        acquired = False
+        while time.time() - start_time < timeout:
+            try:
+                if _HAS_FCNTL:
+                    lock_type = fcntl.LOCK_EX if exclusive else fcntl.LOCK_SH
                     fcntl.flock(lock_file.fileno(), lock_type | fcntl.LOCK_NB)
-                    break
-                except OSError:
-                    time.sleep(0.1)
-            else:
-                raise SafeWriteError(
-                    f"Could not acquire lock on {path} within {timeout}s. "
-                    "Another process may be writing to this file."
-                )
+                else:
+                    # Windows: msvcrt only supports exclusive locks
+                    msvcrt.locking(lock_file.fileno(), msvcrt.LK_NBLCK, 1)
+                acquired = True
+                break
+            except OSError:
+                time.sleep(0.1)
+
+        if not acquired:
+            raise SafeWriteError(
+                f"Could not acquire lock on {path} within {timeout}s. "
+                "Another process may be writing to this file."
+            )
 
         yield
 
     finally:
         if lock_file is not None:
             try:
-                fcntl.flock(lock_file.fileno(), fcntl.LOCK_UN)
+                if _HAS_FCNTL:
+                    fcntl.flock(lock_file.fileno(), fcntl.LOCK_UN)
+                else:
+                    try:
+                        lock_file.seek(0)
+                        msvcrt.locking(lock_file.fileno(), msvcrt.LK_UNLCK, 1)
+                    except OSError:
+                        pass
                 lock_file.close()
             except OSError:
                 pass
@@ -201,12 +219,12 @@ def atomic_write(
         temp_fd = None
 
         # Set permissions similar to target (or sensible default)
-        if path.exists():
-            # Copy permissions from existing file
-            os.chmod(temp_path, path.stat().st_mode)
-        else:
-            # Default permissions (readable/writable by owner and group)
-            os.chmod(temp_path, 0o664)
+        # Windows ignores POSIX permission bits, so skip there
+        if sys.platform != "win32":
+            if path.exists():
+                os.chmod(temp_path, path.stat().st_mode)
+            else:
+                os.chmod(temp_path, 0o664)
 
         # Atomic rename
         os.replace(temp_path, path)
@@ -288,11 +306,12 @@ def atomic_write_with_callback(
         # Call the write function
         write_func(temp_path)
 
-        # Set permissions
-        if path.exists():
-            os.chmod(temp_path, path.stat().st_mode)
-        else:
-            os.chmod(temp_path, 0o664)
+        # Set permissions (skip on Windows — POSIX bits not supported)
+        if sys.platform != "win32":
+            if path.exists():
+                os.chmod(temp_path, path.stat().st_mode)
+            else:
+                os.chmod(temp_path, 0o664)
 
         # Atomic rename
         os.replace(temp_path, path)

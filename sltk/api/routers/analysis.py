@@ -1060,7 +1060,9 @@ async def compute_cooccurrence_matrix_endpoint(request: CooccurrenceMatrixReques
 
 # Global similarity search instance (lazy loaded)
 _similarity_search = None
-_embedding_store_path = Path("/vol/research/SignFeaturePool/embeddings/sltk_embeddings.h5")
+from sltk.config import _get_feature_pool_root as _fpool_root
+
+_embedding_store_path = _fpool_root() / "embeddings" / "sltk_embeddings.h5"
 
 
 def get_similarity_search():

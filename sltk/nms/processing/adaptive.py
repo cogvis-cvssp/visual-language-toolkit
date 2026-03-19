@@ -17,7 +17,7 @@ def compute_adaptive_thresholds(pose, jaw_pose, expression, valid, *, eyelid=Non
         el_nz = el[el > 0]
         if len(el_nz) > 100:
             el_std = float(np.std(el_nz))
-            prominence = max(0.025, min(0.5 * el_std, 0.10))
+            prominence = max(0.020, min(0.4 * el_std, 0.08))
             thresholds["prominence"] = prominence
             if verbose:
                 el_mean = float(np.mean(el_nz))
@@ -36,16 +36,16 @@ def compute_adaptive_thresholds(pose, jaw_pose, expression, valid, *, eyelid=Non
 
         pitch_std = float(np.std(pitch))
         pitch_vel_p75 = float(np.percentile(pitch_vel, 75)) if len(pitch_vel) > 10 else 0.01
-        nod_amp = max(0.025, min(0.5 * pitch_std, 2.5 * pitch_vel_p75))
+        nod_amp = max(0.045, min(0.6 * pitch_std, 3.0 * pitch_vel_p75))
         thresholds["nod_amplitude"] = nod_amp
 
         yaw_std = float(np.std(yaw))
         yaw_vel_p75 = float(np.percentile(yaw_vel, 75)) if len(yaw_vel) > 10 else 0.02
-        shake_amp = max(0.035, min(0.5 * yaw_std, 2.5 * yaw_vel_p75))
+        shake_amp = max(0.055, min(0.6 * yaw_std, 3.0 * yaw_vel_p75))
         thresholds["shake_amplitude"] = shake_amp
 
         roll_std = float(np.std(roll))
-        tilt_thresh = max(0.03, 0.8 * roll_std)
+        tilt_thresh = max(0.06, 0.8 * roll_std)
         thresholds["tilt_threshold"] = tilt_thresh
 
         if verbose:
@@ -65,9 +65,9 @@ def compute_adaptive_thresholds(pose, jaw_pose, expression, valid, *, eyelid=Non
         raise_raw = expression[mask][:, [8, 37]]
         raise_std = float(np.mean(np.std(raise_raw, axis=0)))
         if raise_std < 0.01:
-            thresholds["eyebrow_threshold"] = 0.8
+            thresholds["eyebrow_threshold"] = 0.6
         else:
-            thresholds["eyebrow_threshold"] = 1.2
+            thresholds["eyebrow_threshold"] = 0.9
 
     if eyelid is not None:
         el = eyelid[mask]

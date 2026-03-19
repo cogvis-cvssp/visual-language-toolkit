@@ -42,7 +42,7 @@ class SignSegmenterV2:
         self,
         model_path: str | Path | None = None,
         config: dict | None = None,
-        device: str = "cuda",
+        device: str = "auto",
     ):
         """Initialize SignSegmenterV2.
 
@@ -51,7 +51,9 @@ class SignSegmenterV2:
             config: Optional config dict (uses defaults if None)
             device: Device for inference ('cuda' or 'cpu')
         """
-        self.device = device
+        from sltk.utils.device import resolve_device
+
+        self.device = resolve_device(device)
         self.model: Any = None
 
         # Default config

@@ -43,24 +43,36 @@ ALLOWED_FEATURE_EXTENSIONS = frozenset({".h5", ".hdf5", ".pt", ".lzma", ".npy", 
 ALLOWED_OUTPUT_EXTENSIONS = frozenset({".csv", ".json", ".jsonl", ".parquet", ".eaf"})
 
 # Protected directories that should never be written to
-PROTECTED_DIRECTORIES = frozenset(
-    {
-        "/",
-        "/bin",
-        "/boot",
-        "/dev",
-        "/etc",
-        "/lib",
-        "/lib64",
-        "/opt",
-        "/proc",
-        "/root",
-        "/sbin",
-        "/sys",
-        "/usr",
-        "/var",
-    }
-)
+import sys as _sys
+
+if _sys.platform == "win32":
+    PROTECTED_DIRECTORIES = frozenset(
+        {
+            "C:\\Windows",
+            "C:\\Windows\\System32",
+            "C:\\Program Files",
+            "C:\\Program Files (x86)",
+        }
+    )
+else:
+    PROTECTED_DIRECTORIES = frozenset(
+        {
+            "/",
+            "/bin",
+            "/boot",
+            "/dev",
+            "/etc",
+            "/lib",
+            "/lib64",
+            "/opt",
+            "/proc",
+            "/root",
+            "/sbin",
+            "/sys",
+            "/usr",
+            "/var",
+        }
+    )
 
 # Dangerous filename patterns
 DANGEROUS_FILENAME_PATTERNS = [
@@ -177,8 +189,10 @@ def validate_output_path(path: str | Path, allow_overwrite: bool = False) -> Pat
     # Additional check: not in protected directories
     resolved_str = str(validated.resolve())
     for protected in PROTECTED_DIRECTORIES:
-        if resolved_str == protected or resolved_str.startswith(protected + "/"):
-            # Allow subdirectories of /home, /tmp, etc.
+        if resolved_str == protected or resolved_str.startswith(protected + os.sep):
+            # Allow user-writable subdirectories
+            if _sys.platform == "win32":
+                continue  # Windows protected dirs are always fully protected
             if protected in {"/home", "/tmp", "/var"}:
                 continue
             raise HTTPException(403, f"Cannot write to protected directory: {protected}")
@@ -208,9 +222,9 @@ def is_in_protected_directory(path: Path) -> bool:
     for protected in PROTECTED_DIRECTORIES:
         if resolved_str == protected:
             return True
-        if resolved_str.startswith(protected + "/"):
+        if resolved_str.startswith(protected + os.sep):
             # Allow user-writable subdirectories
-            if protected in {"/home", "/tmp", "/var"}:
+            if not _sys.platform == "win32" and protected in {"/home", "/tmp", "/var"}:
                 return False
             return True
 

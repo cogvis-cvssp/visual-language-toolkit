@@ -153,74 +153,39 @@ def _box_iou(box_a: torch.Tensor, box_b: torch.Tensor) -> float:
 
 
 # ---------------------------------------------------------------------------
-# MediaPipe face detector
+# MediaPipe face detector (tasks API, mediapipe >= 0.10.20)
 # ---------------------------------------------------------------------------
 
-
-_USE_TASKS_API: bool | None = None
-
-
-def _has_tasks_api() -> bool:
-    """Check whether MediaPipe uses the new ``tasks`` API.
-
-    Prefers the legacy ``mp.solutions.face_detection`` API when available
-    because it supports ``model_selection=1`` (full-range, 2-5 m) which
-    detects faces reliably in sign-language video.  The tasks API only
-    ships a short-range model (< 2 m) that misses most frames.
-    """
-    global _USE_TASKS_API
-    if _USE_TASKS_API is None:
-        import mediapipe as mp
-
-        # Access mp.solutions.face_detection.FaceDetection to confirm
-        # the legacy API is fully usable (handles lazy-loaded modules).
-        try:
-            _ = mp.solutions.face_detection.FaceDetection
-            _USE_TASKS_API = False
-        except (AttributeError, ImportError):
-            _USE_TASKS_API = True
-    return _USE_TASKS_API
+_MODEL_URL = (
+    "https://storage.googleapis.com/mediapipe-models/"
+    "face_detector/blaze_face_short_range/float16/latest/"
+    "blaze_face_short_range.tflite"
+)
 
 
 def _init_mediapipe_detector(confidence: float = 0.5):
-    """Create a MediaPipe face detector.
+    """Create a MediaPipe tasks API ``FaceDetector``.
 
-    Prefers the legacy ``mp.solutions`` API with the full-range model
-    (``model_selection=1``, effective 2-5 m).  Falls back to the
-    ``mp.tasks`` API with the short-range model when the legacy API
-    is not available.
+    Uses the short-range BlazeFace model.  Distant faces (> 2 m) are
+    handled at detection time by ``_detect_face_mediapipe`` which applies
+    multi-scale centre-crop detection (see that function's docstring).
     """
-    if not _has_tasks_api():
-        import mediapipe as mp
-
-        return mp.solutions.face_detection.FaceDetection(
-            model_selection=1,
-            min_detection_confidence=confidence,
-        )
-
-    import mediapipe as mp
-    import urllib.request
     from pathlib import Path
 
-    model_path = Path.home() / ".cache" / "sltk" / "mediapipe" / "blaze_face_short_range.tflite"
+    import mediapipe as mp
+
+    cache_dir = Path.home() / ".cache" / "sltk" / "mediapipe"
+    model_path = cache_dir / "blaze_face_short_range.tflite"
     if not model_path.exists():
-        model_path.parent.mkdir(parents=True, exist_ok=True)
-        url = (
-            "https://storage.googleapis.com/mediapipe-models/"
-            "face_detector/blaze_face_short_range/float16/latest/"
-            "blaze_face_short_range.tflite"
-        )
-        urllib.request.urlretrieve(url, str(model_path))
+        import urllib.request
+
+        cache_dir.mkdir(parents=True, exist_ok=True)
+        urllib.request.urlretrieve(_MODEL_URL, str(model_path))
 
     base_options = mp.tasks.BaseOptions(model_asset_path=str(model_path))
     options = mp.tasks.vision.FaceDetectorOptions(
         base_options=base_options,
         min_detection_confidence=confidence,
-    )
-    logger.warning(
-        "Using MediaPipe tasks API with short-range face model. "
-        "Detection may be sparse for subjects > 2m from camera. "
-        "Install mediapipe with legacy solutions API for full-range detection."
     )
     return mp.tasks.vision.FaceDetector.create_from_options(options)
 
@@ -229,45 +194,55 @@ def _detect_face_mediapipe(
     detector,
     frame_rgb: np.ndarray,
 ) -> np.ndarray | None:
-    """Run MediaPipe face detection on a single RGB frame.
+    """Run MediaPipe face detection with multi-scale centre-crop fallback.
+
+    The short-range BlazeFace model only reliably detects faces within
+    ~2 m.  For sign-language video where the signer is typically 1-4 m
+    away, a single detection pass misses most frames.  When the full
+    frame yields no detection, this function retries on a 60 % centre
+    crop (effectively 1.7× zoom) which brings distant faces into range.
 
     Args:
-        detector: MediaPipe FaceDetection or FaceDetector instance.
+        detector: ``mp.tasks.vision.FaceDetector`` instance.
         frame_rgb: ``(H, W, 3)`` uint8 RGB.
 
     Returns:
         ``(2, 2)`` array ``[[x_min, y_min], [x_max, y_max]]`` in pixel
         coordinates, or ``None`` if no face found.
     """
-    if _has_tasks_api():
-        import mediapipe as mp
+    import mediapipe as mp
 
-        mp_img = mp.Image(image_format=mp.ImageFormat.SRGB, data=frame_rgb)
-        result = detector.detect(mp_img)
+    mp_img = mp.Image(image_format=mp.ImageFormat.SRGB, data=frame_rgb)
+    result = detector.detect(mp_img)
 
-        if not result.detections:
-            return None
-
-        det = result.detections[0]
-        bb = det.bounding_box
+    if result.detections:
+        bb = result.detections[0].bounding_box
         x_min = bb.origin_x
         y_min = bb.origin_y
         x_max = bb.origin_x + bb.width
         y_max = bb.origin_y + bb.height
-    else:
-        result = detector.process(frame_rgb)
+        return np.array([[x_min, y_min], [x_max, y_max]], dtype=np.float32)
 
-        if not result.detections:
-            return None
+    # Multi-scale fallback: 60 % centre crop ≈ 1.7× zoom
+    h, w = frame_rgb.shape[:2]
+    crop_ratio = 0.6
+    ch, cw = int(h * crop_ratio), int(w * crop_ratio)
+    y_off = (h - ch) // 2
+    x_off = (w - cw) // 2
+    crop = frame_rgb[y_off : y_off + ch, x_off : x_off + cw].copy()
 
-        det = result.detections[0]
-        bb = det.location_data.relative_bounding_box
-        h, w = frame_rgb.shape[:2]
-        x_min = bb.xmin * w
-        y_min = bb.ymin * h
-        x_max = (bb.xmin + bb.width) * w
-        y_max = (bb.ymin + bb.height) * h
+    mp_crop = mp.Image(image_format=mp.ImageFormat.SRGB, data=crop)
+    result = detector.detect(mp_crop)
 
+    if not result.detections:
+        return None
+
+    # Map crop-space coordinates back to original frame
+    bb = result.detections[0].bounding_box
+    x_min = bb.origin_x + x_off
+    y_min = bb.origin_y + y_off
+    x_max = bb.origin_x + bb.width + x_off
+    y_max = bb.origin_y + bb.height + y_off
     return np.array([[x_min, y_min], [x_max, y_max]], dtype=np.float32)
 
 
@@ -404,8 +379,8 @@ class TeaserProcessorOptimized:
 
         # --- Encode (no tokens saved) ---
         with torch.no_grad():
-            if self.config.use_amp:
-                with torch.autocast(device_type="cuda"):
+            if self.config.use_amp and self.device.type != "mps":
+                with torch.autocast(device_type=self.device.type):
                     outputs = self.model(cropped)
             else:
                 outputs = self.model(cropped)

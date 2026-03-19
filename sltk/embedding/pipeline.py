@@ -737,19 +737,23 @@ class SignRepPipeline:
     def __init__(
         self,
         checkpoint: str | Path | None = None,
-        device: str = "cuda",
+        device: str = "auto",
         amp: bool = True,
         batch_size: int = 8,
         num_workers: int = 4,
         preload: bool = False,
         active_index: int = 1,
     ):
-        if device == "cuda" and not torch.cuda.is_available():
+        from sltk.utils.device import resolve_device
+
+        device = resolve_device(device)
+        # Fallback if user explicitly passed "cuda" but it's not available
+        if device.startswith("cuda") and not torch.cuda.is_available():
             logger.warning("CUDA not available, falling back to CPU")
             device = "cpu"
 
         self.device = torch.device(device)
-        self.amp = amp and (device != "cpu")
+        self.amp = amp and (device not in ("cpu", "mps"))
         self.batch_size = batch_size
         self.num_workers = num_workers
         self.preload = preload
@@ -798,7 +802,7 @@ class SignRepPipeline:
                 batch_segments = batch_segments.to(self.device, non_blocking=True)
 
                 if self.amp:
-                    with torch.amp.autocast("cuda"):
+                    with torch.amp.autocast(self.device.type):
                         outputs = self.model.inference_forward(
                             batch_segments, need_active=need_active
                         )
@@ -1309,7 +1313,7 @@ class SignRepPipeline:
             for batch_segments, batch_indices in dataloader:
                 batch_segments = batch_segments.to(self.device, non_blocking=True)
                 if self.amp:
-                    with torch.amp.autocast("cuda"):
+                    with torch.amp.autocast(self.device.type):
                         outputs = self.model.inference_forward(batch_segments, need_active=False)
                 else:
                     outputs = self.model.inference_forward(batch_segments, need_active=False)
@@ -1500,7 +1504,7 @@ _pipeline_lock = threading.Lock()
 _pipeline_error: str | None = None
 
 
-def get_pipeline(device: str = "cuda", **kwargs) -> SignRepPipeline:
+def get_pipeline(device: str = "auto", **kwargs) -> SignRepPipeline:
     """Thread-safe lazy singleton for the SignRep pipeline."""
     global _pipeline, _pipeline_error
 

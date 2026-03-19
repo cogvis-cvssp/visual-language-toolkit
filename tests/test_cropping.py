@@ -250,6 +250,7 @@ class TestCropLipsFromLandmarks:
 # ---------------------------------------------------------------------------
 
 
+@requires_torch
 class TestLipCropConfig:
     """Tests for LipCropConfig dataclass."""
 
@@ -337,6 +338,7 @@ class TestCropLipsFromVideo:
 # ---------------------------------------------------------------------------
 
 
+@requires_torch
 class TestPackageImports:
     """Test that the public API is importable."""
 

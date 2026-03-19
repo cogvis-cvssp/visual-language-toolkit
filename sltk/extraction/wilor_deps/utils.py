@@ -281,16 +281,19 @@ def benchmark_vitdet_gpu(
         # Warmup
         for _ in range(num_warmup):
             _ = processor(frames, boxes, is_right, img_indices, confidences)
-            torch.cuda.synchronize()
+            if torch.cuda.is_available():
+                torch.cuda.synchronize()
 
         # Timed runs
-        torch.cuda.synchronize()
+        if torch.cuda.is_available():
+            torch.cuda.synchronize()
         start = time.perf_counter()
 
         for _ in range(num_runs):
             _ = processor(frames, boxes, is_right, img_indices, confidences)
 
-        torch.cuda.synchronize()
+        if torch.cuda.is_available():
+            torch.cuda.synchronize()
         elapsed = time.perf_counter() - start
 
         results.append(

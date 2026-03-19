@@ -16,12 +16,12 @@ def detect_head_oscillations(
     segments,
     *,
     tier="HEAD-NOD",
-    sigma=1.0,
-    min_amplitude=0.03,
-    window_frames=8,
-    min_crossings=2,
+    sigma=1.5,
+    min_amplitude=0.05,
+    window_frames=10,
+    min_crossings=3,
     merge_gap=4,
-    min_duration_frames=2,
+    min_duration_frames=3,
     idx_to_frame=None,
 ):
     """Detect oscillatory head movements (nods or shakes) via zero-crossing analysis."""
@@ -103,8 +103,8 @@ def detect_single_head_movements(
     segments,
     *,
     tier="HEAD-NOD",
-    sigma=1.0,
-    min_amplitude=0.01,
+    sigma=1.5,
+    min_amplitude=0.03,
     existing_events=None,
     idx_to_frame=None,
 ):

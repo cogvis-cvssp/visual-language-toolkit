@@ -32,7 +32,7 @@ dependencies = [
 
 [project.optional-dependencies]
 # Pose extraction backends
-mediapipe = ["mediapipe>=0.10.0"]
+mediapipe = ["mediapipe>=0.10.20"]
 wilor = [
     "torch>=2.0.0",
     "smplx>=0.1.28",
@@ -45,7 +45,7 @@ wilor = [
 nlf = ["torch>=2.0.0"]
 teaser = [
     "torch>=2.0.0",
-    "mediapipe>=0.10.0",
+    "mediapipe>=0.10.20",
     "timm>=0.9.0",
 ]
 rtmpose = [
