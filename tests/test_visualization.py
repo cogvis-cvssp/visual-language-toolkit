@@ -16,6 +16,7 @@ def _check_mesh_deps():
     try:
         import pyrender  # noqa: F401
         import trimesh  # noqa: F401
+
         return True
     except ImportError:
         return False
@@ -24,12 +25,15 @@ def _check_mesh_deps():
 def _check_smplx():
     try:
         import smplx  # noqa: F401
+
         return True
     except ImportError:
         return False
 
 
-requires_mesh_deps = pytest.mark.skipif(not _check_mesh_deps(), reason="pyrender/trimesh not installed")
+requires_mesh_deps = pytest.mark.skipif(
+    not _check_mesh_deps(), reason="pyrender/trimesh not installed"
+)
 requires_smplx = pytest.mark.skipif(not _check_smplx(), reason="smplx not installed")
 
 

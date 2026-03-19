@@ -114,7 +114,7 @@ def file_lock(path: Path, exclusive: bool = True, timeout: float = 10.0):
                     fcntl.flock(lock_file.fileno(), lock_type | fcntl.LOCK_NB)
                 else:
                     # Windows: msvcrt only supports exclusive locks
-                    msvcrt.locking(lock_file.fileno(), msvcrt.LK_NBLCK, 1)
+                    msvcrt.locking(lock_file.fileno(), msvcrt.LK_NBLCK, 1)  # type: ignore[attr-defined]
                 acquired = True
                 break
             except OSError:
@@ -136,7 +136,7 @@ def file_lock(path: Path, exclusive: bool = True, timeout: float = 10.0):
                 else:
                     try:
                         lock_file.seek(0)
-                        msvcrt.locking(lock_file.fileno(), msvcrt.LK_UNLCK, 1)
+                        msvcrt.locking(lock_file.fileno(), msvcrt.LK_UNLCK, 1)  # type: ignore[attr-defined]
                     except OSError:
                         pass
                 lock_file.close()
