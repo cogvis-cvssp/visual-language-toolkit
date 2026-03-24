@@ -7,8 +7,6 @@ For full pipeline capabilities (dictionary extraction, continuous extraction,
 gloss spotting), use SignRepPipeline directly or access it via the .pipeline
 property.
 
-Reference:
-    Sherpa et al. "SignRep: Enhancing Self-Supervised Sign Representations"
 """
 
 from __future__ import annotations
