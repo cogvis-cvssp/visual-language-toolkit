@@ -28,7 +28,7 @@ COPY pyproject.toml .
 COPY sltk ./sltk
 
 # Copy built frontend into the package
-COPY --from=frontend /app/frontend/dist ./sltk/api/static
+COPY --from=frontend /app/sltk/api/static ./sltk/api/static
 
 RUN pip install --no-cache-dir -e ".[api]"
 
