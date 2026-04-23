@@ -202,6 +202,8 @@ class TestWiLoRExtractor:
         """Zero-detection runs must warn and populate result.errors."""
         import logging
 
+        pytest.importorskip("torch")
+
         from sltk.extraction.base import ExtractionResult, get_video_info
         from sltk.extraction.wilor import WiLoRConfig, WiLoRExtractor
 
