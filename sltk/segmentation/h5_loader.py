@@ -42,14 +42,31 @@ def matrix_to_rotation_6d(matrix: np.ndarray) -> np.ndarray:
 
 
 def _read_mano_h5(file_path: Path) -> dict:
-    """Read MANO data from a WiLoR H5 file."""
+    """Read MANO data from a WiLoR H5 file.
+
+    If the extractor detected no hands, older files may omit the ``mano``
+    group and ``right`` dataset entirely.  We treat that as "zero detections"
+    so downstream feature conversion yields an all-zero tensor instead of
+    crashing.
+    """
     params: dict = {"data": {}}
     with h5py.File(file_path, "r") as hf:
         num_frames = int(hf.attrs["num_frames"])
         params["num_frames"] = num_frames
-        params["right"] = hf["right"][:]
-        for key in hf["mano"].keys():
-            params["data"][key] = hf["mano"][key][:]
+
+        if "mano" in hf:
+            params["right"] = hf["right"][:]
+            for key in hf["mano"].keys():
+                params["data"][key] = hf["mano"][key][:]
+        else:
+            logger.warning(
+                "%s has no 'mano' group (likely zero hand detections); "
+                "segmentation features will be all zeros.",
+                file_path,
+            )
+            params["right"] = np.empty((0,), dtype=bool)
+            for key in ("global_orient", "hand_pose", "betas"):
+                params["data"][key] = np.empty((0,), dtype=np.float32)
 
         # Support both dense frame_idx (T, 2) and flat img_idx (M,) formats
         if "frame_idx" in hf:

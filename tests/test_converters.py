@@ -403,13 +403,11 @@ This is a test
 
         for i in range(3):
             with open(vtt_dir / f"video_{i}.vtt", "w") as f:
-                f.write(
-                    f"""WEBVTT
+                f.write(f"""WEBVTT
 
 00:00:01.000 --> 00:00:04.000
 Subtitle {i}
-"""
-                )
+""")
 
         output_dir = temp_dir / "output"
         output_files = convert_vtt_directory(vtt_dir, output_dir, dataset="test")

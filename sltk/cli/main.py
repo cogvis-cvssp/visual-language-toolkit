@@ -1431,6 +1431,15 @@ def pipeline(video, output, device, skip_nlf, skip_teaser, skip_nms, batch_size,
         if torch.cuda.is_available():
             torch.cuda.empty_cache()
         click.echo(f"  {wilor_result.num_frames} frames, {wilor_result.num_detections} detections")
+        if wilor_result.num_detections == 0:
+            click.secho(
+                "  WARNING: WiLoR detected zero hands. Segmentation and downstream "
+                "outputs will be empty. Check that the video contains visible hands, "
+                "that detector weights loaded correctly, and that --device matches "
+                "where the model is loaded.",
+                fg="yellow",
+                err=True,
+            )
         if viz is not None:
             _run_viz(viz, video_path, Path(wilor_h5), "wilor")
     except Exception as e:
