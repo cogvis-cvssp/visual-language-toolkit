@@ -775,7 +775,7 @@ def save_features(
     try:
         import torch
     except ImportError:
-        torch = None
+        torch = None  # type: ignore[assignment]
 
     angles_path = Path(angles_path)
     hamer_path = Path(hamer_path)

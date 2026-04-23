@@ -45,7 +45,7 @@ def _open_in_elan(eaf_path: str | Path) -> None:
     elif system == "Windows":
         import os
 
-        os.startfile(str(eaf_path))  # noqa: S606
+        os.startfile(str(eaf_path))  # type: ignore[attr-defined]  # noqa: S606
         return
     else:
         # Linux: look for ELAN on PATH or common install locations
