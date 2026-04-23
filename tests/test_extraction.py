@@ -185,6 +185,50 @@ class TestWiLoRExtractor:
         assert config.detector_path is not None, "Detector should be auto-resolved"
         assert config.checkpoint_path == str(bundled_checkpoint)
 
+    def test_merge_batch_results_empty_has_full_schema(self):
+        """Empty merge must include the mano subgroup and all top-level keys."""
+        from sltk.extraction.wilor import WiLoRExtractor
+
+        merged = WiLoRExtractor._merge_batch_results([])
+        assert merged["num_detections"] == 0
+        for key in ("right", "img_idx", "cam", "kpts_2d", "kpts_3d", "bboxes", "confidence"):
+            assert key in merged, f"missing top-level key {key!r}"
+        assert "mano" in merged
+        for sub in ("global_orient", "hand_pose", "betas"):
+            assert sub in merged["mano"], f"missing mano/{sub}"
+            assert merged["mano"][sub].shape[0] == 0
+
+    def test_zero_detections_flagged_as_failure(self, caplog):
+        """Zero-detection runs must warn and populate result.errors."""
+        import logging
+
+        from sltk.extraction.base import ExtractionResult, get_video_info
+        from sltk.extraction.wilor import WiLoRConfig, WiLoRExtractor
+
+        ext = WiLoRExtractor(WiLoRConfig())
+        ext._processor = MagicMock()
+        ext._processor.process_frames.return_value = None
+        ext._initialized = True
+
+        fake_frames = np.zeros((8, 64, 64, 3), dtype=np.uint8)
+        fake_info = {"fps": 25.0, "num_frames": 8, "width": 64, "height": 64}
+
+        with (
+            patch("sltk.extraction.base.read_video_frames", return_value=fake_frames),
+            patch("sltk.extraction.wilor.get_video_info", return_value=fake_info),
+            patch.object(ext, "_save_wilor_results"),
+            caplog.at_level(logging.WARNING, logger="sltk.extraction.wilor"),
+        ):
+            result = ext.extract_from_video("/tmp/fake.mp4", output_path=None)
+
+        assert isinstance(result, ExtractionResult)
+        assert result.num_detections == 0
+        assert not result.success, "zero-detection run must not report success"
+        assert any("0 hands" in e for e in result.errors)
+        assert any("0 hands" in rec.message for rec in caplog.records)
+
+        _ = get_video_info  # re-export used above; keeps import referenced
+
 
 class TestNLFExtractor:
     """Tests for NLF extractor."""

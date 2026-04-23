@@ -180,6 +180,28 @@ class TestMatrixToRotation6d:
         assert result.shape == (6,)
 
 
+class TestH5ToFeaturesNoDetections:
+    """Regression: segmentation must not crash when WiLoR detected zero hands."""
+
+    def test_missing_mano_group_yields_zero_features(self, tmp_path):
+        import h5py
+
+        from sltk.segmentation.h5_loader import h5_to_features
+
+        num_frames = 30
+        h5_path = tmp_path / "empty_wilor.h5"
+        with h5py.File(h5_path, "w") as hf:
+            hf.attrs["num_frames"] = num_frames
+            hf.attrs["fps"] = 25.0
+            hf.create_dataset("img_idx", data=np.empty((0,), dtype=np.int32))
+            hf.create_dataset("kpts_2d", data=np.empty((0, 21, 2), dtype=np.float32))
+            hf.create_dataset("kpts_3d", data=np.empty((0, 21, 3), dtype=np.float16))
+
+        features = h5_to_features(h5_path)
+        assert features.shape == (num_frames, 192)
+        assert torch.all(features == 0)
+
+
 # ===========================================================================
 # Output tests
 # ===========================================================================

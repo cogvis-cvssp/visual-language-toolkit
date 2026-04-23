@@ -258,16 +258,31 @@ class WiLoRExtractor(PoseExtractor):
             # Convert to PoseSequence
             poses = self._results_to_poses(results, info["fps"], info["num_frames"])
 
+            num_detections = int(results.get("num_detections", 0))
+            errors: list[str] = []
+            if num_detections == 0:
+                msg = (
+                    f"WiLoR detected 0 hands across all {info['num_frames']} frames of "
+                    f"{Path(video_path).name}. Downstream segmentation will be empty. "
+                    "Likely causes: (a) no person/hands visible in the video, "
+                    "(b) detector weights failed to load, "
+                    "(c) detection_confidence too high, "
+                    "(d) device mismatch (model on wrong GPU)."
+                )
+                logger.warning(msg)
+                errors.append(msg)
+
             result = ExtractionResult(
                 poses=poses,
                 num_frames=info["num_frames"],
-                num_detections=results.get("num_detections", 0),
+                num_detections=num_detections,
                 fps=info["fps"],
                 metadata={
                     "source_video": str(video_path),
                     "video_info": info,
                     "extractor": self.name,
                 },
+                errors=errors,
             )
 
             if output_path is not None:
@@ -286,12 +301,23 @@ class WiLoRExtractor(PoseExtractor):
     def _merge_batch_results(batch_results: list[dict]) -> dict:
         """Merge results from multiple frame batches into a single dict."""
         if not batch_results:
+            # Emit the full schema with zero-length arrays so downstream
+            # readers (segmentation, wilor_deps/utils.read_wilor_h5) see a
+            # stable layout even when no hands were detected.
             return {
                 "num_detections": 0,
-                "kpts_2d": np.empty((0, 21, 2)),
-                "kpts_3d": np.empty((0, 21, 3)),
-                "img_idx": np.empty((0,), dtype=np.int32),
                 "right": np.empty((0,), dtype=bool),
+                "img_idx": np.empty((0,), dtype=np.int32),
+                "cam": np.empty((0, 3), dtype=np.float16),
+                "mano": {
+                    "global_orient": np.empty((0, 1, 3, 3), dtype=np.float16),
+                    "hand_pose": np.empty((0, 15, 3, 3), dtype=np.float16),
+                    "betas": np.empty((0, 10), dtype=np.float16),
+                },
+                "kpts_2d": np.empty((0, 21, 2), dtype=np.float32),
+                "kpts_3d": np.empty((0, 21, 3), dtype=np.float16),
+                "bboxes": np.empty((0, 2, 2), dtype=np.float32),
+                "confidence": np.empty((0,), dtype=np.float32),
             }
 
         merged: dict = {}
