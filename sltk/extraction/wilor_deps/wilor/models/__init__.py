@@ -30,22 +30,42 @@ def load_wilor(checkpoint_path, cfg_path, config_only=False):
         # Update config to be compatible with demo
 
     if "DATA_DIR" in model_cfg.MANO:
+        import os
+
         # Resolve mano_data path relative to checkpoint (bundled weights)
         # Use absolute() to preserve symlink behavior, not resolve()
         checkpoint_dir = Path(checkpoint_path).absolute().parent
         mano_data_dir = checkpoint_dir / "mano_data"
 
-        # Fallback paths in order of preference
+        # Fallback paths in order of preference:
+        #   1. SLTK_MANO_DIR env var (user-provided; download from https://mano.is.tue.mpg.de)
+        #   2. next to the checkpoint (wilor/mano_data/)
+        #   3. SLTK weight cache (~/.cache/sltk/weights/wilor/mano_data/)
+        #   4. bundled sltk/weights/wilor/mano_data/
+        #   5. current working directory mano_data/
+        _env_mano = os.environ.get("SLTK_MANO_DIR")
+        _cache_mano = Path.home() / ".cache" / "sltk" / "weights" / "wilor" / "mano_data"
         fallback_paths = [
+            Path(_env_mano) if _env_mano else None,
             mano_data_dir,
+            _cache_mano,
             Path(__file__).parent.parent.parent.parent / "weights" / "wilor" / "mano_data",
             Path("./mano_data"),
         ]
+        fallback_paths = [p for p in fallback_paths if p is not None]
 
         for candidate in fallback_paths:
             if candidate.exists():
                 mano_data_dir = candidate
                 break
+        else:
+            raise FileNotFoundError(
+                "MANO model files not found. "
+                "Download MANO_LEFT.pkl, MANO_RIGHT.pkl, and mano_mean_params.npz "
+                "from https://mano.is.tue.mpg.de (registration required), then either:\n"
+                f"  • Place files in the default location: {_cache_mano}\n"
+                "  • Or set: export SLTK_MANO_DIR=/path/to/mano_data_directory"
+            )
 
         mano_data_str = str(mano_data_dir) + "/"
         mean_params_path = str(mano_data_dir / "mano_mean_params.npz")

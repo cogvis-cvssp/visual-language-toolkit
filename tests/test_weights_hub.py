@@ -225,7 +225,7 @@ class TestEnsureWeights:
         assert "TEASER" in output
         assert "360 MB" in output
         assert "SLTK_TEASER_CHECKPOINT" in output
-        assert "fiskenai/vltk" in output
+        assert "cogvis-cvssp/vltk" in output
 
 
 class TestEnsureWeightByName:

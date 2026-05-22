@@ -27,7 +27,26 @@ from pathlib import Path
 logger = logging.getLogger(__name__)
 
 # HF repo containing all SLTK weights
-HF_REPO_ID = "fiskenai/vltk"
+HF_REPO_ID = "cogvis-cvssp/vltk"
+
+# License-gated models that cannot be auto-downloaded from HF.
+# Users must register and download these from the official sites.
+LICENSE_GATED_MODELS: dict[str, dict[str, str]] = {
+    "mano": {
+        "name": "MANO hand model",
+        "url": "https://mano.is.tue.mpg.de",
+        "files": "MANO_LEFT.pkl, MANO_RIGHT.pkl, mano_mean_params.npz",
+        "env_var": "SLTK_MANO_DIR",
+        "default_path": "wilor/mano_data",
+    },
+    "smplx": {
+        "name": "SMPL-X body model",
+        "url": "https://smpl-x.is.tue.mpg.de",
+        "files": "SMPLX_NEUTRAL.npz",
+        "env_var": "SLTK_SMPLX_MODEL",
+        "default_path": "nlf/SMPLX_NEUTRAL.npz",
+    },
+}
 
 # Default cache location
 _DEFAULT_CACHE_DIR = Path.home() / ".cache" / "sltk" / "weights"
@@ -38,13 +57,9 @@ MODEL_FILES: dict[str, list[str]] = {
         "wilor/wilor_final.ckpt",
         "wilor/detector.pt",
         "wilor/model_config.yaml",
-        "wilor/mano_data/MANO_LEFT.pkl",
-        "wilor/mano_data/MANO_RIGHT.pkl",
-        "wilor/mano_data/mano_mean_params.npz",
     ],
     "nlf": [
         "nlf/nlf_l_multi_0.3.2.torchscript",
-        "nlf/SMPLX_NEUTRAL.npz",
         "nlf/yolov8x.pt",
     ],
     "signrep": [
@@ -82,12 +97,14 @@ WEIGHT_TO_MODEL: dict[str, str] = {
     "wilor_detector": "wilor",
     "wilor_config": "wilor",
     "nlf_model": "nlf",
-    "nlf_smplx": "nlf",
     "nlf_detector": "nlf",
     "signrep_checkpoint": "signrep",
     "segmentor": "segmentor",
     "segmentor_v2": "segmentor",
     "teaser_checkpoint": "teaser",
+    # nlf_smplx and wilor_mano_dir are NOT listed here — these are license-gated
+    # models from https://smpl-x.is.tue.mpg.de and https://mano.is.tue.mpg.de
+    # and cannot be auto-downloaded from HF Hub.
 }
 
 
@@ -223,6 +240,40 @@ def ensure_weights(model: str, *, confirm: bool = True) -> dict[str, Path]:
 
     logger.info("All %s weights ready at %s", model, cache_dir)
     return paths
+
+
+def print_license_model_instructions(model: str) -> None:
+    """
+    Print download instructions for a license-gated model.
+
+    These models require registration on the authors' website and cannot be
+    auto-downloaded. Call this when the required files are not found locally.
+
+    Args:
+        model: One of "mano" or "smplx".
+    """
+    info = LICENSE_GATED_MODELS.get(model)
+    if not info:
+        available = ", ".join(sorted(LICENSE_GATED_MODELS.keys()))
+        raise ValueError(f"Unknown license-gated model '{model}'. Available: {available}")
+
+    cache_dir = get_cache_dir()
+    default_path = cache_dir / info["default_path"]
+
+    print(f"\n{'=' * 60}", file=sys.stderr)
+    print(f"  SLTK: {info['name'].upper()} files not found", file=sys.stderr)
+    print(f"{'=' * 60}", file=sys.stderr)
+    print(f"  {info['name']} requires registration and cannot be", file=sys.stderr)
+    print("  auto-downloaded. Please obtain the files manually:", file=sys.stderr)
+    print("", file=sys.stderr)
+    print("  1. Register and download from:", file=sys.stderr)
+    print(f"       {info['url']}", file=sys.stderr)
+    print(f"  2. Required files: {info['files']}", file=sys.stderr)
+    print("  3. Place them in the default location (no env var needed):", file=sys.stderr)
+    print(f"       {default_path}", file=sys.stderr)
+    print("     Or set an environment variable to a custom path:", file=sys.stderr)
+    print(f"       export {info['env_var']}=/path/to/{info['files'].split(',')[0].strip()}", file=sys.stderr)
+    print(f"{'=' * 60}\n", file=sys.stderr)
 
 
 def ensure_weight_by_name(name: str) -> Path | None:
