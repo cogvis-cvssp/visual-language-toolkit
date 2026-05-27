@@ -367,12 +367,67 @@ def read_video_frames(
     cap.set(cv2.CAP_PROP_POS_FRAMES, start_frame)
     total = (end_frame - start_frame + step - 1) // step
 
+    truncated_at = None
     for i in tqdm(range(start_frame, end_frame, step), total=total, desc="Reading video"):
         ret, frame = cap.read()
         if not ret:
+            truncated_at = i
             break
         # Convert BGR to RGB
         frames.append(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
 
     cap.release()
+
+    # CAP_PROP_FRAME_COUNT is an estimate for many codecs; a failed read mid-
+    # stream silently truncates the clip and desyncs frame indices from other
+    # extractors.  Surface it instead of dropping frames quietly.
+    if truncated_at is not None and truncated_at < end_frame - step:
+        logger.warning(
+            "OpenCV stopped decoding %s at frame %d (reported count %d); "
+            "decoded %d frames. Downstream frame indices may be affected.",
+            Path(video_path).name,
+            truncated_at,
+            end_frame,
+            len(frames),
+        )
     return np.array(frames)
+
+
+def decode_video_frames(video_path: str | Path) -> np.ndarray:
+    """Decode all frames of a video as ``(T, H, W, 3)`` uint8 RGB.
+
+    Prefers decord (CPU) so the frame count and ordering match the rest of the
+    extraction pipeline — RTMPose and NLF also decode with decord, whereas a
+    raw OpenCV ``CAP_PROP_FRAME_COUNT`` can disagree for re-encoded clips (e.g.
+    Phoenix) and desync the per-frame fusion in SMPLFX fitting.  Falls back to
+    OpenCV (:func:`read_video_frames`) when decord is unavailable or errors.
+
+    Args:
+        video_path: Path to the input video file.
+
+    Returns:
+        ``(T, H, W, 3)`` uint8 RGB array where ``T`` is the actual number of
+        decoded frames.
+    """
+    video_path = Path(video_path)
+    if not video_path.exists():
+        raise FileNotFoundError(f"Video file not found: {video_path}")
+
+    try:
+        import decord
+
+        vr = decord.VideoReader(str(video_path), ctx=decord.cpu(0))
+        batch = vr.get_batch(range(len(vr)))
+        # Robust to whichever global decord bridge is active (native vs torch).
+        if hasattr(batch, "asnumpy"):
+            frames = batch.asnumpy()
+        else:  # torch bridge set elsewhere in the process
+            frames = batch.detach().cpu().numpy()
+        return np.ascontiguousarray(frames).astype(np.uint8, copy=False)
+    except Exception as e:  # pragma: no cover - decord backend specific
+        logger.warning(
+            "decord decode failed for %s (%s); falling back to OpenCV.",
+            video_path.name,
+            e,
+        )
+        return read_video_frames(video_path)

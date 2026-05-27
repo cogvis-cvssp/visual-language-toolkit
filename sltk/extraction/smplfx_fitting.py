@@ -46,6 +46,14 @@ def _align_smpl_translation(
     return torch.stack((t2x, t2y, t2z), dim=1)
 
 
+def _clip_first_dim(x, n: int):
+    """Clip the leading (time/frame) dimension of a tensor or array to ``n``."""
+    if torch.is_tensor(x):
+        return x[:n] if x.ndim >= 1 and x.shape[0] > n else x
+    arr = np.asarray(x)
+    return arr[:n] if arr.ndim >= 1 and arr.shape[0] > n else x
+
+
 @dataclass
 class SMPLFXFittingConfig:
     """Configuration for SMPLFX optimisation."""
@@ -62,6 +70,10 @@ class SMPLFXFittingConfig:
     optimize_shape: bool = False
     optimize_faces: bool = True
     optimize_body_pose: bool = True
+    # Which NLF-detected person to fit when more than one is found:
+    # "largest" (default), "confidence", or an int track index (largest-first).
+    # See sltk.extraction.smplfx_deps.h5_adapters.summarize_nlf_persons.
+    nlf_person: str | int = "largest"
     chunk_size: int = 700
     lr: float = 5e-3
     min_lr: float = 1e-5
@@ -250,21 +262,61 @@ class SMPLFXFitter:
         logger.info("Loading RTMPose data from %s", rtm_h5)
         data_kpts = load_rtm_for_fitting(rtm_h5)
 
-        logger.info("Loading NLF data from %s", nlf_h5)
-        data_nlf = load_nlf_for_fitting(nlf_h5, angle_format="euler", conv="ZYX")
+        logger.info("Loading NLF data from %s (person=%r)", nlf_h5, cfg.nlf_person)
+        data_nlf = load_nlf_for_fitting(
+            nlf_h5, angle_format="euler", conv="ZYX", person=cfg.nlf_person
+        )
 
         logger.info("Loading WiLoR data from %s", wilor_h5)
         data_wilor = load_wilor_for_fitting(wilor_h5)
 
-        num_frames = data_wilor.num_frames
+        # -- 2. Reconcile per-modality frame counts --
+        # With the shared decord decode the dense modalities (RTMPose, WiLoR,
+        # NLF) should already agree.  A residual mismatch (corrupt clip, partial
+        # extraction) is clipped to the common minimum and logged rather than
+        # aborting the whole sample.  TEASER is sparse (frame-index scatter), so
+        # it does not define the length — its indices are filtered to ``< T``.
+        rtm_T = int(data_kpts["people"]["person_0"]["keypoints"].shape[0])
+        wilor_T = int(data_wilor.num_frames)
+        nlf_T = int(data_nlf.num_frames)
+        num_frames = min(rtm_T, wilor_T, nlf_T)
+        if len({rtm_T, wilor_T, nlf_T}) > 1:
+            logger.warning(
+                "Frame-count mismatch across modalities (RTM=%d, WiLoR=%d, "
+                "NLF=%d); clipping all to %d.",
+                rtm_T,
+                wilor_T,
+                nlf_T,
+                num_frames,
+            )
+        if num_frames <= 0:
+            raise ValueError(
+                "No common frames across modalities "
+                f"(RTM={rtm_T}, WiLoR={wilor_T}, NLF={nlf_T})."
+            )
 
-        # -- 2. Prepare 2D keypoints --
+        # Clip dense per-frame arrays to the common length.
+        for key, val in data_wilor.data["mano"].items():
+            data_wilor.data["mano"][key] = _clip_first_dim(val, num_frames)
+        for key, val in data_nlf.data["smplx"].items():
+            data_nlf.data["smplx"][key] = _clip_first_dim(val, num_frames)
+
+        # Drop TEASER face detections that fall outside the common range,
+        # keeping flame rows aligned with their (integer) frame indices.
+        teaser_sf = np.asarray(data_teaser["successful_frames"])
+        keep_idx = np.where(teaser_sf < num_frames)[0]
+        if len(keep_idx) != len(teaser_sf):
+            data_teaser["successful_frames"] = teaser_sf[keep_idx]
+            for key in list(data_teaser["flame"].keys()):
+                if key != "shape":
+                    data_teaser["flame"][key] = data_teaser["flame"][key][keep_idx]
+
+        # -- 2b. Prepare 2D keypoints --
         if len(data_kpts["people"]) > 1:
             logger.warning("Multiple people in RTM detections – using person_0 only.")
-        kpts_2d = torch.from_numpy(data_kpts["people"]["person_0"]["keypoints"]).float()
-        assert (
-            kpts_2d.shape[0] == num_frames
-        ), f"RTM frames ({kpts_2d.shape[0]}) != video frames ({num_frames})"
+        kpts_2d = torch.from_numpy(
+            data_kpts["people"]["person_0"]["keypoints"][:num_frames]
+        ).float()
 
         mapper = SMPLX2DJointMapper(
             with_hips=False,
@@ -445,8 +497,8 @@ class SMPLFXFitter:
         if depth_h5 is not None and cfg.depth_weight_loss > 0:
             logger.info("Loading depth data from %s", depth_h5)
             depths_data = load_depth_for_fitting(depth_h5)
-            depths = depths_data["person_0"]["depths"]
-            depths_mask = depths_data["person_0"]["depths_mask"]
+            depths = _clip_first_dim(depths_data["person_0"]["depths"], num_frames)
+            depths_mask = _clip_first_dim(depths_data["person_0"]["depths_mask"], num_frames)
             fitting_kwargs["depths"] = depths[:, mapper.idxs][:, None]
             fitting_kwargs["depths_mask"] = depths_mask[:, mapper.idxs][:, None]
             fitting_kwargs["DEPTH_LOSS_WEIGHT"] = cfg.depth_weight_loss

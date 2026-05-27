@@ -25,6 +25,7 @@ from sltk.extraction.base import (
     ExtractionConfig,
     ExtractionResult,
     PoseExtractor,
+    decode_video_frames,
     get_video_info,
     read_video_frames,
 )
@@ -113,6 +114,7 @@ __all__ = [
     "ExtractionResult",
     "get_video_info",
     "read_video_frames",
+    "decode_video_frames",
     # MediaPipe
     "MediaPipeExtractor",
     "MediaPipeConfig",

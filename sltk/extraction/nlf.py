@@ -204,6 +204,12 @@ class NLFExtractor(PoseExtractor):
                 raw_frames = read_video_frames(video_path)
                 frames = torch.from_numpy(raw_frames).to(self.config.device)
 
+            # The decoded length is authoritative for per-frame alignment;
+            # CAP_PROP_FRAME_COUNT (info["num_frames"]) can disagree and would
+            # mis-size the dense layout and the H5 ``num_frames`` attr that the
+            # SMPLFX adapter scatters detections into.
+            info["num_frames"] = int(frames.shape[0])
+
             # Process frames
             results = self._processor.process_frames(frames, base_frame_idx=0)
             if results is None:
