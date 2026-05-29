@@ -916,7 +916,9 @@ def render_composite_mesh_frame(
 
 
 def _build_smplx_at_origin(
-    nlf_h5_file, frame_num: int, center_at_pelvis: bool = True,
+    nlf_h5_file,
+    frame_num: int,
+    center_at_pelvis: bool = True,
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray] | None:
     """Forward NLF SMPL-X and return mesh + joints.
 
@@ -952,7 +954,9 @@ def _build_smplx_at_origin(
         "global_orient": torch.tensor(f["smplx/global_orient"][idx : idx + 1].astype(np.float32)),
         "body_pose": torch.tensor(f["smplx/body_pose"][idx : idx + 1].astype(np.float32)),
         "left_hand_pose": torch.tensor(f["smplx/left_hand_pose"][idx : idx + 1].astype(np.float32)),
-        "right_hand_pose": torch.tensor(f["smplx/right_hand_pose"][idx : idx + 1].astype(np.float32)),
+        "right_hand_pose": torch.tensor(
+            f["smplx/right_hand_pose"][idx : idx + 1].astype(np.float32)
+        ),
         "jaw_pose": torch.tensor(f["smplx/jaw_pose"][idx : idx + 1].astype(np.float32)),
         "betas": torch.zeros_like(torch.tensor(betas_raw)),
         "pose2rot": True,
@@ -996,9 +1000,7 @@ def _build_mano_hands_local(
     hand_pose = f["mano/hand_pose"][:][mask].astype(np.float32)
     # Neutral hand shape — drop WiLoR's predicted betas (see _build_smplx_at_origin).
     n_dets = len(global_orient)
-    neutral_betas = np.zeros(
-        (n_dets, f["mano/betas"].shape[-1]), dtype=np.float32
-    )
+    neutral_betas = np.zeros((n_dets, f["mano/betas"].shape[-1]), dtype=np.float32)
     right_flags = f["right"][:][mask]
 
     results = []
@@ -1164,9 +1166,7 @@ def render_stitched_avatar(
     with h5py.File(str(nlf_h5), "r") as f:
         smplx_result = _build_smplx_at_origin(f, frame_num)
     if smplx_result is None:
-        raise ValueError(
-            f"No SMPL-X detection at frame {frame_num} in {nlf_h5}"
-        )
+        raise ValueError(f"No SMPL-X detection at frame {frame_num} in {nlf_h5}")
     body_verts, body_faces, body_joints = smplx_result
 
     # Decide which SMPL-X parts to mask out (they'll be replaced by WiLoR / FLAME).
@@ -1192,7 +1192,7 @@ def render_stitched_avatar(
         dst_mu = dst.mean(axis=0)
         src_c = src - src_mu
         dst_c = dst - dst_mu
-        sigma2 = (src_c ** 2).sum() / n
+        sigma2 = (src_c**2).sum() / n
         H = (dst_c.T @ src_c) / n  # (3,3)
         U, D, Vt = np.linalg.svd(H)
         S = np.eye(3)
@@ -1219,7 +1219,7 @@ def render_stitched_avatar(
         for verts, joints, faces, is_right in mano_hands:
             smplx_hand_idx = [21] + list(range(40, 55)) if is_right else [20] + list(range(25, 40))
             dst = body_joints[smplx_hand_idx]  # (16, 3) SMPL-X target
-            src = joints[:16]                  # (16, 3) MANO source
+            src = joints[:16]  # (16, 3) MANO source
             s, R, t = _umeyama(src, dst)
             verts = _apply_sim(verts, s, R, t)
             hands.append((verts, faces))
@@ -1234,8 +1234,8 @@ def render_stitched_avatar(
             flame_result = _build_flame_at_origin(f, frame_num)
         if flame_result is not None:
             flame_verts, flame_faces, flame_joints = flame_result
-            src = flame_joints[1:5]                            # (4, 3)
-            dst = body_joints[[15, 22, 23, 24]]                # (4, 3)
+            src = flame_joints[1:5]  # (4, 3)
+            dst = body_joints[[15, 22, 23, 24]]  # (4, 3)
             s, R, t = _umeyama(src, dst)
             flame_verts = _apply_sim(flame_verts, s, R, t)
             face_mesh = (flame_verts, flame_faces)
@@ -1279,14 +1279,14 @@ def render_stitched_avatar(
     fov = np.radians(35.0)
     fy = 0.5 * out_h / np.tan(fov / 2.0)
     fx = fy  # square pixels
-    camera = pyrender.IntrinsicsCamera(
-        fx=fx, fy=fy, cx=out_w / 2.0, cy=out_h / 2.0, zfar=1e4
-    )
+    camera = pyrender.IntrinsicsCamera(fx=fx, fy=fy, cx=out_w / 2.0, cy=out_h / 2.0, zfar=1e4)
     scene.add(camera, pose=camera_pose)
     for node in _create_raymond_lights():
         scene.add_node(node)
 
-    renderer = pyrender.OffscreenRenderer(viewport_width=out_w, viewport_height=out_h, point_size=1.0)
+    renderer = pyrender.OffscreenRenderer(
+        viewport_width=out_w, viewport_height=out_h, point_size=1.0
+    )
     color, _ = renderer.render(scene, flags=pyrender.RenderFlags.RGBA)
     renderer.delete()
 
@@ -1307,7 +1307,7 @@ def _umeyama_align(src: np.ndarray, dst: np.ndarray) -> tuple[float, np.ndarray,
     dst_mu = dst.mean(axis=0)
     src_c = src - src_mu
     dst_c = dst - dst_mu
-    sigma2 = (src_c ** 2).sum() / n
+    sigma2 = (src_c**2).sum() / n
     H = (dst_c.T @ src_c) / n
     U, D, Vt = np.linalg.svd(H)
     S = np.eye(3)

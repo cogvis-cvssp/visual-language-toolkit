@@ -31,17 +31,18 @@ EXAMPLE_VIDEO = Path(os.environ.get("SLTK_TEST_VIDEO", SAMPLE_DIR / "example.mp4
 CHECKPOINT = Path(
     os.environ.get("SLTK_SIGNREP_CKPT", REPO_ROOT / "sltk" / "weights" / "signrep" / "ckpt.pt")
 )
-SPOTTING_DICT_DIR = Path(
-    os.environ.get("SLTK_TEST_DICT_DIR", SAMPLE_DIR / "spotting_dictionary")
-)
+SPOTTING_DICT_DIR = Path(os.environ.get("SLTK_TEST_DICT_DIR", SAMPLE_DIR / "spotting_dictionary"))
 
 # Optional pre-built consolidated .pt dictionaries (only a few format-specific tests use these).
 DICT_PT_RACHEL = Path(
-    os.environ.get("SLTK_DICT_RACHEL", "/mnt/fast/nobackup/scratch4weeks/ef0036/SignRepID/bsl_dicts/rachel.pt")
+    os.environ.get(
+        "SLTK_DICT_RACHEL", "/mnt/fast/nobackup/scratch4weeks/ef0036/SignRepID/bsl_dicts/rachel.pt"
+    )
 )
 DICT_PT_SIGNBANK = Path(
     os.environ.get(
-        "SLTK_DICT_SIGNBANK", "/mnt/fast/nobackup/scratch4weeks/ef0036/SignRepID/bsl_dicts/signbank.pt"
+        "SLTK_DICT_SIGNBANK",
+        "/mnt/fast/nobackup/scratch4weeks/ef0036/SignRepID/bsl_dicts/signbank.pt",
     )
 )
 

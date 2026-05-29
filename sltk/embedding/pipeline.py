@@ -650,13 +650,10 @@ def load_segments(json_path):
                     f"expected list or dict with 'segments' key, got {type(entry).__name__}"
                 )
             for i, seg in enumerate(segs):
-                seg = {**seg, "original_video_id": video_id,
-                       "segment_id": seg.get("segment_id", i)}
+                seg = {**seg, "original_video_id": video_id, "segment_id": seg.get("segment_id", i)}
                 video_segments[video_id].append(seg)
     else:
-        raise ValueError(
-            f"Unsupported segments JSON root type: {type(raw).__name__}"
-        )
+        raise ValueError(f"Unsupported segments JSON root type: {type(raw).__name__}")
 
     for vid in video_segments:
         video_segments[vid].sort(key=lambda s: s["segment_id"])
