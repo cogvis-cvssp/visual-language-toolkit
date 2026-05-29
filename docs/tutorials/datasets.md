@@ -198,28 +198,6 @@ for sample in dataset:
         sample.poses = load_poses_h5(pose_path)
 ```
 
-## Vocabulary Analysis
-
-```python
-from sltk.analysis import lexical_statistics
-
-# Build segments dict from dataset
-segments_by_file = {}
-for sample in dataset:
-    if sample.segments:
-        segments_by_file[sample.id] = list(sample.segments)
-
-stats = lexical_statistics(segments_by_file)
-
-print(f"Vocabulary size: {stats.vocabulary_size}")
-print(f"Total tokens: {stats.total_tokens}")
-print(f"Type-token ratio: {stats.type_token_ratio:.3f}")
-
-print("\nTop 10 glosses:")
-for gloss, count in stats.top_glosses(10):
-    print(f"  {gloss}: {count}")
-```
-
 ## Exporting Dataset
 
 ### Export to CSV
@@ -251,5 +229,4 @@ print(f"First 10: {vocab[:10]}")
 ## Next Steps
 
 - [Pose Extraction](extraction.md) — Extract poses from dataset videos
-- [Concordance](concordance.md) — Build concordances from annotations
 - [Full Pipeline](full_pipeline.md) — End-to-end processing workflow

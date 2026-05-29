@@ -12,6 +12,12 @@ from pathlib import Path
 
 import numpy as np
 
+# Register hdf5plugin filters (LZ4 etc.) for reading extractor H5 outputs.
+try:
+    import hdf5plugin  # noqa: F401
+except ImportError:
+    pass
+
 logger = logging.getLogger(__name__)
 
 

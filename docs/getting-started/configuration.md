@@ -137,26 +137,6 @@ dataset = WLASLDataset(
 )
 ```
 
-## API Server
-
-### Development
-
-```bash
-# Start both backend + frontend
-bash scripts/run_dev.sh
-
-# Or backend only
-uvicorn sltk.api.main:app --port 8000 --reload
-```
-
-### Production
-
-```bash
-# Build frontend and serve from FastAPI
-cd frontend && npm ci && npm run build && cd ..
-sltk serve --host 0.0.0.0 --port 8000
-```
-
 ## NMS Thresholds
 
 Override NMS detection thresholds:

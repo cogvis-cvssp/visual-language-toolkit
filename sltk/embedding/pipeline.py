@@ -613,13 +613,47 @@ def frame_to_ms(frame_idx, fps):
 
 
 def load_segments(json_path):
-    """Load segments JSON grouped by original_video_id."""
+    """Load segments JSON grouped by original_video_id.
+
+    Accepts three formats produced by different parts of the pipeline:
+
+    1. **Flat list** — ``[{"original_video_id": "...", "segment_id": 0,
+       "start_frame": ..., "end_frame": ...}, ...]`` (spotting/batch format).
+    2. **Per-video dict with metadata** — ``{"<video_stem>": {"fps": ...,
+       "segments": [{"start_frame": ..., "end_frame": ...}, ...]}}`` (the
+       output of ``sltk.segmentation.runner.segment_h5``).
+    3. **Per-video dict of lists** — ``{"<video_stem>": [{"start_frame": ...,
+       "end_frame": ...}, ...]}`` (the simpler dict variant).
+
+    Missing ``segment_id`` is auto-assigned by position; missing
+    ``original_video_id`` is filled from the dict key.
+    """
     with open(json_path) as f:
-        all_segments = json.load(f)
+        raw = json.load(f)
 
     video_segments = defaultdict(list)
-    for seg in all_segments:
-        video_segments[seg["original_video_id"]].append(seg)
+
+    if isinstance(raw, list):
+        # Flat list — expects original_video_id on each entry.
+        for seg in raw:
+            video_segments[seg["original_video_id"]].append(seg)
+    elif isinstance(raw, dict):
+        # Per-video dict from segment_h5 (with metadata wrapper) or simpler form.
+        for video_id, entry in raw.items():
+            if isinstance(entry, dict) and "segments" in entry:
+                segs = entry["segments"]
+            elif isinstance(entry, list):
+                segs = entry
+            else:
+                raise ValueError(
+                    f"Unsupported segments JSON shape for video {video_id!r}: "
+                    f"expected list or dict with 'segments' key, got {type(entry).__name__}"
+                )
+            for i, seg in enumerate(segs):
+                seg = {**seg, "original_video_id": video_id, "segment_id": seg.get("segment_id", i)}
+                video_segments[video_id].append(seg)
+    else:
+        raise ValueError(f"Unsupported segments JSON root type: {type(raw).__name__}")
 
     for vid in video_segments:
         video_segments[vid].sort(key=lambda s: s["segment_id"])

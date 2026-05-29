@@ -215,12 +215,24 @@ def render_flame_face(
         frame: BGR ``(H, W, 3)`` uint8 frame.
         vertices_list: List of ``(5023, 3)`` vertex arrays per detection.
         faces: ``(F, 3)`` face array from the FLAME model.
-        cam_t_list: List of ``(3,)`` camera translation arrays.
+        cam_t_list: List of ``(3,)`` camera translation arrays in
+            image-natural coords (positive depth, image-y-down).
         focal_length: Camera focal length in pixels.
         mesh_color: RGB base colour for the mesh (0-1 scale).
 
     Returns:
         Composited BGR ``(H, W, 3)`` uint8 frame.
+
+    Notes:
+        Unlike the MANO/SMPL-X renderers, we do **not** apply a 180° X
+        rotation to the (verts + cam_t) bundle. Doing so flips the canonical
+        FLAME Y axis (rendering the head upside-down) and places the back of
+        the head closer to the camera than the nose (rendering the back of
+        the head instead of the face). Instead, we keep canonical FLAME
+        oriented as-is (+Y up, +Z forward) and convert the image-space
+        camera translation into pyrender's OpenGL frame (+Y up,
+        camera at origin looking toward -Z) by negating ``cam_t.y`` and
+        ``cam_t.z`` before adding it to the vertices.
     """
     if "PYOPENGL_PLATFORM" not in os.environ:
         os.environ["PYOPENGL_PLATFORM"] = "egl"
@@ -234,13 +246,16 @@ def render_flame_face(
     renderer = pyrender.OffscreenRenderer(viewport_width=w, viewport_height=h, point_size=1.0)
     scene = pyrender.Scene(bg_color=[0, 0, 0, 0.0], ambient_light=(0.3, 0.3, 0.3))
 
+    # Map image-natural cam_t (image-y-down, +Z = depth into scene) into
+    # pyrender OpenGL camera space (image-y-up, -Z = into scene). See note
+    # in the docstring — this replaces the 180° X-rotation used by the
+    # MANO/SMPL-X renderers, which is wrong for FLAME.
+    cam_t_flip = np.array([1.0, -1.0, -1.0], dtype=np.float32)
+
     for verts, cam_t in zip(vertices_list, cam_t_list):
         vertex_colors = np.array([(*mesh_color, 1.0)] * verts.shape[0])
-        mesh = trimesh.Trimesh(
-            verts.copy() + cam_t.copy(), faces.copy(), vertex_colors=vertex_colors
-        )
-        rot = trimesh.transformations.rotation_matrix(np.radians(180), [1, 0, 0])
-        mesh.apply_transform(rot)
+        positioned = verts + (cam_t * cam_t_flip)
+        mesh = trimesh.Trimesh(positioned, faces.copy(), vertex_colors=vertex_colors)
         scene.add(pyrender.Mesh.from_trimesh(mesh))
 
     camera_pose = np.eye(4)

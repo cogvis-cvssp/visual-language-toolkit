@@ -30,7 +30,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install dependencies
-        run: pip install -e ".[dev,api,analysis,metrics,data]"
+        run: pip install -e ".[dev,analysis,metrics,data]"
       - name: Type check
         run: mypy sltk
 
@@ -45,7 +45,7 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
       - name: Install dependencies
-        run: pip install -e ".[dev,api,analysis,metrics,data]"
+        run: pip install -e ".[dev,analysis,metrics,data]"
       - name: Run tests
         run: pytest --cov=sltk --cov-report=xml --cov-fail-under=40 -m "not gpu"
       - name: Upload coverage
@@ -54,17 +54,3 @@ jobs:
         with:
           files: ./coverage.xml
           fail_ci_if_error: false
-
-  frontend:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "20"
-      - name: Install dependencies
-        working-directory: frontend
-        run: npm ci || npm install
-      - name: Build
-        working-directory: frontend
-        run: npm run build

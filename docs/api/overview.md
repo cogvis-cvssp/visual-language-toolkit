@@ -38,9 +38,9 @@ SLTK is organized into modules that can be used independently or chained togethe
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                          ANALYSIS & TASKS                                    │
 │  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐        │
-│  │ Segmenta-   │  │ Embedding   │  │ NMS         │  │ Linguistic  │        │
-│  │   tion      │  │ (SignRep,   │  │ (blinks,    │  │ (KWIC,      │        │
-│  │             │  │  spotting)  │  │  nods...)   │  │  n-grams)   │        │
+│  │ Segmenta-   │  │ Embedding   │  │ NMS         │  │ Metrics     │        │
+│  │   tion      │  │ (SignRep,   │  │ (blinks,    │  │ (BLEU, WER, │        │
+│  │             │  │  spotting)  │  │  nods...)   │  │  MPJPE...)  │        │
 │  └─────────────┘  └─────────────┘  └─────────────┘  └─────────────┘        │
 └─────────────────────────────────────────────────────────────────────────────┘
           │                │                │                │
@@ -63,9 +63,6 @@ SLTK is organized into modules that can be used independently or chained togethe
 | **Gloss spotting** | `embedding.pipeline` | Match segments to a dictionary of known signs |
 | **NMS detection** | `nms.runner` | Detect blinks, nods, shakes, mouth movements |
 | **ELAN generation** | `io.elan_roundtrip` | Build multi-tier annotation files |
-| **Corpus queries** | `db.corpus` | SQLite corpus database with FTS5 search |
-| **Linguistic analysis** | `analysis`, `linguistics` | Concordance, phonology, reliability |
-| **Gloss management** | `glossing` | Vocabulary encoding/decoding for model training |
 | **Visualization** | `visualization` | Skeleton and mesh overlay rendering |
 | **Dataset exploration** | `data.datasets` | Load WLASL, BSLCP, How2Sign, and more |
 
@@ -104,22 +101,18 @@ SLTK is organized into modules that can be used independently or chained togethe
 | [`sltk.processing.features`](processing.md) | Feature computation (angles, HaMeR) |
 | [`sltk.visualization`](visualization.md) | Skeleton and mesh overlay rendering |
 
-### I/O & Corpus
+### I/O
 
 | Module | Description |
 |--------|-------------|
 | [`sltk.io.elan`](io.md) | Read/write ELAN (.eaf) files |
 | [`sltk.io.elan_roundtrip`](io.md) | XML-preserving ELAN document class |
 | [`sltk.io.h5`](io.md) | HDF5 pose file handling |
-| [`sltk.db`](corpus.md) | SQLite corpus database per workspace |
 
-### Analysis & Linguistics
+### Datasets
 
 | Module | Description |
 |--------|-------------|
-| [`sltk.analysis`](analysis.md) | Concordance, n-grams, co-occurrence |
-| [`sltk.linguistics`](linguistics.md) | Phonology, NMS analysis, inter-rater reliability |
-| [`sltk.glossing`](glossing.md) | Vocabulary management and gloss utilities |
 | [`sltk.data.datasets`](../datasets/overview.md) | Dataset loaders |
 
 ### Metrics & Other
@@ -128,7 +121,6 @@ SLTK is organized into modules that can be used independently or chained togethe
 |--------|-------------|
 | [`sltk.metrics`](metrics.md) | Evaluation metrics (IoU, BLEU, WER, MPJPE, ...) |
 | [`sltk.cli`](cli.md) | Command-line interface |
-| [`sltk.api`](rest-api.md) | REST API server |
 
 ---
 
@@ -167,18 +159,6 @@ from sltk.io.elan import read_eaf, write_eaf
 from sltk.io.elan_roundtrip import ElanDocument
 from sltk.io.h5 import load_poses_h5
 
-# Corpus database
-from sltk.db import CorpusDB
-
-# Analysis
-from sltk.analysis import build_concordance, analyze_cooccurrence, lexical_statistics
-
-# Linguistics
-from sltk.linguistics import phonological_distance, cohens_kappa, analyze_nms_scope
-
-# Glossing
-from sltk.glossing import Vocabulary, normalize_gloss, gloss_category
-
 # Processing
 from sltk.processing.features import compute_hamer_features
 from sltk.processing.normalization import normalize_poses
@@ -186,17 +166,3 @@ from sltk.processing.normalization import normalize_poses
 # Visualization
 from sltk.visualization import generate_overlay_video, render_frame
 ```
-
----
-
-## REST API
-
-Start the API server:
-
-```bash
-uvicorn sltk.api.main:app --port 8000
-```
-
-Access interactive documentation at `http://localhost:8000/docs`.
-
-See [REST API Reference](rest-api.md) for endpoint details.

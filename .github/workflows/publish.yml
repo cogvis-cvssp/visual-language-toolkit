@@ -11,15 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # Build frontend
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "20"
-      - name: Build frontend
-        working-directory: frontend
-        run: npm ci && npm run build
-
-      # Build Python package (frontend is now in sltk/api/static/)
+      # Build Python package
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"

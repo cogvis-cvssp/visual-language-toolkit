@@ -16,13 +16,13 @@
 
 - SLTK is an **open-source** Python toolkit that accelerates **sign language research** and makes SOTA computer vision tools and resources easily availble to linguists and other people working in Sign Language and AI. 
 
-- It provides a complete pipeline for **pose extraction**, **sign segmentation**, **gloss spotting**, **non-manual signal detection**, **corpus analysis**, and **evaluation** — all with a single CLI or Python API.
+- It provides a complete pipeline for **pose extraction**, **sign segmentation**, **gloss spotting**, **non-manual signal detection**, and **evaluation** — all with a single CLI or Python API.
 
 - SLTK brings together state-of-the-art models (WiLoR, NLF, TEASER, SignRep) behind a unified interface, so researchers can focus on linguistics rather than engineering.
 
 ## Vision
 
-- We believe the field needs a **holistic toolkit** that jointly supports the full research workflow: video processing, pose extraction, temporal analysis, corpus management, and standardized evaluation.
+- We believe the field needs a **holistic toolkit** that jointly supports the full research workflow: video processing, pose extraction, temporal analysis, and standardized evaluation.
 
 - SLTK is designed for **reproducibility**: such that every metric, extraction step, and analysis tool uses the same data structures and can be run from a single CLI command or Python script.
 
@@ -33,7 +33,7 @@
 ### Installation
 
 ```bash
-# Core library (ELAN I/O, CLI, corpus tools, analysis) — no GPU needed
+# Core library (ELAN I/O, CLI, dataset loaders) — no GPU needed
 pip install signlangtk
 
 # With GPU extraction backends
@@ -58,7 +58,10 @@ pytest  # 1697 tests
 
 ### One-Command Pipeline
 
-An example video (`examples/example.mp4`) is included in the repository for testing.
+Example sample data ships in `sample-data/`: a 7s How2Sign continuous clip
+(`sample-data/example.mp4`) and 59 isolated ASL Citizen sign clips for the
+gloss-spotting demo (`sample-data/spotting_dictionary/`). See
+`sample-data/README.md`.
 
 ```bash
 sltk pipeline video.mp4 -o output/
@@ -300,39 +303,6 @@ from sltk.cropping import crop_lips_from_video
 crops, frame_indices, bboxes = crop_lips_from_video("video.mp4", output_size=96)
 ```
 
-### Corpus & Linguistic Analysis
-
-| Tool | Description | Docs |
-|------|-------------|------|
-| **[Corpus Database](https://sign-language-toolkit.readthedocs.io/en/latest/api/corpus/)** | SQLite per workspace, auto-ingests ELAN files, FTS5 search | [API](https://sign-language-toolkit.readthedocs.io/en/latest/api/corpus/) |
-| **Vocabulary** | Frequency distributions, type/token ratios | [Analysis API](https://sign-language-toolkit.readthedocs.io/en/latest/api/analysis/) |
-| **Concordance (KWIC)** | Keyword-in-context with configurable window | [Concordance](https://sign-language-toolkit.readthedocs.io/en/latest/tutorials/concordance/) |
-| **N-grams** | Bigram/trigram extraction with frequency counts | [Analysis API](https://sign-language-toolkit.readthedocs.io/en/latest/api/analysis/) |
-| **Collocations** | Co-occurrence analysis with PMI/log-likelihood | [Analysis API](https://sign-language-toolkit.readthedocs.io/en/latest/api/analysis/) |
-| **Duration Analysis** | Sign duration histograms and statistics | [Analysis API](https://sign-language-toolkit.readthedocs.io/en/latest/api/analysis/) |
-| **Cross-Workspace** | Compare vocabulary and patterns across corpora | [Analysis API](https://sign-language-toolkit.readthedocs.io/en/latest/api/analysis/) |
-
-### Linguistics
-
-Specialized linguistic analysis tools. See the [Linguistics API](https://sign-language-toolkit.readthedocs.io/en/latest/api/linguistics/).
-
-| Tool | Description |
-|------|-------------|
-| **Phonology** | HLMO parameter model — handshape, location, movement, orientation inventories. Minimal pair detection, phonological distance, inventory analysis. |
-| **Non-Manual Analysis** | NMS scope, timing, co-occurrence analysis. Grammatical pattern detection (wh-questions, negation, topics). |
-| **Inter-Rater Reliability** | Cohen's Kappa, Fleiss' Kappa, Krippendorff's Alpha. Boundary agreement and temporal label agreement for corpus annotation. |
-
-### Glossing
-
-Vocabulary management for model training. See the [Glossing API](https://sign-language-toolkit.readthedocs.io/en/latest/api/glossing/).
-
-```python
-from sltk.glossing import Vocabulary
-
-vocab = Vocabulary.from_samples(dataset, min_count=2)
-ids = vocab.encode(["HELLO", "WORLD"], add_bos=True, add_eos=True)
-```
-
 ### Visualization
 
 Skeleton and 3D mesh overlay rendering on video frames. See the [Visualization API](https://sign-language-toolkit.readthedocs.io/en/latest/api/visualization/).
@@ -376,15 +346,10 @@ Built-in loaders for major sign language datasets:
 - **Pipeline CLI:** Single command from raw video to multi-tier ELAN file (`sltk pipeline`)
 - **Unified Pose Format:** `PoseSequence` class normalizes all backends to `(T, N, C)` arrays with format conversion
 - **ROI Cropping:** GPU-accelerated lip, hand, and generic region cropping for data loading and preprocessing
-- **Phonological Analysis:** HLMO parameter model with minimal pair detection and inventory analysis
-- **Inter-Rater Reliability:** Cohen's/Fleiss' Kappa, Krippendorff's Alpha, boundary agreement
-- **Gloss Vocabulary:** Encode/decode glosses for model training with special token support
 - **Visualization:** Skeleton overlay and 3D mesh projection rendering
-- **Web Interface:** React + FastAPI app for workspace management, corpus exploration, and video viewing
-- **Corpus Database:** SQLite per workspace with auto-ingest of ELAN files and full-text search
 - **Batch Processing:** All extractors support directory-level batch processing
 - **Model Weight Management:** Auto-download from HuggingFace Hub with environment variable overrides
-- **Modular Install:** Optional dependency groups (`[wilor]`, `[metrics]`, `[api]`, etc.) keep the base lightweight
+- **Modular Install:** Optional dependency groups (`[wilor]`, `[metrics]`, `[nlf]`, etc.) keep the base lightweight
 
 #
 
@@ -417,9 +382,6 @@ sltk evaluate preds.eaf refs.eaf --task segmentation
 sltk to-elan segments.json --video video.mp4 -o annotations.eaf
 sltk from-elan annotations.eaf -o segments.json --tier Gloss
 sltk info video_wilor.h5
-
-# Web interface
-sltk serve --host 0.0.0.0 --port 8000
 ```
 
 See the full [CLI documentation](https://sign-language-toolkit.readthedocs.io/en/latest/api/cli/).
@@ -436,8 +398,7 @@ See the full [CLI documentation](https://sign-language-toolkit.readthedocs.io/en
 | 04 | [Evaluation Metrics](https://sign-language-toolkit.readthedocs.io/en/latest/tutorials/metrics/) | [Notebook](notebooks/04_evaluation_metrics.ipynb) | Translation, production, segmentation metrics |
 | 05 | [ELAN Files](https://sign-language-toolkit.readthedocs.io/en/latest/tutorials/elan/) | — | Reading, writing, merging annotation files |
 | 06 | [Datasets](https://sign-language-toolkit.readthedocs.io/en/latest/tutorials/datasets/) | — | Loading and exploring sign language corpora |
-| 07 | [Concordance](https://sign-language-toolkit.readthedocs.io/en/latest/tutorials/concordance/) | — | KWIC, n-grams, collocations |
-| 08 | [Feature Processing](https://sign-language-toolkit.readthedocs.io/en/latest/tutorials/processing/) | — | Pose features and normalization |
+| 07 | [Feature Processing](https://sign-language-toolkit.readthedocs.io/en/latest/tutorials/processing/) | — | Pose features and normalization |
 
 #
 
@@ -477,13 +438,9 @@ Full documentation at **[sign-language-toolkit.readthedocs.io](https://sign-lang
 | [Quick Start](https://sign-language-toolkit.readthedocs.io/en/latest/getting-started/quickstart/) | First steps with SLTK |
 | [API Reference](https://sign-language-toolkit.readthedocs.io/en/latest/api/overview/) | Full Python API docs |
 | [Cropping](https://sign-language-toolkit.readthedocs.io/en/latest/api/cropping/) | ROI and lip cropping |
-| [Corpus Database](https://sign-language-toolkit.readthedocs.io/en/latest/api/corpus/) | SQLite corpus database |
-| [Linguistics](https://sign-language-toolkit.readthedocs.io/en/latest/api/linguistics/) | Phonology, NMS analysis, reliability |
-| [Glossing](https://sign-language-toolkit.readthedocs.io/en/latest/api/glossing/) | Vocabulary management |
 | [NMS Detection](https://sign-language-toolkit.readthedocs.io/en/latest/api/nms/) | Non-manual signal detection API |
 | [Visualization](https://sign-language-toolkit.readthedocs.io/en/latest/api/visualization/) | Skeleton and mesh overlays |
 | [CLI Reference](https://sign-language-toolkit.readthedocs.io/en/latest/api/cli/) | Command-line interface |
-| [REST API](https://sign-language-toolkit.readthedocs.io/en/latest/api/rest-api/) | FastAPI endpoint reference |
 
 #
 

@@ -197,14 +197,12 @@ Step-by-step guides for every part of the toolkit:
 - **[ELAN Files](tutorials/elan.md)** — Reading, writing, and merging annotation files
 - **[Working with Datasets](tutorials/datasets.md)** — Loading and exploring sign language corpora
 - **[Evaluation Metrics](tutorials/metrics.md)** — Translation, production, and segmentation evaluation
-- **[Concordance Analysis](tutorials/concordance.md)** — KWIC, n-grams, and collocations
 
 ## Getting Started
 
 - [Installation](getting-started/installation.md) — Install options, GPU setup, weight management
-- [Quick Start](getting-started/quickstart.md) — Load a dataset, extract poses, run analysis
+- [Quick Start](getting-started/quickstart.md) — Load a dataset, extract poses, run the pipeline
 - [Configuration](getting-started/configuration.md) — Environment variables and extractor configs
-- [Frontend](getting-started/frontend.md) — Web interface setup
 
 ## API Reference
 
@@ -213,11 +211,9 @@ Step-by-step guides for every part of the toolkit:
 - [Segmentation](api/segmentation.md) — Segmenter runner and post-processing
 - [Embedding](api/embedding.md) — SignRep pipeline and similarity search
 - [Processing](api/processing.md) — Feature computation and normalization
-- [Analysis](api/analysis.md) — Linguistic analysis tools
 - [I/O](api/io.md) — ELAN and H5 file handling
 - [Metrics](api/metrics.md) — Evaluation metrics
 - [CLI](api/cli.md) — Command-line interface reference
-- [REST API](api/rest-api.md) — FastAPI endpoint reference
 - [Datasets](datasets/overview.md) — Dataset loader reference
 
 ---

@@ -9,7 +9,6 @@ Quick Start:
     from sltk.io import read_eaf, load_poses_h5
     from sltk.extraction import MediaPipeExtractor
     from sltk.processing import normalize_poses, compute_velocity
-    from sltk.analysis import cluster_embeddings, lexical_statistics
     from sltk.utils import compute_dataset_statistics, export_segments_for_training
 """
 

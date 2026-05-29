@@ -235,21 +235,4 @@ for threshold, segs in results.items():
     print(f"Threshold {threshold}: {len(segs)} segments")
 ```
 
----
-
-## REST API
-
-The `/api/segments/detect` endpoint supports enhanced parameters:
-
-```json
-{
-    "angle_features_path": "/path/to/angles.pt",
-    "hamer_features_path": "/path/to/hamer.lzma",
-    "fps": 25.0,
-    "compute_confidence": true,
-    "include_uncertainties": true,
-    "thresholds": [0.3, 0.5, 0.7]
-}
-```
-
 See the [Segmentation Tutorial](../tutorials/segmentation.md) for usage examples.
