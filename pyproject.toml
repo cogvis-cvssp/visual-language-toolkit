@@ -87,8 +87,8 @@ metrics-video = [
     "pytorch-fid>=0.3.0",
 ]
 
-# Analysis (includes albumentations for SignRep embedding model)
-analysis = ["scikit-learn>=1.3.0", "umap-learn>=0.5.0", "hdbscan>=0.8.0", "albumentations>=1.3.0"]
+# Embedding model + clustering metrics (scikit-learn for metrics, albumentations for SignRep)
+analysis = ["scikit-learn>=1.3.0", "albumentations>=1.3.0"]
 
 # Visualization
 vis = ["matplotlib>=3.7.0", "opencv-python>=4.8.0"]
@@ -97,17 +97,6 @@ vis = ["matplotlib>=3.7.0", "opencv-python>=4.8.0"]
 mesh-viz = [
     "pyrender>=0.1.45",
     "trimesh>=3.21.0",
-]
-
-# Web API
-api = [
-    "fastapi>=0.109.0",
-    "uvicorn[standard]>=0.25.0",
-    "pydantic>=2.5.0",
-    "python-multipart>=0.0.6",
-    "slowapi>=0.1.9",  # Rate limiting (optional but recommended)
-    "openai>=1.12.0",
-    "anthropic>=0.39.0",
 ]
 
 # Development
@@ -129,7 +118,7 @@ docs = [
 
 # All optional deps (except dev)
 # rtmpose and smplfx excluded: mmcv requires special install via `mim install mmcv mmdet`
-all = ["signlangtk[mediapipe,torch,data,metrics,metrics-neural,metrics-video,analysis,vis,mesh-viz,api,teaser,wilor,nlf]"]
+all = ["signlangtk[mediapipe,torch,data,metrics,metrics-neural,metrics-video,analysis,vis,mesh-viz,teaser,wilor,nlf]"]
 
 [project.scripts]
 sltk = "sltk.cli.main:main"
@@ -146,9 +135,6 @@ build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
 include = ["sltk*"]
-
-[tool.setuptools.package-data]
-"sltk.api" = ["static/**/*"]
 
 [tool.black]
 line-length = 100

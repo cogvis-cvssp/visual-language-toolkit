@@ -209,28 +209,3 @@ store = EmbeddingStore.load("embeddings.h5")
 search = SimilaritySearch(embedder, store=store)
 matches = search.find_similar("query.mp4", top_k=10)
 ```
-
-### Clustering Similar Signs
-
-```python
-from sltk.embedding import SignRepEmbedder, EmbeddingStore
-from sltk.analysis import cluster_embeddings
-
-# Load embeddings
-store = EmbeddingStore.load("embeddings.h5")
-ids = store.list_ids()
-embeddings = np.array([store.get(id)[0] for id in ids])
-
-# Cluster
-result = cluster_embeddings(
-    embeddings,
-    ids,
-    method="hdbscan",
-    min_cluster_size=5,
-)
-
-# Analyze clusters
-for i in range(result.n_clusters):
-    samples = result.get_cluster_samples(i)
-    print(f"Cluster {i}: {len(samples)} samples")
-```

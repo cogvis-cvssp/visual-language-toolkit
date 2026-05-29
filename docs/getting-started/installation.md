@@ -37,16 +37,7 @@ This installs:
 
 - Dataset loaders
 - ELAN file support (read/write)
-- Basic analysis tools
 - CLI (`sltk` command)
-
-### With Web Interface
-
-```bash
-pip install "signlangtk[api]"
-```
-
-Adds: FastAPI, uvicorn, pydantic, rate limiting.
 
 ### With Hand Extraction (WiLoR)
 
@@ -87,13 +78,13 @@ pip install "signlangtk[metrics-video]"
 
 Pose production metrics (MPJPE, PA-MPJPE, PCK, etc.) use only numpy/scipy and need no extra install.
 
-### With Analysis Tools
+### With Embedding Model Support
 
 ```bash
 pip install "signlangtk[analysis]"
 ```
 
-Adds: scikit-learn, UMAP, HDBSCAN, albumentations.
+Adds: scikit-learn, albumentations (required by the SignRep embedding model).
 
 ### Full Installation
 

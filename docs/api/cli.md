@@ -358,20 +358,6 @@ sltk formats
 
 ---
 
-## serve
-
-Start the web interface (FastAPI + React frontend).
-
-```bash
-# Development mode
-sltk serve --host 0.0.0.0 --port 8000
-
-# Or use the dev script for hot-reload
-bash scripts/run_dev.sh
-```
-
----
-
 ## Usage Examples
 
 ### Full Pipeline (One Command)

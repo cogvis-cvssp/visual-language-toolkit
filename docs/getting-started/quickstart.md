@@ -112,96 +112,6 @@ Segments: 47
   3.25s - 3.89s: YOUR
 ```
 
-## Basic Analysis
-
-### Extract Vocabulary Statistics
-
-```python
-from sltk.analysis import lexical_statistics
-
-# Load segments from multiple files
-segments_by_file = {}
-for sample in dataset:
-    segments_by_file[sample.id] = list(sample.segments)
-
-# Compute statistics
-stats = lexical_statistics(segments_by_file)
-
-print(f"Total tokens: {stats.total_tokens}")
-print(f"Vocabulary size: {stats.vocabulary_size}")
-print(f"Type-token ratio: {stats.type_token_ratio:.3f}")
-print(f"\nTop 10 signs:")
-for gloss, count in stats.top_glosses(10):
-    print(f"  {gloss}: {count}")
-```
-
-### Build a Concordance
-
-A concordance shows each occurrence of a sign with its surrounding context (KWIC = Key Word In Context):
-
-```python
-from sltk.analysis import build_concordance
-
-# Build KWIC (Key Word In Context) view
-concordance = build_concordance(
-    segments_by_file,
-    target_gloss="HELLO",
-    context_window=3,
-)
-
-print(f"Found {len(concordance)} occurrences of HELLO:\n")
-for line in concordance[:5]:
-    print(line.to_kwic_string())
-```
-
-**Output:**
-```
-Found 23 occurrences of HELLO:
-
-         GOOD MORNING |  HELLO  | MY NAME JOHN
-              THEN IX |  HELLO  | FRIEND NICE MEET
-                   IX |  HELLO  | HOW YOU TODAY
-       COME-IN PLEASE |  HELLO  | WELCOME HERE IX
-              SEE YOU |  HELLO  | AGAIN TOMORROW BYE
-```
-
-### Analyze Co-occurrence
-
-Find which signs frequently appear together (collocates):
-
-```python
-from sltk.analysis import analyze_cooccurrence
-
-# Find collocates (words that appear near target)
-result = analyze_cooccurrence(
-    segments_by_file,
-    target_gloss="THANK-YOU",
-    window_size=2,
-)
-
-print(f"'THANK-YOU' appears {result.total_occurrences} times")
-print(f"\nTop collocates:")
-for gloss, count in result.top_collocates(10):
-    print(f"  {gloss}: {count}")
-```
-
-**Output:**
-```
-'THANK-YOU' appears 156 times
-
-Top collocates:
-  YOU: 89
-  VERY-MUCH: 67
-  HELP: 45
-  FOR: 42
-  WELCOME: 38
-  ME: 31
-  PLEASE: 28
-  IX: 24
-  GOOD: 19
-  COME: 15
-```
-
 ## Pose Extraction
 
 Extract pose features from videos using WiLoR (3D hands), NLF (full body), or TEASER (face):
@@ -235,33 +145,6 @@ else:
 
 See the [Extraction Tutorial](../tutorials/extraction.md) for detailed configuration of all five extractors (WiLoR, NLF, TEASER, MediaPipe, RTMPose).
 
-## Using the REST API
-
-Start the API server:
-
-```bash
-uvicorn sltk.api.main:app --host 0.0.0.0 --port 8000
-```
-
-Query from Python:
-
-```python
-import requests
-
-# Build concordance via API
-response = requests.post(
-    "http://localhost:8000/api/linguistic/concordance",
-    json={
-        "gloss": "HELLO",
-        "context_window": 3,
-        "elan_files": ["/path/to/file.eaf"],
-    }
-)
-
-data = response.json()
-print(f"Found {len(data['concordance'])} matches")
-```
-
 ## Next Steps
 
 - **[End-to-End Pipeline](../tutorials/full_pipeline.md)** — Video to multi-tier ELAN file (the main workflow)
@@ -271,4 +154,3 @@ print(f"Found {len(data['concordance'])} matches")
 - **[Non-Manual Signals](../tutorials/nms.md)** — Blinks, nods, mouth, gaze detection
 - **[ELAN Files](../tutorials/elan.md)** — Reading, writing, and merging annotations
 - [Configuration](configuration.md) — Configure paths and settings
-- [Frontend Setup](frontend.md) — Set up the web interface
