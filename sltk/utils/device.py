@@ -44,7 +44,10 @@ def auto_detect_device() -> str:
         return "cpu"
 
     if torch.cuda.is_available():
-        return "cuda"
+        # Always return an indexed device — some downstream code parses an
+        # integer GPU id from this (e.g. ``int(device.split(":")[-1])``) which
+        # fails on the bare ``"cuda"`` form.
+        return "cuda:0"
 
     # Warn once if NVIDIA GPU exists but torch has no CUDA
     if not _cuda_warning_shown and _check_nvidia_gpu_without_cuda():

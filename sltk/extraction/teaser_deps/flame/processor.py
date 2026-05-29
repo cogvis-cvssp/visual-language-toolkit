@@ -41,7 +41,13 @@ class FLAMEProcessor:
         self._initialized = False
 
     def _ensure_initialized(self) -> None:
-        """Lazy-load FLAME model, indices, and centroids."""
+        """Lazy-load FLAME mesh model.
+
+        Loads only the mesh-rendering assets (model + landmarks) so that
+        notebooks doing pure visualization don't require the optional
+        expression-classifier artifacts (indices/centroids). Those are
+        loaded on demand by ``_ensure_classifier_assets``.
+        """
         if self._initialized:
             return
 
@@ -50,23 +56,39 @@ class FLAMEProcessor:
         logger.info("Loading FLAME model on %s", self.device)
         self._flame = FLAME().to(self.device).eval()
 
-        # Indices of interest (lower-face vertices for classification)
+        self._initialized = True
+
+    def _ensure_classifier_assets(self) -> None:
+        """Load indices + centroids on first call to ``classify_expression``.
+
+        These are custom (non-MPI) artifacts trained on FLAME features for
+        lower-face expression clustering. They aren't shipped by default;
+        users running the classifier must point ``SLTK_FLAME_INDICES`` and
+        ``SLTK_FLAME_CENTROIDS`` at their own files.
+        """
+        if self._indices is not None and self._centroids is not None:
+            return
+
         indices_path = get_weight_path("flame_indices")
         if indices_path is None:
-            raise FileNotFoundError("FLAME indices_of_interest.pt not found")
+            raise FileNotFoundError(
+                "FLAME indices_of_interest not found. "
+                "Set SLTK_FLAME_INDICES=/path/to/indices_of_interest.pt"
+            )
         self._indices = torch.load(str(indices_path), weights_only=True).to(self.device)
         logger.debug("Loaded %d indices of interest", len(self._indices))
 
         # K-means centroids: (20, 6261) = 20 clusters x 2087 vertices x 3
         centroids_path = get_weight_path("flame_centroids")
         if centroids_path is None:
-            raise FileNotFoundError("FLAME centroids not found")
+            raise FileNotFoundError(
+                "FLAME centroids not found. "
+                "Set SLTK_FLAME_CENTROIDS=/path/to/centroids.pt"
+            )
         self._centroids = torch.load(str(centroids_path), weights_only=True).to(
             self.device
         )
         logger.debug("Loaded centroids: %s", self._centroids.shape)
-
-        self._initialized = True
 
     def load_h5(self, h5_path: str | Path) -> dict[str, Any]:
         """Read TEASER H5 file and return FLAME parameters.
@@ -214,6 +236,7 @@ class FLAMEProcessor:
             Cluster IDs (N,) as long tensor, values in [0, 19].
         """
         self._ensure_initialized()
+        self._ensure_classifier_assets()
         assert self._indices is not None
         assert self._centroids is not None
 

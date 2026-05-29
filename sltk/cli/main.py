@@ -456,38 +456,6 @@ def info(path):
         raise click.ClickException(f"Failed to read file info: {e}")
 
 
-@main.command()
-@click.option("--host", default="0.0.0.0", help="Host to bind to")
-@click.option("--port", "-p", default=8000, type=int, help="Port to serve on")
-@click.option("--reload", is_flag=True, help="Enable auto-reload for development")
-def serve(host, port, reload):
-    """Start the SLTK web application (API + frontend)."""
-    try:
-        import uvicorn
-    except ImportError:
-        raise click.ClickException(
-            "uvicorn is required to run the server. Install with: pip install sltk[api]"
-        )
-
-    static_dir = Path(__file__).resolve().parent.parent / "api" / "static"
-    if static_dir.is_dir():
-        click.echo(f"Serving web UI at http://localhost:{port}")
-    else:
-        click.echo(f"No frontend build found at {static_dir}")
-        click.echo("API-only mode — web UI not available")
-
-    click.echo(f"API docs at http://localhost:{port}/docs")
-
-    uvicorn.run(
-        "sltk.api.main:app",
-        host=host,
-        port=port,
-        reload=reload,
-        reload_dirs=["sltk"] if reload else None,
-        log_level="info",
-    )
-
-
 @main.command("formats")
 def formats():
     """List supported pose formats."""

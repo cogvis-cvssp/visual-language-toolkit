@@ -58,7 +58,10 @@ pytest  # 1697 tests
 
 ### One-Command Pipeline
 
-An example video (`examples/example.mp4`) is included in the repository for testing.
+Example sample data ships in `sample-data/`: a 7s How2Sign continuous clip
+(`sample-data/example.mp4`) and 59 isolated ASL Citizen sign clips for the
+gloss-spotting demo (`sample-data/spotting_dictionary/`). See
+`sample-data/README.md`.
 
 ```bash
 sltk pipeline video.mp4 -o output/
