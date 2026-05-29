@@ -4,8 +4,8 @@ GPU integration tests for the SignRep inference pipeline.
 These tests require:
 - A CUDA-capable GPU
 - The SignRep checkpoint at sltk/weights/signrep/ckpt.pt
-- Example video at /home/ef0036/Projects/SignRepID/example_video.mp4
-- (Some tests) pre-built dictionary .pt files
+- The bundled example video + spotting-dictionary clips under sample-data/
+- (A few format-specific tests) optional pre-built dictionary .pt files
 
 Run with:
     pytest tests/test_signrep_integration.py -v -m gpu
@@ -15,6 +15,7 @@ Run with:
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 import numpy as np
@@ -22,10 +23,27 @@ import pytest
 
 torch = pytest.importorskip("torch")
 
-EXAMPLE_VIDEO = Path("/home/ef0036/Projects/SignRepID/example_video.mp4")
-CHECKPOINT = Path("/home/ef0036/Projects/VLT/sltk/weights/signrep/ckpt.pt")
-DICT_PT_RACHEL = Path("/mnt/fast/nobackup/scratch4weeks/ef0036/SignRepID/bsl_dicts/rachel.pt")
-DICT_PT_SIGNBANK = Path("/mnt/fast/nobackup/scratch4weeks/ef0036/SignRepID/bsl_dicts/signbank.pt")
+REPO_ROOT = Path(__file__).resolve().parent.parent
+SAMPLE_DIR = REPO_ROOT / "sample-data"
+
+# Bundled sample assets (overridable via env vars to point at a larger corpus).
+EXAMPLE_VIDEO = Path(os.environ.get("SLTK_TEST_VIDEO", SAMPLE_DIR / "example.mp4"))
+CHECKPOINT = Path(
+    os.environ.get("SLTK_SIGNREP_CKPT", REPO_ROOT / "sltk" / "weights" / "signrep" / "ckpt.pt")
+)
+SPOTTING_DICT_DIR = Path(
+    os.environ.get("SLTK_TEST_DICT_DIR", SAMPLE_DIR / "spotting_dictionary")
+)
+
+# Optional pre-built consolidated .pt dictionaries (only a few format-specific tests use these).
+DICT_PT_RACHEL = Path(
+    os.environ.get("SLTK_DICT_RACHEL", "/mnt/fast/nobackup/scratch4weeks/ef0036/SignRepID/bsl_dicts/rachel.pt")
+)
+DICT_PT_SIGNBANK = Path(
+    os.environ.get(
+        "SLTK_DICT_SIGNBANK", "/mnt/fast/nobackup/scratch4weeks/ef0036/SignRepID/bsl_dicts/signbank.pt"
+    )
+)
 
 # ---------------------------------------------------------------------------
 # Module-level skip conditions
@@ -66,6 +84,24 @@ def pipeline():
         batch_size=4,
         num_workers=0,  # 0 workers for test reliability
     )
+
+
+@pytest.fixture(scope="module")
+def sample_dict_feat_dir(pipeline, tmp_path_factory):
+    """Extract dictionary features (.npz) from the bundled spotting clips (once)."""
+    if not SPOTTING_DICT_DIR.is_dir():
+        pytest.skip(f"Spotting dictionary clips not found: {SPOTTING_DICT_DIR}")
+    feat_dir = tmp_path_factory.mktemp("sample_dict_feats")
+    pipeline.extract_dictionary_batch(
+        str(SPOTTING_DICT_DIR), str(feat_dir), method="middle", stride=1
+    )
+    return feat_dir
+
+
+@pytest.fixture(scope="module")
+def sample_dictionary(pipeline, sample_dict_feat_dir):
+    """Load a DictionaryIndex from the extracted sample-data features."""
+    return pipeline.load_dictionary([str(sample_dict_feat_dir)])
 
 
 # ---------------------------------------------------------------------------
@@ -213,26 +249,21 @@ class TestDictionaryLoading:
             f"Rachel ({len(dict_r)}) + Signbank ({len(dict_s)})"
         )
 
-    @pytest.mark.skipif(
-        not DICT_PT_SIGNBANK.exists(),
-        reason=f"Signbank dictionary not found: {DICT_PT_SIGNBANK}",
-    )
-    def test_dictionary_features_normalized(self, pipeline):
-        dictionary = pipeline.load_dictionary([str(DICT_PT_SIGNBANK)])
-        norms = torch.norm(dictionary.features, dim=1).cpu()
+    def test_load_sample_dictionary(self, sample_dictionary):
+        """Build + load a dictionary from the bundled spotting clips."""
+        assert len(sample_dictionary) > 0
+        assert sample_dictionary.features.shape[1] == 768
+
+    def test_dictionary_features_normalized(self, sample_dictionary):
+        norms = torch.norm(sample_dictionary.features, dim=1).cpu()
         assert torch.allclose(
             norms, torch.ones_like(norms), atol=1e-5
         ), "Dictionary features should be L2-normalized"
 
-    @pytest.mark.skipif(
-        not DICT_PT_SIGNBANK.exists(),
-        reason=f"Signbank dictionary not found: {DICT_PT_SIGNBANK}",
-    )
-    def test_dictionary_on_correct_device(self, pipeline):
-        dictionary = pipeline.load_dictionary([str(DICT_PT_SIGNBANK)])
+    def test_dictionary_on_correct_device(self, sample_dictionary):
         assert (
-            dictionary.features.device.type == "cuda"
-        ), f"Expected features on cuda, got {dictionary.features.device}"
+            sample_dictionary.features.device.type == "cuda"
+        ), f"Expected features on cuda, got {sample_dictionary.features.device}"
 
 
 # ---------------------------------------------------------------------------
@@ -243,13 +274,9 @@ class TestDictionaryLoading:
 class TestSpotting:
     """Test end-to-end spotting with real model and dictionary."""
 
-    @pytest.mark.skipif(
-        not DICT_PT_SIGNBANK.exists(),
-        reason=f"Signbank dictionary not found: {DICT_PT_SIGNBANK}",
-    )
-    def test_spot_with_inline_segments(self, pipeline):
+    def test_spot_with_inline_segments(self, pipeline, sample_dictionary):
         continuous = pipeline.extract_continuous(str(EXAMPLE_VIDEO), stride=4)
-        dictionary = pipeline.load_dictionary([str(DICT_PT_SIGNBANK)])
+        dictionary = sample_dictionary
 
         half = continuous.total_frames // 2
         segments = [
@@ -277,15 +304,11 @@ class TestSpotting:
                 sim = seg.top_glosses[0]["similarity"]
                 assert 0.0 <= sim <= 1.0, f"Similarity {sim} out of [0, 1] range"
 
-    @pytest.mark.skipif(
-        not DICT_PT_SIGNBANK.exists(),
-        reason=f"Signbank dictionary not found: {DICT_PT_SIGNBANK}",
-    )
-    def test_spot_all_segment_pooling_methods(self, pipeline):
+    def test_spot_all_segment_pooling_methods(self, pipeline, sample_dictionary):
         from sltk.embedding.pipeline import SEGMENT_POOLING
 
         continuous = pipeline.extract_continuous(str(EXAMPLE_VIDEO), stride=4)
-        dictionary = pipeline.load_dictionary([str(DICT_PT_SIGNBANK)])
+        dictionary = sample_dictionary
 
         segments = [
             {
@@ -303,13 +326,9 @@ class TestSpotting:
             assert len(result.segments) == 1, f"Segment pooling '{method}' failed"
             assert len(result.segments[0].top_glosses) <= 3
 
-    @pytest.mark.skipif(
-        not DICT_PT_SIGNBANK.exists(),
-        reason=f"Signbank dictionary not found: {DICT_PT_SIGNBANK}",
-    )
-    def test_spot_save_json(self, pipeline, tmp_path):
+    def test_spot_save_json(self, pipeline, sample_dictionary, tmp_path):
         continuous = pipeline.extract_continuous(str(EXAMPLE_VIDEO), stride=4)
-        dictionary = pipeline.load_dictionary([str(DICT_PT_SIGNBANK)])
+        dictionary = sample_dictionary
 
         segments = [
             {
@@ -331,17 +350,13 @@ class TestSpotting:
         assert "segments" in loaded
         assert loaded["metadata"]["top_k"] == 10
 
-    @pytest.mark.skipif(
-        not DICT_PT_SIGNBANK.exists(),
-        reason=f"Signbank dictionary not found: {DICT_PT_SIGNBANK}",
-    )
-    def test_spot_from_npz(self, pipeline, tmp_path):
+    def test_spot_from_npz(self, pipeline, sample_dictionary, tmp_path):
         """Spot using pre-saved continuous features from .npz file."""
         continuous = pipeline.extract_continuous(str(EXAMPLE_VIDEO), stride=4)
         npz_path = tmp_path / "continuous.npz"
         continuous.save_npz(npz_path)
 
-        dictionary = pipeline.load_dictionary([str(DICT_PT_SIGNBANK)])
+        dictionary = sample_dictionary
 
         segments = [
             {
@@ -495,11 +510,7 @@ class TestSignRepEmbedderIntegration:
 class TestEndToEnd:
     """Full pipeline: extract continuous -> build dictionary -> spot."""
 
-    @pytest.mark.skipif(
-        not DICT_PT_SIGNBANK.exists(),
-        reason=f"Signbank dictionary not found: {DICT_PT_SIGNBANK}",
-    )
-    def test_spot_from_video(self, pipeline, tmp_path):
+    def test_spot_from_video(self, pipeline, sample_dict_feat_dir, tmp_path):
         """End-to-end spot_from_video with a segments JSON file."""
         # Create a segments file covering the whole video
         # First extract to know total frames
@@ -526,7 +537,7 @@ class TestEndToEnd:
         result = pipeline.spot_from_video(
             str(EXAMPLE_VIDEO),
             str(seg_path),
-            [str(DICT_PT_SIGNBANK)],
+            [str(sample_dict_feat_dir)],
             top_k=10,
             stride=4,
         )

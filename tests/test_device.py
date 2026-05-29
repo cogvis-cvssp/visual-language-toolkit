@@ -36,7 +36,9 @@ class TestAutoDetectDevice:
 
     def test_returns_valid_device(self):
         result = auto_detect_device()
-        assert result in ("cpu", "cuda", "mps")
+        # CUDA is returned in indexed form (e.g. "cuda:0") so downstream code
+        # can parse the integer GPU id; cpu/mps are returned bare.
+        assert result in ("cpu", "mps") or result.startswith("cuda")
 
     def test_returns_cpu_when_torch_missing(self):
         """When torch can't be imported, should return cpu."""
@@ -61,7 +63,7 @@ class TestAutoDetectDevice:
     @requires_torch
     def test_returns_cuda_when_available(self):
         with patch("torch.cuda.is_available", return_value=True):
-            assert auto_detect_device() == "cuda"
+            assert auto_detect_device() == "cuda:0"
 
     @requires_torch
     @_no_nvidia
@@ -125,7 +127,7 @@ class TestResolveDevice:
 
     def test_auto_resolves(self):
         result = resolve_device("auto")
-        assert result in ("cpu", "cuda", "mps")
+        assert result in ("cpu", "mps") or result.startswith("cuda")
 
     def test_explicit_cuda_passes_through(self):
         assert resolve_device("cuda:0") == "cuda:0"
@@ -167,7 +169,7 @@ class TestExtractionConfigDeviceResolution:
 
         config = ExtractionConfig()
         assert config.device != "auto"
-        assert config.device in ("cpu", "cuda", "mps")
+        assert config.device in ("cpu", "mps") or config.device.startswith("cuda")
 
     def test_explicit_device_preserved(self):
         from sltk.extraction.base import ExtractionConfig

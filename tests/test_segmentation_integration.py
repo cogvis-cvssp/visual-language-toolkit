@@ -13,14 +13,22 @@ Run with:
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 import pytest
 
 torch = pytest.importorskip("torch")
 
-CHECKPOINT = Path("/home/ef0036/Projects/VLT/sltk/weights/segmentor/segmentor_v2.ckpt")
-EXAMPLE_H5 = Path("/home/ef0036/Projects/VLT/tests/fixtures/example_wilor.h5")
+REPO_ROOT = Path(__file__).resolve().parent.parent
+CHECKPOINT = Path(
+    os.environ.get(
+        "SLTK_SEGMENTOR_CKPT", REPO_ROOT / "sltk" / "weights" / "segmentor" / "segmentor_v2.ckpt"
+    )
+)
+EXAMPLE_H5 = Path(
+    os.environ.get("SLTK_TEST_WILOR_H5", REPO_ROOT / "tests" / "fixtures" / "example_wilor.h5")
+)
 
 pytestmark = [
     pytest.mark.gpu,
