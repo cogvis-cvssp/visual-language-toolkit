@@ -219,13 +219,18 @@ class WiLoRExtractor(PoseExtractor):
         try:
             import torch
 
-            from sltk.extraction.base import read_video_frames
+            from sltk.extraction.base import decode_video_frames
 
-            # Read all frames on CPU (numpy, ~2 GB for a typical video)
-            all_frames_np = read_video_frames(video_path)
+            # Read all frames on CPU (numpy, ~2 GB for a typical video).
+            # Decode with decord (same backend as NLF/RTMPose) so frame indices
+            # stay aligned across modalities for the per-frame SMPLFX fusion.
+            all_frames_np = decode_video_frames(video_path)
             from tqdm import tqdm
 
             total = len(all_frames_np)
+            # The decoded length is authoritative; CAP_PROP_FRAME_COUNT (in
+            # info["num_frames"]) can disagree for re-encoded clips.
+            info["num_frames"] = total
             batch_size = self.config.img_batch_size
 
             # Accumulate results across batches

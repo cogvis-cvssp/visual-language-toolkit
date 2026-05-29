@@ -1,0 +1,290 @@
+{
+  "blinks": [
+    {
+      "start_frame": 109,
+      "end_frame": 126,
+      "peak_frame": 115,
+      "peak_value": 0.34033203125,
+      "prominence": 0.17207927739109613,
+      "width_ms": 632.188809938567,
+      "duration_ms": 720.0,
+      "confidence": 0.6451085781981064,
+      "segment_baseline": 0.10329556460721126,
+      "data_index": 115
+    },
+    {
+      "start_frame": 155,
+      "end_frame": 161,
+      "peak_frame": 158,
+      "peak_value": 0.296875,
+      "prominence": 0.05335939734685266,
+      "width_ms": 182.3281319810198,
+      "duration_ms": 280.0,
+      "confidence": 0.6596390479437191,
+      "segment_baseline": 0.18079147607288998,
+      "data_index": 158
+    }
+  ],
+  "nms_events": [
+    {
+      "tier": "MOUTH-MOVEMENT",
+      "start_frame": 1,
+      "end_frame": 170,
+      "peak_frame": 56,
+      "peak_value": 4.797594931590409,
+      "duration_ms": 6800.0,
+      "confidence": 1.0,
+      "label": "mouth movement"
+    },
+    {
+      "tier": "HEAD-NOD",
+      "start_frame": 5,
+      "end_frame": 15,
+      "peak_frame": 14,
+      "peak_value": 0.03961556822627386,
+      "duration_ms": 440.0,
+      "confidence": 0.2735063136252651,
+      "label": "head nod"
+    },
+    {
+      "tier": "HEAD-SHAKE",
+      "start_frame": 9,
+      "end_frame": 56,
+      "peak_frame": 10,
+      "peak_value": 0.2651735038305389,
+      "duration_ms": 1920.0,
+      "confidence": 0.5,
+      "label": "head shake"
+    },
+    {
+      "tier": "EYE-SQUINT",
+      "start_frame": 12,
+      "end_frame": 39,
+      "peak_frame": 18,
+      "peak_value": 0.06678652915489128,
+      "duration_ms": 1120.0,
+      "confidence": 0.679468944984536,
+      "label": "eye squint"
+    },
+    {
+      "tier": "HEAD-NOD",
+      "start_frame": 14,
+      "end_frame": 25,
+      "peak_frame": 17,
+      "peak_value": 0.06725248754613385,
+      "duration_ms": 480.0,
+      "confidence": 0.85,
+      "label": "single head nod"
+    },
+    {
+      "tier": "HEAD-NOD",
+      "start_frame": 27,
+      "end_frame": 36,
+      "peak_frame": 34,
+      "peak_value": 0.04860625326736148,
+      "duration_ms": 400.0,
+      "confidence": 0.672763939714512,
+      "label": "single head nod"
+    },
+    {
+      "tier": "HEAD-NOD",
+      "start_frame": 35,
+      "end_frame": 64,
+      "peak_frame": 63,
+      "peak_value": 0.15169775595974344,
+      "duration_ms": 1200.0,
+      "confidence": 0.5,
+      "label": "head nod"
+    },
+    {
+      "tier": "EYEBROW-RAISE",
+      "start_frame": 46,
+      "end_frame": 54,
+      "peak_frame": 50,
+      "peak_value": 0.9760431855424946,
+      "duration_ms": 360.0,
+      "confidence": 0.4260161945784355,
+      "label": "eyebrow raise"
+    },
+    {
+      "tier": "HEAD-SHAKE",
+      "start_frame": 55,
+      "end_frame": 63,
+      "peak_frame": 59,
+      "peak_value": 0.14887130817680994,
+      "duration_ms": 360.0,
+      "confidence": 0.85,
+      "label": "single head shake"
+    },
+    {
+      "tier": "HEAD-NOD",
+      "start_frame": 62,
+      "end_frame": 70,
+      "peak_frame": 66,
+      "peak_value": 0.14433554189096193,
+      "duration_ms": 360.0,
+      "confidence": 0.85,
+      "label": "single head nod"
+    },
+    {
+      "tier": "HEAD-SHAKE",
+      "start_frame": 62,
+      "end_frame": 84,
+      "peak_frame": 65,
+      "peak_value": 0.20839754495767848,
+      "duration_ms": 920.0,
+      "confidence": 0.85,
+      "label": "single head shake"
+    },
+    {
+      "tier": "HEAD-SHAKE",
+      "start_frame": 62,
+      "end_frame": 84,
+      "peak_frame": 77,
+      "peak_value": 0.20839754495767848,
+      "duration_ms": 920.0,
+      "confidence": 0.85,
+      "label": "single head shake"
+    },
+    {
+      "tier": "HEAD-NOD",
+      "start_frame": 69,
+      "end_frame": 89,
+      "peak_frame": 87,
+      "peak_value": 0.13661088976367097,
+      "duration_ms": 840.0,
+      "confidence": 0.85,
+      "label": "single head nod"
+    },
+    {
+      "tier": "HEAD-SHAKE",
+      "start_frame": 82,
+      "end_frame": 92,
+      "peak_frame": 84,
+      "peak_value": 0.038912323114241476,
+      "duration_ms": 440.0,
+      "confidence": 0.09274882076160981,
+      "label": "head shake"
+    },
+    {
+      "tier": "HEAD-NOD",
+      "start_frame": 88,
+      "end_frame": 94,
+      "peak_frame": 90,
+      "peak_value": 0.027459891735090503,
+      "duration_ms": 280.0,
+      "confidence": 0.3438205381014078,
+      "label": "single head nod"
+    },
+    {
+      "tier": "HEAD-NOD",
+      "start_frame": 93,
+      "end_frame": 107,
+      "peak_frame": 99,
+      "peak_value": 0.07877219639333649,
+      "duration_ms": 600.0,
+      "confidence": 0.85,
+      "label": "single head nod"
+    },
+    {
+      "tier": "HEAD-SHAKE",
+      "start_frame": 102,
+      "end_frame": 123,
+      "peak_frame": 118,
+      "peak_value": 0.3250964254510183,
+      "duration_ms": 880.0,
+      "confidence": 0.85,
+      "label": "single head shake"
+    },
+    {
+      "tier": "HEAD-NOD",
+      "start_frame": 106,
+      "end_frame": 118,
+      "peak_frame": 114,
+      "peak_value": 0.09667076363356497,
+      "duration_ms": 520.0,
+      "confidence": 0.85,
+      "label": "single head nod"
+    },
+    {
+      "tier": "EYEBROW-RAISE",
+      "start_frame": 111,
+      "end_frame": 118,
+      "peak_frame": 116,
+      "peak_value": 0.8977544617548707,
+      "duration_ms": 320.0,
+      "confidence": 0.35665792315807654,
+      "label": "eyebrow raise"
+    },
+    {
+      "tier": "HEAD-TILT",
+      "start_frame": 122,
+      "end_frame": 132,
+      "peak_frame": 125,
+      "peak_value": -0.13632149060429288,
+      "duration_ms": 440.0,
+      "confidence": 0.3792024843404882,
+      "label": "tilt-right"
+    },
+    {
+      "tier": "HEAD-NOD",
+      "start_frame": 124,
+      "end_frame": 133,
+      "peak_frame": 124,
+      "peak_value": 0.01508790464948831,
+      "duration_ms": 400.0,
+      "confidence": 0.0009767183276478903,
+      "label": "head nod"
+    },
+    {
+      "tier": "EYE-SQUINT",
+      "start_frame": 127,
+      "end_frame": 147,
+      "peak_frame": 127,
+      "peak_value": 0.05169176969747272,
+      "duration_ms": 840.0,
+      "confidence": 0.5018452172708208,
+      "label": "eye squint"
+    },
+    {
+      "tier": "HEAD-SHAKE",
+      "start_frame": 131,
+      "end_frame": 138,
+      "peak_frame": 135,
+      "peak_value": 0.031558298781745146,
+      "duration_ms": 320.0,
+      "confidence": 0.21121078862962134,
+      "label": "single head shake"
+    },
+    {
+      "tier": "HEAD-NOD",
+      "start_frame": 144,
+      "end_frame": 149,
+      "peak_frame": 146,
+      "peak_value": 0.02411536040679138,
+      "duration_ms": 240.0,
+      "confidence": 0.2917944952167548,
+      "label": "single head nod"
+    },
+    {
+      "tier": "HEAD-NOD",
+      "start_frame": 152,
+      "end_frame": 167,
+      "peak_frame": 167,
+      "peak_value": 0.027930535504326948,
+      "duration_ms": 640.0,
+      "confidence": 0.14367261671474388,
+      "label": "head nod"
+    },
+    {
+      "tier": "EYEBROW-FURROW",
+      "start_frame": 163,
+      "end_frame": 170,
+      "peak_frame": 167,
+      "peak_value": 0.9825784855960469,
+      "duration_ms": 320.0,
+      "confidence": 0.3884669320985176,
+      "label": "eyebrow furrow"
+    }
+  ]
+}

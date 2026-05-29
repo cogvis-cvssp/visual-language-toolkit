@@ -216,7 +216,7 @@ class TestWiLoRExtractor:
         fake_info = {"fps": 25.0, "num_frames": 8, "width": 64, "height": 64}
 
         with (
-            patch("sltk.extraction.base.read_video_frames", return_value=fake_frames),
+            patch("sltk.extraction.base.decode_video_frames", return_value=fake_frames),
             patch("sltk.extraction.wilor.get_video_info", return_value=fake_info),
             patch.object(ext, "_save_wilor_results"),
             caplog.at_level(logging.WARNING, logger="sltk.extraction.wilor"),
