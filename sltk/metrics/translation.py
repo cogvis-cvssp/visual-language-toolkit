@@ -82,7 +82,12 @@ def bleu_score(
     lowercase: bool = True,
 ) -> float:
     """
-    Compute BLEU-n score.
+    Compute cumulative BLEU-n score.
+
+    Returns the cumulative BLEU-n (geometric mean of the modified 1..n-gram
+    precisions, with brevity penalty) for every n, matching the conventional
+    BLEU-n reported in SLT papers. Previously n=1..3 returned the raw per-order
+    n-gram precision while only n=4 was cumulative.
 
     Args:
         predictions: Model outputs
@@ -91,12 +96,15 @@ def bleu_score(
         lowercase: Whether to lowercase before comparison
 
     Returns:
-        BLEU-n score (0-100)
+        Cumulative BLEU-n score (0-100)
     """
     try:
-        import sacrebleu
+        from sacrebleu.metrics import BLEU
     except ImportError:
         raise ImportError("sacrebleu required: pip install sltk[metrics]")
+
+    if not 1 <= n <= 4:
+        raise ValueError(f"Invalid n-gram order: {n}")
 
     if lowercase:
         predictions = [p.lower() for p in predictions]
@@ -105,19 +113,9 @@ def bleu_score(
     # SacreBLEU expects references as list of reference documents
     # Each document is a list of all references for each sentence position
     # For single reference per sentence: [references] where references = [ref1, ref2, ...]
-    bleu = sacrebleu.corpus_bleu(
-        predictions,
-        [references],
-        smooth_method="exp",
-        smooth_value=0.0,
-    )
-
-    if n == 4:
-        return bleu.score
-    elif 1 <= n <= len(bleu.precisions):
-        return bleu.precisions[n - 1]
-    else:
-        raise ValueError(f"Invalid n-gram order: {n}")
+    # max_ngram_order=n yields cumulative BLEU-n (BP-adjusted) for each order.
+    bleu = BLEU(max_ngram_order=n, smooth_method="exp", smooth_value=0.0)
+    return bleu.corpus_score(predictions, [references]).score
 
 
 def rouge_score(
@@ -134,12 +132,17 @@ def rouge_score(
         variant: ROUGE variant ('rouge1', 'rouge2', 'rougeL')
 
     Returns:
-        ROUGE F1 score (0-1)
+        ROUGE F1 score (0-1). Returns 0.0 for empty input (consistent with
+        ``wer``), avoiding a NaN from ``np.mean([])`` that would corrupt
+        aggregated corpus scores.
     """
     try:
         from rouge_score import rouge_scorer
     except ImportError:
         raise ImportError("rouge-score required: pip install sltk[metrics]")
+
+    if not predictions:
+        return 0.0
 
     scorer = rouge_scorer.RougeScorer([variant], use_stemmer=True)
 
@@ -173,13 +176,19 @@ def bleurt_score(
         batch_size: Batch size for inference
 
     Returns:
-        Mean BLEURT score across all pairs (roughly 0-1, higher is better)
+        Mean BLEURT score across all pairs (roughly 0-1, higher is better).
+        Returns 0.0 for empty input (consistent with ``wer``), avoiding a NaN
+        from ``np.mean([])``.
     """
     try:
         import torch
         from bleurt_pytorch import BleurtForSequenceClassification, BleurtTokenizer
     except ImportError:
-        raise ImportError("bleurt-pytorch required: pip install sltk[metrics]")
+        # bleurt-pytorch is declared in the metrics-neural extra, not metrics.
+        raise ImportError("bleurt-pytorch required: pip install sltk[metrics-neural]")
+
+    if not predictions:
+        return 0.0
 
     tokenizer = BleurtTokenizer.from_pretrained(checkpoint)
     model = BleurtForSequenceClassification.from_pretrained(checkpoint)
@@ -281,12 +290,16 @@ def meteor_score(
         references: Ground truth
 
     Returns:
-        METEOR score (0-1)
+        METEOR score (0-1). Returns 0.0 for empty input (consistent with
+        ``wer``), avoiding a NaN from ``np.mean([])``.
     """
     try:
         from nltk.translate.meteor_score import single_meteor_score
     except ImportError:
         raise ImportError("nltk required: pip install nltk")
+
+    if not predictions:
+        return 0.0
 
     # Check for WordNet data
     try:
@@ -341,26 +354,30 @@ def _compute_bleu(
     predictions: list[str],
     references: list[str],
 ) -> dict[str, float]:
-    """Compute BLEU scores for all n-gram orders."""
+    """Compute cumulative BLEU-n scores for n=1..4.
+
+    Every ``bleuN`` value is the cumulative BLEU-N score (geometric mean of the
+    modified 1..N-gram precisions, with brevity penalty) as conventionally
+    reported in SLT papers -- NOT raw per-order n-gram precision. This keeps all
+    four keys the same kind of quantity; previously ``bleu1..bleu3`` held raw
+    precisions while only ``bleu4`` was cumulative.
+    """
     try:
-        import sacrebleu
+        from sacrebleu.metrics import BLEU
     except ImportError:
         raise ImportError("sacrebleu required: pip install sltk[metrics]")
 
-    # SacreBLEU expects references as list of reference documents
-    # Each document is a list of all references for each sentence position
+    # SacreBLEU expects references as list of reference documents.
+    # Each document is a list of all references for each sentence position.
     # For single reference per sentence: [references] where references = [ref1, ref2, ...]
-    bleu = sacrebleu.corpus_bleu(
-        [p.lower() for p in predictions],
-        [[r.lower() for r in references]],
-        smooth_method="exp",
-        smooth_value=0.0,
-    )
+    lowered_preds = [p.lower() for p in predictions]
+    lowered_refs = [[r.lower() for r in references]]
 
     results = {}
-    for i, precision in enumerate(bleu.precisions[:4], 1):
-        results[f"bleu{i}"] = precision
-    results["bleu4"] = bleu.score  # Combined BLEU-4 with brevity penalty (overwrites raw p4)
+    for n in range(1, 5):
+        # max_ngram_order=n yields cumulative BLEU-n (BP-adjusted) for each order.
+        bleu = BLEU(max_ngram_order=n, smooth_method="exp", smooth_value=0.0)
+        results[f"bleu{n}"] = bleu.corpus_score(lowered_preds, lowered_refs).score
 
     return results
 

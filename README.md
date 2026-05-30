@@ -2,7 +2,7 @@
   <img src="https://img.shields.io/pypi/v/signlangtk?color=blue&label=PyPI" alt="PyPI">
   <img src="https://img.shields.io/pypi/pyversions/signlangtk" alt="Python">
   <img src="https://img.shields.io/github/license/ed-fish/Sign-Language-Toolkit" alt="License">
-  <img src="https://img.shields.io/badge/tests-1697%20passed-brightgreen" alt="Tests">
+  <img src="https://img.shields.io/badge/tests-947%20passed-brightgreen" alt="Tests">
   <a href="https://sign-language-toolkit.readthedocs.io/"><img src="https://readthedocs.org/projects/sign-language-toolkit/badge/?version=latest" alt="Docs"></a>
 </p>
 
@@ -51,8 +51,8 @@ pip install "signlangtk[all]"
 ```bash
 git clone https://github.com/ed-fish/Sign-Language-Toolkit.git
 cd Sign-Language-Toolkit
-pip install -e ".[dev,api,wilor,nlf,teaser]"
-pytest  # 1697 tests
+pip install -e ".[dev,wilor,nlf,teaser]"
+pytest  # ~947 tests
 ```
 </details>
 
@@ -421,7 +421,7 @@ Set `SLTK_AUTO_DOWNLOAD=1` to skip the confirmation prompt. Set `SLTK_WEIGHTS_DI
 ## Testing
 
 ```bash
-pytest                       # Full suite (1697 tests)
+pytest                       # Full suite (~947 tests)
 pytest -m "not slow"         # Skip slow GPU/neural tests
 pytest tests/test_metrics.py # Single module
 ```

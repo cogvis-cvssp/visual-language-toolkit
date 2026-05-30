@@ -6,7 +6,7 @@ from scipy.signal import find_peaks
 
 from ..constants import FPS
 from ..models import NMSEvent
-from ..processing.utils import build_idx_to_frame, mask_to_regions, merge_regions
+from ..processing.utils import as_valid_mask, build_idx_to_frame, mask_to_regions, merge_regions
 
 
 def detect_head_oscillations(
@@ -23,10 +23,12 @@ def detect_head_oscillations(
     merge_gap=4,
     min_duration_frames=3,
     idx_to_frame=None,
+    fps=FPS,
 ):
     """Detect oscillatory head movements (nods or shakes) via zero-crossing analysis."""
     if idx_to_frame is None:
         idx_to_frame = build_idx_to_frame(successful_frames)
+    valid = as_valid_mask(valid, len(signal))
     events = []
 
     for seg_start, seg_end in segments:
@@ -58,6 +60,11 @@ def detect_head_oscillations(
                 if amplitude >= min_amplitude:
                     osc_mask[i : i + window_frames] = True
 
+        # Suppress oscillation on per-frame invalid samples that segment bridging
+        # (bridge_gap) may have embedded inside this segment, so they are not
+        # treated as real signal.
+        osc_mask &= valid[seg_start:seg_end]
+
         regions = mask_to_regions(osc_mask)
         regions = merge_regions(regions, merge_gap)
 
@@ -87,9 +94,12 @@ def detect_head_oscillations(
                     end_frame=idx_to_frame.get(global_end, global_end),
                     peak_frame=idx_to_frame.get(global_peak, global_peak),
                     peak_value=peak_val,
-                    duration_ms=duration * (1000.0 / FPS),
+                    duration_ms=duration * (1000.0 / fps),
                     confidence=float(np.clip(confidence, 0, 1)),
-                    label=tier.lower().replace("-", " "),
+                    # Emit the CV-valid token (e.g. "nod"/"shake"), not the full
+                    # tier name. tier.lower().replace("-", " ") would yield
+                    # "head nod", which is absent from CV_HEAD_NOD and dangles in ELAN.
+                    label=tier.rsplit("-", 1)[-1].lower(),
                 )
             )
 
@@ -107,10 +117,12 @@ def detect_single_head_movements(
     min_amplitude=0.03,
     existing_events=None,
     idx_to_frame=None,
+    fps=FPS,
 ):
     """Detect isolated single head movements via velocity peaks."""
     if idx_to_frame is None:
         idx_to_frame = build_idx_to_frame(successful_frames)
+    valid = as_valid_mask(valid, len(signal))
 
     covered = np.zeros(len(signal), dtype=bool)
     if existing_events:
@@ -144,6 +156,9 @@ def detect_single_head_movements(
             global_pk = seg_start + pk
             if covered[global_pk]:
                 continue
+            # Skip peaks landing on a per-frame invalid sample bridged into the segment.
+            if not valid[global_pk]:
+                continue
 
             left = pk
             while left > 0 and np.sign(velocity[left - 1]) == np.sign(velocity[pk]):
@@ -173,7 +188,10 @@ def detect_single_head_movements(
             amp_score = float(np.clip((amplitude - min_amplitude) / (3 * min_amplitude), 0, 1))
             confidence = 0.7 * amp_score + 0.3 * 0.5
 
-            label_prefix = tier.lower().replace("-", " ")
+            # Use the CV-valid token (e.g. "nod"/"shake") so the label becomes
+            # "single nod"/"single shake", which match the CV; the full tier name
+            # would produce "single head nod" and dangle in ELAN.
+            label_prefix = tier.rsplit("-", 1)[-1].lower()
             events.append(
                 NMSEvent(
                     tier=tier,
@@ -181,7 +199,7 @@ def detect_single_head_movements(
                     end_frame=idx_to_frame.get(global_end, global_end),
                     peak_frame=idx_to_frame.get(global_pk, global_pk),
                     peak_value=peak_val,
-                    duration_ms=duration * (1000.0 / FPS),
+                    duration_ms=duration * (1000.0 / fps),
                     confidence=float(np.clip(confidence, 0, 1)),
                     label=f"single {label_prefix}",
                 )
@@ -201,10 +219,12 @@ def detect_head_tilts(
     baseline_window=251,
     min_duration_frames=2,
     idx_to_frame=None,
+    fps=FPS,
 ):
     """Detect sustained head tilts from roll signal."""
     if idx_to_frame is None:
         idx_to_frame = build_idx_to_frame(successful_frames)
+    valid = as_valid_mask(valid, len(signal))
     events = []
 
     for seg_start, seg_end in segments:
@@ -217,6 +237,9 @@ def detect_head_tilts(
 
         deviation = smoothed - baseline
         tilt_mask = np.abs(deviation) > threshold
+        # Drop per-frame invalid samples bridged into the segment so they cannot
+        # form or extend a tilt region.
+        tilt_mask &= valid[seg_start:seg_end]
 
         regions = mask_to_regions(tilt_mask)
 
@@ -237,7 +260,7 @@ def detect_head_tilts(
             direction = "tilt-left" if mean_dev > 0 else "tilt-right"
 
             amp_score = float(np.clip((abs(peak_val) - threshold) / (3 * threshold), 0, 1))
-            dur_score = float(np.clip(duration / (FPS * 0.5), 0, 1))
+            dur_score = float(np.clip(duration / (fps * 0.5), 0, 1))
             confidence = 0.6 * amp_score + 0.4 * dur_score
 
             events.append(
@@ -247,7 +270,7 @@ def detect_head_tilts(
                     end_frame=idx_to_frame.get(global_end, global_end),
                     peak_frame=idx_to_frame.get(global_peak, global_peak),
                     peak_value=peak_val,
-                    duration_ms=duration * (1000.0 / FPS),
+                    duration_ms=duration * (1000.0 / fps),
                     confidence=float(np.clip(confidence, 0, 1)),
                     label=direction,
                 )

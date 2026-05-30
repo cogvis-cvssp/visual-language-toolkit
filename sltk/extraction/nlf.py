@@ -308,11 +308,16 @@ class NLFExtractor(PoseExtractor):
         confidence = np.zeros((num_frames, 55), dtype=np.float32)
         uncertainties = results.get("joint_uncertainties", None)
 
-        # Fill in detected poses using per-detection img_idx
-        # Take first detection per frame (overwritten if multiple)
+        # Fill in detected poses using per-detection img_idx.
+        # Take the FIRST detection per frame: detections are iterated in order,
+        # so we skip any frame that is already filled rather than letting later
+        # detections overwrite it (multi-person clips would otherwise silently
+        # select the last-encountered, arbitrary person).
+        filled = np.zeros(num_frames, dtype=bool)
         for det_idx in range(len(img_idx)):
             frame = int(img_idx[det_idx])
-            if 0 <= frame < num_frames and det_idx < len(joints3d):
+            if 0 <= frame < num_frames and det_idx < len(joints3d) and not filled[frame]:
+                filled[frame] = True
                 data[frame] = joints3d[det_idx]
                 if uncertainties is not None and det_idx < len(uncertainties):
                     confidence[frame] = 1.0 - np.clip(uncertainties[det_idx], 0, 1)
@@ -453,6 +458,10 @@ class NLFExtractor(PoseExtractor):
             frames = torch.from_numpy(raw_frames2).to(self.config.device)
 
         results = self._processor.process_frames(frames, base_frame_idx=0)
+        # Mirror extract_from_video: process_frames returns None when no person
+        # is detected, so guard before indexing into the result dict.
+        if results is None:
+            return {}
 
         return results.get("smplx", {})
 

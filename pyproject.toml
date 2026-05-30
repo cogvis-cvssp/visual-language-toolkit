@@ -68,9 +68,6 @@ smplfx = [
 # Deep learning
 torch = ["torch>=2.0.0", "torchvision>=0.15.0"]
 
-# Data loading (for LMDB support)
-data = ["lmdb>=1.4.0", "msgpack>=1.0.0"]
-
 # Metrics (lightweight text metrics, no model downloads)
 metrics = ["sacrebleu>=2.3.0", "rouge-score>=0.1.2"]
 
@@ -87,11 +84,17 @@ metrics-video = [
     "pytorch-fid>=0.3.0",
 ]
 
-# Embedding model + clustering metrics (scikit-learn for metrics, albumentations for SignRep)
-analysis = ["scikit-learn>=1.3.0", "albumentations>=1.3.0"]
+# Embedding model augmentation (albumentations for SignRep)
+analysis = ["albumentations>=1.3.0"]
+
+# Unified-annotation schema validation
+validation = ["jsonschema>=4.0"]
+
+# Tabular export (pandas DataFrame conversion)
+tables = ["pandas>=2.0"]
 
 # Visualization
-vis = ["matplotlib>=3.7.0", "opencv-python>=4.8.0"]
+vis = ["opencv-python>=4.8.0"]
 
 # 3D mesh rendering (optional, for MANO/FLAME mesh overlays)
 mesh-viz = [
@@ -118,7 +121,7 @@ docs = [
 
 # All optional deps (except dev)
 # rtmpose and smplfx excluded: mmcv requires special install via `mim install mmcv mmdet`
-all = ["signlangtk[mediapipe,torch,data,metrics,metrics-neural,metrics-video,analysis,vis,mesh-viz,teaser,wilor,nlf]"]
+all = ["signlangtk[mediapipe,torch,metrics,metrics-neural,metrics-video,analysis,validation,tables,vis,mesh-viz,teaser,wilor,nlf]"]
 
 [project.scripts]
 sltk = "sltk.cli.main:main"
@@ -204,7 +207,6 @@ exclude = [
     "sltk/extraction/teaser_deps",
     "sltk/embedding/signrep_models/backbones",
     "sltk/segmentation/transformer",
-    "sltk/segmentation/_signsegmentor_v2",
 ]
 
 # Per-module overrides to skip vendored code even when imported
@@ -218,7 +220,6 @@ module = [
     "sltk.extraction.teaser_deps.*",
     "sltk.embedding.signrep_models.backbones.*",
     "sltk.segmentation.transformer.*",
-    "sltk.segmentation._signsegmentor_v2.*",
 ]
 follow_imports = "skip"
 
@@ -270,19 +271,17 @@ omit = [
     # Sign segmentation neural model (torch + weights)
     "sltk/segmentation/model.py",
     "sltk/segmentation/runner.py",
-    "sltk/segmentation/segmenter_v2.py",
     "sltk/segmentation/h5_loader.py",
     "sltk/segmentation/output.py",
+    # postprocess.py imports torch at module top level and is eagerly imported by
+    # sltk/segmentation/__init__.py, so it cannot be imported (or covered) on a CPU CI runner.
+    "sltk/segmentation/postprocess.py",
     "sltk/segmentation/transformer/*",
     "sltk/segmentation/transformer/**/*",
-    "sltk/segmentation/_signsegmentor_v2/*",
-    "sltk/segmentation/_signsegmentor_v2/**/*",
     # Mesh / skeleton overlay rendering (torch + trimesh/opencv)
     "sltk/visualization/frames.py",
     "sltk/visualization/mesh.py",
     "sltk/visualization/pipeline.py",
-    "sltk/nms/overlay/*",
-    "sltk/nms/overlay/**/*",
 ]
 
 [tool.coverage.report]
@@ -322,17 +321,15 @@ omit = [
     # Sign segmentation neural model (torch + weights)
     "sltk/segmentation/model.py",
     "sltk/segmentation/runner.py",
-    "sltk/segmentation/segmenter_v2.py",
     "sltk/segmentation/h5_loader.py",
     "sltk/segmentation/output.py",
+    # postprocess.py imports torch at module top level and is eagerly imported by
+    # sltk/segmentation/__init__.py, so it cannot be imported (or covered) on a CPU CI runner.
+    "sltk/segmentation/postprocess.py",
     "sltk/segmentation/transformer/*",
     "sltk/segmentation/transformer/**/*",
-    "sltk/segmentation/_signsegmentor_v2/*",
-    "sltk/segmentation/_signsegmentor_v2/**/*",
     # Mesh / skeleton overlay rendering (torch + trimesh/opencv)
     "sltk/visualization/frames.py",
     "sltk/visualization/mesh.py",
     "sltk/visualization/pipeline.py",
-    "sltk/nms/overlay/*",
-    "sltk/nms/overlay/**/*",
 ]

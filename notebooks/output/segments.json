@@ -7,97 +7,103 @@
         "start_frame": 0,
         "end_frame": 10,
         "start_sec": 0.0,
-        "end_sec": 0.4167
+        "end_sec": 0.4583
       },
       {
         "start_frame": 18,
         "end_frame": 24,
         "start_sec": 0.75,
-        "end_sec": 1.0
+        "end_sec": 1.0417
       },
       {
         "start_frame": 27,
         "end_frame": 36,
         "start_sec": 1.125,
-        "end_sec": 1.5
+        "end_sec": 1.5417
       },
       {
         "start_frame": 39,
         "end_frame": 40,
         "start_sec": 1.625,
-        "end_sec": 1.6667
+        "end_sec": 1.7083
       },
       {
         "start_frame": 49,
         "end_frame": 50,
         "start_sec": 2.0417,
-        "end_sec": 2.0833
+        "end_sec": 2.125
       },
       {
         "start_frame": 58,
         "end_frame": 71,
         "start_sec": 2.4167,
-        "end_sec": 2.9583
+        "end_sec": 3.0
       },
       {
         "start_frame": 82,
         "end_frame": 87,
         "start_sec": 3.4167,
-        "end_sec": 3.625
+        "end_sec": 3.6667
       },
       {
         "start_frame": 89,
         "end_frame": 89,
         "start_sec": 3.7083,
-        "end_sec": 3.7083
+        "end_sec": 3.75
       },
       {
         "start_frame": 91,
         "end_frame": 93,
         "start_sec": 3.7917,
-        "end_sec": 3.875
+        "end_sec": 3.9167
       },
       {
         "start_frame": 100,
         "end_frame": 108,
         "start_sec": 4.1667,
-        "end_sec": 4.5
+        "end_sec": 4.5417
       },
       {
         "start_frame": 116,
         "end_frame": 127,
         "start_sec": 4.8333,
-        "end_sec": 5.2917
+        "end_sec": 5.3333
       },
       {
         "start_frame": 133,
         "end_frame": 133,
         "start_sec": 5.5417,
-        "end_sec": 5.5417
+        "end_sec": 5.5833
       },
       {
         "start_frame": 138,
         "end_frame": 142,
         "start_sec": 5.75,
-        "end_sec": 5.9167
+        "end_sec": 5.9583
       },
       {
         "start_frame": 147,
         "end_frame": 147,
         "start_sec": 6.125,
-        "end_sec": 6.125
+        "end_sec": 6.1667
       },
       {
-        "start_frame": 154,
-        "end_frame": 154,
-        "start_sec": 6.4167,
-        "end_sec": 6.4167
+        "start_frame": 151,
+        "end_frame": 152,
+        "start_sec": 6.2917,
+        "end_sec": 6.375
       },
       {
-        "start_frame": 156,
-        "end_frame": 166,
-        "start_sec": 6.5,
-        "end_sec": 6.9167
+        "start_frame": 158,
+        "end_frame": 158,
+        "start_sec": 6.5833,
+        "end_sec": 6.625
+      },
+      {
+        "start_frame": 160,
+        "end_frame": 170,
+        "start_sec": 6.6667,
+        "end_sec": 7.125
       }
     ]
   }

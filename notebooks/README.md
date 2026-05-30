@@ -11,11 +11,14 @@ Interactive tutorials for the Sign Language Toolkit — from raw video to multi-
 | 03 | [NMS & ELAN](03_nms_and_elan.ipynb) | Detect non-manual signals, build multi-tier ELAN files |
 | 04 | [Evaluation Metrics](04_evaluation_metrics.ipynb) | Translation, production (pose & video), and segmentation metrics |
 | 05 | [ROI & Lip Cropping](05_roi_and_lip_cropping.ipynb) | GPU-accelerated region-of-interest and lip/mouth cropping |
-| 06 | [Datasets & Data Loading](06_datasets_and_dataloading.ipynb) | Unified loaders for 10 sign language datasets across 5 languages |
-| 07 | [Corpus Database](07_corpus_database.ipynb) | SQLite corpus database — ingest ELAN files, query glosses, concordance |
-| 08 | [Linguistics & Phonology](08_linguistics_and_phonology.ipynb) | Phonological analysis, minimal pairs, inter-rater reliability |
-| 09 | [Glossing & Vocabulary](09_glossing_and_vocabulary.ipynb) | Build gloss vocabularies for model training, encode/decode |
-| 10 | [Visualization & Overlay](10_visualization_and_overlay.ipynb) | Skeleton and mesh overlay rendering on video frames |
+| 06 | [Datasets & Data Loading](06_datasets_and_dataloading.ipynb) | Dataset registry/loaders, pose I/O & format conversion, annotation conversion, corpus stats |
+| 07 | [Visualization & Overlay](07_visualization_and_overlay.ipynb) | 2D skeleton drawing + 3D mesh overlay rendering and full-video overlay export |
+| 08 | [Pose Processing & Features](08_pose_processing.ipynb) | Normalization, velocity/acceleration, angle features, rotation conversions, feature I/O |
+| 09 | [CLI & Full Pipeline](09_cli_and_pipeline.ipynb) | The `sltk` command-line interface end-to-end: extract → segment → NMS → ELAN |
+
+> **Corpus database, phonological analysis, and gloss-vocabulary tooling** now live in
+> the separate [`rag-corpus`](https://github.com/) repository. SLTK focuses on the
+> video → pose → annotation pipeline; downstream linguistic corpus analysis is handled there.
 
 ## Prerequisites
 
@@ -35,17 +38,19 @@ Video (.mp4)
     ├── NLF    ──► 55 SMPL-X joints + body params       (notebook 01)
     ├── TEASER ──► FLAME face parameters                 (notebook 01)
     ├── Cropping ► Lip/hand/ROI crops for data loading   (notebook 05)
+    ├── Processing ► Normalize, velocity, angles, 6D rot  (notebook 08)
     │
     ├── Segmenter ──► Sign boundaries (from WiLoR)       (notebook 02)
     ├── SignRep   ──► Gloss spotting (dictionary match)   (notebook 02)
     ├── NMS       ──► Blinks, nods, mouth, gaze           (notebook 03)
     │
     ├── All results ► Multi-tier ELAN file (.eaf)         (notebook 03)
-    ├── Corpus DB  ► SQLite ingest + concordance          (notebook 07)
-    ├── Linguistics► Phonology, minimal pairs, reliability (notebook 08)
-    ├── Glossing   ► Vocabulary management for training    (notebook 09)
-    ├── Overlay    ► Skeleton/mesh visualization            (notebook 10)
+    ├── Overlay    ► Skeleton / 3D mesh visualization      (notebook 07)
     │
     ├── Evaluation ► Translation, production, segmentation metrics (notebook 04)
-    └── Datasets   ► 10 datasets, 5 languages              (notebook 06)
+    ├── Datasets   ► Loaders, pose I/O, conversion         (notebook 06)
+    └── CLI        ► One command: video → ELAN             (notebook 09)
 ```
+
+> Every notebook runs end-to-end against the bundled `sample-data/` on a single CUDA GPU; the
+> outputs committed here were produced by an actual run. Model weights download on first use.

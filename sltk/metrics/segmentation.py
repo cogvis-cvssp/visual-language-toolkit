@@ -305,16 +305,6 @@ def _get_boundaries(segments: SegmentList) -> np.ndarray:
     return np.array(sorted(boundaries))
 
 
-def _boundary_precision(
-    predicted: np.ndarray,
-    reference: np.ndarray,
-    tolerance: float,
-) -> float:
-    """Fraction of predicted boundaries within tolerance of a reference."""
-    precision, _ = _boundary_precision_with_tracking(predicted, reference, tolerance)
-    return precision
-
-
 def _boundary_precision_with_tracking(
     predicted: np.ndarray,
     reference: np.ndarray,
@@ -833,6 +823,17 @@ def confusion_matrix(
         predictions, references, iou_threshold=iou_threshold, match_labels=False
     )
 
+    # Reserved bucket keys for None-labelled / unmatched segments. A real label
+    # equal to any of these would silently merge real counts into the special
+    # buckets, so reject such inputs rather than corrupt the matrix.
+    reserved = {"<NONE>", "<FP>", "<FN>"}
+    for seg in (*predictions, *references):
+        if seg.label in reserved:
+            raise ValueError(
+                f"Segment label {seg.label!r} collides with a reserved "
+                f"confusion-matrix bucket key ({sorted(reserved)}); rename the label."
+            )
+
     # Initialize matrix
     matrix: dict[str, dict[str, int]] = {}
 
@@ -1045,11 +1046,21 @@ def _compute_label_metrics(
     fp = 0
     fn = 0
 
-    # Count correct label predictions
+    # Count correct label predictions.
+    #
+    # Scoring convention for matched pairs:
+    #   - correct non-None pred label        -> tp (recognized the ref's class)
+    #   - wrong non-None pred label          -> fp (wrong class) + fn (ref's class missed)
+    #   - None pred label (still matched ref) -> fn (ref's class missed); the prediction
+    #     carries no class so it is not a false positive for any class. Counting it as a
+    #     plain fn keeps a matched-but-unlabelled prediction from being silently ignored,
+    #     which previously inflated both precision and recall.
     for m in matches:
-        if m.label_match and m.pred_segment.label is not None:
+        if m.pred_segment.label is None:
+            fn += 1
+        elif m.label_match:
             tp += 1
-        elif m.pred_segment.label is not None:
+        else:
             fp += 1
             fn += 1
 

@@ -309,11 +309,14 @@ class BaseDataset(ABC):
                 return None
             try:
                 return PoseSequence.load(pose_path, format=self.pose_format, fps=self.fps)
-            except Exception as e:
+            except (OSError, ValueError, KeyError, TypeError) as e:
+                # Narrow to recoverable data errors (corrupt/unreadable file,
+                # bad shape/format). Log at WARNING so silent data loss is
+                # visible; unexpected exceptions propagate to surface real bugs.
                 import logging
 
                 logger = logging.getLogger(__name__)
-                logger.debug(f"Failed to load poses from {pose_path}: {e}")
+                logger.warning(f"Failed to load poses from {pose_path}: {e}")
                 return None
 
         # Try common pose file patterns
@@ -329,11 +332,13 @@ class BaseDataset(ABC):
                 self._feature_path_cache[cache_key] = pose_path
                 try:
                     return PoseSequence.load(pose_path, format=self.pose_format, fps=self.fps)
-                except Exception as e:
+                except (OSError, ValueError, KeyError, TypeError) as e:
+                    # Narrow to recoverable data errors; log at WARNING so silent
+                    # data loss is visible. Unexpected exceptions propagate.
                     import logging
 
                     logger = logging.getLogger(__name__)
-                    logger.debug(f"Failed to load poses from {pose_path}: {e}")
+                    logger.warning(f"Failed to load poses from {pose_path}: {e}")
 
         # Cache negative result to avoid repeated checks
         self._feature_path_cache[cache_key] = None

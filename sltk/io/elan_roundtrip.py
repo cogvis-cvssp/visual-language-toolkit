@@ -20,11 +20,11 @@ import logging
 import os
 import tempfile
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
-from sltk.exceptions import SLTKFileNotFoundError
+from sltk.exceptions import SLTKFileNotFoundError, SLTKIOError
 
 _logger = logging.getLogger(__name__)
 
@@ -152,7 +152,7 @@ class ElanDocument:
         root.set("AUTHOR", "SLTK")
         root.set(
             "DATE",
-            datetime.now().strftime("%Y-%m-%dT%H:%M:%S+00:00"),
+            datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S+00:00"),
         )
         root.set("FORMAT", "3.0")
         root.set("VERSION", "3.0")
@@ -505,6 +505,7 @@ class ElanDocument:
         self,
         path: str | Path | None = None,
         auto_version: bool = False,
+        force: bool = False,
     ) -> Path:
         """Write the XML tree atomically to *path*.
 
@@ -514,6 +515,15 @@ class ElanDocument:
 
         The write is atomic: a temp file is created in the same
         directory, then ``os.replace()`` renames it into place.
+
+        Before overwriting the original file in place, :meth:`save`
+        checks whether it was modified on disk since :meth:`open`
+        (e.g. an edit made in the ELAN GUI) and raises
+        :class:`SLTKIOError` to avoid silently clobbering that
+        external work.  Pass ``force=True`` to overwrite anyway, or
+        use ``auto_version=True`` / an explicit *path* to write
+        elsewhere (both bypass the check since the original is left
+        intact).
         """
         if path is not None:
             dest = Path(path)
@@ -522,6 +532,17 @@ class ElanDocument:
         else:
             raise ValueError(
                 "No path specified and document was created with new(). " "Pass a path to save()."
+            )
+
+        # Guard against silently overwriting external edits. Only relevant
+        # when we are about to overwrite the original file in place; writing
+        # to a new path or an auto-versioned name leaves the original intact.
+        overwrites_original = not auto_version and self._path is not None and dest == self._path
+        if overwrites_original and not force and self.check_disk_conflict():
+            raise SLTKIOError(
+                f"Refusing to overwrite {dest}: it was modified on disk since "
+                "it was opened (external edits would be lost). Reopen the file, "
+                "or pass force=True / auto_version=True to override."
             )
 
         if auto_version:

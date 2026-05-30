@@ -24,10 +24,7 @@ from __future__ import annotations
 import logging
 from dataclasses import dataclass
 from pathlib import Path
-from typing import TYPE_CHECKING, Any
-
-if TYPE_CHECKING:
-    import torch
+from typing import Any
 
 import numpy as np
 
@@ -66,8 +63,6 @@ class WiLoRConfig(ExtractionConfig):
         use_compile: Use ``torch.compile()`` with ``mode="max-autotune"``.
             ~20% throughput improvement after ~60 s compilation on first call.
         use_amp: Use automatic mixed precision (float16).
-        use_gpu_decode: Use decord GPU video decoding.  Falls back to CPU
-            if unavailable.
     """
 
     checkpoint_path: str | None = None
@@ -81,7 +76,6 @@ class WiLoRConfig(ExtractionConfig):
 
     use_compile: bool = False
     use_amp: bool = True
-    use_gpu_decode: bool = True
 
     def __post_init__(self):
         """Resolve device and bundled weights for any unset paths."""
@@ -349,52 +343,6 @@ class WiLoRExtractor(PoseExtractor):
             merged["num_detections"] = len(merged["img_idx"])
         return merged
 
-    def _decode_video_gpu(self, video_path: Path) -> torch.Tensor:
-        """Decode video using GPU acceleration (falls back to CPU on non-CUDA)."""
-        from sltk.utils.device import is_cuda_device
-
-        if not is_cuda_device(self.config.device):
-            # Skip GPU decode entirely on non-CUDA devices
-            import torch
-
-            from sltk.extraction.base import read_video_frames
-
-            frames = read_video_frames(video_path)
-            return torch.from_numpy(frames).to(self.config.device)
-
-        try:
-            import decord
-
-            decord.bridge.set_bridge("torch")
-
-            device_id = 0
-            if ":" in self.config.device:
-                try:
-                    device_id = int(self.config.device.split(":")[-1])
-                except ValueError:
-                    device_id = 0
-
-            vr = decord.VideoReader(
-                str(video_path),
-                ctx=decord.gpu(device_id),
-            )
-            frames = vr.get_batch(range(len(vr)))
-            return frames
-
-        except Exception as e:
-            # Fallback to CPU decoding
-            import logging
-
-            import torch
-
-            logger = logging.getLogger(__name__)
-            logger.warning(f"GPU video decode failed, using CPU fallback: {e}")
-
-            from sltk.extraction.base import read_video_frames
-
-            frames = read_video_frames(video_path)
-            return torch.from_numpy(frames).to(self.config.device)
-
     def _results_to_poses(
         self,
         results: dict[str, Any],
@@ -508,6 +456,11 @@ class WiLoRExtractor(PoseExtractor):
         frames_tensor = torch.from_numpy(frames).to(self.config.device)
 
         results = self._processor.process_frames(frames_tensor, base_frame_idx=0)
+        # process_frames returns None when no hands are detected. Normalize to
+        # the zero-length schema so the no-detection case is reported in the
+        # ExtractionResult (num_detections=0) rather than raising AttributeError.
+        if results is None:
+            results = self._merge_batch_results([])
         poses = self._results_to_poses(results, fps, len(frames))
 
         return ExtractionResult(

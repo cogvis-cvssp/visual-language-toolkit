@@ -1,7 +1,20 @@
 """Utility functions for signal processing."""
 
-from ..constants import FPS
-from ..models import NMSEvent
+import numpy as np
+
+
+def as_valid_mask(valid, n):
+    """Coerce the per-frame ``valid`` argument to a boolean mask of length ``n``.
+
+    Returns an all-True mask when ``valid`` is None or not shaped like the signal,
+    so callers that omit a real mask keep the prior (treat-all-as-valid) behavior.
+    """
+    if valid is None:
+        return np.ones(n, dtype=bool)
+    mask = np.asarray(valid, dtype=bool)
+    if mask.shape[0] != n:
+        return np.ones(n, dtype=bool)
+    return mask
 
 
 def build_idx_to_frame(successful_frames):
@@ -37,47 +50,3 @@ def merge_regions(regions, gap):
         else:
             merged.append((start, end))
     return merged
-
-
-def merge_mouth_events(events, successful_frames=None, max_gap_frames=8):
-    """Merge overlapping MOUTH-OPEN and LIP-ACTIVITY events into MOUTH-MOVEMENT."""
-    if not events:
-        return []
-
-    intervals = sorted((e.start_frame, e.end_frame) for e in events)
-
-    merged = [list(intervals[0])]
-    for start, end in intervals[1:]:
-        gap = start - merged[-1][1]
-        if gap <= max_gap_frames:
-            merged[-1][1] = max(merged[-1][1], end)
-        else:
-            merged.append([start, end])
-
-    result = []
-    for start, end in merged:
-        duration_frames = end - start + 1
-        best_conf = 0.0
-        best_peak = start
-        best_peak_val = 0.0
-        for e in events:
-            if e.start_frame <= end and e.end_frame >= start:
-                if e.confidence > best_conf:
-                    best_conf = e.confidence
-                    best_peak = e.peak_frame
-                    best_peak_val = e.peak_value
-
-        result.append(
-            NMSEvent(
-                tier="MOUTH-MOVEMENT",
-                start_frame=start,
-                end_frame=end,
-                peak_frame=best_peak,
-                peak_value=best_peak_val,
-                duration_ms=duration_frames * (1000.0 / FPS),
-                confidence=best_conf,
-                label="mouth movement",
-            )
-        )
-
-    return result

@@ -23,6 +23,47 @@ except ImportError:
 logger = logging.getLogger(__name__)
 
 
+def _read_exact_frame(cap, frame_num: int):
+    """Seek to *frame_num* and return ``(ret, frame)`` for that exact index.
+
+    OpenCV's ``cap.set(CAP_PROP_POS_FRAMES, n)`` is unreliable on
+    inter-frame-compressed codecs (H.264/H.265 etc.): the decoder may land on
+    the nearest keyframe and ``read()`` then returns a *different* frame than
+    requested. Because pose detections are looked up by the exact ``frame_num``
+    into the H5, that silently desyncs the overlay from the pose.
+
+    To stay frame-accurate we seek, then check the decoder's reported position
+    via ``CAP_PROP_POS_FRAMES`` after the read. If it overshot we cannot
+    recover that frame, but if it landed *before* the target (typical: snapped
+    back to a keyframe) we decode forward until we reach ``frame_num``.
+
+    Args:
+        cap: An open ``cv2.VideoCapture``.
+        frame_num: Zero-based frame index to return.
+
+    Returns:
+        ``(ret, frame)`` exactly as ``cap.read()`` would, but for the requested
+        index. ``ret`` is ``False`` if the frame could not be reached.
+    """
+    import cv2
+
+    cap.set(cv2.CAP_PROP_POS_FRAMES, frame_num)
+    ret, frame = cap.read()
+    if not ret:
+        return ret, frame
+    # POS_FRAMES reports the index of the *next* frame to be read, so after a
+    # successful read of index i it equals i + 1.
+    pos = int(cap.get(cv2.CAP_PROP_POS_FRAMES)) - 1
+    while ret and pos < frame_num:
+        ret, frame = cap.read()
+        pos += 1
+    if pos != frame_num:
+        # Seek overshot the target (only possible with a broken/under-seekable
+        # source); the requested frame is unreachable from here.
+        return False, frame
+    return ret, frame
+
+
 def parse_viz_spec(spec: str) -> tuple[str, int, int]:
     """Parse a ``--viz`` CLI argument into a mode and frame range.
 
@@ -62,11 +103,10 @@ def render_frame(
     import cv2
     import h5py
 
-    # Read the video frame
+    # Read the video frame (frame-accurate; guards against codec seek snapping)
     cap = cv2.VideoCapture(str(video_path))
     try:
-        cap.set(cv2.CAP_PROP_POS_FRAMES, frame_num)
-        ret, frame = cap.read()
+        ret, frame = _read_exact_frame(cap, frame_num)
         if not ret:
             raise ValueError(f"Could not read frame {frame_num} from {video_path}")
     finally:
@@ -107,22 +147,45 @@ def render_frames(
 
     saved: list[Path] = []
 
+    # For a contiguous (step==1) range, seek once to the start and read forward
+    # sequentially: sequential decode is both reliable and faster than re-seeking
+    # every frame, and per-frame CAP_PROP_POS_FRAMES seeks can land on the wrong
+    # frame for inter-frame-compressed codecs (desyncing overlay from pose).
+    sequential = frame_range.step == 1 and len(frame_range) > 0
+
     cap = cv2.VideoCapture(str(video_path))
     try:
         with h5py.File(str(h5_path), "r") as f:
-            for frame_num in frame_range:
-                cap.set(cv2.CAP_PROP_POS_FRAMES, frame_num)
-                ret, frame = cap.read()
-                if not ret:
-                    logger.warning("Could not read frame %d, skipping", frame_num)
-                    continue
+            if sequential:
+                # Seek once to the first frame, then advance with plain reads.
+                ret, frame = _read_exact_frame(cap, frame_range.start)
+                for frame_num in frame_range:
+                    if frame_num != frame_range.start:
+                        ret, frame = cap.read()
+                    if not ret:
+                        logger.warning("Could not read frame %d, skipping", frame_num)
+                        continue
 
-                dets = _get_detections_for_frame(f, frame_num, viz_type)
-                _draw_detections(frame, dets, viz_type)
+                    dets = _get_detections_for_frame(f, frame_num, viz_type)
+                    _draw_detections(frame, dets, viz_type)
 
-                out_path = output_dir / f"frame_{frame_num:06d}.png"
-                cv2.imwrite(str(out_path), frame)
-                saved.append(out_path)
+                    out_path = output_dir / f"frame_{frame_num:06d}.png"
+                    cv2.imwrite(str(out_path), frame)
+                    saved.append(out_path)
+            else:
+                # Non-unit step: frame-accurate seek per requested index.
+                for frame_num in frame_range:
+                    ret, frame = _read_exact_frame(cap, frame_num)
+                    if not ret:
+                        logger.warning("Could not read frame %d, skipping", frame_num)
+                        continue
+
+                    dets = _get_detections_for_frame(f, frame_num, viz_type)
+                    _draw_detections(frame, dets, viz_type)
+
+                    out_path = output_dir / f"frame_{frame_num:06d}.png"
+                    cv2.imwrite(str(out_path), frame)
+                    saved.append(out_path)
     finally:
         cap.release()
 
@@ -854,11 +917,10 @@ def render_composite_mesh_frame(
     if need_teaser and teaser_h5 is None:
         raise ValueError(f"teaser_h5 is required for mode {mode!r}")
 
-    # Read video frame
+    # Read video frame (frame-accurate; guards against codec seek snapping)
     cap = cv2.VideoCapture(str(video_path))
     try:
-        cap.set(cv2.CAP_PROP_POS_FRAMES, frame_num)
-        ret, frame = cap.read()
+        ret, frame = _read_exact_frame(cap, frame_num)
         if not ret:
             raise ValueError(f"Could not read frame {frame_num} from {video_path}")
     finally:
@@ -1287,8 +1349,11 @@ def render_stitched_avatar(
     renderer = pyrender.OffscreenRenderer(
         viewport_width=out_w, viewport_height=out_h, point_size=1.0
     )
-    color, _ = renderer.render(scene, flags=pyrender.RenderFlags.RGBA)
-    renderer.delete()
+    # try/finally so the EGL/GL context is always released even if render() raises.
+    try:
+        color, _ = renderer.render(scene, flags=pyrender.RenderFlags.RGBA)
+    finally:
+        renderer.delete()
 
     # RGBA float → BGR uint8
     rgb = color[:, :, :3]
@@ -1369,11 +1434,10 @@ def render_composite_aligned_frame(
             "Install with: pip install 'signlangtk[mesh-viz]'"
         )
 
-    # --- Read frame ---
+    # --- Read frame (frame-accurate; guards against codec seek snapping) ---
     cap = cv2.VideoCapture(str(video_path))
     try:
-        cap.set(cv2.CAP_PROP_POS_FRAMES, frame_num)
-        ok, frame = cap.read()
+        ok, frame = _read_exact_frame(cap, frame_num)
         if not ok:
             raise ValueError(f"Could not read frame {frame_num} from {video_path}")
     finally:
@@ -1435,8 +1499,9 @@ def render_composite_aligned_frame(
         if len(faces) == 0:
             return
         vc = np.tile(np.array([*color, 1.0]), (verts.shape[0], 1))
-        # SMPL-X joints/verts were centred at pelvis; add NLF trans to place
-        # them in image-camera space. The figure_pose then flips to pyrender.
+        # SMPL-X verts are kept in their native (non-pelvis-centred) frame, so
+        # NLF's predicted ``trans`` lands them correctly in image-camera space.
+        # The figure_pose then flips them into pyrender's convention.
         m = trimesh.Trimesh(vertices=verts + trans, faces=faces, vertex_colors=vc, process=False)
         m.apply_transform(figure_pose)
         scene.add(pyrender.Mesh.from_trimesh(m))
@@ -1455,8 +1520,11 @@ def render_composite_aligned_frame(
         scene.add_node(node)
 
     renderer = pyrender.OffscreenRenderer(viewport_width=w, viewport_height=h, point_size=1.0)
-    color, _ = renderer.render(scene, flags=pyrender.RenderFlags.RGBA)
-    renderer.delete()
+    # try/finally so the EGL/GL context is always released even if render() raises.
+    try:
+        color, _ = renderer.render(scene, flags=pyrender.RenderFlags.RGBA)
+    finally:
+        renderer.delete()
     color = color.astype(np.float32) / 255.0
     image_rgb = frame[:, :, ::-1].astype(np.float32) / 255.0
     mask = color[:, :, 3:4]
@@ -1502,11 +1570,10 @@ def render_mesh_frame(
             "Install with: pip install 'signlangtk[mesh-viz]'"
         )
 
-    # Read the video frame
+    # Read the video frame (frame-accurate; guards against codec seek snapping)
     cap = cv2.VideoCapture(str(video_path))
     try:
-        cap.set(cv2.CAP_PROP_POS_FRAMES, frame_num)
-        ret, frame = cap.read()
+        ret, frame = _read_exact_frame(cap, frame_num)
         if not ret:
             raise ValueError(f"Could not read frame {frame_num} from {video_path}")
     finally:

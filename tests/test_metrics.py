@@ -1107,12 +1107,23 @@ class TestMPJPE:
 
         ref = np.zeros((5, 4, 3))
         pred = np.ones((5, 4, 3))
-        # Weight first joint 2x, rest 1x
-        weights = np.array([2.0, 1.0, 1.0, 1.0])
-        weighted = mpjpe(pred, ref, joint_weights=weights)
         unweighted = mpjpe(pred, ref)
-        # All joints have same error, so weighting changes the mean
-        assert weighted > unweighted
+        # All joints have identical error, so a true weighted MEAN is invariant
+        # to the weights and stays in coordinate units (not scaled by them).
+        assert mpjpe(pred, ref, joint_weights=np.array([2.0, 1.0, 1.0, 1.0])) == pytest.approx(
+            unweighted
+        )
+        assert mpjpe(pred, ref, joint_weights=np.full(4, 3.0)) == pytest.approx(unweighted)
+
+        # With unequal per-joint error, emphasizing the higher-error joint raises
+        # the weighted mean and emphasizing the lower-error joint lowers it.
+        ref2 = np.zeros((1, 2, 3))
+        pred2 = np.zeros((1, 2, 3))
+        pred2[0, 0] = 1.0  # joint 0 error = sqrt(3); joint 1 error = 0
+        base = mpjpe(pred2, ref2)
+        emph_high = mpjpe(pred2, ref2, joint_weights=np.array([3.0, 1.0]))
+        emph_low = mpjpe(pred2, ref2, joint_weights=np.array([1.0, 3.0]))
+        assert emph_high > base > emph_low
 
     def test_shape_mismatch_raises(self):
         from sltk.metrics.production import mpjpe

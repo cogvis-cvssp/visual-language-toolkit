@@ -143,7 +143,29 @@ def convert(input_path, output_path, from_format, to_format, fps):
     default=0.05,
     help="PCK distance threshold (production, default 0.05)",
 )
-def evaluate(predictions, references, task, output, tolerance, encoding, metrics, pck_threshold):
+@click.option(
+    "--pose-format",
+    default=None,
+    help="Pose format for prediction/reference files (required for --task production)",
+)
+@click.option(
+    "--fps",
+    type=float,
+    default=25.0,
+    help="Frames per second for pose files (production, default 25.0)",
+)
+def evaluate(
+    predictions,
+    references,
+    task,
+    output,
+    tolerance,
+    encoding,
+    metrics,
+    pck_threshold,
+    pose_format,
+    fps,
+):
     """Evaluate predictions against references."""
     # Validate files exist
     pred_path = Path(predictions)
@@ -207,13 +229,21 @@ def evaluate(predictions, references, task, output, tolerance, encoding, metrics
             from sltk.data.core import PoseSequence
             from sltk.metrics.production import production_metrics
 
+            # PoseSequence.load() requires explicit format/fps (no defaults),
+            # so --pose-format must be supplied for the production task.
+            if not pose_format:
+                raise click.ClickException(
+                    "--pose-format is required for --task production "
+                    "(see 'sltk formats' for valid values)"
+                )
+
             try:
-                pred_poses = PoseSequence.load(predictions)
+                pred_poses = PoseSequence.load(predictions, format=pose_format, fps=fps)
             except Exception as e:
                 raise click.ClickException(f"Failed to load predictions pose file: {e}")
 
             try:
-                ref_poses = PoseSequence.load(references)
+                ref_poses = PoseSequence.load(references, format=pose_format, fps=fps)
             except Exception as e:
                 raise click.ClickException(f"Failed to load references pose file: {e}")
 
@@ -310,8 +340,10 @@ def to_elan(input_path, output, video, tier, open_elan):
         segments = SegmentList(
             [
                 Segment(
-                    start=s["start"],
-                    end=s["end"],
+                    # Coerce to float so the validated value (which may be a
+                    # numeric string) is what reaches Segment, which rejects str.
+                    start=float(s["start"]),
+                    end=float(s["end"]),
                     label=s.get("label"),
                     tier=s.get("tier", tier),
                     confidence=s.get("confidence"),
@@ -937,6 +969,11 @@ def extract(backend, video, output, device, batch_size, compile, viz):
     """
     import torch
 
+    # --compile is only wired into the wilor backend (NLF/Teaser configs have
+    # no use_compile field), so reject it elsewhere instead of silently ignoring.
+    if compile and backend != "wilor":
+        raise click.ClickException("--compile is only supported for the wilor backend")
+
     video_path = Path(video)
     if output is None:
         output = str(video_path.with_name(f"{video_path.stem}_{backend}.h5"))
@@ -1259,7 +1296,13 @@ def spot(video, segments, dictionary, output, top_k, stride, pooling):
     "--nlf", type=click.Path(exists=True), default=None, help="NLF H5 file for gaze detection"
 )
 @click.option(
-    "--detectors", type=str, default="all", help="Comma-separated detector names or 'all'"
+    "--detectors",
+    type=str,
+    default="all",
+    help=(
+        "Comma-separated detector names or 'all'. "
+        "Valid names: all, blink, nod, shake, tilt, mouth, eyebrow, gaze, squint, lips"
+    ),
 )
 @click.option("--no-adaptive", is_flag=True, default=False, help="Disable adaptive thresholds")
 @click.option(
@@ -1277,12 +1320,23 @@ def nms(teaser_h5, output, formats, video, nlf, detectors, no_adaptive, open_ela
       sltk nms video_teaser.h5 --nlf video_nlf.h5 --video video.mp4
       sltk nms video_teaser.h5 --detectors blink,nod,shake -f json
     """
+    from sltk.nms.constants import ALL_DETECTORS
     from sltk.nms.runner import detect_nms, export_results
 
     h5_path = Path(teaser_h5)
     out_dir = output if output else str(h5_path.parent)
 
     det_set = set(d.strip() for d in detectors.split(","))
+
+    # Validate detector names up front so typos are reported rather than
+    # silently dropped by detect_nms's intersection with ALL_DETECTORS.
+    valid_detectors = ALL_DETECTORS | {"blink", "all"}
+    unknown = det_set - valid_detectors
+    if unknown:
+        raise click.ClickException(
+            f"Unknown detector name(s): {', '.join(sorted(unknown))}. "
+            f"Valid names: {', '.join(sorted(valid_detectors))}"
+        )
 
     click.echo(f"Detecting NMS in {h5_path.name}...")
 
@@ -1377,7 +1431,11 @@ def pipeline(video, output, device, skip_nlf, skip_teaser, skip_nms, batch_size,
 
     video_path = Path(video)
     out_dir = Path(output) if output else Path("output")
-    out_dir.mkdir(parents=True, exist_ok=True)
+    # Convert filesystem errors into clean ClickExceptions like the rest of the CLI.
+    try:
+        out_dir.mkdir(parents=True, exist_ok=True)
+    except (PermissionError, OSError) as e:
+        raise click.ClickException(f"Failed to create output directory {out_dir}: {e}")
     stem = video_path.stem
 
     click.echo(f"Pipeline: {video_path.name}")
@@ -1467,12 +1525,13 @@ def pipeline(video, output, device, skip_nlf, skip_teaser, skip_nms, batch_size,
     click.echo("\n[4/5] Segmenting signs...")
     try:
         from sltk.segmentation.h5_loader import h5_to_features
-        from sltk.segmentation.postprocess import extract_segments, label_fixes
+        from sltk.segmentation.postprocess import extract_segments
         from sltk.segmentation.runner import get_runner
 
         features = h5_to_features(wilor_h5)
         runner = get_runner()
-        labels = label_fixes(runner.predict(features))
+        # predict() already applies label_fixes internally, so don't re-apply it.
+        labels = runner.predict(features)
         segments = extract_segments(labels)
         click.echo(f"  {len(segments)} segments")
     except Exception as e:

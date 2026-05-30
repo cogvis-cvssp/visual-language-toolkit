@@ -12,12 +12,7 @@ All paths can be configured via environment variables:
     SLTK_VIDEO_ROOT - Override for video root
     SLTK_FEATURE_ROOT - Path to extracted features
     SLTK_DATASET_ROOT - General dataset root override
-    SLTK_NLF_MODEL_PATH - Path to NLF model weights
-    SLTK_WILOR_MODEL_PATH - Path to WiLoR model weights
-    SLTK_SIGNREP_ROOT - Path to SignRep installation
-    SLTK_SIGNREP_CHECKPOINT - Path to SignRep checkpoint
     SLTK_IK_SOLVER_ROOT - Path to IK solver installation
-    SLTK_SEGMENTOR_PATH - Path to segmentor model checkpoint
 """
 
 from __future__ import annotations
@@ -41,13 +36,7 @@ ENV_DATASET_ROOT = "SLTK_DATASET_ROOT"
 ENV_RESEARCH_DATA_ROOT = "SLTK_RESEARCH_DATA_ROOT"
 ENV_FEATURE_POOL_ROOT = "SLTK_FEATURE_POOL_ROOT"
 ENV_DATASETS_ROOT = "SLTK_DATASETS_ROOT"
-ENV_NLF_MODEL_PATH = "SLTK_NLF_MODEL_PATH"
-ENV_WILOR_MODEL_PATH = "SLTK_WILOR_MODEL_PATH"
-ENV_SIGNREP_ROOT = "SLTK_SIGNREP_ROOT"
-ENV_SIGNREP_CHECKPOINT = "SLTK_SIGNREP_CHECKPOINT"
 ENV_IK_SOLVER_ROOT = "SLTK_IK_SOLVER_ROOT"
-ENV_SEGMENTOR_PATH = "SLTK_SEGMENTOR_PATH"
-ENV_NLF_ROOT = "SLTK_NLF_ROOT"
 
 
 def _get_research_data_root() -> Path:
@@ -389,69 +378,14 @@ def get_config() -> SLTKConfig:
     return _config
 
 
-def reset_config():
-    """Reset the global configuration (useful for testing)."""
-    global _config
-    with _config_lock:
-        _config = None
-
-
 # ============================================================================
 # Model Path Helpers
 # ============================================================================
 
 
-def get_nlf_model_path() -> Path | None:
-    """Get the NLF model path from environment."""
-    env_val = os.environ.get(ENV_NLF_MODEL_PATH)
-    if env_val:
-        return Path(env_val)
-    return None
-
-
-def get_wilor_model_path() -> Path | None:
-    """Get the WiLoR model path from environment."""
-    env_val = os.environ.get(ENV_WILOR_MODEL_PATH)
-    if env_val:
-        return Path(env_val)
-    return None
-
-
-def get_signrep_root() -> Path | None:
-    """Get the SignRep installation root from environment."""
-    env_val = os.environ.get(ENV_SIGNREP_ROOT)
-    if env_val:
-        return Path(env_val)
-    return None
-
-
-def get_signrep_checkpoint() -> Path | None:
-    """Get the SignRep checkpoint path from environment."""
-    env_val = os.environ.get(ENV_SIGNREP_CHECKPOINT)
-    if env_val:
-        return Path(env_val)
-    return None
-
-
 def get_ik_solver_root() -> Path | None:
     """Get the IK solver installation root from environment."""
     env_val = os.environ.get(ENV_IK_SOLVER_ROOT)
-    if env_val:
-        return Path(env_val)
-    return None
-
-
-def get_segmentor_path() -> Path | None:
-    """Get the segmentor model checkpoint path from environment."""
-    env_val = os.environ.get(ENV_SEGMENTOR_PATH)
-    if env_val:
-        return Path(env_val)
-    return None
-
-
-def get_nlf_root() -> Path | None:
-    """Get the NLF installation root from environment."""
-    env_val = os.environ.get(ENV_NLF_ROOT)
     if env_val:
         return Path(env_val)
     return None

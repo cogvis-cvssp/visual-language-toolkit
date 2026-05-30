@@ -179,6 +179,36 @@ class TestDetectors:
         assert 0 < b.confidence <= 1
         assert b.width_ms > 0
 
+    def test_fps_scales_duration_ms(self):
+        """duration_ms must use the supplied fps, not the hardcoded module FPS.
+
+        For the same frame indices, doubling fps (25 -> 50) must halve the
+        reported millisecond durations (nms-2 regression).
+        """
+        from sltk.nms.detectors.head import detect_head_tilts
+
+        # Build a roll signal with a clear sustained tilt away from baseline so
+        # the detector emits at least one event.
+        signal = np.zeros(80, dtype=np.float64)
+        signal[30:50] = 0.5  # sustained tilt region
+        successful_frames = np.arange(len(signal))
+        valid = np.ones(len(signal), dtype=bool)
+        segments = [(0, len(signal))]
+
+        events_25 = detect_head_tilts(
+            signal, successful_frames, valid, segments, threshold=0.1, fps=25
+        )
+        events_50 = detect_head_tilts(
+            signal, successful_frames, valid, segments, threshold=0.1, fps=50
+        )
+
+        assert events_25, "expected a tilt event at fps=25"
+        assert len(events_25) == len(events_50)
+        for e25, e50 in zip(events_25, events_50):
+            assert e25.start_frame == e50.start_frame
+            assert e25.end_frame == e50.end_frame
+            assert e50.duration_ms == pytest.approx(e25.duration_ms / 2.0)
+
     def test_detect_all_nms(self, h5_path):
         from sltk.nms.detectors.pipeline import detect_all_nms
         from sltk.nms.io.loaders import load_teaser_data

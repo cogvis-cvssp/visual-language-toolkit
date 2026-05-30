@@ -1,8 +1,12 @@
 """Adaptive threshold computation based on per-signer signal statistics."""
 
+import logging
+
 import numpy as np
 
 from ..constants import LIP_EXPR_INDICES
+
+logger = logging.getLogger(__name__)
 
 
 def compute_adaptive_thresholds(pose, jaw_pose, expression, valid, *, eyelid=None, verbose=False):
@@ -21,9 +25,11 @@ def compute_adaptive_thresholds(pose, jaw_pose, expression, valid, *, eyelid=Non
             thresholds["prominence"] = prominence
             if verbose:
                 el_mean = float(np.mean(el_nz))
-                print(
-                    f"  Eyelid: mean={el_mean:.4f}, "
-                    f"std={el_std:.4f} -> prominence={prominence:.4f}"
+                logger.debug(
+                    "  Eyelid: mean=%.4f, std=%.4f -> prominence=%.4f",
+                    el_mean,
+                    el_std,
+                    prominence,
                 )
 
     if pose is not None:
@@ -49,9 +55,11 @@ def compute_adaptive_thresholds(pose, jaw_pose, expression, valid, *, eyelid=Non
         thresholds["tilt_threshold"] = tilt_thresh
 
         if verbose:
-            print(
-                f"  Signer stats -- pitch: std={pitch_std:.4f}, "
-                f"yaw: std={yaw_std:.4f}, roll: std={roll_std:.4f}"
+            logger.debug(
+                "  Signer stats -- pitch: std=%.4f, yaw: std=%.4f, roll: std=%.4f",
+                pitch_std,
+                yaw_std,
+                roll_std,
             )
 
     if jaw_pose is not None:
@@ -87,9 +95,9 @@ def compute_adaptive_thresholds(pose, jaw_pose, expression, valid, *, eyelid=Non
         thresholds["lip_threshold"] = lip_thresh
 
     if verbose:
-        print(
-            "  Adaptive thresholds: "
-            + ", ".join(f"{k}={v:.4f}" for k, v in sorted(thresholds.items()))
+        logger.debug(
+            "  Adaptive thresholds: %s",
+            ", ".join(f"{k}={v:.4f}" for k, v in sorted(thresholds.items())),
         )
 
     return thresholds

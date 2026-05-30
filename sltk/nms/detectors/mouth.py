@@ -5,7 +5,7 @@ from scipy.ndimage import gaussian_filter1d
 
 from ..constants import FPS, LIP_EXPR_INDICES
 from ..models import NMSEvent
-from ..processing.utils import build_idx_to_frame, mask_to_regions, merge_regions
+from ..processing.utils import as_valid_mask, build_idx_to_frame, mask_to_regions, merge_regions
 
 
 def detect_mouth_open(
@@ -19,10 +19,12 @@ def detect_mouth_open(
     merge_gap=4,
     min_duration_frames=2,
     idx_to_frame=None,
+    fps=FPS,
 ):
     """Detect mouth opening events from jaw_pose pitch."""
     if idx_to_frame is None:
         idx_to_frame = build_idx_to_frame(successful_frames)
+    valid = as_valid_mask(valid, len(signal))
     events = []
 
     for seg_start, seg_end in segments:
@@ -32,6 +34,9 @@ def detect_mouth_open(
 
         smoothed = gaussian_filter1d(seg, sigma=sigma)
         open_mask = smoothed > threshold
+        # Suppress detection on per-frame invalid samples that segment bridging
+        # may have embedded inside this segment.
+        open_mask &= valid[seg_start:seg_end]
 
         regions = mask_to_regions(open_mask)
         regions = merge_regions(regions, merge_gap)
@@ -50,7 +55,7 @@ def detect_mouth_open(
             global_peak = seg_start + peak_idx
 
             amp_score = float(np.clip((peak_val - threshold) / (2 * threshold), 0, 1))
-            dur_score = float(np.clip(duration / (FPS * 0.3), 0, 1))
+            dur_score = float(np.clip(duration / (fps * 0.3), 0, 1))
             confidence = 0.6 * amp_score + 0.4 * dur_score
 
             events.append(
@@ -60,7 +65,7 @@ def detect_mouth_open(
                     end_frame=idx_to_frame.get(global_end, global_end),
                     peak_frame=idx_to_frame.get(global_peak, global_peak),
                     peak_value=peak_val,
-                    duration_ms=duration * (1000.0 / FPS),
+                    duration_ms=duration * (1000.0 / fps),
                     confidence=float(np.clip(confidence, 0, 1)),
                     label="mouth open",
                 )
@@ -80,6 +85,7 @@ def detect_lip_activity(
     min_duration_frames=2,
     merge_gap=4,
     idx_to_frame=None,
+    fps=FPS,
 ):
     """Detect lip activity from FLAME expression coefficients."""
     if idx_to_frame is None:
@@ -89,6 +95,7 @@ def detect_lip_activity(
     if expression is None or expression.shape[1] < max(LIP_EXPR_INDICES) + 1:
         return events
 
+    valid = as_valid_mask(valid, len(expression))
     lip_coeffs = expression[:, LIP_EXPR_INDICES]
 
     for seg_start, seg_end in segments:
@@ -105,6 +112,9 @@ def detect_lip_activity(
         vel_padded[1:] = vel_smooth
 
         active_mask = vel_padded > threshold
+        # Suppress detection on per-frame invalid samples that segment bridging
+        # may have embedded inside this segment.
+        active_mask &= valid[seg_start:seg_end]
 
         regions = mask_to_regions(active_mask)
         regions = merge_regions(regions, merge_gap)
@@ -124,7 +134,7 @@ def detect_lip_activity(
 
             mean_vel = float(np.mean(seg_vel))
             amp_score = float(np.clip((mean_vel - threshold) / (2 * threshold), 0, 1))
-            dur_score = float(np.clip(duration / (FPS * 0.3), 0, 1))
+            dur_score = float(np.clip(duration / (fps * 0.3), 0, 1))
             confidence = 0.6 * amp_score + 0.4 * dur_score
 
             events.append(
@@ -134,7 +144,7 @@ def detect_lip_activity(
                     end_frame=idx_to_frame.get(global_end, global_end),
                     peak_frame=idx_to_frame.get(global_peak, global_peak),
                     peak_value=peak_val,
-                    duration_ms=duration * (1000.0 / FPS),
+                    duration_ms=duration * (1000.0 / fps),
                     confidence=float(np.clip(confidence, 0, 1)),
                     label="lip movement",
                 )

@@ -61,6 +61,16 @@ _VTT_TIME_PATTERN = re.compile(
 _SRT_TIME_PATTERN = re.compile(r"(\d+:\d+:\d+[,\.]\d+)\s*-->\s*(\d+:\d+:\d+[,\.]\d+)")
 
 
+def _parse_fraction(ms: str | None) -> float:
+    """Convert a captured fractional-second digit run to seconds.
+
+    The fraction has variable precision (".5" == 0.5s, ".123456" == 0.123456s),
+    so it must be scaled by its digit count rather than assuming 3-digit
+    milliseconds.
+    """
+    return float(f"0.{ms}") if ms else 0.0
+
+
 class YTSL25Dataset(BaseDataset):
     """
     YouTube Sign Language 25 (YTSL-25) dataset loader.
@@ -176,18 +186,23 @@ class YTSL25Dataset(BaseDataset):
                 return captions
 
             # Determine column indices
-            col_map = {}
+            col_map: dict[str, int] = {}
             for i, col in enumerate(header):
                 col_lower = col.lower().strip()
-                if "video" in col_lower or "id" in col_lower:
+                # First match wins per role (do not overwrite). Avoid the broad
+                # "id" substring that could bind video_id to an unrelated *_id
+                # column (e.g. sentence_id); only a bare "id" header counts.
+                if "video_id" not in col_map and ("video" in col_lower or col_lower == "id"):
                     col_map["video_id"] = i
-                elif "start" in col_lower:
+                elif "start" not in col_map and "start" in col_lower:
                     col_map["start"] = i
-                elif "end" in col_lower:
+                elif "end" not in col_map and "end" in col_lower:
                     col_map["end"] = i
-                elif "text" in col_lower or "caption" in col_lower or "subtitle" in col_lower:
+                elif "text" not in col_map and (
+                    "text" in col_lower or "caption" in col_lower or "subtitle" in col_lower
+                ):
                     col_map["text"] = i
-                elif "lang" in col_lower:
+                elif "language" not in col_map and "lang" in col_lower:
                     col_map["language"] = i
 
             for row in reader:
@@ -237,13 +252,13 @@ class YTSL25Dataset(BaseDataset):
         match = _TIME_HMS_PATTERN.match(time_str)
         if match:
             h, m, s, ms = match.groups()
-            return int(h) * 3600 + int(m) * 60 + int(s) + (int(ms or 0) / 1000)
+            return int(h) * 3600 + int(m) * 60 + int(s) + _parse_fraction(ms)
 
         # Try MM:SS.mmm format
         match = _TIME_MS_PATTERN.match(time_str)
         if match:
             m, s, ms = match.groups()
-            return int(m) * 60 + int(s) + (int(ms or 0) / 1000)
+            return int(m) * 60 + int(s) + _parse_fraction(ms)
 
         return 0.0
 

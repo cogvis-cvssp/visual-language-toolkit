@@ -270,8 +270,3 @@ def ensure_weights_available(required: list[str]) -> dict[str, Path]:
         )
 
     return paths
-
-
-def get_weights_dir() -> Path:
-    """Get the bundled weights directory path."""
-    return WEIGHTS_DIR

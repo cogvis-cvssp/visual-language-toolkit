@@ -30,7 +30,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install dependencies
-        run: pip install -e ".[dev,analysis,metrics,data]"
+        run: pip install -e ".[dev,analysis,metrics]"
       - name: Type check
         run: mypy sltk
 
@@ -45,7 +45,7 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
       - name: Install dependencies
-        run: pip install -e ".[dev,analysis,metrics,data]"
+        run: pip install -e ".[dev,analysis,metrics]"
       - name: Run tests
         run: pytest --cov=sltk --cov-report=xml --cov-fail-under=40 -m "not gpu"
       - name: Upload coverage

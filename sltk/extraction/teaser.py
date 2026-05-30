@@ -192,28 +192,31 @@ class TeaserExtractor(PoseExtractor):
             all_results: list[dict[str, Any]] = []
             n_batches = (total_frames + batch_size - 1) // batch_size
 
-            pbar = tqdm(
-                range(0, total_frames, batch_size), total=n_batches, desc="TEASER inference"
-            )
-            for batch_start in pbar:
-                batch_frames: list[np.ndarray] = []
-                batch_indices: list[int] = []
+            # Ensure the VideoCapture is always released, even if inference raises
+            # (e.g. OOM / shape error) inside the loop below.
+            try:
+                pbar = tqdm(
+                    range(0, total_frames, batch_size), total=n_batches, desc="TEASER inference"
+                )
+                for batch_start in pbar:
+                    batch_frames: list[np.ndarray] = []
+                    batch_indices: list[int] = []
 
-                for idx in range(batch_start, min(batch_start + batch_size, total_frames)):
-                    ret, frame = cap.read()
-                    if not ret:
+                    for idx in range(batch_start, min(batch_start + batch_size, total_frames)):
+                        ret, frame = cap.read()
+                        if not ret:
+                            break
+                        batch_frames.append(frame)  # BGR uint8
+                        batch_indices.append(idx)
+
+                    if not batch_frames:
                         break
-                    batch_frames.append(frame)  # BGR uint8
-                    batch_indices.append(idx)
 
-                if not batch_frames:
-                    break
-
-                pbar.set_postfix(frames=f"{batch_start + len(batch_frames)}/{total_frames}")
-                batch_result = self._processor.process_frames(batch_frames, batch_indices)
-                all_results.append(batch_result)
-
-            cap.release()
+                    pbar.set_postfix(frames=f"{batch_start + len(batch_frames)}/{total_frames}")
+                    batch_result = self._processor.process_frames(batch_frames, batch_indices)
+                    all_results.append(batch_result)
+            finally:
+                cap.release()
 
             # Merge batches
             merged = self._merge_batch_results(all_results, total_frames)

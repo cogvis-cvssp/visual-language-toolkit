@@ -168,7 +168,9 @@ class DepthExtractor:
         model_cfg = _MODEL_CONFIGS[cfg.encoder]
         self._model = VideoDepthAnything(**model_cfg, metric=False)
         assert cfg.checkpoint_path is not None, "No checkpoint path configured"
-        state = torch.load(cfg.checkpoint_path, map_location="cpu")
+        # weights_only=True: checkpoint is a pure state_dict (tensors), so safe
+        # to restrict unpickling; prevents RCE on torch<2.6 where the default is False.
+        state = torch.load(cfg.checkpoint_path, map_location="cpu", weights_only=True)
         self._model.load_state_dict(state, strict=True)
         self._model = self._model.to(cfg.device).eval()
         logger.info("Loaded Video Depth Anything (%s) on %s", cfg.encoder, cfg.device)

@@ -14,6 +14,7 @@ Key principles:
 
 from __future__ import annotations
 
+import errno
 import logging
 import os
 import re
@@ -42,10 +43,23 @@ class SafeWriteError(Exception):
     pass
 
 
-class FileExistsError(SafeWriteError):
-    """Raised when attempting to overwrite an existing file without permission."""
+class FileAlreadyExistsError(SafeWriteError):
+    """Raised when attempting to overwrite an existing file without permission.
+
+    Note: this is intentionally named differently from the builtin
+    ``FileExistsError`` (an ``OSError`` subclass) to avoid shadowing it within
+    this module. ``FileExistsError`` below remains as a backward-compatible
+    alias for existing importers.
+    """
 
     pass
+
+
+# Backward-compatible alias for code/tests that import ``FileExistsError`` from
+# this module. New code should prefer ``FileAlreadyExistsError``. Defined after
+# the canonical class so all internal raises/excepts reference the non-shadowing
+# name above.
+FileExistsError = FileAlreadyExistsError  # noqa: A001 (intentional public alias)
 
 
 class AtomicWriteError(SafeWriteError):
@@ -143,17 +157,39 @@ def file_lock(path: Path, exclusive: bool = True, timeout: float = 10.0):
             except OSError:
                 pass
 
-            # Clean up lock file if we created it
-            try:
-                if lock_path.exists():
-                    lock_path.unlink()
-            except OSError:
-                pass
+            # Deliberately do NOT unlink the lock file. fcntl/flock locks are
+            # bound to the inode, not the path; unlinking on release allows a
+            # later open() to create a *new* inode and acquire a second
+            # "exclusive" lock while another holder still references the old
+            # inode, breaking mutual exclusion. Leaving a persistent .lock
+            # sentinel is harmless and avoids that inode-replacement race.
 
 
 # ============================================================================
 # Atomic Write Operations
 # ============================================================================
+
+
+def _fsync_parent_dir(path: Path) -> None:
+    """Fsync the directory containing ``path`` so a rename/link is durable.
+
+    On POSIX, the durability of a directory entry change (rename/link/unlink) is
+    only guaranteed after fsync() on the parent directory fd. No-ops on Windows,
+    where opening a directory for fsync is not supported.
+    """
+    if sys.platform == "win32":
+        return
+    try:
+        dir_fd = os.open(path.parent, os.O_DIRECTORY)
+    except OSError:
+        # Some filesystems disallow opening the directory; best-effort durability.
+        return
+    try:
+        os.fsync(dir_fd)
+    except OSError:
+        pass
+    finally:
+        os.close(dir_fd)
 
 
 def atomic_write(
@@ -190,7 +226,7 @@ def atomic_write(
 
     # Check if file exists
     if path.exists() and not overwrite:
-        raise FileExistsError(
+        raise FileAlreadyExistsError(
             f"File already exists: {path}. "
             "Use overwrite=True to replace, or use versioned_save() for auto-versioning."
         )
@@ -213,7 +249,12 @@ def atomic_write(
         if isinstance(content, str):
             content = content.encode(encoding)
 
-        os.write(temp_fd, content)
+        # os.write may perform a short write (return fewer bytes than requested),
+        # so loop until the entire buffer is on disk to avoid silent truncation.
+        view = memoryview(content)
+        total = 0
+        while total < len(view):
+            total += os.write(temp_fd, view[total:])
         os.fsync(temp_fd)  # Ensure data is on disk
         os.close(temp_fd)
         temp_fd = None
@@ -226,15 +267,47 @@ def atomic_write(
             else:
                 os.chmod(temp_path, 0o664)
 
-        # Atomic rename
-        os.replace(temp_path, path)
+        # Commit the temp file into place.
+        if overwrite:
+            # os.replace atomically clobbers any existing destination.
+            os.replace(temp_path, path)
+        else:
+            # No-overwrite path: os.link fails atomically with FileExistsError
+            # if the target appeared after the earlier exists() check (closes the
+            # TOCTOU gap), then drop the temp file. Falls back to os.replace if
+            # the filesystem does not support hard links.
+            try:
+                os.link(temp_path, path)
+            except OSError as link_err:
+                if link_err.errno == errno.EEXIST:
+                    # Target raced into existence; never clobber when overwrite=False.
+                    raise FileAlreadyExistsError(
+                        f"File already exists: {path}. "
+                        "Use overwrite=True to replace, "
+                        "or use versioned_save() for auto-versioning."
+                    ) from link_err
+                if link_err.errno in (errno.EPERM, errno.EXDEV, errno.ENOSYS):
+                    # Hard links unsupported here; fall back to atomic replace.
+                    os.replace(temp_path, path)
+                else:
+                    raise
+            else:
+                os.unlink(temp_path)
         temp_path = None
+
+        # Fsync the parent directory so the rename/link (a directory entry change)
+        # is durable across a crash; not supported on Windows.
+        _fsync_parent_dir(path)
 
         logger.debug(f"Atomically wrote {len(content)} bytes to {path}")
         return path
 
+    except FileAlreadyExistsError:
+        raise
+
     except Exception as e:
-        raise AtomicWriteError(f"Failed to atomically write to {path}: {e}")
+        # Preserve the original cause (e.g. ENOSPC, permission errors) via "from e".
+        raise AtomicWriteError(f"Failed to atomically write to {path}: {e}") from e
 
     finally:
         # Clean up on failure
@@ -283,7 +356,7 @@ def atomic_write_with_callback(
 
     # Check if file exists
     if path.exists() and not overwrite:
-        raise FileExistsError(
+        raise FileAlreadyExistsError(
             f"File already exists: {path}. "
             "Use overwrite=True to replace, or use versioned_save() for auto-versioning."
         )
@@ -306,6 +379,15 @@ def atomic_write_with_callback(
         # Call the write function
         write_func(temp_path)
 
+        # Fsync the data the callback wrote before renaming, mirroring the
+        # durability guarantee of atomic_write(); otherwise a crash after the
+        # rename could leave a zero-length/partial committed file.
+        fd = os.open(temp_path, os.O_RDONLY)
+        try:
+            os.fsync(fd)
+        finally:
+            os.close(fd)
+
         # Set permissions (skip on Windows — POSIX bits not supported)
         if sys.platform != "win32":
             if path.exists():
@@ -313,18 +395,41 @@ def atomic_write_with_callback(
             else:
                 os.chmod(temp_path, 0o664)
 
-        # Atomic rename
-        os.replace(temp_path, path)
+        # Commit the temp file into place (see atomic_write for rationale).
+        if overwrite:
+            os.replace(temp_path, path)
+        else:
+            # No-overwrite: link atomically fails if the target raced in, never
+            # clobbering it; fall back to replace where hard links are unsupported.
+            try:
+                os.link(temp_path, path)
+            except OSError as link_err:
+                if link_err.errno == errno.EEXIST:
+                    raise FileAlreadyExistsError(
+                        f"File already exists: {path}. "
+                        "Use overwrite=True to replace, "
+                        "or use versioned_save() for auto-versioning."
+                    ) from link_err
+                if link_err.errno in (errno.EPERM, errno.EXDEV, errno.ENOSYS):
+                    os.replace(temp_path, path)
+                else:
+                    raise
+            else:
+                os.unlink(temp_path)
         temp_path = None
+
+        # Fsync the parent directory so the rename/link survives a crash.
+        _fsync_parent_dir(path)
 
         logger.debug(f"Atomically wrote file via callback to {path}")
         return path
 
-    except FileExistsError:
+    except FileAlreadyExistsError:
         raise
 
     except Exception as e:
-        raise AtomicWriteError(f"Failed to atomically write to {path}: {e}")
+        # Preserve the original cause via "from e" for ENOSPC/permission detail.
+        raise AtomicWriteError(f"Failed to atomically write to {path}: {e}") from e
 
     finally:
         if temp_path is not None:
@@ -521,7 +626,8 @@ def backup_file(
         logger.info(f"Created backup: {backup_path}")
         return backup_path
     except Exception as e:
-        raise BackupError(f"Failed to create backup of {path}: {e}")
+        # Preserve the original cause for ENOSPC/permission diagnostics.
+        raise BackupError(f"Failed to create backup of {path}: {e}") from e
 
 
 def backup_before_modify(
@@ -775,7 +881,7 @@ def safe_write_eaf(
             output_path = parent / f"{stem}_v{next_version:03d}{ext}"
             logger.info(f"File exists, auto-versioning to: {output_path}")
         else:
-            raise FileExistsError(
+            raise FileAlreadyExistsError(
                 f"File already exists: {output_path}. "
                 "Set overwrite=True to replace or auto_version=True for automatic versioning."
             )

@@ -142,8 +142,11 @@ class PoseSequence:
     def __getitem__(self, idx) -> PoseSequence:
         """Slice by frame index."""
         if isinstance(idx, slice):
-            new_data = self.data[idx]
-            new_conf = self.confidence[idx] if self.confidence is not None else None
+            # Copy so the returned sequence does not share memory with the
+            # parent (numpy slicing returns a view); mutating a slice must not
+            # silently corrupt the source sequence.
+            new_data = self.data[idx].copy()
+            new_conf = self.confidence[idx].copy() if self.confidence is not None else None
             return PoseSequence(
                 data=new_data,
                 fps=self.fps,
@@ -152,9 +155,18 @@ class PoseSequence:
                 metadata=self.metadata.copy(),
             )
         elif isinstance(idx, int):
-            # Return single frame as PoseSequence with 1 frame
-            new_data = self.data[idx : idx + 1]
-            new_conf = self.confidence[idx : idx + 1] if self.confidence is not None else None
+            # Return single frame as PoseSequence with 1 frame.
+            # Normalize negative indices so e.g. ps[-1] returns the last frame
+            # instead of an empty slice (self.data[-1:0] is empty), and bounds
+            # check explicitly. np.take handles negatives and returns a copy,
+            # avoiding the shared-view aliasing bug.
+            n = self.num_frames
+            if idx < -n or idx >= n:
+                raise IndexError(f"Frame index {idx} out of range for sequence with {n} frames")
+            new_data = np.take(self.data, [idx], axis=0)
+            new_conf = (
+                np.take(self.confidence, [idx], axis=0) if self.confidence is not None else None
+            )
             return PoseSequence(
                 data=new_data,
                 fps=self.fps,

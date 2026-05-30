@@ -1,10 +1,10 @@
 """Orchestrator that runs all NMS detectors and returns combined events."""
 
-from ..constants import ALL_DETECTORS
+from ..constants import ALL_DETECTORS, FPS
 from ..processing.utils import build_idx_to_frame
 from .eyes import detect_eye_gaze_events, detect_eye_squint, detect_eyebrow_events
 from .head import detect_head_oscillations, detect_head_tilts, detect_single_head_movements
-from .mouth import detect_lip_activity
+from .mouth import detect_lip_activity, detect_mouth_open
 
 
 def detect_all_nms(
@@ -28,6 +28,7 @@ def detect_all_nms(
     blink_events=None,
     squint_threshold=0.03,
     lip_threshold=0.15,
+    fps=FPS,
     verbose=False,
 ):
     """Run all non-manual signal detectors and return combined event list."""
@@ -49,6 +50,7 @@ def detect_all_nms(
             tier="HEAD-NOD",
             min_amplitude=nod_amplitude,
             idx_to_frame=idx_to_frame,
+            fps=fps,
         )
         single_nods = detect_single_head_movements(
             pose[:, 0],
@@ -59,6 +61,7 @@ def detect_all_nms(
             min_amplitude=nod_amplitude,
             existing_events=nods,
             idx_to_frame=idx_to_frame,
+            fps=fps,
         )
         events.extend(nods)
         events.extend(single_nods)
@@ -76,6 +79,7 @@ def detect_all_nms(
             tier="HEAD-SHAKE",
             min_amplitude=shake_amplitude,
             idx_to_frame=idx_to_frame,
+            fps=fps,
         )
         single_shakes = detect_single_head_movements(
             pose[:, 1],
@@ -86,6 +90,7 @@ def detect_all_nms(
             min_amplitude=shake_amplitude,
             existing_events=shakes,
             idx_to_frame=idx_to_frame,
+            fps=fps,
         )
         events.extend(shakes)
         events.extend(single_shakes)
@@ -102,6 +107,7 @@ def detect_all_nms(
             segments,
             threshold=tilt_threshold,
             idx_to_frame=idx_to_frame,
+            fps=fps,
         )
         events.extend(tilts)
         if verbose:
@@ -115,13 +121,32 @@ def detect_all_nms(
             segments,
             threshold=lip_threshold,
             idx_to_frame=idx_to_frame,
+            fps=fps,
         )
-        for e in lip_events:
+        # Also run the jaw-based mouth-open detector when jaw_pose is available.
+        # This consumes jaw_pose and the (adaptive) mouth_threshold, and merges
+        # its events with the expression-based lip activity into MOUTH-MOVEMENT.
+        mouth_open_events = []
+        if jaw_pose is not None:
+            mouth_open_events = detect_mouth_open(
+                jaw_pose[:, 0],
+                successful_frames,
+                valid,
+                segments,
+                threshold=mouth_threshold,
+                idx_to_frame=idx_to_frame,
+                fps=fps,
+            )
+        for e in lip_events + mouth_open_events:
             e.tier = "MOUTH-MOVEMENT"
             e.label = "mouth movement"
             events.append(e)
         if verbose:
-            print(f"  MOUTH-MOVEMENT: {len(lip_events)} events")
+            print(
+                f"  MOUTH-MOVEMENT: {len(lip_events)} lip + "
+                f"{len(mouth_open_events)} jaw-open = "
+                f"{len(lip_events) + len(mouth_open_events)} events"
+            )
 
     if "eyebrow" in detectors and expression is not None:
         brows = detect_eyebrow_events(
@@ -132,6 +157,7 @@ def detect_all_nms(
             threshold_std=eyebrow_threshold,
             idx_to_frame=idx_to_frame,
             pose=pose,
+            fps=fps,
         )
         events.extend(brows)
         if verbose:
@@ -149,6 +175,7 @@ def detect_all_nms(
             segments,
             threshold_factor=gaze_threshold,
             idx_to_frame=idx_to_frame,
+            fps=fps,
         )
         events.extend(gaze_events)
         if verbose:
@@ -163,6 +190,7 @@ def detect_all_nms(
             threshold=squint_threshold,
             blink_events=blink_events,
             idx_to_frame=idx_to_frame,
+            fps=fps,
         )
         events.extend(squints)
         if verbose:
@@ -176,6 +204,7 @@ def detect_all_nms(
             segments,
             threshold=lip_threshold,
             idx_to_frame=idx_to_frame,
+            fps=fps,
         )
         for e in lip_events:
             e.tier = "MOUTH-MOVEMENT"

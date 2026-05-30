@@ -10,7 +10,7 @@ References:
 """
 
 import logging
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 from xml.etree import ElementTree as ET
@@ -63,13 +63,33 @@ def read_eaf(
     tree = SafeET.parse(path)
     root = tree.getroot()
 
-    # Build time slot mapping (ms -> seconds)
+    # Build time slot mapping (ms -> seconds). ELAN permits TIME_SLOT entries
+    # without a TIME_VALUE (unaligned slots); track those separately so we can
+    # warn about annotations dropped because they reference an unaligned slot
+    # rather than silently losing them (io-elan-5).
     time_slots: dict[str, float] = {}
+    unaligned_slots: set[str] = set()
     for ts in root.findall(".//TIME_SLOT"):
         ts_id = ts.get("TIME_SLOT_ID")
+        if not ts_id:
+            continue
         ts_value = ts.get("TIME_VALUE")
-        if ts_id and ts_value:
+        if ts_value:
             time_slots[ts_id] = int(ts_value) / 1000.0  # ms to seconds
+        else:
+            unaligned_slots.add(ts_id)
+
+    # Resolve the time interval (start_sec, end_sec) for every annotation,
+    # including REF_ANNOTATION (dependent) tiers whose interval is inherited
+    # from the parent annotation chain (io-elan-1). Symbolic Association
+    # children inherit the parent's full interval; Symbolic Subdivision
+    # children split the parent interval evenly across siblings.
+    annotation_spans = _resolve_annotation_spans(root, time_slots)
+
+    # Counters for surfacing silent data loss as warnings.
+    skipped_unaligned = 0  # annotation references a slot with no TIME_VALUE
+    skipped_unresolved = 0  # annotation interval could not be resolved at all
+    skipped_invalid = 0  # malformed (end < start) or otherwise unconstructable
 
     # Extract annotations
     segments = []
@@ -82,13 +102,24 @@ def read_eaf(
         if tiers is not None and tier_id not in tiers:
             continue
 
-        # Handle alignable annotations (time-aligned)
-        for annotation in tier.findall(".//ALIGNABLE_ANNOTATION"):
-            start_slot = annotation.get("TIME_SLOT_REF1")
-            end_slot = annotation.get("TIME_SLOT_REF2")
+        # Handle both time-aligned (ALIGNABLE_ANNOTATION) and dependent
+        # (REF_ANNOTATION) annotations within this tier.
+        for annotation in tier.findall(".//ALIGNABLE_ANNOTATION") + tier.findall(
+            ".//REF_ANNOTATION"
+        ):
+            ann_id = annotation.get("ANNOTATION_ID")
+            span = annotation_spans.get(ann_id) if ann_id else None
 
-            if start_slot not in time_slots or end_slot not in time_slots:
+            if span is None:
+                # Distinguish a missing/unaligned slot reference (recoverable
+                # data loss to report) from a genuinely unresolvable annotation.
+                if _references_unaligned_slot(annotation, unaligned_slots):
+                    skipped_unaligned += 1
+                else:
+                    skipped_unresolved += 1
                 continue
+
+            start_sec, end_sec = span
 
             value_elem = annotation.find("ANNOTATION_VALUE")
             value = ""
@@ -98,19 +129,148 @@ def read_eaf(
             if not include_empty and not value:
                 continue
 
-            segments.append(
-                Segment(
-                    start=time_slots[start_slot],
-                    end=time_slots[end_slot],
-                    label=value if value else None,
-                    tier=tier_id,
-                    metadata={
-                        "annotation_id": annotation.get("ANNOTATION_ID"),
-                    },
+            # Guard against malformed annotations (end < start) so one bad
+            # entry does not abort the entire read (io-elan-3).
+            if end_sec < start_sec:
+                _logger.warning(
+                    "Skipping annotation %s in tier '%s': end (%s) < start (%s)",
+                    ann_id,
+                    tier_id,
+                    end_sec,
+                    start_sec,
                 )
-            )
+                skipped_invalid += 1
+                continue
+
+            try:
+                segments.append(
+                    Segment(
+                        start=start_sec,
+                        end=end_sec,
+                        label=value if value else None,
+                        tier=tier_id,
+                        metadata={
+                            "annotation_id": ann_id,
+                        },
+                    )
+                )
+            except (ValueError, TypeError) as exc:
+                # Skip individual unconstructable segments (e.g. NaN/inf times)
+                # instead of failing the whole file.
+                _logger.warning(
+                    "Skipping invalid annotation %s in tier '%s': %s",
+                    ann_id,
+                    tier_id,
+                    exc,
+                )
+                skipped_invalid += 1
+
+    if skipped_unaligned:
+        _logger.warning(
+            "%d annotation(s) in %s were skipped because they reference "
+            "unaligned time slots (TIME_SLOT without TIME_VALUE).",
+            skipped_unaligned,
+            path,
+        )
+    if skipped_unresolved:
+        _logger.warning(
+            "%d annotation(s) in %s were skipped because their time interval "
+            "could not be resolved (missing/dangling references).",
+            skipped_unresolved,
+            path,
+        )
+    if skipped_invalid:
+        _logger.warning(
+            "%d malformed annotation(s) in %s were skipped during read.",
+            skipped_invalid,
+            path,
+        )
 
     return SegmentList(segments)
+
+
+def _references_unaligned_slot(annotation: ET.Element, unaligned_slots: set[str]) -> bool:
+    """Return True if an ALIGNABLE_ANNOTATION points at an unaligned time slot."""
+    ref1 = annotation.get("TIME_SLOT_REF1")
+    ref2 = annotation.get("TIME_SLOT_REF2")
+    return ref1 in unaligned_slots or ref2 in unaligned_slots
+
+
+def _resolve_annotation_spans(
+    root: ET.Element,
+    time_slots: dict[str, float],
+) -> dict[str, tuple[float, float]]:
+    """
+    Resolve the (start_sec, end_sec) interval for every annotation in the document.
+
+    Time-aligned annotations (ALIGNABLE_ANNOTATION) take their interval directly
+    from their referenced time slots. Dependent annotations (REF_ANNOTATION) on
+    Symbolic Association / Symbolic Subdivision tiers do not carry time slots;
+    their interval is inherited from the parent annotation referenced via
+    ANNOTATION_REF. Symbolic Subdivision tiers may have multiple children sharing
+    one parent, so the parent interval is distributed evenly across siblings (in
+    document order) as a best-effort approximation.
+
+    Args:
+        root: Root ANNOTATION_DOCUMENT element.
+        time_slots: Mapping of (aligned) TIME_SLOT_ID -> seconds.
+
+    Returns:
+        Mapping of ANNOTATION_ID -> (start_sec, end_sec). Annotations whose
+        interval cannot be resolved are omitted.
+    """
+    spans: dict[str, tuple[float, float]] = {}
+
+    # First pass: directly time-aligned annotations.
+    for align in root.findall(".//ALIGNABLE_ANNOTATION"):
+        ann_id = align.get("ANNOTATION_ID")
+        ref1 = align.get("TIME_SLOT_REF1")
+        ref2 = align.get("TIME_SLOT_REF2")
+        if ann_id and ref1 in time_slots and ref2 in time_slots:
+            spans[ann_id] = (time_slots[ref1], time_slots[ref2])
+
+    # Collect REF_ANNOTATION elements and group children by their parent so we
+    # can split a parent interval across Symbolic Subdivision siblings.
+    ref_parent: dict[str, str] = {}  # ann_id -> parent ann_id
+    children_of: dict[str, list[str]] = {}  # parent ann_id -> [child ann_id...]
+    for ref in root.findall(".//REF_ANNOTATION"):
+        ann_id = ref.get("ANNOTATION_ID")
+        parent_id = ref.get("ANNOTATION_REF")
+        if not ann_id or not parent_id:
+            continue
+        ref_parent[ann_id] = parent_id
+        children_of.setdefault(parent_id, []).append(ann_id)
+
+    def _resolve(ann_id: str, _seen: set[str]) -> tuple[float, float] | None:
+        if ann_id in spans:
+            return spans[ann_id]
+        if ann_id in _seen:
+            return None  # cycle guard for malformed reference chains
+        _seen.add(ann_id)
+        parent_id = ref_parent.get(ann_id)
+        if parent_id is None:
+            return None
+        parent_span = _resolve(parent_id, _seen)
+        if parent_span is None:
+            return None
+        siblings = children_of.get(parent_id, [ann_id])
+        if len(siblings) <= 1:
+            # Symbolic Association (1:1): inherit the parent's full interval.
+            span = parent_span
+        else:
+            # Symbolic Subdivision: distribute the parent interval evenly.
+            p_start, p_end = parent_span
+            n = len(siblings)
+            idx = siblings.index(ann_id)
+            step = (p_end - p_start) / n
+            span = (p_start + step * idx, p_start + step * (idx + 1))
+        spans[ann_id] = span
+        return span
+
+    for ann_id in ref_parent:
+        _resolve(ann_id, set())
+
+    return spans
 
 
 def write_eaf(
@@ -146,7 +306,9 @@ def write_eaf(
     # Create root element
     root = ET.Element("ANNOTATION_DOCUMENT")
     root.set("AUTHOR", author)
-    root.set("DATE", datetime.now().strftime("%Y-%m-%dT%H:%M:%S+00:00"))
+    # Emit a real UTC timestamp; the literal "+00:00" offset must match the
+    # actual clock used, so take the time in UTC rather than naive local time.
+    root.set("DATE", datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S+00:00"))
     root.set("FORMAT", "3.0")
     root.set("VERSION", "3.0")
     root.set("xmlns:xsi", "http://www.w3.org/2001/XMLSchema-instance")
@@ -184,7 +346,9 @@ def write_eaf(
 
         ts_elem = ET.SubElement(time_order, "TIME_SLOT")
         ts_elem.set("TIME_SLOT_ID", slot_id)
-        ts_elem.set("TIME_VALUE", str(int(time_sec * 1000)))  # seconds to ms
+        # Round (not truncate) to ms to avoid systematic off-by-one drift and
+        # stay consistent with elan_roundtrip._sec_to_ms (io-elan-2).
+        ts_elem.set("TIME_VALUE", str(round(time_sec * 1000)))  # seconds to ms
 
         slot_counter += 1
 
@@ -392,8 +556,11 @@ def add_tier_to_eaf(
     new_time_slot_map: dict[int, str] = {}  # time_ms -> slot_id
 
     for seg in segments:
-        start_ms = int(seg.start * 1000)
-        end_ms = int(seg.end * 1000)
+        # Round (not truncate) to ms for consistency with write_eaf and
+        # elan_roundtrip._sec_to_ms, preventing 1ms slot-lookup mismatches
+        # (io-elan-2).
+        start_ms = round(seg.start * 1000)
+        end_ms = round(seg.end * 1000)
 
         for time_ms in [start_ms, end_ms]:
             if time_ms not in time_to_slot and time_ms not in new_time_slot_map:
@@ -432,8 +599,10 @@ def add_tier_to_eaf(
     # Add annotations to the tier
     annotation_counter = max_ann_num + 1
     for seg in sorted(segments, key=lambda s: s.start):
-        start_ms = int(seg.start * 1000)
-        end_ms = int(seg.end * 1000)
+        # Round to ms here too so these lookups match the slots created above
+        # (io-elan-2).
+        start_ms = round(seg.start * 1000)
+        end_ms = round(seg.end * 1000)
 
         ann_elem = ET.SubElement(tier_elem, "ANNOTATION")
         align_ann = ET.SubElement(ann_elem, "ALIGNABLE_ANNOTATION")
@@ -595,7 +764,9 @@ def merge_tiers(
         Path to the newly created .eaf file
 
     Raises:
-        FileNotFoundError: If source file doesn't exist
+        SLTKFileNotFoundError: If source file doesn't exist (this does NOT
+            subclass the builtin FileNotFoundError; catch SLTKFileNotFoundError
+            or its base SLTKIOError).
         FileExistsError: If explicit output_path already exists
 
     Example:
@@ -729,7 +900,9 @@ def safe_add_tier(
         Path to the newly created .eaf file
 
     Raises:
-        FileNotFoundError: If source file doesn't exist
+        SLTKFileNotFoundError: If source file doesn't exist (this does NOT
+            subclass the builtin FileNotFoundError; catch SLTKFileNotFoundError
+            or its base SLTKIOError).
         FileExistsError: If explicit output_path already exists
         RuntimeError: If XML validation fails
 

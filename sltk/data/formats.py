@@ -288,7 +288,16 @@ class WiLoRFormat:
         else:
             data = np.zeros((num_frames, num_keypoints, num_coords), dtype=np.float32)
 
-        confidence = np.zeros(num_frames, dtype=np.float32)
+        # For hand=='both' we track per-hand validity as (T, 2) -- column 0 is the
+        # right hand (first num_keypoints), column 1 is the left hand (last
+        # num_keypoints). A hand that is not detected in a frame stays at 0
+        # confidence even if the other hand is present, so downstream consumers
+        # can distinguish a true both-hands frame from a one-hand frame whose
+        # missing hand is zero-filled. Single-hand modes keep the (T,) shape.
+        if hand == "both":
+            confidence = np.zeros((num_frames, 2), dtype=np.float32)
+        else:
+            confidence = np.zeros(num_frames, dtype=np.float32)
 
         # Pre-compute valid frames mask for efficiency
         start_indices = frame_idx[:, 0]
@@ -296,10 +305,17 @@ class WiLoRFormat:
         valid_mask = (start_indices >= 0) & (counts > 0)
         valid_frames = np.where(valid_mask)[0]
 
-        # Vectorize confidence assignment
-        confidence[valid_frames] = 1.0
-
-        if hand == "both" and right_flags is not None:
+        if hand == "both":
+            if right_flags is None:
+                # Without handedness flags we cannot deterministically assign
+                # detections to the left vs right slots; falling through would
+                # either broadcast-crash or silently produce all-zeros. Fail
+                # loudly instead of corrupting the (T, 42) output.
+                raise FormatError(
+                    "WiLoR hand='both' requires a 'right' handedness dataset to "
+                    "separate left/right hands; none found in H5. Load a single "
+                    "hand ('left' or 'right') instead."
+                )
             # Need to separate left/right - can't fully vectorize due to variable counts
             for frame_num in valid_frames:
                 start_idx = int(start_indices[frame_num])
@@ -312,13 +328,17 @@ class WiLoRFormat:
                 right_mask = frame_right.astype(bool)
                 left_mask = ~right_mask
 
+                # Set confidence per-hand so a missing hand reads 0, not 1.0.
                 if right_mask.any():
                     data[frame_num, :num_keypoints] = frame_kpts[right_mask][0]
+                    confidence[frame_num, 0] = 1.0
                 if left_mask.any():
                     data[frame_num, num_keypoints:] = frame_kpts[left_mask][0]
+                    confidence[frame_num, 1] = 1.0
         elif len(valid_frames) > 0:
-            # Single hand case - can be more vectorized
-            # For simplicity and reliability, use efficient loop with pre-computed indices
+            # Single hand case - confidence is (T,); mark every detected frame.
+            # Use efficient loop with pre-computed indices for the keypoint fill.
+            confidence[valid_frames] = 1.0
             for frame_num in valid_frames:
                 start_idx = int(start_indices[frame_num])
                 count = int(counts[frame_num])

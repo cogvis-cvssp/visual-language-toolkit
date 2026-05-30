@@ -5,7 +5,7 @@ from __future__ import annotations
 import logging
 from pathlib import Path
 
-from .constants import ALL_DETECTORS, THRESHOLD_DEFAULTS
+from .constants import ALL_DETECTORS, FPS, THRESHOLD_DEFAULTS
 from .detectors.blinks import detect_blinks
 from .detectors.pipeline import detect_all_nms
 from .io.exporters import export_csv, export_elan, export_json
@@ -70,6 +70,13 @@ def detect_nms(
     """
     if not Path(h5_path).exists():
         raise FileNotFoundError(f"HDF5 file not found: {h5_path}")
+
+    # nms-2: read the true frame rate from the TEASER H5 so detector-computed
+    # duration_ms/width_ms metadata is correct for any video. Fall back to the
+    # module FPS when the H5 carries no (valid) fps attribute.
+    fps = _read_fps(h5_path)
+    if fps is None or fps <= 0:
+        fps = FPS
 
     # Parse detectors
     if detectors is not None:
@@ -191,6 +198,7 @@ def detect_nms(
             min_width=min_width,
             max_width=max_width,
             expression=expression,
+            fps=fps,
         )
 
     # Detect NMS events
@@ -216,9 +224,22 @@ def detect_nms(
             blink_events=blinks,
             squint_threshold=_pick(None, "squint_threshold"),
             lip_threshold=_pick(None, "lip_threshold"),
+            fps=fps,
         )
 
     return blinks, nms_events, quality
+
+
+def _read_fps(h5_path: str) -> float | None:
+    """Read the source video frame rate from a TEASER H5's attrs, if present."""
+    try:
+        import h5py
+
+        with h5py.File(h5_path, "r") as f:
+            value = f.attrs.get("fps")
+        return float(value) if value is not None else None
+    except (OSError, KeyError, ValueError, TypeError):
+        return None
 
 
 def export_results(
@@ -252,6 +273,12 @@ def export_results(
     base_dir = Path(output_dir) if output_dir else Path(h5_path).parent
     base_dir.mkdir(parents=True, exist_ok=True)
 
+    # nms-2: read the true frame rate from the TEASER H5 instead of letting the
+    # exporter silently assume 25 fps, so ELAN timestamps are correct for any
+    # video. (Detector-computed duration_ms/width_ms metadata is derived from the
+    # same fps inside detect_nms, so the CSV/JSON exports are correct too.)
+    fps = _read_fps(h5_path)
+
     export_paths = {}
 
     for fmt in formats:
@@ -265,6 +292,7 @@ def export_results(
                 nms_events=nms_events if nms_events else None,
                 participant_id=participant_id,
                 h5_path=h5_path,
+                fps=fps,
             )
             export_paths["elan"] = path
         elif fmt == "csv":

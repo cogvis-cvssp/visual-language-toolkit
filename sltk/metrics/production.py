@@ -44,7 +44,13 @@ def mpjpe(
             raise ValueError(
                 f"joint_weights length {joint_weights.shape[0]} != num joints {predictions.shape[1]}"
             )
-        dist = dist * joint_weights[np.newaxis, :]
+        # True weighted mean: sum(w_i * d_i) / sum(w_i) over valid joints, so the
+        # result stays in coordinate units and uniform weights leave it unchanged
+        # (consistent with pck/dtw_mje). `dist` is NaN on invalid joints, so
+        # nansum skips them and the weight mass only counts valid joints.
+        weighted = dist * joint_weights[np.newaxis, :]
+        weight_mass = float((valid.astype(np.float64) * joint_weights[np.newaxis, :]).sum())
+        return float(np.nansum(weighted) / max(weight_mass, 1e-12))
 
     return float(np.nanmean(dist))
 
@@ -260,6 +266,19 @@ def fgd(
 # =============================================================================
 
 
+def _infer_data_range(image: np.ndarray) -> float:
+    """Infer a robust dynamic range from dtype/values.
+
+    255 for uint8, otherwise the observed max-min (falling back to 1.0 for a
+    uniform image so the range is never 0). Shared by :func:`ssim` and
+    :func:`psnr` so both treat normalized float frames consistently.
+    """
+    if image.dtype == np.uint8:
+        return 255.0
+    data_range = float(image.max() - image.min())
+    return data_range if data_range != 0 else 1.0
+
+
 def ssim(image1: np.ndarray, image2: np.ndarray) -> float:
     """
     Structural Similarity Index between two images.
@@ -278,13 +297,7 @@ def ssim(image1: np.ndarray, image2: np.ndarray) -> float:
 
     multichannel = image1.ndim == 3
     # Use dtype-based data_range for robustness (avoids 0 range for uniform images)
-    data_range: float
-    if image1.dtype == np.uint8:
-        data_range = 255.0
-    else:
-        data_range = float(image1.max() - image1.min())
-        if data_range == 0:
-            data_range = 1.0
+    data_range = _infer_data_range(image1)
     return float(
         structural_similarity(
             image1,
@@ -312,14 +325,17 @@ def ssim_video(frames1: np.ndarray, frames2: np.ndarray) -> float:
     return float(np.mean(scores))
 
 
-def psnr(image1: np.ndarray, image2: np.ndarray, data_range: float = 255.0) -> float:
+def psnr(image1: np.ndarray, image2: np.ndarray, data_range: float | None = None) -> float:
     """
     Peak Signal-to-Noise Ratio between two images.
 
     Args:
         image1: First image array
         image2: Second image array
-        data_range: Dynamic range of the images (default 255 for uint8)
+        data_range: Dynamic range of the images. If None (default), it is
+            auto-detected from dtype/values the same way :func:`ssim` does
+            (255 for uint8, else max-min), so float frames in [0, 1] are not
+            silently scored against a peak of 255.
 
     Returns:
         PSNR in dB (higher is better)
@@ -329,13 +345,15 @@ def psnr(image1: np.ndarray, image2: np.ndarray, data_range: float = 255.0) -> f
     except ImportError:
         raise ImportError("scikit-image required: pip install sltk[metrics-video]")
 
+    if data_range is None:
+        data_range = _infer_data_range(image1)
     return float(peak_signal_noise_ratio(image1, image2, data_range=data_range))
 
 
 def psnr_video(
     frames1: np.ndarray,
     frames2: np.ndarray,
-    data_range: float = 255.0,
+    data_range: float | None = None,
 ) -> float:
     """
     Mean PSNR over paired video frames.
@@ -343,7 +361,8 @@ def psnr_video(
     Args:
         frames1: First video, shape (T, H, W) or (T, H, W, C)
         frames2: Second video, same shape
-        data_range: Dynamic range of the images
+        data_range: Dynamic range of the images. If None (default), each frame's
+            range is auto-detected (see :func:`psnr`).
 
     Returns:
         Mean PSNR across frames (dB)
@@ -431,7 +450,9 @@ def production_metrics(
             predictions, references, threshold=pck_threshold, joint_weights=joint_weights
         ),
         "dtw_mje": lambda: dtw_mje(predictions, references, joint_weights=joint_weights),
-        "ape_mean": lambda: float(ape(predictions, references).mean()),
+        # nanmean so a single all-NaN (dropped) frame does not poison the scalar,
+        # consistent with mpjpe's NaN handling.
+        "ape_mean": lambda: float(np.nanmean(ape(predictions, references))),
     }
 
     for m in metrics:

@@ -14,6 +14,7 @@ The discovery functions handle variations like:
 
 from __future__ import annotations
 
+import collections
 import logging
 import re
 from pathlib import Path
@@ -58,10 +59,18 @@ def discover_features(
     found: dict[str, str] = {}
 
     for feature_type in feature_types:
-        # Try exact pattern match first
-        expected_name = naming_pattern.format(
-            sample_id=sample_id,
-            feature_type=feature_type,
+        # Try exact pattern match first.
+        # Use format_map with a defaulting dict so user-configurable patterns
+        # containing unsupported placeholders (e.g. the gloss_based template
+        # "{source}-{gloss}_{feature_type}.h5") don't raise KeyError here.
+        # Unknown placeholders degrade to empty strings, after which the fuzzy
+        # fallback below still gets a chance to locate the file.
+        expected_name = naming_pattern.format_map(
+            collections.defaultdict(
+                str,
+                sample_id=sample_id,
+                feature_type=feature_type,
+            )
         )
 
         # Check for file with expected name

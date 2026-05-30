@@ -90,17 +90,37 @@ def matrix_to_axis_angle(matrix: np.ndarray) -> np.ndarray:
     skew = mat - np.transpose(mat, (0, 2, 1))
     axis = np.stack([skew[:, 2, 1], skew[:, 0, 2], skew[:, 1, 0]], axis=-1)
 
-    # Normalize axis with proper handling of near-zero angles (identity matrices)
     axis_norm = np.linalg.norm(axis, axis=-1, keepdims=True)
-    small_norm_mask = axis_norm.flatten() < 1e-8
 
     # Safe division: use axis_norm or 1.0 where norm is small
     safe_norm = np.where(axis_norm < 1e-8, 1.0, axis_norm)
     axis = axis / safe_norm
 
-    # For identity matrices (small angle), set default axis [0, 0, 1]
-    # The resulting axis-angle will be [0, 0, 0] since angle ~= 0
-    axis[small_norm_mask] = [0.0, 0.0, 1.0]
+    # The skew part 2*sin(θ)*K vanishes at BOTH θ≈0 (identity) and θ≈π (180°
+    # rotation), so a small skew norm is ambiguous. cos(θ) disambiguates:
+    #   cos≈+1 -> identity (axis arbitrary; angle≈0 makes the result ~0)
+    #   cos<0  -> near π, where [0,0,1] would be wrong. Recover the axis from
+    #            the symmetric part instead: R + I = 2·a·aᵀ, so aᵢ=√((Rᵢᵢ+1)/2)
+    #            with relative signs taken from the off-diagonal entries.
+    degenerate = axis_norm.flatten() < 1e-8
+    near_pi = degenerate & (cos_angle < 0)
+    identity = degenerate & ~near_pi
+
+    if np.any(near_pi):
+        idx = np.nonzero(near_pi)[0]
+        rp = mat[idx] + np.eye(3, dtype=mat.dtype)  # 2·a·aᵀ
+        outer_diag = np.clip(np.diagonal(rp, axis1=-2, axis2=-1) / 2.0, 0.0, None)  # aᵢ²
+        k = np.argmax(outer_diag, axis=-1)  # most reliable component per matrix
+        rows = np.arange(len(idx))
+        ak = np.sqrt(outer_diag[rows, k])  # |a_k| > 0 (Σaᵢ²=1 so max ≥ 1/3)
+        col = rp[rows, :, k] / 2.0  # aᵢ·a_k
+        new_axis = col / ak[:, None]
+        new_axis = new_axis / np.linalg.norm(new_axis, axis=-1, keepdims=True)
+        axis[idx] = new_axis
+
+    if np.any(identity):
+        # Genuine identity rotation: axis is arbitrary, angle≈0 -> aa≈0.
+        axis[identity] = [0.0, 0.0, 1.0]
 
     # Scale by angle
     aa = axis * angle[..., None]
@@ -130,10 +150,11 @@ def matrix_to_6d(matrix: np.ndarray) -> np.ndarray:
 
 def rotation_6d_to_matrix(r6d: np.ndarray) -> np.ndarray:
     """
-    Convert 6D rotation to rotation matrix using QR decomposition.
+    Convert 6D rotation to rotation matrix via Gram-Schmidt.
 
-    Uses QR decomposition for numerical stability instead of single-pass
-    Gram-Schmidt orthogonalization.
+    Vectorized over the leading batch dimension (pose sequences have T*num_joints
+    samples, so a Python per-sample loop is needlessly slow). Produces the same
+    matrices as a per-sample QR with positive-diagonal sign correction.
 
     Args:
         r6d: [..., 6] 6D rotation vectors
@@ -141,42 +162,21 @@ def rotation_6d_to_matrix(r6d: np.ndarray) -> np.ndarray:
     Returns:
         [..., 3, 3] rotation matrices
     """
-    from scipy.linalg import qr
-
     batch_shape = r6d.shape[:-1]
     r6d_flat = r6d.reshape(-1, 6)
-    n_batch = r6d_flat.shape[0]
 
     # Split into two 3D vectors
     a1 = r6d_flat[:, :3]
     a2 = r6d_flat[:, 3:6]
 
-    # Build matrices for QR decomposition (3x2 matrix per sample)
-    # We want to orthogonalize [a1, a2] to get [b1, b2]
-    result = np.zeros((n_batch, 3, 3), dtype=r6d.dtype)
+    # Gram-Schmidt: b1 = a1/|a1|; b2 = (a2 - (b1·a2)b1)/|·|; b3 = b1 × b2.
+    b1 = a1 / np.clip(np.linalg.norm(a1, axis=-1, keepdims=True), 1e-8, None)
+    a2_proj = a2 - np.sum(b1 * a2, axis=-1, keepdims=True) * b1
+    b2 = a2_proj / np.clip(np.linalg.norm(a2_proj, axis=-1, keepdims=True), 1e-8, None)
+    b3 = np.cross(b1, b2)
 
-    for i in range(n_batch):
-        # Create 3x2 matrix with a1, a2 as columns
-        A = np.column_stack([a1[i], a2[i]])
-
-        # QR decomposition gives orthonormal columns
-        Q, R = qr(A, mode="economic")
-
-        # Ensure proper orientation (positive diagonal in R)
-        # This maintains the direction of a1 and orientation of a2
-        signs = np.sign(np.diag(R))
-        signs = np.where(signs == 0, 1, signs)  # Handle zero diagonal
-        Q = Q * signs
-
-        # b1 and b2 are the orthonormalized columns
-        b1 = Q[:, 0]
-        b2 = Q[:, 1]
-
-        # b3 = b1 × b2 (cross product for right-handed coordinate system)
-        b3 = np.cross(b1, b2)
-
-        # Stack into rotation matrix (columns are b1, b2, b3)
-        result[i] = np.column_stack([b1, b2, b3])
+    # Columns are (b1, b2, b3).
+    result = np.stack([b1, b2, b3], axis=-1)
 
     return result.reshape(*batch_shape, 3, 3)
 

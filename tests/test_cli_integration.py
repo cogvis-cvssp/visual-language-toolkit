@@ -12,7 +12,19 @@ import numpy as np
 import pytest
 from click.testing import CliRunner
 
-torch = pytest.importorskip("torch", reason="torch required for CLI integration tests")
+# torch is only needed by the subset of tests that exercise model-backed paths
+# (extract/segment/spot/nms/pipeline). The CLI plumbing and error-handling tests
+# (help text, --version, missing options, exit codes) run torch-free, so gate
+# only the torch-backed tests rather than skipping the whole module in CI.
+try:
+    import torch
+
+    HAS_TORCH = True
+except ImportError:
+    torch = None
+    HAS_TORCH = False
+
+requires_torch = pytest.mark.skipif(not HAS_TORCH, reason="torch not installed")
 
 from sltk.cli.main import main
 
@@ -98,13 +110,13 @@ class TestConvertCommand:
         input_file.touch()
         output_file = tmp_path / "output.h5"
 
-        # Mock the PoseSequence class
+        # Mock the PoseSequence class (convert imports it lazily from sltk.data.core)
         mock_instance = MagicMock()
         mock_instance.num_frames = 100
         mock_pose_seq.load.return_value = mock_instance
         mock_instance.to_format.return_value = mock_instance
 
-        runner.invoke(
+        result = runner.invoke(
             main,
             [
                 "convert",
@@ -119,7 +131,13 @@ class TestConvertCommand:
             ],
         )
 
-        # Even if it fails due to file format, the CLI structure is tested
+        # Command should succeed and exercise the load -> convert -> save path
+        assert result.exit_code == 0, result.output
+        mock_pose_seq.load.assert_called_once_with(str(input_file), format="wilor", fps=30.0)
+        # from != to, so a format conversion must have been requested
+        mock_instance.to_format.assert_called_once_with("mediapipe")
+        mock_instance.save.assert_called_once_with(str(output_file))
+        assert "Done!" in result.output
 
 
 class TestEvaluateCommand:
@@ -829,6 +847,7 @@ class TestExtractCommand:
         result = runner.invoke(main, ["extract", "wilor", "/nonexistent/video.mp4"])
         assert result.exit_code != 0
 
+    @requires_torch
     @patch("sltk.extraction.wilor.WiLoRExtractor")
     def test_extract_wilor_success(self, mock_extractor_cls, runner, tmp_path):
         video = tmp_path / "test.mp4"
@@ -856,6 +875,7 @@ class TestExtractCommand:
         assert "100" in result.output  # num_frames
         assert "50" in result.output  # num_detections
 
+    @requires_torch
     @patch("sltk.extraction.nlf.NLFExtractor")
     def test_extract_nlf_success(self, mock_extractor_cls, runner, tmp_path):
         video = tmp_path / "test.mp4"
@@ -881,6 +901,7 @@ class TestExtractCommand:
         assert result.exit_code == 0
         assert "200" in result.output
 
+    @requires_torch
     @patch("sltk.extraction.teaser.TeaserExtractor")
     def test_extract_teaser_success(self, mock_extractor_cls, runner, tmp_path):
         video = tmp_path / "test.mp4"
@@ -906,6 +927,7 @@ class TestExtractCommand:
         assert result.exit_code == 0
         assert "150" in result.output
 
+    @requires_torch
     @patch("sltk.extraction.wilor.WiLoRExtractor")
     def test_extract_default_output_path(self, mock_extractor_cls, runner, tmp_path):
         """Output defaults to <stem>_<backend>.h5 in the same directory."""
@@ -925,6 +947,7 @@ class TestExtractCommand:
         assert result.exit_code == 0
         assert "my_video_wilor.h5" in result.output
 
+    @requires_torch
     @patch("sltk.extraction.wilor.WiLoRExtractor")
     def test_extract_with_batch_size(self, mock_extractor_cls, runner, tmp_path):
         video = tmp_path / "test.mp4"
@@ -945,6 +968,7 @@ class TestExtractCommand:
 
         assert result.exit_code == 0
 
+    @requires_torch
     @patch("sltk.extraction.wilor.WiLoRExtractor")
     def test_extract_cuda_oom_error(self, mock_extractor_cls, runner, tmp_path):
         video = tmp_path / "test.mp4"
@@ -984,6 +1008,7 @@ class TestSegmentCommand:
         result = runner.invoke(main, ["segment", "/nonexistent/file.h5"])
         assert result.exit_code != 0
 
+    @requires_torch
     @patch("sltk.segmentation.runner.segment_h5")
     def test_segment_h5_success(self, mock_segment, runner, tmp_path):
         h5_file = tmp_path / "video_wilor.h5"
@@ -997,6 +1022,7 @@ class TestSegmentCommand:
         assert "segments" in result.output
         mock_segment.assert_called_once()
 
+    @requires_torch
     @patch("sltk.segmentation.runner.segment_h5")
     def test_segment_h5_elan_output(self, mock_segment, runner, tmp_path):
         h5_file = tmp_path / "video_wilor.h5"
@@ -1025,6 +1051,7 @@ class TestSegmentCommand:
         call_kwargs = mock_segment.call_args
         assert call_kwargs is not None
 
+    @requires_torch
     @patch("sltk.segmentation.runner.segment_h5")
     def test_segment_default_output_path(self, mock_segment, runner, tmp_path):
         h5_file = tmp_path / "clip_wilor.h5"
@@ -1037,6 +1064,7 @@ class TestSegmentCommand:
         assert result.exit_code == 0
         assert "clip_wilor_segments.json" in result.output
 
+    @requires_torch
     @patch("sltk.segmentation.runner.segment_h5")
     @patch("sltk.extraction.wilor.WiLoRExtractor")
     def test_segment_video_auto_extract(self, mock_extractor_cls, mock_segment, runner, tmp_path):
@@ -1071,6 +1099,7 @@ class TestSegmentCommand:
         mock_ext.extract_from_video.assert_called_once()
         mock_segment.assert_called_once()
 
+    @requires_torch
     @patch("sltk.segmentation.runner.segment_h5")
     @patch("sltk.extraction.wilor.WiLoRExtractor")
     def test_segment_video_uses_extracted_fps(
@@ -1097,6 +1126,7 @@ class TestSegmentCommand:
         _, kwargs = mock_segment.call_args
         assert kwargs["fps"] == 30.0
 
+    @requires_torch
     @patch("sltk.segmentation.runner.segment_h5")
     @patch("sltk.extraction.wilor.WiLoRExtractor")
     def test_segment_video_no_keep_h5(self, mock_extractor_cls, mock_segment, runner, tmp_path):
@@ -1124,6 +1154,7 @@ class TestSegmentCommand:
         assert result.exit_code == 0
         assert "Removed intermediate" in result.output
 
+    @requires_torch
     @patch("sltk.segmentation.runner.segment_h5")
     @patch("sltk.extraction.wilor.WiLoRExtractor")
     def test_segment_video_logs_steps(self, mock_extractor_cls, mock_segment, runner, tmp_path):
@@ -1152,6 +1183,7 @@ class TestSegmentCommand:
         assert "WiLoR H5:" in result.output
         assert "Loading segmentation model" in result.output
 
+    @requires_torch
     @patch("sltk.extraction.wilor.WiLoRExtractor")
     def test_segment_video_wilor_failure(self, mock_extractor_cls, runner, tmp_path):
         """WiLoR failure should produce a clear error."""
@@ -1171,6 +1203,7 @@ class TestSegmentCommand:
         assert "GPU error" in result.output
         assert "batch-size" in result.output
 
+    @requires_torch
     @patch("sltk.segmentation.runner.segment_h5")
     @patch("sltk.extraction.wilor.WiLoRExtractor")
     def test_segment_video_links_video_in_elan(
@@ -1199,6 +1232,7 @@ class TestSegmentCommand:
         _, kwargs = mock_segment.call_args
         assert kwargs["media_path"] == str(video)
 
+    @requires_torch
     @patch("sltk.segmentation.runner.segment_h5")
     def test_segment_h5_does_not_run_wilor(self, mock_segment, runner, tmp_path):
         """H5 input should NOT trigger WiLoR extraction."""
@@ -1467,6 +1501,7 @@ class TestPipelineCommand:
         result = runner.invoke(main, ["pipeline", "/nonexistent/video.mp4"])
         assert result.exit_code != 0
 
+    @requires_torch
     @patch("sltk.io.elan_roundtrip.ElanDocument")
     @patch("sltk.nms.runner.detect_nms")
     @patch("sltk.segmentation.runner.get_runner")
@@ -1538,6 +1573,7 @@ class TestPipelineCommand:
         assert "[5/5]" in result.output
         assert "Saved" in result.output
 
+    @requires_torch
     @patch("sltk.io.elan_roundtrip.ElanDocument")
     @patch("sltk.segmentation.runner.get_runner")
     @patch("sltk.segmentation.h5_loader.h5_to_features")
@@ -1584,6 +1620,7 @@ class TestPipelineCommand:
         assert "Skipping TEASER" in result.output
         assert "Skipping NMS" in result.output
 
+    @requires_torch
     @patch("sltk.extraction.wilor.WiLoRExtractor")
     def test_pipeline_wilor_failure_aborts(self, mock_wilor_cls, runner, tmp_path):
         video = tmp_path / "test.mp4"

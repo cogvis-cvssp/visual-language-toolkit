@@ -29,12 +29,15 @@ Usage:
 """
 
 import json
+import logging
 from pathlib import Path
 from typing import Any
 
 from sltk.data.core import Sample, Segment, SegmentList
 from sltk.data.datasets.base import BaseDataset
 from sltk.exceptions import SampleNotFoundError
+
+logger = logging.getLogger(__name__)
 
 
 class WLASLDataset(BaseDataset):
@@ -179,12 +182,11 @@ class WLASLDataset(BaseDataset):
 
     def _load_sample(self, sample_id: str) -> Sample:
         """Load a single WLASL sample."""
-        # Find sample by ID
-        sample_meta = None
-        for s in self._samples:
-            if s["id"] == sample_id:
-                sample_meta = s
-                break
+        # O(1) lookup via an id->meta index built once (iteration would be
+        # O(n^2) with a per-sample linear scan).
+        if not hasattr(self, "_by_id"):
+            self._by_id = {s["id"]: s for s in self._samples}
+        sample_meta = self._by_id.get(sample_id)
 
         if sample_meta is None:
             raise SampleNotFoundError(sample_id, self.NAME)
@@ -194,22 +196,38 @@ class WLASLDataset(BaseDataset):
         # Find video file
         video_path = self._find_video(sample_meta["video_id"])
 
+        # Guard against an explicit fps of 0 (default only applies to a missing
+        # key) and against malformed frame_start > frame_end timing.
+        fps = sample_meta["fps"] or 25
+        frame_start = sample_meta["frame_start"]
+        frame_end = sample_meta["frame_end"]
+        start_sec = frame_start / fps
+        if frame_end > 0:
+            end_sec = frame_end / fps
+            if end_sec < start_sec:
+                logger.warning(
+                    "WLASL sample %s has frame_start (%s) > frame_end (%s); "
+                    "treating as open-ended segment.",
+                    sample_id,
+                    frame_start,
+                    frame_end,
+                )
+                end_sec = float("inf")
+        else:
+            end_sec = float("inf")
+
         # Create segment for isolated sign
         segments = SegmentList(
             [
                 Segment(
-                    start=sample_meta["frame_start"] / sample_meta["fps"],
-                    end=(
-                        sample_meta["frame_end"] / sample_meta["fps"]
-                        if sample_meta["frame_end"] > 0
-                        else float("inf")
-                    ),
+                    start=start_sec,
+                    end=end_sec,
                     label=gloss,
                     tier="gloss",
                     metadata={
                         "gloss_idx": sample_meta["gloss_idx"],
-                        "frame_start": sample_meta["frame_start"],
-                        "frame_end": sample_meta["frame_end"],
+                        "frame_start": frame_start,
+                        "frame_end": frame_end,
                     },
                 )
             ]
@@ -261,7 +279,8 @@ class WLASLDataset(BaseDataset):
         return [
             s["id"]
             for s in self._samples
-            if s["gloss"].lower() == gloss_lower and s["split"] == self.split
+            if s["gloss"].lower() == gloss_lower
+            and (self.split == "all" or s["split"] == self.split)
         ]
 
     def get_signer_samples(self, signer_id: str) -> list[str]:
@@ -269,7 +288,7 @@ class WLASLDataset(BaseDataset):
         return [
             s["id"]
             for s in self._samples
-            if s["signer_id"] == signer_id and s["split"] == self.split
+            if s["signer_id"] == signer_id and (self.split == "all" or s["split"] == self.split)
         ]
 
     def summary(self) -> dict[str, Any]:

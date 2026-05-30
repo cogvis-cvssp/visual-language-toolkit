@@ -48,6 +48,27 @@ class TestAxisAngleToMatrix:
         # Should recover original (up to sign ambiguity for pi rotations)
         np.testing.assert_array_almost_equal(aa_original, aa_recovered, decimal=5)
 
+    def test_roundtrip_180_degrees(self):
+        """180-degree rotations must recover the correct axis.
+
+        Regression: the skew-symmetric axis recovery degenerates at theta=pi
+        (sin(theta)=0), which previously returned the wrong axis [0,0,pi].
+        """
+        pi = np.pi
+        axes = [
+            [pi, 0.0, 0.0],
+            [0.0, pi, 0.0],
+            [0.0, 0.0, pi],
+            [pi / np.sqrt(2), pi / np.sqrt(2), 0.0],  # 180 deg about a diagonal
+        ]
+        for aa in axes:
+            mat = axis_angle_to_matrix(np.array(aa, dtype=np.float64))
+            recovered = matrix_to_axis_angle(mat)
+            # Rotation-by-pi axis is recovered up to overall sign, so compare
+            # via the reconstructed matrix rather than the raw vector.
+            mat2 = axis_angle_to_matrix(recovered)
+            np.testing.assert_allclose(mat, mat2, atol=1e-6)
+
 
 class TestMatrixTo6D:
     """Tests for rotation matrix to 6D conversion."""

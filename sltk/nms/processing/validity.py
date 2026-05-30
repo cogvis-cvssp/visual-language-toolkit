@@ -1,6 +1,10 @@
 """Validity masking and segmentation for frame-level detection."""
 
+import logging
+
 import numpy as np
+
+logger = logging.getLogger(__name__)
 
 
 def compute_validity_mask(
@@ -14,9 +18,11 @@ def compute_validity_mask(
         eyelid_present = eyelid > 0
         valid &= eyelid_present
         if verbose:
-            print(
-                f"  Eyelid present: {eyelid_present.sum()}/{n} frames "
-                f"({100 * eyelid_present.mean():.0f}%)"
+            logger.info(
+                "  Eyelid present: %d/%d frames (%.0f%%)",
+                eyelid_present.sum(),
+                n,
+                100 * eyelid_present.mean(),
             )
 
     if scores is not None:
@@ -25,7 +31,7 @@ def compute_validity_mask(
         valid &= score_ok
         if verbose:
             dropped = before - valid.sum()
-            print(f"  Score >= {min_score}: dropped {dropped} frames")
+            logger.info("  Score >= %s: dropped %d frames", min_score, dropped)
 
     if pose is not None and yaw_limit > 0:
         yaw = np.abs(pose[:, 1])
@@ -34,30 +40,12 @@ def compute_validity_mask(
         valid &= frontal
         if verbose:
             dropped = before - valid.sum()
-            print(f"  Yaw < {yaw_limit:.1f} rad: dropped {dropped} frames")
+            logger.info("  Yaw < %.1f rad: dropped %d frames", yaw_limit, dropped)
 
     if verbose:
-        print(f"  Valid frames: {valid.sum()}/{n} ({100 * valid.mean():.0f}%)")
+        logger.info("  Valid frames: %d/%d (%.0f%%)", valid.sum(), n, 100 * valid.mean())
 
     return valid
-
-
-def filter_by_side(boxes, side, frame_width=640, verbose=False):
-    """Return a boolean mask for frames on the chosen side."""
-    n = len(boxes)
-    mask = np.ones(n, dtype=bool)
-
-    if boxes is not None and side in ("left", "right"):
-        cx = (boxes[:, 0] + boxes[:, 2]) / 2
-        midpoint = frame_width / 2.0
-        if side == "left":
-            mask = cx < midpoint
-        else:
-            mask = cx >= midpoint
-        if verbose:
-            print(f"  Side filter '{side}': {mask.sum()}/{n} frames " f"({100 * mask.mean():.0f}%)")
-
-    return mask
 
 
 def segment_valid_regions(valid, min_segment=2, bridge_gap=2):

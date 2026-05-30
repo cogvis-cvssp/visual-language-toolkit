@@ -311,6 +311,7 @@ def _init_face_landmarker():
             min_detection_confidence=0.5,
         )
 
+    import os
     import urllib.request
     from pathlib import Path as _Path
 
@@ -324,7 +325,35 @@ def _init_face_landmarker():
             "face_landmarker/face_landmarker/float16/latest/"
             "face_landmarker.task"
         )
-        urllib.request.urlretrieve(url, str(model_path))
+        # Download to a temp file in the same directory and atomically rename
+        # on success so an interrupted download never leaves a truncated file
+        # at ``model_path`` (which would poison every subsequent run).
+        tmp_path = model_path.with_suffix(".task.tmp")
+        try:
+            with urllib.request.urlopen(url, timeout=60) as response:
+                with open(tmp_path, "wb") as fh:
+                    # Stream in chunks to bound memory and avoid an indefinite
+                    # blocking download with no timeout (as urlretrieve has).
+                    while True:
+                        chunk = response.read(1 << 16)
+                        if not chunk:
+                            break
+                        fh.write(chunk)
+            # Sanity-check: the model is ~3.7 MB; reject obviously truncated
+            # downloads (e.g. an error page) before promoting into place.
+            if tmp_path.stat().st_size < 1_000_000:
+                raise OSError(
+                    f"Downloaded face_landmarker.task is too small "
+                    f"({tmp_path.stat().st_size} bytes); download likely failed"
+                )
+            os.replace(tmp_path, model_path)
+        except BaseException:
+            # Clean up the partial file on any failure (including Ctrl-C).
+            try:
+                tmp_path.unlink()
+            except FileNotFoundError:
+                pass
+            raise
 
     base_options = mp.tasks.BaseOptions(model_asset_path=str(model_path))
     options = mp.tasks.vision.FaceLandmarkerOptions(

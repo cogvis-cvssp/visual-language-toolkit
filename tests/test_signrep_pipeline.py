@@ -546,15 +546,16 @@ class TestFindOverlappingWindows:
 
         frame_indices = np.array([0, 4, 8, 12, 16, 20])
         segment_length = 16
-        # Segment from frame 10 to 20: overlaps windows starting at 0..16
+        # Segment from frame 10 to 20 INCLUSIVE: a window overlaps when
+        # start <= seg_end and start+len > seg_start.
         result = find_overlapping_windows(frame_indices, segment_length, 10, 20)
-        # Window [0, 16) overlaps [10,20): yes (0 < 20 and 16 > 10)
-        # Window [4, 20) overlaps [10,20): yes
-        # Window [8, 24) overlaps [10,20): yes
-        # Window [12, 28) overlaps: yes
-        # Window [16, 32) overlaps: yes (16 < 20 and 32 > 10)
-        # Window [20, 36) overlaps: no (20 < 20 is False)
-        expected = np.array([0, 1, 2, 3, 4])
+        # Window [0, 16):  0 <= 20 and 16 > 10  -> yes
+        # Window [4, 20):  4 <= 20 and 20 > 10  -> yes
+        # Window [8, 24):  yes
+        # Window [12, 28): yes
+        # Window [16, 32): yes
+        # Window [20, 36): 20 <= 20 (frame 20 is in the inclusive segment) -> yes
+        expected = np.array([0, 1, 2, 3, 4, 5])
         np.testing.assert_array_equal(result, expected)
 
     def test_single_frame_segment(self):
@@ -910,7 +911,6 @@ class TestGetPipeline:
         import sltk.embedding.pipeline as mod
 
         mod._pipeline = None
-        mod._pipeline_error = None
 
     @patch("sltk.embedding.pipeline.SignRepPipeline")
     def test_returns_same_instance(self, mock_cls):
@@ -928,7 +928,7 @@ class TestGetPipeline:
             self._reset_singleton()
 
     @patch("sltk.embedding.pipeline.SignRepPipeline")
-    def test_construction_failure_cached(self, mock_cls):
+    def test_construction_failure_not_cached(self, mock_cls):
         self._reset_singleton()
         mock_cls.side_effect = RuntimeError("GPU on fire")
 
@@ -937,9 +937,17 @@ class TestGetPipeline:
         try:
             with pytest.raises(RuntimeError, match="GPU on fire"):
                 get_pipeline(device="cpu")
-            # Subsequent calls should raise immediately from cached error
-            with pytest.raises(RuntimeError, match="Pipeline init failed"):
+            # The failure must NOT be cached: a later call retries construction
+            # (so a transient cause can be recovered) rather than raising a
+            # sticky error forever.
+            with pytest.raises(RuntimeError, match="GPU on fire"):
                 get_pipeline(device="cpu")
+            assert mock_cls.call_count == 2
+
+            # Once the cause is resolved, the next call succeeds.
+            mock_cls.side_effect = None
+            mock_cls.return_value = MagicMock()
+            assert get_pipeline(device="cpu") is not None
         finally:
             self._reset_singleton()
 
@@ -1489,12 +1497,12 @@ class TestSignRepEmbedderBackwardCompat:
 
         embedder = SignRepEmbedder(lazy_load=True)
 
-        # Test all mappings
+        # Only 'mean'/'max' are supported (they behave identically in both
+        # embed_video and embed_frames). The previously-inconsistent 'first'/
+        # 'last' aliases were removed and must now raise.
         mapping = {
             "mean": "mean_pool",
             "max": "max_pool",
-            "first": "middle",
-            "last": "middle",
         }
         for old_name, expected_method in mapping.items():
             embedder.embed_video("/test.mp4", aggregation=old_name)
@@ -1504,6 +1512,10 @@ class TestSignRepEmbedderBackwardCompat:
                 f"Aggregation '{old_name}' should map to '{expected_method}', "
                 f"got '{actual_method}'"
             )
+
+        for unsupported in ("first", "last", "bogus"):
+            with pytest.raises(ValueError, match="aggregation"):
+                embedder.embed_video("/test.mp4", aggregation=unsupported)
 
     @patch("sltk.embedding.pipeline.SignRepPipeline")
     def test_embed_video_return_all_segments(self, mock_pipeline_cls):

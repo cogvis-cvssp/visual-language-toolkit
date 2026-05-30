@@ -345,16 +345,26 @@ class TestFileLock:
 
         assert path.read_text() == "locked write"
 
-    def test_lock_file_cleanup(self, temp_dir):
-        """Test that lock files are cleaned up."""
+    def test_lock_persists_and_is_reusable(self, temp_dir):
+        """The .lock sentinel is intentionally NOT unlinked on release.
+
+        flock locks bind to the inode, not the path; unlinking on release would
+        let a later open() create a new inode and grant a second "exclusive"
+        lock while another holder still references the old inode. The persistent
+        sentinel is harmless and must remain re-acquirable.
+        """
         path = temp_dir / "lockable.txt"
+        lock_path = path.with_suffix(path.suffix + ".lock")
 
         with file_lock(path, exclusive=True):
             pass
+        # Sentinel persists by design...
+        assert lock_path.exists()
 
-        # Lock file should be cleaned up
-        lock_path = path.with_suffix(path.suffix + ".lock")
-        assert not lock_path.exists()
+        # ...and the lock can still be acquired again afterwards.
+        with file_lock(path, exclusive=True):
+            pass
+        assert lock_path.exists()
 
     def test_concurrent_locks_wait(self, temp_dir):
         """Test that concurrent exclusive locks wait."""

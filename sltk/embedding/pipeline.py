@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import json
 import logging
+import os
 import re
 import threading
 from collections import defaultdict
@@ -600,10 +601,15 @@ def parse_gloss_name(filename_stem):
 
 
 def find_overlapping_windows(frame_indices, segment_length, seg_start, seg_end):
-    """Find window indices overlapping [seg_start, seg_end). Vectorized."""
+    """Find window indices overlapping the inclusive segment [seg_start, seg_end].
+
+    Windows are [start, start + segment_length). seg_end is inclusive, so a
+    window touching only the final frame (start == seg_end) still overlaps.
+    Vectorized.
+    """
     starts = frame_indices
     ends = starts + segment_length
-    mask = (starts < seg_end) & (ends > seg_start)
+    mask = (starts <= seg_end) & (ends > seg_start)
     return np.where(mask)[0]
 
 
@@ -692,8 +698,23 @@ def load_model(checkpoint_path, device):
     logger.info("Loading checkpoint: %s", checkpoint_path)
     try:
         checkpoint = torch.load(checkpoint_path, map_location="cpu", weights_only=True)
-    except Exception:
-        logger.warning("weights_only=True failed, retrying with weights_only=False")
+    except Exception as exc:
+        # weights_only=False unpickles arbitrary objects, which executes any code
+        # embedded in a crafted checkpoint (RCE). Only load SignRep checkpoints
+        # from a trusted source. Security-conscious deployments can force the safe
+        # path with SLTK_STRICT_CHECKPOINT_LOADING=1 (no unsafe fallback).
+        if os.environ.get("SLTK_STRICT_CHECKPOINT_LOADING") == "1":
+            raise RuntimeError(
+                f"Safe checkpoint load (weights_only=True) failed for {checkpoint_path}: "
+                f"{exc}. Unset SLTK_STRICT_CHECKPOINT_LOADING to allow the unsafe "
+                "full-unpickle fallback for trusted checkpoints."
+            ) from exc
+        logger.warning(
+            "weights_only=True failed for %s (%s); retrying with weights_only=False "
+            "(unsafe full unpickle -- only do this for trusted checkpoints).",
+            checkpoint_path,
+            exc,
+        )
         checkpoint = torch.load(checkpoint_path, map_location="cpu", weights_only=False)
 
     if isinstance(checkpoint, dict) and "model" in checkpoint:
@@ -734,7 +755,15 @@ def load_model(checkpoint_path, device):
         )
 
     if not has_trained_heads:
-        logger.warning("Trained heads not found. Dictionary mode will use center-window heuristic.")
+        # The activity head is untrained, so its softmax outputs would be
+        # meaningless. We skip running it entirely (need_active is gated on this
+        # flag downstream) and persist active_probs as zeros. Activity-weighted
+        # pooling is unavailable; use a window-position method ("middle") instead.
+        logger.warning(
+            "Trained activity head not found. Activity probabilities are unavailable "
+            "and will be saved as zeros; activity-weighted pooling is disabled "
+            "(use method='middle' for dictionary extraction)."
+        )
 
     param_count = sum(p.numel() for p in model.parameters())
     logger.info("Parameters: %s", f"{param_count:,}")
@@ -873,7 +902,10 @@ class SignRepPipeline:
         Returns:
             DictionaryResult with the pooled feature and metadata.
         """
-        result = self._extract_batched(video_path, stride, need_active=True)
+        # Only request activity probs when the model has a trained activity head;
+        # otherwise the head holds untrained weights and its probs are meaningless.
+        need_active = getattr(self.model, "_has_trained_heads", False)
+        result = self._extract_batched(video_path, stride, need_active=need_active)
         if result is None:
             raise RuntimeError(f"No valid segments in {video_path}")
 
@@ -969,7 +1001,10 @@ class SignRepPipeline:
         Returns:
             ContinuousResult with L2-normalized features.
         """
-        result = self._extract_batched(video_path, stride, need_active=True)
+        # Only request activity probs when the model has a trained activity head;
+        # otherwise the head holds untrained weights and its probs are meaningless.
+        need_active = getattr(self.model, "_has_trained_heads", False)
+        result = self._extract_batched(video_path, stride, need_active=need_active)
         if result is None:
             raise RuntimeError(f"No valid segments in {video_path}")
 
@@ -1048,7 +1083,10 @@ class SignRepPipeline:
 
                 dir_features = []
                 for npz_path in tqdm(npz_files, desc=f"Loading dictionary ({p.name})"):
-                    data = np.load(npz_path, allow_pickle=True)
+                    # allow_pickle defaults to False: these .npz files hold only
+                    # plain ndarray data and may be shared between researchers, so
+                    # object pickling must stay off (pickle in .npz is an RCE vector).
+                    data = np.load(npz_path)
 
                     feat = None
                     for key in [
@@ -1152,7 +1190,7 @@ class SignRepPipeline:
                         start_frame=seg_start,
                         end_frame=seg_end,
                         start_ms=frame_to_ms(seg_start, fps),
-                        end_ms=frame_to_ms(seg_end, fps),
+                        end_ms=frame_to_ms(seg_end + 1, fps),  # end_frame is inclusive
                         start_timestamp=seg.get("start_timestamp", ""),
                         end_timestamp=seg.get("end_timestamp", ""),
                         num_windows=0,
@@ -1190,7 +1228,7 @@ class SignRepPipeline:
                     start_frame=seg_start,
                     end_frame=seg_end,
                     start_ms=frame_to_ms(seg_start, fps),
-                    end_ms=frame_to_ms(seg_end, fps),
+                    end_ms=frame_to_ms(seg_end + 1, fps),  # end_frame is inclusive
                     start_timestamp=seg.get("start_timestamp", ""),
                     end_timestamp=seg.get("end_timestamp", ""),
                     num_windows=len(win_idx),
@@ -1239,15 +1277,30 @@ class SignRepPipeline:
             frame_indices_np = features.frame_indices
             fps = features.fps
         elif isinstance(features, (str, Path)):
-            data = np.load(str(features), allow_pickle=True)
+            # allow_pickle stays False (default): only ndarray data is read.
+            data = np.load(str(features))
+            feats_np = None
             for key in ["latents", "features"]:
                 if key in data:
                     feats_np = data[key].astype(np.float32)
                     break
+            if feats_np is None:
+                raise KeyError(
+                    f"No feature array found in {features}: expected one of "
+                    f"'latents'/'features', got {list(data.keys())}"
+                )
             frame_indices_np = data["frame_indices"].astype(np.int64)
             fps = float(data.get("fps", 25.0))
         elif isinstance(features, np.ndarray):
             feats_np = features
+            # A bare array carries no frame indices, so we fall back to the
+            # default continuous-extraction stride (4) and fps (25). This is only
+            # correct for features extracted with those settings.
+            logger.warning(
+                "spot() received a bare feature array without frame indices; "
+                "assuming stride=4 and fps=25. Pass a ContinuousResult or an .npz "
+                "with 'frame_indices'/'fps' for other extraction settings."
+            )
             frame_indices_np = np.arange(len(features)) * 4
             fps = 25.0
         else:
@@ -1394,7 +1447,7 @@ class SignRepPipeline:
                     start_frame=seg["start_frame"],
                     end_frame=seg["end_frame"],
                     start_ms=frame_to_ms(seg["start_frame"], fps),
-                    end_ms=frame_to_ms(seg["end_frame"], fps),
+                    end_ms=frame_to_ms(seg["end_frame"] + 1, fps),  # end_frame is inclusive
                     start_timestamp=seg.get("start_timestamp", ""),
                     end_timestamp=seg.get("end_timestamp", ""),
                     num_windows=1,
@@ -1489,11 +1542,20 @@ class SignRepPipeline:
                 logger.warning("%s not found, skipping %s", npz_path, video_id)
                 continue
 
-            data = np.load(npz_path, allow_pickle=True)
+            # allow_pickle defaults to False: these .npz files hold only plain
+            # ndarray data and may be shared between researchers, so object
+            # pickling must stay off (pickle in .npz is an RCE vector).
+            data = np.load(npz_path)
+            feats_np = None
             for key in [feature_key, "latents", "features"]:
                 if key in data:
                     feats_np = data[key].astype(np.float32)
                     break
+            if feats_np is None:
+                raise KeyError(
+                    f"No feature array found in {npz_path}: expected one of "
+                    f"{[feature_key, 'latents', 'features']}, got {list(data.keys())}"
+                )
             frame_indices_np = data["frame_indices"].astype(np.int64)
             fps = float(data.get("fps", 25.0))
 
@@ -1535,12 +1597,18 @@ class SignRepPipeline:
 
 _pipeline: SignRepPipeline | None = None
 _pipeline_lock = threading.Lock()
-_pipeline_error: str | None = None
 
 
 def get_pipeline(device: str = "auto", **kwargs) -> SignRepPipeline:
-    """Thread-safe lazy singleton for the SignRep pipeline."""
-    global _pipeline, _pipeline_error
+    """Thread-safe lazy singleton for the SignRep pipeline.
+
+    Construction failures are not cached: a transient cause (e.g. a missing
+    checkpoint that is later placed, or a CUDA OOM) can be recovered by simply
+    calling again, without restarting the process. Note that once the singleton
+    is built, later ``device``/``kwargs`` are ignored; call ``reset_pipeline()``
+    first to rebuild with different settings.
+    """
+    global _pipeline
 
     if _pipeline is not None:
         return _pipeline
@@ -1548,11 +1616,19 @@ def get_pipeline(device: str = "auto", **kwargs) -> SignRepPipeline:
     with _pipeline_lock:
         if _pipeline is not None:
             return _pipeline
-        if _pipeline_error is not None:
-            raise RuntimeError(f"Pipeline init failed: {_pipeline_error}")
-        try:
-            _pipeline = SignRepPipeline(device=device, **kwargs)
-            return _pipeline
-        except Exception as e:
-            _pipeline_error = str(e)
-            raise
+        # Let each call retry construction; do not cache the error so a
+        # recoverable failure does not become permanent for the process lifetime.
+        _pipeline = SignRepPipeline(device=device, **kwargs)
+        return _pipeline
+
+
+def reset_pipeline() -> None:
+    """Clear the cached SignRep pipeline so the next get_pipeline() rebuilds it.
+
+    Useful after fixing a failed construction (e.g. downloading a missing
+    checkpoint) or to rebuild on a different device/checkpoint.
+    """
+    global _pipeline
+
+    with _pipeline_lock:
+        _pipeline = None

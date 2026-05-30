@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import json
 import logging
+import threading
 from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
@@ -541,11 +542,20 @@ class FeatureConnectionManager:
 
 # Module-level instance for convenience
 _manager: FeatureConnectionManager | None = None
+_manager_lock = threading.Lock()
 
 
 def get_feature_manager() -> FeatureConnectionManager:
-    """Get the global feature connection manager instance."""
+    """Get the global feature connection manager instance.
+
+    Thread-safe using double-checked locking so concurrent first access
+    does not construct (and silently discard the in-memory scan cache of)
+    duplicate FeatureConnectionManager instances.
+    """
     global _manager
     if _manager is None:
-        _manager = FeatureConnectionManager()
+        with _manager_lock:
+            # Double-check after acquiring lock
+            if _manager is None:
+                _manager = FeatureConnectionManager()
     return _manager
