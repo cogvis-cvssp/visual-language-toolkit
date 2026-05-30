@@ -1,0 +1,350 @@
+"""2D skeleton overlay rendering on individual video frames.
+
+Reads per-backend pose detections from an H5 file and draws them onto BGR
+frames, with single-frame and frame-range batch helpers.
+"""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+import numpy as np
+
+from sltk.visualization.frames._common import _read_exact_frame, logger
+
+
+def render_frame(
+    video_path: str | Path,
+    h5_path: str | Path,
+    frame_num: int,
+    viz_type: str,
+) -> np.ndarray:
+    """Render a single video frame with skeleton overlay.
+
+    Args:
+        video_path: Path to source video.
+        h5_path: Path to H5 pose file.
+        frame_num: Zero-based frame index to render.
+        viz_type: Backend name (``"wilor"``, ``"nlf"``, ``"teaser"``).
+
+    Returns:
+        BGR numpy array ``(H, W, 3)`` with overlay drawn.
+    """
+    import cv2
+    import h5py
+
+    # Read the video frame (frame-accurate; guards against codec seek snapping)
+    cap = cv2.VideoCapture(str(video_path))
+    try:
+        ret, frame = _read_exact_frame(cap, frame_num)
+        if not ret:
+            raise ValueError(f"Could not read frame {frame_num} from {video_path}")
+    finally:
+        cap.release()
+
+    # Draw detections from H5
+    with h5py.File(str(h5_path), "r") as f:
+        dets = _get_detections_for_frame(f, frame_num, viz_type)
+        _draw_detections(frame, dets, viz_type)
+
+    return frame
+
+
+def render_frames(
+    video_path: str | Path,
+    h5_path: str | Path,
+    frame_range: range,
+    viz_type: str,
+    output_dir: str | Path,
+) -> list[Path]:
+    """Render multiple frames with skeleton overlay and save as PNGs.
+
+    Args:
+        video_path: Path to source video.
+        h5_path: Path to H5 pose file.
+        frame_range: Range of frame indices to render.
+        viz_type: Backend name (``"wilor"``, ``"nlf"``, ``"teaser"``).
+        output_dir: Directory to write PNG files into.
+
+    Returns:
+        List of paths to saved PNG files.
+    """
+    import cv2
+    import h5py
+
+    output_dir = Path(output_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+    saved: list[Path] = []
+
+    # For a contiguous (step==1) range, seek once to the start and read forward
+    # sequentially: sequential decode is both reliable and faster than re-seeking
+    # every frame, and per-frame CAP_PROP_POS_FRAMES seeks can land on the wrong
+    # frame for inter-frame-compressed codecs (desyncing overlay from pose).
+    sequential = frame_range.step == 1 and len(frame_range) > 0
+
+    cap = cv2.VideoCapture(str(video_path))
+    try:
+        with h5py.File(str(h5_path), "r") as f:
+            if sequential:
+                # Seek once to the first frame, then advance with plain reads.
+                ret, frame = _read_exact_frame(cap, frame_range.start)
+                for frame_num in frame_range:
+                    if frame_num != frame_range.start:
+                        ret, frame = cap.read()
+                    if not ret:
+                        logger.warning("Could not read frame %d, skipping", frame_num)
+                        continue
+
+                    dets = _get_detections_for_frame(f, frame_num, viz_type)
+                    _draw_detections(frame, dets, viz_type)
+
+                    out_path = output_dir / f"frame_{frame_num:06d}.png"
+                    cv2.imwrite(str(out_path), frame)
+                    saved.append(out_path)
+            else:
+                # Non-unit step: frame-accurate seek per requested index.
+                for frame_num in frame_range:
+                    ret, frame = _read_exact_frame(cap, frame_num)
+                    if not ret:
+                        logger.warning("Could not read frame %d, skipping", frame_num)
+                        continue
+
+                    dets = _get_detections_for_frame(f, frame_num, viz_type)
+                    _draw_detections(frame, dets, viz_type)
+
+                    out_path = output_dir / f"frame_{frame_num:06d}.png"
+                    cv2.imwrite(str(out_path), frame)
+                    saved.append(out_path)
+    finally:
+        cap.release()
+
+    return saved
+
+
+def _get_detections_for_frame(
+    f,
+    frame_num: int,
+    viz_type: str,
+) -> dict[str, np.ndarray | None]:
+    """Extract detection arrays for a single frame from an open H5 file.
+
+    Handles both sparse (``frame_idx``) and flat (``img_idx``) storage.
+    """
+    frame_idx = f["frame_idx"][:] if "frame_idx" in f else None
+
+    if viz_type == "wilor":
+        return _get_wilor_frame(f, frame_num, frame_idx)
+    elif viz_type == "nlf":
+        return _get_nlf_frame(f, frame_num, frame_idx)
+    elif viz_type == "teaser":
+        return _get_teaser_frame(f, frame_num, frame_idx)
+    elif viz_type == "mediapipe":
+        return _get_mediapipe_frame(f, frame_num, frame_idx)
+    elif viz_type == "rtmpose":
+        return _get_rtmpose_frame(f, frame_num)
+    else:
+        logger.warning("Unknown viz_type %r, returning empty detections", viz_type)
+        return {}
+
+
+def _resolve_sparse_range(
+    frame_num: int,
+    frame_idx: np.ndarray | None,
+) -> tuple[int, int]:
+    """Resolve a frame number to a (start, end) slice using sparse frame_idx."""
+    if frame_idx is None or frame_num >= len(frame_idx):
+        return (-1, -1)
+    start_idx, count = frame_idx[frame_num]
+    if start_idx < 0 or count == 0:
+        return (-1, -1)
+    return (int(start_idx), int(start_idx + count))
+
+
+def _resolve_flat_range(
+    f,
+    frame_num: int,
+) -> tuple[int, int]:
+    """Resolve a frame number using flat img_idx array."""
+    if "img_idx" not in f:
+        return (-1, -1)
+    img_idx = f["img_idx"][:]
+    mask = np.where(img_idx == frame_num)[0]
+    if len(mask) == 0:
+        return (-1, -1)
+    return (int(mask[0]), int(mask[-1]) + 1)
+
+
+def _get_wilor_frame(f, frame_num, frame_idx):
+    kpts_2d = f["kpts_2d"][:] if "kpts_2d" in f else None
+    if kpts_2d is None:
+        return {}
+
+    if frame_idx is not None:
+        start, end = _resolve_sparse_range(frame_num, frame_idx)
+    else:
+        start, end = _resolve_flat_range(f, frame_num)
+
+    if start < 0:
+        return {"kpts_2d": np.empty((0, 21, 2)), "right": np.empty((0,), dtype=bool)}
+
+    right_flags = f["right"][start:end] if "right" in f else None
+    return {
+        "kpts_2d": np.array(kpts_2d[start:end], dtype=np.float32),
+        "right": right_flags,
+    }
+
+
+def _get_nlf_frame(f, frame_num, frame_idx):
+    joints2d = f["joints2d"][:] if "joints2d" in f else None
+    if joints2d is None:
+        return {}
+
+    if frame_idx is not None:
+        start, end = _resolve_sparse_range(frame_num, frame_idx)
+    else:
+        start, end = _resolve_flat_range(f, frame_num)
+
+    if start < 0:
+        return {"joints2d": np.empty((0, 55, 2))}
+
+    return {"joints2d": np.array(joints2d[start:end], dtype=np.float32)}
+
+
+def _get_teaser_frame(f, frame_num, frame_idx):
+    boxes = f["boxes"][:] if "boxes" in f else None
+    if boxes is None:
+        return {}
+
+    start, end = _resolve_sparse_range(frame_num, frame_idx)
+    if start < 0:
+        return {"boxes": np.empty((0, 4))}
+
+    result: dict[str, np.ndarray | None] = {
+        "boxes": np.array(boxes[start:end], dtype=np.float32),
+        "scores": (
+            np.array(f["boxes_scores"][start:end], dtype=np.float32)
+            if "boxes_scores" in f
+            else None
+        ),
+        "jaw_pose": (
+            np.array(f["flame/jaw_pose"][start:end], dtype=np.float32)
+            if "flame/jaw_pose" in f
+            else None
+        ),
+        "expression": (
+            np.array(f["flame/expression"][start:end], dtype=np.float32)
+            if "flame/expression" in f
+            else None
+        ),
+        "eyelid_params": (
+            np.array(f["flame/eyelid_params"][start:end], dtype=np.float32)
+            if "flame/eyelid_params" in f
+            else None
+        ),
+        "landmarks_2d": (
+            np.array(f["landmarks_2d"][start:end], dtype=np.float32)
+            if "landmarks_2d" in f
+            else None
+        ),
+    }
+    return result
+
+
+def _get_mediapipe_frame(f, frame_num, frame_idx):
+    poses = f["poses"][:] if "poses" in f else None
+    if poses is None:
+        return {}
+
+    total_frames = len(frame_idx) if frame_idx is not None else len(poses)
+    is_sparse = frame_idx is not None and len(poses) < total_frames
+
+    if is_sparse:
+        start, end = _resolve_sparse_range(frame_num, frame_idx)
+        if start < 0 or start >= len(poses):
+            return {"poses": None}
+        return {
+            "poses": poses[start],
+            "confidence": f["confidence"][start] if "confidence" in f else None,
+            "left_hand": f["left_hand"][start] if "left_hand" in f else None,
+            "right_hand": f["right_hand"][start] if "right_hand" in f else None,
+        }
+    elif frame_num < len(poses):
+        return {
+            "poses": poses[frame_num],
+            "confidence": (f["confidence"][frame_num] if "confidence" in f else None),
+            "left_hand": (f["left_hand"][frame_num] if "left_hand" in f else None),
+            "right_hand": (f["right_hand"][frame_num] if "right_hand" in f else None),
+        }
+    return {"poses": None}
+
+
+def _get_rtmpose_frame(f, frame_num):
+    keypoints = f["keypoints"][:] if "keypoints" in f else None
+    if keypoints is None or frame_num >= len(keypoints):
+        return {}
+    frame_kpts = np.array(keypoints[frame_num], dtype=np.float32)
+    valid = ~np.isnan(frame_kpts[:, :, 0]).all(axis=1)
+    if valid.any():
+        return {"keypoints": frame_kpts[valid]}
+    return {"keypoints": np.empty((0, 133, 3))}
+
+
+def _draw_detections(frame: np.ndarray, dets: dict, viz_type: str) -> None:
+    """Draw detections onto a BGR frame in-place."""
+    if not dets:
+        return
+
+    if viz_type == "wilor":
+        kpts_2d = dets.get("kpts_2d")
+        if kpts_2d is not None and len(kpts_2d) > 0:
+            from sltk.visualization.skeleton import draw_wilor_hands
+
+            draw_wilor_hands(frame, kpts_2d, dets.get("right"))
+
+    elif viz_type == "nlf":
+        joints2d = dets.get("joints2d")
+        if joints2d is not None and len(joints2d) > 0:
+            from sltk.visualization.skeleton import draw_nlf_body
+
+            draw_nlf_body(frame, joints2d)
+
+    elif viz_type == "teaser":
+        boxes = dets.get("boxes")
+        if boxes is not None and len(boxes) > 0:
+            from sltk.visualization.skeleton import (
+                draw_teaser_face,
+                draw_teaser_landmarks,
+            )
+
+            draw_teaser_face(
+                frame,
+                boxes,
+                dets.get("scores"),
+                dets.get("jaw_pose"),
+                dets.get("expression"),
+                dets.get("eyelid_params"),
+            )
+            landmarks_2d = dets.get("landmarks_2d")
+            if landmarks_2d is not None:
+                draw_teaser_landmarks(frame, landmarks_2d)
+
+    elif viz_type == "mediapipe":
+        poses = dets.get("poses")
+        if poses is not None:
+            from sltk.visualization.skeleton import draw_mediapipe_skeleton
+
+            draw_mediapipe_skeleton(
+                frame,
+                poses,
+                dets.get("confidence"),
+                dets.get("left_hand"),
+                dets.get("right_hand"),
+            )
+
+    elif viz_type == "rtmpose":
+        keypoints = dets.get("keypoints")
+        if keypoints is not None and len(keypoints) > 0:
+            from sltk.visualization.skeleton import draw_rtmpose_wholebody
+
+            draw_rtmpose_wholebody(frame, keypoints)

@@ -812,173 +812,6 @@ def suggest_safe_path(
 
 
 # ============================================================================
-# Safe ELAN Export Integration
-# ============================================================================
-
-
-def safe_write_eaf(
-    segments: Any,  # SegmentList
-    output_path: str | Path,
-    video_path: str | Path | None = None,
-    author: str = "SLTK",
-    tier_types: dict[str, str] | None = None,
-    overwrite: bool = False,
-    auto_version: bool = True,
-) -> Path:
-    """
-    Safely write segments to an ELAN .eaf file.
-
-    Wraps the standard write_eaf function with safe write operations.
-    By default, will auto-version if the file exists rather than failing.
-
-    Args:
-        segments: SegmentList to export
-        output_path: Output .eaf file path
-        video_path: Optional path to linked video file
-        author: Author name for ELAN file metadata
-        tier_types: Optional mapping of tier names to linguistic types
-        overwrite: If True, allow overwriting existing files
-        auto_version: If True and file exists (and not overwrite),
-                     automatically create versioned file
-
-    Returns:
-        Path to created .eaf file
-
-    Raises:
-        FileExistsError: If file exists, overwrite=False, and auto_version=False
-
-    Example:
-        >>> safe_write_eaf(segments, "output.eaf", video_path="video.mp4")
-        PosixPath('output.eaf')  # or 'output_v001.eaf' if original exists
-    """
-    from sltk.io.elan import write_eaf
-
-    output_path = Path(output_path)
-
-    # Check if file exists and handle accordingly
-    if output_path.exists() and not overwrite:
-        if auto_version:
-            # Generate versioned path
-            output_path = generate_export_path(
-                output_path,
-                suffix="",
-                timestamp=False,
-                output_dir=output_path.parent,
-            )
-            # Actually use versioned naming
-            stem = output_path.stem
-            parent = output_path.parent
-            ext = output_path.suffix
-
-            version_pattern = re.compile(rf"^{re.escape(stem)}_v(\d{{3}}){re.escape(ext)}$")
-            highest_version = 0
-            for existing in parent.iterdir():
-                match = version_pattern.match(existing.name)
-                if match:
-                    highest_version = max(highest_version, int(match.group(1)))
-
-            next_version = highest_version + 1
-            output_path = parent / f"{stem}_v{next_version:03d}{ext}"
-            logger.info(f"File exists, auto-versioning to: {output_path}")
-        else:
-            raise FileAlreadyExistsError(
-                f"File already exists: {output_path}. "
-                "Set overwrite=True to replace or auto_version=True for automatic versioning."
-            )
-
-    # Use atomic write with callback
-    def _write(path: Path) -> None:
-        write_eaf(segments, path, video_path=video_path, author=author, tier_types=tier_types)
-
-    return atomic_write_with_callback(output_path, _write, overwrite=True)
-
-
-def safe_add_tier_to_eaf(
-    source_path: str | Path,
-    segments: Any,  # SegmentList
-    output_path: str | Path | None = None,
-    tier_name: str = "AI_Segmentation",
-    linguistic_type: str = "default-lt",
-    backup_original: bool = True,
-) -> dict[str, Path | None]:
-    """
-    Safely add a new tier to an existing ELAN file.
-
-    Creates a new file with the added tier, never modifying the original.
-    Optionally creates a backup of the original file.
-
-    Args:
-        source_path: Path to existing .eaf file
-        segments: SegmentList with annotations to add as new tier
-        output_path: Path for new .eaf file. If None, auto-generates path.
-        tier_name: Name for the new tier
-        linguistic_type: Linguistic type reference for the tier
-        backup_original: Whether to create a backup of the source file
-
-    Returns:
-        Dictionary with paths: {"output": Path, "backup": Path | None}
-
-    Example:
-        >>> result = safe_add_tier_to_eaf(
-        ...     "original.eaf",
-        ...     ai_segments,
-        ...     tier_name="AI_Predictions"
-        ... )
-        >>> print(result["output"])
-        PosixPath('original_AI_20260202_143022.eaf')
-    """
-    from sltk.io.elan import add_tier_to_eaf
-
-    source_path = Path(source_path)
-    result: dict[str, Path | None] = {"output": None, "backup": None}
-
-    # Create backup if requested
-    if backup_original and source_path.exists():
-        result["backup"] = backup_file(source_path)
-
-    # Generate output path if not provided
-    if output_path is None:
-        output_path = generate_export_path(
-            source_path,
-            suffix="_AI",
-            timestamp=True,
-        )
-    else:
-        output_path = Path(output_path)
-
-        # Ensure we don't overwrite the source
-        if output_path.resolve() == source_path.resolve():
-            output_path = generate_export_path(
-                source_path,
-                suffix="_AI",
-                timestamp=True,
-            )
-            logger.warning(f"Output path same as source, auto-generating: {output_path}")
-
-        # Check if output exists
-        if output_path.exists():
-            output_path = generate_export_path(
-                output_path,
-                suffix="",
-                timestamp=True,
-            )
-
-    # Perform the tier addition with atomic write
-    def _add_tier(path: Path) -> None:
-        add_tier_to_eaf(
-            source_path,
-            segments,
-            path,
-            tier_name=tier_name,
-            linguistic_type=linguistic_type,
-        )
-
-    result["output"] = atomic_write_with_callback(output_path, _add_tier, overwrite=False)
-
-    return result
-
-
-# ============================================================================
 # Cleanup Utilities
 # ============================================================================
 
@@ -1085,3 +918,18 @@ def cleanup_old_backups(
                 logger.warning(f"Failed to delete {path}: {e}")
 
     return to_delete
+
+
+# The ELAN-specific safe writers now live in ``sltk.io.elan`` (next to
+# ``write_eaf``), keeping this module a purely generic atomic-write utility.
+# These names are re-exported lazily for backward compatibility so existing
+# importers (``from sltk.io.safe_write import safe_write_eaf``) keep working
+# without recreating an ``elan -> safe_write -> elan`` import cycle: the import
+# of ``sltk.io.elan`` only happens on attribute access, after both modules have
+# finished loading.
+def __getattr__(name: str):
+    if name in ("safe_write_eaf", "safe_add_tier_to_eaf"):
+        from sltk.io import elan
+
+        return getattr(elan, name)
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")

@@ -59,6 +59,7 @@ markdown_extensions:
 
 nav:
   - Home: index.md
+  - Architecture: architecture.md
   - Getting Started:
     - Installation: getting-started/installation.md
     - Quick Start: getting-started/quickstart.md
@@ -88,7 +89,9 @@ nav:
     - CLI: api/cli.md
   - Datasets:
     - Overview: datasets/overview.md
-  - Contributing: contributing.md
+  - Development:
+    - Contributing: contributing.md
+    - Extending SLTK: extending.md
 
 extra:
   social:

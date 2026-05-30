@@ -1,0 +1,639 @@
+"""3D mesh reconstruction and composite overlay rendering on video frames.
+
+Loads and caches MANO / SMPL-X / FLAME models, reconstructs per-frame meshes
+from extractor H5 params, and overlays them on the source video frame
+(individually or layered with body-part masking).
+"""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+import numpy as np
+
+from sltk.visualization.frames._common import _read_exact_frame, logger
+from sltk.visualization.frames.overlay import _draw_detections, _get_detections_for_frame
+
+# ---------------------------------------------------------------------------
+# MANO mesh rendering from H5 params
+# ---------------------------------------------------------------------------
+
+_MANO_MODEL_CACHE: dict[str, object] = {}
+_SMPLX_MODEL_CACHE: dict[str, object] = {}
+_SMPLX_MASKED_FACES_CACHE: dict[str, np.ndarray] = {}
+_FLAME_PROCESSOR_CACHE: dict[str, object] = {}
+
+
+def _get_mano_model(is_right: bool = True):
+    """Load and cache a MANO model for vertex reconstruction.
+
+    Uses ``smplx.MANOLayer`` (not ``smplx.MANO``) to match WiLoR's custom
+    wrapper, which avoids the ``pose_mean`` axis-angle/rotation-matrix shape
+    mismatch when calling ``forward(pose2rot=False)``.
+
+    Searches for MANO data in the same locations as the WiLoR extractor:
+    ``sltk/weights/wilor/mano_data/`` or ``~/.cache/sltk/weights/wilor/mano_data/``.
+    """
+    key = "right" if is_right else "left"
+    if key in _MANO_MODEL_CACHE:
+        return _MANO_MODEL_CACHE[key]
+
+    from smplx import MANOLayer
+
+    # Find mano_data directory
+    candidates = [
+        Path(__file__).resolve().parent.parent.parent / "weights" / "wilor" / "mano_data",
+        Path.home() / ".cache" / "sltk" / "weights" / "wilor" / "mano_data",
+    ]
+    mano_dir = None
+    for c in candidates:
+        if c.exists():
+            mano_dir = c
+            break
+    if mano_dir is None:
+        raise FileNotFoundError(
+            "MANO model data not found. Run a WiLoR extraction first to "
+            "download weights, or place MANO_RIGHT.pkl in "
+            "~/.cache/sltk/weights/wilor/mano_data/"
+        )
+
+    model = MANOLayer(
+        model_path=str(mano_dir) + "/",
+        is_rhand=is_right,
+        num_hand_joints=15,
+    )
+    model.eval()
+    _MANO_MODEL_CACHE[key] = model
+    return model
+
+
+def _compute_box_size(
+    bbox_w: float,
+    bbox_h: float,
+    rescale_factor: float = 2.5,
+    bbox_shape: tuple[int, int] = (192, 256),
+) -> float:
+    """Compute box_size from bounding box dimensions.
+
+    Replicates the bbox geometry computation from ``vitdet_gpu.py`` so that
+    ``cam_crop_to_full`` produces correct camera translations at viz time.
+    Default ``rescale_factor=2.5`` matches official WiLoR and ``WiLoRConfig``.
+    """
+    target_ratio = bbox_shape[0] / bbox_shape[1]
+    sw = rescale_factor * bbox_w
+    sh = rescale_factor * bbox_h
+    current_ratio = sw / (sh + 1e-8)
+    if current_ratio < target_ratio:
+        sw = sh * target_ratio
+    else:
+        sh = sw / target_ratio
+    return max(sw, sh)
+
+
+def _get_smplx_model():
+    """Load and cache a neutral SMPL-X model for vertex reconstruction."""
+    if "neutral" in _SMPLX_MODEL_CACHE:
+        return _SMPLX_MODEL_CACHE["neutral"]
+
+    import smplx as smplx_lib
+
+    from sltk.extraction.weights import get_weight_path
+
+    smplx_path = get_weight_path("nlf_smplx")
+    if smplx_path is None:
+        raise FileNotFoundError(
+            "SMPLX_NEUTRAL.npz not found. Run an NLF extraction first to "
+            "download weights, or set SLTK_NLF_SMPLX=/path/to/SMPLX_NEUTRAL.npz"
+        )
+
+    model = smplx_lib.create(
+        model_path=str(smplx_path),
+        model_type="smplx",
+        gender="neutral",
+        num_betas=10,
+        use_pca=False,
+        flat_hand_mean=True,
+        batch_size=1,
+    )
+    model.eval()
+    _SMPLX_MODEL_CACHE["neutral"] = model
+    return model
+
+
+def _get_flame_processor(device: str = "cpu"):
+    """Load and cache a FLAME processor for vertex reconstruction."""
+    if device in _FLAME_PROCESSOR_CACHE:
+        return _FLAME_PROCESSOR_CACHE[device]
+
+    from sltk.extraction.teaser_deps.flame.processor import FLAMEProcessor
+
+    proc = FLAMEProcessor(device=device)
+    _FLAME_PROCESSOR_CACHE[device] = proc
+    return proc
+
+
+def _get_smplx_masked_faces(
+    faces: np.ndarray,
+    exclude_parts: list[str],
+) -> np.ndarray:
+    """Remove triangles referencing excluded body part vertices.
+
+    Identifies body part vertices from the SMPL-X model's LBS (linear
+    blend skinning) weights.  Vertices whose dominant influence comes
+    from hand/head joints are classified as belonging to those parts.
+
+    SMPL-X joint layout:
+        15=head, 22=jaw, 23=left_eye, 24=right_eye,
+        20=left_wrist + 25-39=left_hand, 21=right_wrist + 40-54=right_hand
+
+    Args:
+        faces: ``(F, 3)`` original SMPL-X face array.
+        exclude_parts: List of parts to exclude (``"hands"``, ``"head"``).
+
+    Returns:
+        Filtered ``(F', 3)`` face array with excluded triangles removed.
+    """
+    if not exclude_parts:
+        return faces
+
+    cache_key = ",".join(sorted(exclude_parts))
+    if cache_key in _SMPLX_MASKED_FACES_CACHE:
+        return _SMPLX_MASKED_FACES_CACHE[cache_key]
+
+    # Derive vertex segmentation from the SMPL-X model's LBS weights
+    smplx_model = _get_smplx_model()
+    lbs = smplx_model.lbs_weights.detach().cpu().numpy()  # (10475, 55)
+
+    exclude_verts: set[int] = set()
+    threshold = 0.5
+
+    if "hands" in exclude_parts:
+        # Left hand: wrist(20) + finger joints(25-39)
+        lh_joints = [20] + list(range(25, 40))
+        lh_weight = lbs[:, lh_joints].sum(axis=1)
+        exclude_verts.update(np.where(lh_weight > threshold)[0].tolist())
+        # Right hand: wrist(21) + finger joints(40-54)
+        rh_joints = [21] + list(range(40, 55))
+        rh_weight = lbs[:, rh_joints].sum(axis=1)
+        exclude_verts.update(np.where(rh_weight > threshold)[0].tolist())
+
+    if "head" in exclude_parts:
+        # Head(15), jaw(22), left_eye(23), right_eye(24)
+        head_joints = [15, 22, 23, 24]
+        head_weight = lbs[:, head_joints].sum(axis=1)
+        exclude_verts.update(np.where(head_weight > threshold)[0].tolist())
+
+    if not exclude_verts:
+        return faces
+
+    # Remove all faces that reference any excluded vertex
+    exclude_arr = np.array(sorted(exclude_verts))
+    mask = np.isin(faces, exclude_arr).any(axis=1)
+    masked = faces[~mask]
+
+    _SMPLX_MASKED_FACES_CACHE[cache_key] = masked
+    return masked
+
+
+def _reconstruct_wilor_for_frame(
+    h5_file,
+    frame_num: int,
+    img_w: int,
+    img_h: int,
+    focal_length: float = 5000.0,
+    model_img_size: int = 256,
+) -> tuple | None:
+    """Reconstruct WiLoR MANO meshes for a single frame from an open H5 file.
+
+    Returns:
+        ``(vertices_list, faces, cam_t_list, fl_render, is_right_list)``
+        or ``None`` if no detections found.
+    """
+    import torch
+
+    f = h5_file
+    if "mano" not in f:
+        return None
+
+    img_idx = f["img_idx"][:]
+    mask = img_idx == frame_num
+    if not mask.any():
+        return None
+
+    global_orient = np.array(f["mano/global_orient"][:], dtype=np.float32)[mask]
+    hand_pose = np.array(f["mano/hand_pose"][:], dtype=np.float32)[mask]
+    betas = np.array(f["mano/betas"][:], dtype=np.float32)[mask]
+    cam = np.array(f["cam"][:], dtype=np.float32)[mask]
+    bboxes = np.array(f["bboxes"][:], dtype=np.float32)[mask]
+    right_flags = f["right"][:][mask]
+
+    ext_res = f.attrs.get("resolution")
+    if ext_res is not None:
+        ext_w, ext_h = float(ext_res[0]), float(ext_res[1])
+    else:
+        ext_w, ext_h = float(img_w), float(img_h)
+
+    fl_ext = focal_length / model_img_size * max(ext_w, ext_h)
+    fl_render = focal_length / model_img_size * max(img_w, img_h)
+
+    vertices_list = []
+    cam_t_list = []
+    is_right_list = []
+    faces = None
+
+    for i in range(len(global_orient)):
+        is_right = bool(right_flags[i])
+        mano_model = _get_mano_model(True)
+
+        with torch.no_grad():
+            mano_out = mano_model(
+                global_orient=torch.tensor(global_orient[i : i + 1]),
+                hand_pose=torch.tensor(hand_pose[i : i + 1]),
+                betas=torch.tensor(betas[i : i + 1]),
+                pose2rot=False,
+            )
+
+        verts = mano_out.vertices[0].numpy()
+        faces = mano_model.faces
+
+        if not is_right:
+            verts = verts.copy()
+            verts[:, 0] *= -1
+
+        x1, y1, x2, y2 = bboxes[i]
+        cx = (x1 + x2) / 2.0
+        cy = (y1 + y2) / 2.0
+        box_size = _compute_box_size(x2 - x1, y2 - y1)
+
+        cam_s, cam_tx, cam_ty = cam[i]
+        bs = box_size * cam_s + 1e-9
+        cam_tz = 2 * fl_ext / bs
+        cam_tx_full = (2 * (cx - ext_w / 2.0) / bs) + cam_tx
+        cam_ty_full = (2 * (cy - ext_h / 2.0) / bs) + cam_ty
+        cam_t = np.array([cam_tx_full, cam_ty_full, cam_tz], dtype=np.float32)
+
+        vertices_list.append(verts)
+        cam_t_list.append(cam_t)
+        is_right_list.append(is_right)
+
+    return (vertices_list, faces, cam_t_list, fl_render, is_right_list)
+
+
+def _reconstruct_smplx_for_frame(
+    h5_file,
+    frame_num: int,
+    img_w: int,
+    img_h: int,
+    fov: float = 60.0,
+) -> tuple | None:
+    """Reconstruct SMPL-X body mesh for a single frame from an open NLF H5 file.
+
+    Returns:
+        ``(vertices, faces, cam_t, focal_length)`` or ``None`` if no detection.
+    """
+    import torch
+
+    f = h5_file
+    if "smplx" not in f:
+        return None
+
+    img_idx = f["img_idx"][:]
+    mask = img_idx == frame_num
+    if not mask.any():
+        return None
+
+    # Take the first detection for this frame
+    idx = np.where(mask)[0][0]
+
+    global_orient = np.array(f["smplx/global_orient"][idx : idx + 1], dtype=np.float32)
+    body_pose = np.array(f["smplx/body_pose"][idx : idx + 1], dtype=np.float32)
+    left_hand_pose = np.array(f["smplx/left_hand_pose"][idx : idx + 1], dtype=np.float32)
+    right_hand_pose = np.array(f["smplx/right_hand_pose"][idx : idx + 1], dtype=np.float32)
+    jaw_pose = np.array(f["smplx/jaw_pose"][idx : idx + 1], dtype=np.float32)
+    betas = np.array(f["smplx/betas"][idx : idx + 1], dtype=np.float32)
+    trans = np.array(f["smplx/trans"][idx : idx + 1], dtype=np.float32)
+
+    # Eye poses may not be stored
+    if "smplx/leye_pose" in f:
+        leye_pose = np.array(f["smplx/leye_pose"][idx : idx + 1], dtype=np.float32)
+        reye_pose = np.array(f["smplx/reye_pose"][idx : idx + 1], dtype=np.float32)
+    else:
+        leye_pose = np.zeros((1, 3), dtype=np.float32)
+        reye_pose = np.zeros((1, 3), dtype=np.float32)
+
+    smplx_model = _get_smplx_model()
+
+    with torch.no_grad():
+        out = smplx_model(
+            global_orient=torch.tensor(global_orient),
+            body_pose=torch.tensor(body_pose),
+            left_hand_pose=torch.tensor(left_hand_pose),
+            right_hand_pose=torch.tensor(right_hand_pose),
+            jaw_pose=torch.tensor(jaw_pose),
+            leye_pose=torch.tensor(leye_pose),
+            reye_pose=torch.tensor(reye_pose),
+            betas=torch.tensor(betas),
+            pose2rot=True,
+        )
+
+    verts = out.vertices[0].numpy()  # (10475, 3)
+    faces = smplx_model.faces  # (F, 3)
+
+    fov_rad = np.radians(fov)
+    focal_length = img_w / (2.0 * np.tan(fov_rad / 2.0))
+    cam_t = trans[0]  # (3,) — NLF translation is already full-image camera space
+
+    return (verts, faces, cam_t, focal_length)
+
+
+def _reconstruct_teaser_for_frame(
+    h5_file,
+    frame_num: int,
+    img_w: int,
+    img_h: int,
+    focal_length: float = 5000.0,
+) -> tuple | None:
+    """Reconstruct FLAME face mesh for a single frame from a TEASER H5 file.
+
+    Returns:
+        ``(vertices, faces, cam_t, focal_length)`` or ``None`` if no detection.
+    """
+    f = h5_file
+
+    # TEASER uses frame_idx for sparse indexing
+    if "frame_idx" not in f:
+        return None
+
+    frame_idx = f["frame_idx"][:]
+
+    # Find detection for this frame
+    if "successful_frames" in f:
+        successful = f["successful_frames"][:]
+        det_mask = successful == frame_num
+        if not det_mask.any():
+            return None
+        idx = int(np.where(det_mask)[0][0])
+    else:
+        # Use frame_idx sparse indexing
+        if frame_num >= len(frame_idx):
+            return None
+        start_idx, count = frame_idx[frame_num]
+        if start_idx < 0 or count == 0:
+            return None
+        idx = int(start_idx)
+
+    # Read FLAME params for this detection
+    flame_params = {}
+    if "flame/jaw_pose" in f:
+        flame_params["jaw_pose"] = np.array(f["flame/jaw_pose"][idx : idx + 1], dtype=np.float32)
+    if "flame/expression" in f:
+        flame_params["expression"] = np.array(
+            f["flame/expression"][idx : idx + 1], dtype=np.float32
+        )
+    if "flame/eyelid_params" in f:
+        flame_params["eyelid_params"] = np.array(
+            f["flame/eyelid_params"][idx : idx + 1], dtype=np.float32
+        )
+    if "flame/shape" in f:
+        flame_params["shape_params"] = np.array(f["flame/shape"][idx : idx + 1], dtype=np.float32)
+
+    # Read pose_params (head rotation) and cam
+    if "pose_params" in f:
+        flame_params["pose_params"] = np.array(f["pose_params"][idx : idx + 1], dtype=np.float32)
+
+    cam = np.array(f["cam"][idx], dtype=np.float32)  # (3,) [scale, tx, ty]
+    boxes = np.array(f["boxes"][idx], dtype=np.float32)  # (4,) [x1, y1, x2, y2]
+
+    # Reconstruct vertices via FLAMEProcessor
+    try:
+        proc = _get_flame_processor(device="cpu")
+        result = proc.reconstruct_from_params(flame_params)
+    except FileNotFoundError:
+        logger.warning(
+            "FLAME model weights not found — cannot reconstruct face mesh. "
+            "Run a TEASER extraction with weights downloaded to enable face viz."
+        )
+        return None
+    verts = result["vertices"][0].cpu().numpy()  # (5023, 3)
+    flame_faces = proc._flame.faces_tensor.cpu().numpy()  # (F, 3)
+
+    # Camera conversion: TEASER crop geometry → full-image camera
+    # From teaser_processor.py crop_face_batched():
+    #   old_size = (right - left + bottom - top) / 2.0
+    #   size = old_size * crop_scale (1.4)
+    x1, y1, x2, y2 = boxes
+    box_w = x2 - x1
+    box_h = y2 - y1
+    cx = (x1 + x2) / 2.0
+    cy = (y1 + y2) / 2.0
+    old_size = (box_w + box_h) / 2.0
+    box_size = old_size * 1.4  # TEASER crop_scale
+
+    # TEASER's `cam` is weak-perspective `[s, tx, ty]` in normalized crop NDC:
+    #   proj_x_in_crop_ndc = s * vx + tx
+    # Converting to a perspective camera in the FULL image:
+    #   cam_tz = 2 * fl / (s * box_size)
+    #   cam_tx_full = 2*(cx - W/2)/bs + tx/s   (NOT + tx — that's WiLoR's
+    #                                            per-detection convention,
+    #                                            which is different)
+    scaled_fl = focal_length / 224.0 * max(img_w, img_h)  # TEASER input_image_size=224
+    cam_s, cam_tx, cam_ty = cam
+    bs = box_size * cam_s + 1e-9
+    cam_tz = 2 * scaled_fl / bs
+    cam_tx_full = (2 * (cx - img_w / 2.0) / bs) + cam_tx / cam_s
+    cam_ty_full = (2 * (cy - img_h / 2.0) / bs) + cam_ty / cam_s
+    cam_t = np.array([cam_tx_full, cam_ty_full, cam_tz], dtype=np.float32)
+
+    return (verts, flame_faces, cam_t, scaled_fl)
+
+
+_VALID_MODES = {"wilor", "smplx", "teaser", "smplx+wilor", "smplx+teaser", "all"}
+
+
+def render_composite_mesh_frame(
+    video_path: str | Path,
+    frame_num: int,
+    mode: str = "all",
+    wilor_h5: str | Path | None = None,
+    nlf_h5: str | Path | None = None,
+    teaser_h5: str | Path | None = None,
+    fov: float = 60.0,
+    wilor_focal_length: float = 5000.0,
+    wilor_model_img_size: int = 256,
+) -> np.ndarray:
+    """Render composite 3D mesh overlays on a video frame.
+
+    Supports rendering SMPL-X body, FLAME face, and MANO hands individually
+    or in combination with proper body-part masking.
+
+    Args:
+        video_path: Path to source video.
+        frame_num: Zero-based frame index.
+        mode: Rendering mode. One of ``'wilor'``, ``'smplx'``, ``'teaser'``,
+            ``'smplx+wilor'``, ``'smplx+teaser'``, or ``'all'``.
+        wilor_h5: Path to WiLoR H5 file (required for wilor/smplx+wilor/all).
+        nlf_h5: Path to NLF H5 file (required for smplx/smplx+wilor/smplx+teaser/all).
+        teaser_h5: Path to TEASER H5 file (required for teaser/smplx+teaser/all).
+        fov: Field of view in degrees for NLF camera (default 60).
+        wilor_focal_length: Base focal length for WiLoR (default 5000).
+        wilor_model_img_size: WiLoR crop size (default 256).
+
+    Returns:
+        BGR ``(H, W, 3)`` uint8 array with mesh overlay.
+    """
+    import cv2
+    import h5py
+
+    from sltk.visualization.mesh import (
+        has_mesh_deps,
+        render_flame_face,
+        render_mano_hands,
+        render_smplx_body,
+    )
+
+    if mode not in _VALID_MODES:
+        raise ValueError(f"Invalid mode {mode!r}. Must be one of {_VALID_MODES}")
+
+    if not has_mesh_deps():
+        raise ImportError(
+            "Mesh rendering requires pyrender and trimesh. "
+            "Install with: pip install 'signlangtk[mesh-viz]'"
+        )
+
+    need_smplx = mode in ("smplx", "smplx+wilor", "smplx+teaser", "all")
+    need_wilor = mode in ("wilor", "smplx+wilor", "all")
+    need_teaser = mode in ("teaser", "smplx+teaser", "all")
+
+    if need_wilor and wilor_h5 is None:
+        raise ValueError(f"wilor_h5 is required for mode {mode!r}")
+    if need_smplx and nlf_h5 is None:
+        raise ValueError(f"nlf_h5 is required for mode {mode!r}")
+    if need_teaser and teaser_h5 is None:
+        raise ValueError(f"teaser_h5 is required for mode {mode!r}")
+
+    # Read video frame (frame-accurate; guards against codec seek snapping)
+    cap = cv2.VideoCapture(str(video_path))
+    try:
+        ret, frame = _read_exact_frame(cap, frame_num)
+        if not ret:
+            raise ValueError(f"Could not read frame {frame_num} from {video_path}")
+    finally:
+        cap.release()
+
+    h, w = frame.shape[:2]
+
+    # Layer 1: SMPL-X body (back)
+    if need_smplx:
+        with h5py.File(str(nlf_h5), "r") as f:
+            smplx_result = _reconstruct_smplx_for_frame(f, frame_num, w, h, fov)
+        if smplx_result is not None:
+            verts, faces, cam_t, fl = smplx_result
+            # Determine which parts to mask
+            exclude = []
+            if need_wilor:
+                exclude.append("hands")
+            if need_teaser:
+                exclude.append("head")
+            if exclude:
+                faces = _get_smplx_masked_faces(faces, exclude)
+            frame = render_smplx_body(frame, verts, faces, cam_t, focal_length=fl)
+
+    # Layer 2: FLAME face (middle)
+    if need_teaser:
+        with h5py.File(str(teaser_h5), "r") as f:
+            teaser_result = _reconstruct_teaser_for_frame(f, frame_num, w, h)
+        if teaser_result is not None:
+            verts, faces, cam_t, fl = teaser_result
+            frame = render_flame_face(frame, [verts], faces, [cam_t], focal_length=fl)
+
+    # Layer 3: MANO hands (front)
+    if need_wilor:
+        with h5py.File(str(wilor_h5), "r") as f:
+            wilor_result = _reconstruct_wilor_for_frame(
+                f, frame_num, w, h, wilor_focal_length, wilor_model_img_size
+            )
+        if wilor_result is not None:
+            verts_list, faces, cam_t_list, fl, is_right_list = wilor_result
+            frame = render_mano_hands(
+                frame,
+                verts_list,
+                faces,
+                cam_t_list,
+                focal_length=fl,
+                is_right_list=is_right_list,
+            )
+
+    return frame
+
+
+def render_mesh_frame(
+    video_path: str | Path,
+    h5_path: str | Path,
+    frame_num: int,
+    focal_length: float = 5000.0,
+    model_img_size: int = 256,
+) -> np.ndarray:
+    """Render a video frame with MANO mesh hand overlays.
+
+    Reconstructs hand mesh vertices from the MANO parameters stored in the
+    WiLoR H5 file, then renders them with pyrender/trimesh.  Follows the
+    same pipeline as ``signmunculus/wilor_extract/viz_wilor.py``.
+
+    Args:
+        video_path: Path to source video.
+        h5_path: Path to WiLoR H5 file (must contain ``mano/`` group).
+        frame_num: Zero-based frame index.
+        focal_length: Base focal length (default 5000, matching WiLoR config).
+        model_img_size: WiLoR model crop size (default 256).
+
+    Returns:
+        BGR ``(H, W, 3)`` uint8 array with mesh overlay.
+
+    Raises:
+        ImportError: If pyrender, trimesh, or smplx is not installed.
+        FileNotFoundError: If MANO model data is not found.
+    """
+    import cv2
+    import h5py
+
+    from sltk.visualization.mesh import has_mesh_deps, render_mano_hands
+
+    if not has_mesh_deps():
+        raise ImportError(
+            "Mesh rendering requires pyrender and trimesh. "
+            "Install with: pip install 'signlangtk[mesh-viz]'"
+        )
+
+    # Read the video frame (frame-accurate; guards against codec seek snapping)
+    cap = cv2.VideoCapture(str(video_path))
+    try:
+        ret, frame = _read_exact_frame(cap, frame_num)
+        if not ret:
+            raise ValueError(f"Could not read frame {frame_num} from {video_path}")
+    finally:
+        cap.release()
+
+    h, w = frame.shape[:2]
+
+    with h5py.File(str(h5_path), "r") as f:
+        if "mano" not in f:
+            logger.warning("No 'mano' group in H5 — falling back to skeleton overlay")
+            dets = _get_detections_for_frame(f, frame_num, "wilor")
+            _draw_detections(frame, dets, "wilor")
+            return frame
+
+        result = _reconstruct_wilor_for_frame(f, frame_num, w, h, focal_length, model_img_size)
+
+    if result is None:
+        return frame
+
+    vertices_list, faces, cam_t_list, fl_render, is_right_list = result
+    frame = render_mano_hands(
+        frame,
+        vertices_list,
+        faces,
+        cam_t_list,
+        focal_length=fl_render,
+        is_right_list=is_right_list,
+    )
+    return frame

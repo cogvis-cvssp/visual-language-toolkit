@@ -34,7 +34,14 @@ from sltk.extraction.base import (
 # Lazy imports to avoid loading heavy dependencies
 def __getattr__(name):
     """Lazy import extraction modules."""
-    if name in ("MediaPipeExtractor", "MediaPipeConfig", "extract_mediapipe"):
+    if name in ("register_extractor", "get_extractor", "list_extractors", "EXTRACTORS"):
+        # The registry is torch-free; import it lazily anyway to keep the
+        # package's import side effects minimal and consistent.
+        from sltk.extraction import registry
+
+        return getattr(registry, name)
+
+    elif name in ("MediaPipeExtractor", "MediaPipeConfig", "extract_mediapipe"):
         from sltk.extraction.mediapipe import (
             MediaPipeConfig,
             MediaPipeExtractor,
@@ -115,6 +122,11 @@ __all__ = [
     "get_video_info",
     "read_video_frames",
     "decode_video_frames",
+    # Registry
+    "register_extractor",
+    "get_extractor",
+    "list_extractors",
+    "EXTRACTORS",
     # MediaPipe
     "MediaPipeExtractor",
     "MediaPipeConfig",

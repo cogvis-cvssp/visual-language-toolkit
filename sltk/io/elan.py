@@ -10,6 +10,7 @@ References:
 """
 
 import logging
+import re
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -17,6 +18,12 @@ from xml.etree import ElementTree as ET
 
 from sltk.data.core import Segment, SegmentList
 from sltk.exceptions import SLTKFileNotFoundError
+from sltk.io.safe_write import (
+    FileAlreadyExistsError,
+    atomic_write_with_callback,
+    backup_file,
+    generate_export_path,
+)
 
 _logger = logging.getLogger(__name__)
 
@@ -399,6 +406,131 @@ def write_eaf(
         f.write(pretty_xml)
 
     return output_path
+
+
+def write_spotting_eaf(
+    path: str | Path,
+    segments: list[Any],
+    top_k: int,
+    media_path: str | Path | None = None,
+    author: str = "sltk_spotter",
+) -> Path:
+    """Write gloss-spotting results to an ELAN EAF file with one tier per rank.
+
+    Creates tiers Rank-1 through Rank-K, each containing the gloss name as the
+    annotation value, plus matching Score-1 through Score-K tiers.
+
+    Each segment is expected to expose ``start_ms``, ``end_ms``, ``segment_id``
+    attributes and a ``top_glosses`` list of dicts with ``rank``, ``gloss`` and
+    ``similarity`` keys (as produced by ``SpottingResult.segments``).
+
+    Args:
+        path: Output EAF file path.
+        segments: Sequence of segment-match objects to emit.
+        top_k: Number of rank tiers (Rank-1..Rank-K and Score-1..Score-K).
+        media_path: Optional video path for MEDIA_DESCRIPTOR.
+        author: Value for the document AUTHOR attribute.
+
+    Returns:
+        Path to the saved EAF file.
+    """
+    from xml.etree.ElementTree import Element, ElementTree, SubElement
+    from xml.etree.ElementTree import indent as xml_indent
+
+    path = Path(path)
+
+    root = Element("ANNOTATION_DOCUMENT")
+    root.set("xmlns:xsi", "http://www.w3.org/2001/XMLSchema-instance")
+    root.set("xsi:noNamespaceSchemaLocation", "http://www.mpi.nl/tools/elan/EAFv3.0.xsd")
+    root.set("AUTHOR", author)
+    root.set("FORMAT", "3.0")
+
+    header = SubElement(root, "HEADER")
+    header.set("MEDIA_FILE", "")
+    header.set("TIME_UNITS", "milliseconds")
+
+    if media_path is not None:
+        media_path = Path(media_path).resolve()
+        md = SubElement(header, "MEDIA_DESCRIPTOR")
+        md.set("MEDIA_URL", media_path.as_uri())
+        ext = media_path.suffix.lower()
+        mime = {
+            ".mp4": "video/mp4",
+            ".mov": "video/quicktime",
+            ".avi": "video/x-msvideo",
+            ".mkv": "video/x-matroska",
+        }.get(ext, "video/mp4")
+        md.set("MIME_TYPE", mime)
+        try:
+            rel = media_path.relative_to(path.resolve().parent)
+            md.set("RELATIVE_MEDIA_URL", f"./{rel}")
+        except ValueError:
+            pass
+
+    time_order = SubElement(root, "TIME_ORDER")
+
+    # Create tier pairs: Rank-N and Score-N
+    gloss_tiers = []
+    score_tiers = []
+    for rank in range(1, top_k + 1):
+        gt = SubElement(root, "TIER")
+        gt.set("LINGUISTIC_TYPE_REF", "default-lt")
+        gt.set("TIER_ID", f"Rank-{rank}")
+        gloss_tiers.append(gt)
+
+        st = SubElement(root, "TIER")
+        st.set("LINGUISTIC_TYPE_REF", "default-lt")
+        st.set("TIER_ID", f"Score-{rank}")
+        score_tiers.append(st)
+
+    ts_id = 1
+    for seg in segments:
+        # One pair of time slots per segment, shared across all rank tiers
+        ts_start_id = f"ts{ts_id}"
+        ts_start = SubElement(time_order, "TIME_SLOT")
+        ts_start.set("TIME_SLOT_ID", ts_start_id)
+        ts_start.set("TIME_VALUE", str(seg.start_ms))
+        ts_id += 1
+
+        ts_end_id = f"ts{ts_id}"
+        ts_end = SubElement(time_order, "TIME_SLOT")
+        ts_end.set("TIME_SLOT_ID", ts_end_id)
+        ts_end.set("TIME_VALUE", str(seg.end_ms))
+        ts_id += 1
+
+        for g in seg.top_glosses:
+            rank = g["rank"]
+            if rank > top_k:
+                break
+
+            # Gloss tier
+            ann = SubElement(gloss_tiers[rank - 1], "ANNOTATION")
+            aa = SubElement(ann, "ALIGNABLE_ANNOTATION")
+            aa.set("ANNOTATION_ID", f"a_r{rank}_g_{seg.segment_id}")
+            aa.set("TIME_SLOT_REF1", ts_start_id)
+            aa.set("TIME_SLOT_REF2", ts_end_id)
+            val = SubElement(aa, "ANNOTATION_VALUE")
+            val.text = g["gloss"]
+
+            # Score tier
+            ann2 = SubElement(score_tiers[rank - 1], "ANNOTATION")
+            aa2 = SubElement(ann2, "ALIGNABLE_ANNOTATION")
+            aa2.set("ANNOTATION_ID", f"a_r{rank}_s_{seg.segment_id}")
+            aa2.set("TIME_SLOT_REF1", ts_start_id)
+            aa2.set("TIME_SLOT_REF2", ts_end_id)
+            val2 = SubElement(aa2, "ANNOTATION_VALUE")
+            val2.text = f"{g['similarity']:.4f}"
+
+    lt = SubElement(root, "LINGUISTIC_TYPE")
+    lt.set("LINGUISTIC_TYPE_ID", "default-lt")
+    lt.set("TIME_ALIGNABLE", "true")
+    lt.set("GRAPHIC_REFERENCES", "false")
+
+    xml_indent(root)
+    tree = ElementTree(root)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tree.write(path, encoding="unicode", xml_declaration=True)
+    return path
 
 
 def get_eaf_tiers(path: str | Path) -> list[str]:
@@ -957,3 +1089,166 @@ def safe_add_tier(
         raise RuntimeError("Generated EAF file failed XML validation")
 
     return result_path
+
+
+# ============================================================================
+# Safe ELAN Export Integration
+# ============================================================================
+
+
+def safe_write_eaf(
+    segments: Any,  # SegmentList
+    output_path: str | Path,
+    video_path: str | Path | None = None,
+    author: str = "SLTK",
+    tier_types: dict[str, str] | None = None,
+    overwrite: bool = False,
+    auto_version: bool = True,
+) -> Path:
+    """
+    Safely write segments to an ELAN .eaf file.
+
+    Wraps the standard write_eaf function with safe write operations.
+    By default, will auto-version if the file exists rather than failing.
+
+    Args:
+        segments: SegmentList to export
+        output_path: Output .eaf file path
+        video_path: Optional path to linked video file
+        author: Author name for ELAN file metadata
+        tier_types: Optional mapping of tier names to linguistic types
+        overwrite: If True, allow overwriting existing files
+        auto_version: If True and file exists (and not overwrite),
+                     automatically create versioned file
+
+    Returns:
+        Path to created .eaf file
+
+    Raises:
+        FileExistsError: If file exists, overwrite=False, and auto_version=False
+
+    Example:
+        >>> safe_write_eaf(segments, "output.eaf", video_path="video.mp4")
+        PosixPath('output.eaf')  # or 'output_v001.eaf' if original exists
+    """
+    output_path = Path(output_path)
+
+    # Check if file exists and handle accordingly
+    if output_path.exists() and not overwrite:
+        if auto_version:
+            # Generate versioned path
+            output_path = generate_export_path(
+                output_path,
+                suffix="",
+                timestamp=False,
+                output_dir=output_path.parent,
+            )
+            # Actually use versioned naming
+            stem = output_path.stem
+            parent = output_path.parent
+            ext = output_path.suffix
+
+            version_pattern = re.compile(rf"^{re.escape(stem)}_v(\d{{3}}){re.escape(ext)}$")
+            highest_version = 0
+            for existing in parent.iterdir():
+                match = version_pattern.match(existing.name)
+                if match:
+                    highest_version = max(highest_version, int(match.group(1)))
+
+            next_version = highest_version + 1
+            output_path = parent / f"{stem}_v{next_version:03d}{ext}"
+            _logger.info(f"File exists, auto-versioning to: {output_path}")
+        else:
+            raise FileAlreadyExistsError(
+                f"File already exists: {output_path}. "
+                "Set overwrite=True to replace or auto_version=True for automatic versioning."
+            )
+
+    # Use atomic write with callback
+    def _write(path: Path) -> None:
+        write_eaf(segments, path, video_path=video_path, author=author, tier_types=tier_types)
+
+    return atomic_write_with_callback(output_path, _write, overwrite=True)
+
+
+def safe_add_tier_to_eaf(
+    source_path: str | Path,
+    segments: Any,  # SegmentList
+    output_path: str | Path | None = None,
+    tier_name: str = "AI_Segmentation",
+    linguistic_type: str = "default-lt",
+    backup_original: bool = True,
+) -> dict[str, Path | None]:
+    """
+    Safely add a new tier to an existing ELAN file.
+
+    Creates a new file with the added tier, never modifying the original.
+    Optionally creates a backup of the original file.
+
+    Args:
+        source_path: Path to existing .eaf file
+        segments: SegmentList with annotations to add as new tier
+        output_path: Path for new .eaf file. If None, auto-generates path.
+        tier_name: Name for the new tier
+        linguistic_type: Linguistic type reference for the tier
+        backup_original: Whether to create a backup of the source file
+
+    Returns:
+        Dictionary with paths: {"output": Path, "backup": Path | None}
+
+    Example:
+        >>> result = safe_add_tier_to_eaf(
+        ...     "original.eaf",
+        ...     ai_segments,
+        ...     tier_name="AI_Predictions"
+        ... )
+        >>> print(result["output"])
+        PosixPath('original_AI_20260202_143022.eaf')
+    """
+    source_path = Path(source_path)
+    result: dict[str, Path | None] = {"output": None, "backup": None}
+
+    # Create backup if requested
+    if backup_original and source_path.exists():
+        result["backup"] = backup_file(source_path)
+
+    # Generate output path if not provided
+    if output_path is None:
+        output_path = generate_export_path(
+            source_path,
+            suffix="_AI",
+            timestamp=True,
+        )
+    else:
+        output_path = Path(output_path)
+
+        # Ensure we don't overwrite the source
+        if output_path.resolve() == source_path.resolve():
+            output_path = generate_export_path(
+                source_path,
+                suffix="_AI",
+                timestamp=True,
+            )
+            _logger.warning(f"Output path same as source, auto-generating: {output_path}")
+
+        # Check if output exists
+        if output_path.exists():
+            output_path = generate_export_path(
+                output_path,
+                suffix="",
+                timestamp=True,
+            )
+
+    # Perform the tier addition with atomic write
+    def _add_tier(path: Path) -> None:
+        add_tier_to_eaf(
+            source_path,
+            segments,
+            path,
+            tier_name=tier_name,
+            linguistic_type=linguistic_type,
+        )
+
+    result["output"] = atomic_write_with_callback(output_path, _add_tier, overwrite=False)
+
+    return result

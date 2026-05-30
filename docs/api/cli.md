@@ -2,6 +2,15 @@
 
 SLTK provides a comprehensive CLI for the full pipeline — from pose extraction to ELAN output — without writing any Python.
 
+The subcommand reference below is hand-maintained because the CLI is built with
+`argparse`; the programmatic entry point is `sltk.cli.main:main` (installed as the
+`sltk` console script). To add a subcommand, edit `sltk/cli/main.py`.
+
+::: sltk.cli.main
+    options:
+      members:
+        - main
+
 ## Installation
 
 The `sltk` command is installed automatically:

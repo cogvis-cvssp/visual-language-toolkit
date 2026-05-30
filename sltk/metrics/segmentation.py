@@ -169,7 +169,20 @@ def segmentation_metrics(
         >>> refs = SegmentList([Segment(0, 1.1), Segment(1.4, 2.6)])
         >>> scores = segmentation_metrics(preds, refs, tolerance_sec=0.2)
         >>> print(f"Boundary F1: {scores['boundary_f1']:.2f}")
+
+    Empty/empty convention: if both ``predictions`` and ``references`` are empty,
+    every metric is ``1.0`` (a trivially-correct, perfect segmentation), matching
+    :func:`comprehensive_segmentation_metrics`.
     """
+    # Empty-pred-and-empty-ref is a perfect (trivially-correct) segmentation.
+    if len(predictions) == 0 and len(references) == 0:
+        return {
+            "boundary_precision": 1.0,
+            "boundary_recall": 1.0,
+            "boundary_f1": 1.0,
+            "mean_iou": 1.0,
+        }
+
     pred_boundaries = _get_boundaries(predictions)
     ref_boundaries = _get_boundaries(references)
 
@@ -208,7 +221,15 @@ def boundary_f1(
 
     Returns:
         F1 score (0-1)
+
+    Empty/empty convention: if both ``predictions`` and ``references`` are empty,
+    the score is ``1.0`` (a trivially-correct, perfect segmentation), matching
+    :func:`comprehensive_segmentation_metrics`.
     """
+    # Empty-pred-and-empty-ref is a perfect (trivially-correct) segmentation.
+    if len(predictions) == 0 and len(references) == 0:
+        return 1.0
+
     pred_boundaries = _get_boundaries(predictions)
     ref_boundaries = _get_boundaries(references)
 
@@ -230,6 +251,18 @@ def segment_iou(
     Uses greedy matching to pair predicted and reference segments,
     then computes mean IoU over matched pairs.
 
+    This routes through the same greedy matcher used by
+    :func:`comprehensive_segmentation_metrics` (:func:`_match_segments`),
+    so ``segmentation_metrics(...)["mean_iou"]`` and
+    ``comprehensive_segmentation_metrics(...).mean_iou`` are guaranteed to be
+    numerically identical for the same input. The matcher greedily pairs the
+    globally-highest-IoU prediction/reference pair at each step, which is the
+    standard greedy IoU strategy and does not depend on prediction list order.
+
+    Empty/empty convention: if both ``predictions`` and ``references`` are empty
+    the result is ``1.0`` (a perfect, trivially-correct segmentation). If exactly
+    one side is empty there are no matches and the result is ``0.0``.
+
     Args:
         predictions: Predicted segments
         references: Ground truth segments
@@ -238,34 +271,21 @@ def segment_iou(
     Returns:
         Mean IoU score (0-1)
     """
+    # Empty/empty is treated as a perfect (trivially-correct) segmentation,
+    # consistent with comprehensive_segmentation_metrics() and boundary_f1().
+    if len(predictions) == 0 and len(references) == 0:
+        return 1.0
     if len(predictions) == 0 or len(references) == 0:
         return 0.0
 
-    # Greedy matching by IoU
-    ious = []
-    used_refs = set()
+    # Route through the shared greedy matcher (iou_threshold=0.0 keeps every
+    # overlapping pair, mirroring the previous behaviour of counting any pair
+    # with IoU > 0) so this stays in lock-step with .mean_iou.
+    matches, _, _ = _match_segments(
+        predictions, references, iou_threshold=0.0, match_labels=match_labels
+    )
 
-    for pred in predictions:
-        best_iou = 0.0
-        best_ref_idx = None
-
-        for i, ref in enumerate(references):
-            if i in used_refs:
-                continue
-
-            # Optionally check label match
-            if match_labels and pred.label != ref.label:
-                continue
-
-            iou = pred.iou(ref)
-            if iou > best_iou:
-                best_iou = iou
-                best_ref_idx = i
-
-        if best_ref_idx is not None and best_iou > 0:
-            ious.append(best_iou)
-            used_refs.add(best_ref_idx)
-
+    ious = [m.iou for m in matches]
     return float(np.mean(ious)) if ious else 0.0
 
 
@@ -332,6 +352,12 @@ def _boundary_precision_with_tracking(
     correct = 0
     matched_refs = set()
 
+    # Boundary times are typically derived as frame / fps, so a nominal 0.1s gap
+    # can materialise as 0.10000000000000009 and spuriously exceed a 0.1s
+    # tolerance. Add a tiny epsilon so boundaries that are at (or within rounding
+    # error of) the tolerance still match.
+    tolerance_with_eps = tolerance + 1e-9
+
     for p in predicted:
         # Find distances to all reference boundaries
         distances = np.abs(reference - p)
@@ -341,7 +367,7 @@ def _boundary_precision_with_tracking(
         best_distance = float("inf")
 
         for i, dist in enumerate(distances):
-            if i not in matched_refs and dist <= tolerance and dist < best_distance:
+            if i not in matched_refs and dist <= tolerance_with_eps and dist < best_distance:
                 best_ref_idx = i
                 best_distance = dist
 

@@ -16,6 +16,7 @@ from sltk.metrics.production import (
     ssim,
     ssim_video,
 )
+from sltk.metrics.registry import get_metric, list_metrics
 from sltk.metrics.segmentation import (
     SegmentationResult,
     SegmentMatch,
@@ -42,6 +43,7 @@ from sltk.metrics.translation import (
     rouge_score,
     ter_score,
     translation_metrics,
+    wer,
 )
 
 __all__ = [
@@ -54,6 +56,7 @@ __all__ = [
     "ter_score",
     "meteor_score",
     "bert_score_metric",
+    "wer",
     # Production metrics - pose
     "production_metrics",
     "mpjpe",
@@ -85,4 +88,7 @@ __all__ = [
     "per_class_metrics",
     "confusion_matrix",
     "segmentation_summary",
+    # Registry introspection helpers
+    "list_metrics",
+    "get_metric",
 ]

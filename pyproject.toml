@@ -31,10 +31,14 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+# Private base extra so the torch pin lives in one place. Backend extras below
+# reference signlangtk[torch-base] (mirroring the metrics-neural -> metrics pattern).
+torch-base = ["torch>=2.0.0"]
+
 # Pose extraction backends
 mediapipe = ["mediapipe>=0.10.20"]
 wilor = [
-    "torch>=2.0.0",
+    "signlangtk[torch-base]",
     "smplx>=0.1.28",
     "pytorch-lightning>=2.0.0",
     "yacs>=0.1.8",
@@ -42,14 +46,14 @@ wilor = [
     "timm>=0.9.0",
     "dill>=0.3.0",
 ]
-nlf = ["torch>=2.0.0"]
+nlf = ["signlangtk[torch-base]"]
 teaser = [
-    "torch>=2.0.0",
+    "signlangtk[torch-base]",
     "mediapipe>=0.10.20",
     "timm>=0.9.0",
 ]
 rtmpose = [
-    "torch>=2.0.0",
+    "signlangtk[torch-base]",
     "mmpose>=1.1.0",
     "mmdet>=3.0.0",
     "mmengine>=0.7.0",
@@ -58,18 +62,27 @@ rtmpose = [
     "decord>=0.6.0",
 ]
 smplfx = [
-    "torch>=2.0.0",
+    "signlangtk[torch-base]",
     "smplx>=0.1.28",
     "h5py>=3.10.0",
     "hdf5plugin>=4.0.0",
     "decord>=0.6.0",
 ]
 
-# Deep learning
-torch = ["torch>=2.0.0", "torchvision>=0.15.0"]
+# Deep learning (torch + torchvision)
+torch = ["signlangtk[torch-base]", "torchvision>=0.15.0"]
 
 # Metrics (lightweight text metrics, no model downloads)
+# sacrebleu ships built-in 'zh' (Chinese) and 'char' tokenizers, so Chinese
+# evaluation works out of the box via lang="zh". Japanese/Korean MeCab
+# tokenizers need the metrics-cjk extra below (otherwise lang="ja"/"ko" fall
+# back to character-level tokenization with a warning).
 metrics = ["sacrebleu>=2.3.0", "rouge-score>=0.1.2"]
+
+# Optional CJK word-segmentation tokenizers for Japanese (ja-mecab) and
+# Korean (ko-mecab) BLEU/TER. Without these, lang="ja"/"ko" use sacrebleu's
+# 'char' tokenizer (still correct, just character- rather than word-level).
+metrics-cjk = ["sacrebleu[ja]>=2.3.0", "sacrebleu[ko]>=2.3.0"]
 
 # Neural metrics requiring model downloads
 metrics-neural = [
@@ -119,8 +132,11 @@ docs = [
     "pymdown-extensions>=10.0",
 ]
 
-# All optional deps (except dev)
-# rtmpose and smplfx excluded: mmcv requires special install via `mim install mmcv mmdet`
+# All pip-installable optional deps (except dev/docs).
+# NOTE: rtmpose and smplfx are intentionally OMITTED here because they require a
+# special mim-based install (`mim install mmcv mmdet`) that pip cannot resolve.
+# Install those backends separately, e.g. `pip install signlangtk[rtmpose]` then
+# `mim install mmcv mmdet mmpose`.
 all = ["signlangtk[mediapipe,torch,metrics,metrics-neural,metrics-video,analysis,validation,tables,vis,mesh-viz,teaser,wilor,nlf]"]
 
 [project.scripts]
@@ -138,6 +154,20 @@ build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
 include = ["sltk*"]
+
+# Ship only small, runtime-loaded non-.py assets in the wheel.
+# Explicit globs are used (NOT include-package-data) on purpose: the v1.0
+# annotation corpus under sltk/data/annotations/v1.0/ is ~527MB (81k JSON files)
+# and is INTENTIONALLY EXCLUDED from the wheel. Obtain it separately and point
+# the toolkit at it via the SLTK_ANNOTATION_ROOT environment variable.
+[tool.setuptools.package-data]
+sltk = [
+    "py.typed",
+    # JSON schemas used by sltk/io/annotations.py for strict validation
+    "data/annotations/schema/*.json",
+    # Vertex-index asset loaded at runtime by sltk/extraction/smplfx_fitting.py
+    "extraction/smplfx_deps/assets/*.json",
+]
 
 [tool.black]
 line-length = 100
@@ -231,6 +261,7 @@ markers = [
     "api: marks tests that test API endpoints",
     "integration: marks integration tests",
     "gpu: marks tests requiring GPU",
+    "visualization: marks tests exercising visualization/overlay rendering",
 ]
 
 # GPU / model-inference modules excluded from coverage.
@@ -285,6 +316,7 @@ omit = [
 ]
 
 [tool.coverage.report]
+fail_under = 65
 exclude_lines = [
     "pragma: no cover",
     "if TYPE_CHECKING:",

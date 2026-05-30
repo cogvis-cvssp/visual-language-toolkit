@@ -2,9 +2,7 @@
 
 from ..constants import ALL_DETECTORS, FPS
 from ..processing.utils import build_idx_to_frame
-from .eyes import detect_eye_gaze_events, detect_eye_squint, detect_eyebrow_events
-from .head import detect_head_oscillations, detect_head_tilts, detect_single_head_movements
-from .mouth import detect_lip_activity, detect_mouth_open
+from .registry import DETECTOR_REGISTRY
 
 
 def detect_all_nms(
@@ -39,179 +37,46 @@ def detect_all_nms(
 
     idx_to_frame = build_idx_to_frame(successful_frames)
 
+    # Shared context consumed by the registered detector specs. It carries every
+    # signal, threshold, and helper the underlying detect_* calls need, plus the
+    # original `detectors` set under "requested" (so e.g. the "lips" spec can
+    # honour its `"mouth" not in detectors` guard).
+    ctx = {
+        "pose": pose,
+        "jaw_pose": jaw_pose,
+        "expression": expression,
+        "successful_frames": successful_frames,
+        "valid": valid,
+        "segments": segments,
+        "idx_to_frame": idx_to_frame,
+        "requested": detectors,
+        "nod_amplitude": nod_amplitude,
+        "shake_amplitude": shake_amplitude,
+        "tilt_threshold": tilt_threshold,
+        "mouth_threshold": mouth_threshold,
+        "eyebrow_threshold": eyebrow_threshold,
+        "leye_pose": leye_pose,
+        "reye_pose": reye_pose,
+        "gaze_threshold": gaze_threshold,
+        "eyelid": eyelid,
+        "blink_events": blink_events,
+        "squint_threshold": squint_threshold,
+        "lip_threshold": lip_threshold,
+        "fps": fps,
+        "verbose": verbose,
+    }
+
     events = []
 
-    if "nod" in detectors and pose is not None:
-        nods = detect_head_oscillations(
-            pose[:, 0],
-            successful_frames,
-            valid,
-            segments,
-            tier="HEAD-NOD",
-            min_amplitude=nod_amplitude,
-            idx_to_frame=idx_to_frame,
-            fps=fps,
-        )
-        single_nods = detect_single_head_movements(
-            pose[:, 0],
-            successful_frames,
-            valid,
-            segments,
-            tier="HEAD-NOD",
-            min_amplitude=nod_amplitude,
-            existing_events=nods,
-            idx_to_frame=idx_to_frame,
-            fps=fps,
-        )
-        events.extend(nods)
-        events.extend(single_nods)
-        if verbose:
-            print(
-                f"  HEAD-NOD: {len(nods)} oscillatory + {len(single_nods)} single = {len(nods) + len(single_nods)} total"
-            )
-
-    if "shake" in detectors and pose is not None:
-        shakes = detect_head_oscillations(
-            pose[:, 1],
-            successful_frames,
-            valid,
-            segments,
-            tier="HEAD-SHAKE",
-            min_amplitude=shake_amplitude,
-            idx_to_frame=idx_to_frame,
-            fps=fps,
-        )
-        single_shakes = detect_single_head_movements(
-            pose[:, 1],
-            successful_frames,
-            valid,
-            segments,
-            tier="HEAD-SHAKE",
-            min_amplitude=shake_amplitude,
-            existing_events=shakes,
-            idx_to_frame=idx_to_frame,
-            fps=fps,
-        )
-        events.extend(shakes)
-        events.extend(single_shakes)
-        if verbose:
-            print(
-                f"  HEAD-SHAKE: {len(shakes)} oscillatory + {len(single_shakes)} single = {len(shakes) + len(single_shakes)} total"
-            )
-
-    if "tilt" in detectors and pose is not None:
-        tilts = detect_head_tilts(
-            pose[:, 2],
-            successful_frames,
-            valid,
-            segments,
-            threshold=tilt_threshold,
-            idx_to_frame=idx_to_frame,
-            fps=fps,
-        )
-        events.extend(tilts)
-        if verbose:
-            print(f"  HEAD-TILT: {len(tilts)} events")
-
-    if "mouth" in detectors and expression is not None:
-        lip_events = detect_lip_activity(
-            expression,
-            successful_frames,
-            valid,
-            segments,
-            threshold=lip_threshold,
-            idx_to_frame=idx_to_frame,
-            fps=fps,
-        )
-        # Also run the jaw-based mouth-open detector when jaw_pose is available.
-        # This consumes jaw_pose and the (adaptive) mouth_threshold, and merges
-        # its events with the expression-based lip activity into MOUTH-MOVEMENT.
-        mouth_open_events = []
-        if jaw_pose is not None:
-            mouth_open_events = detect_mouth_open(
-                jaw_pose[:, 0],
-                successful_frames,
-                valid,
-                segments,
-                threshold=mouth_threshold,
-                idx_to_frame=idx_to_frame,
-                fps=fps,
-            )
-        for e in lip_events + mouth_open_events:
-            e.tier = "MOUTH-MOVEMENT"
-            e.label = "mouth movement"
-            events.append(e)
-        if verbose:
-            print(
-                f"  MOUTH-MOVEMENT: {len(lip_events)} lip + "
-                f"{len(mouth_open_events)} jaw-open = "
-                f"{len(lip_events) + len(mouth_open_events)} events"
-            )
-
-    if "eyebrow" in detectors and expression is not None:
-        brows = detect_eyebrow_events(
-            expression,
-            successful_frames,
-            valid,
-            segments,
-            threshold_std=eyebrow_threshold,
-            idx_to_frame=idx_to_frame,
-            pose=pose,
-            fps=fps,
-        )
-        events.extend(brows)
-        if verbose:
-            raises = [e for e in brows if e.tier == "EYEBROW-RAISE"]
-            furrows = [e for e in brows if e.tier == "EYEBROW-FURROW"]
-            print(f"  EYEBROW-RAISE: {len(raises)} events")
-            print(f"  EYEBROW-FURROW: {len(furrows)} events")
-
-    if "gaze" in detectors and leye_pose is not None and reye_pose is not None:
-        gaze_events = detect_eye_gaze_events(
-            leye_pose,
-            reye_pose,
-            successful_frames,
-            valid,
-            segments,
-            threshold_factor=gaze_threshold,
-            idx_to_frame=idx_to_frame,
-            fps=fps,
-        )
-        events.extend(gaze_events)
-        if verbose:
-            print(f"  EYE-GAZE: {len(gaze_events)} events")
-
-    if "squint" in detectors and eyelid is not None:
-        squints = detect_eye_squint(
-            eyelid,
-            successful_frames,
-            valid,
-            segments,
-            threshold=squint_threshold,
-            blink_events=blink_events,
-            idx_to_frame=idx_to_frame,
-            fps=fps,
-        )
-        events.extend(squints)
-        if verbose:
-            print(f"  EYE-SQUINT: {len(squints)} events")
-
-    if "lips" in detectors and "mouth" not in detectors and expression is not None:
-        lip_events = detect_lip_activity(
-            expression,
-            successful_frames,
-            valid,
-            segments,
-            threshold=lip_threshold,
-            idx_to_frame=idx_to_frame,
-            fps=fps,
-        )
-        for e in lip_events:
-            e.tier = "MOUTH-MOVEMENT"
-            e.label = "mouth movement"
-            events.append(e)
-        if verbose:
-            print(f"  MOUTH-MOVEMENT (lips only): {len(lip_events)} events")
+    for spec in DETECTOR_REGISTRY:
+        if spec.name not in detectors:
+            continue
+        # Skip detectors whose required input signals are unavailable, exactly
+        # mirroring the original `and pose is not None` / `and ... is not None`
+        # guards in the previous if-chain.
+        if any(ctx[signal] is None for signal in spec.requires):
+            continue
+        spec.run(ctx, events)
 
     events.sort(key=lambda e: e.start_frame)
     return events

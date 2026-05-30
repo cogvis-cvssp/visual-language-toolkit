@@ -14,6 +14,12 @@ Quick Start:
 
 __version__ = "0.1.12"
 
+# Attach a NullHandler so the library never configures logging itself
+# (https://docs.python.org/3/howto/logging.html#library-config).
+import logging
+
+logging.getLogger("sltk").addHandler(logging.NullHandler())
+
 # Core data structures
 from sltk.data.core import PoseSequence, Sample, Segment, SegmentList
 

@@ -4,7 +4,9 @@ Detect blinks, head movements, mouth activity, eyebrow raises, gaze direction, a
 
 ## Overview
 
-The `sltk.nms` package detects non-manual signals (NMS) from FLAME face parameters extracted by the TEASER pipeline. It provides both a Python API and CLI.
+The `sltk.nms` package detects non-manual signals (NMS) from FLAME face
+parameters extracted by the TEASER pipeline. It provides both a Python API and a
+CLI.
 
 | Detector | ELAN Tier | Signal | Source Data |
 |----------|-----------|--------|-------------|
@@ -16,124 +18,65 @@ The `sltk.nms` package detects non-manual signals (NMS) from FLAME face paramete
 | `eyebrow` | `EYEBROW-RAISE` | Eyebrow raise or furrow | FLAME expression |
 | `gaze` | `EYE-GAZE` | Gaze direction | NLF SMPL-X eye pose |
 | `squint` | `EYE-SQUINT` | Partial eye closure | TEASER eyelid params |
+| `lips` | `LIP-ACTIVITY` | Lip activity | FLAME expression |
 
 !!! note "Prerequisites"
-    NMS detection requires a TEASER H5 file. Gaze detection additionally requires an NLF H5 file.
+    NMS detection requires a TEASER H5 file. Gaze detection additionally
+    requires an NLF H5 file. To add a new detector, see
+    [Extending SLTK](../extending.md).
 
----
-
-## Python API
-
-### `detect_nms`
-
-Main entry point for programmatic NMS detection:
+The full set of detector names is `sltk.nms.constants.ALL_DETECTORS`; default
+thresholds are in `sltk.nms.constants.THRESHOLD_DEFAULTS`.
 
 ```python
 from sltk.nms.runner import detect_nms
 
 blinks, nms_events, quality = detect_nms(
     "face_teaser.h5",
-    detectors={"all"},                    # or {"blink", "nod", "shake"}
-    smpl_path="body_nlf.h5",             # optional: enables gaze detection
+    detectors={"all"},          # or {"blink", "nod", "shake"}
+    smpl_path="body_nlf.h5",    # optional: enables gaze detection
 )
-
-print(f"{len(blinks)} blinks detected")
-print(f"{len(nms_events)} NMS events detected")
-print(f"Tracking quality: {quality.detection_rate:.0%}")
-```
-
-### Parameters
-
-| Parameter | Type | Default | Description |
-|-----------|------|---------|-------------|
-| `h5_path` | `str` | — | Path to TEASER HDF5 file |
-| `detectors` | `set[str]` | `None` (blink only) | Detector names: `{"all"}` or subset |
-| `person` | `str` | `"0"` | Person group in HDF5 |
-| `no_adaptive` | `bool` | `False` | Disable adaptive thresholds |
-| `smpl_path` | `str` | `None` | NLF H5 file for gaze detection |
-| `video_path` | `str` | `None` | Source video path (for ELAN export) |
-| `thresholds` | `dict` | `None` | Per-detector threshold overrides |
-
-**Blink-specific parameters:**
-
-| Parameter | Default | Description |
-|-----------|---------|-------------|
-| `prominence` | Auto | Peak prominence threshold |
-| `sigma` | `1.5` | Gaussian smoothing sigma |
-| `min_distance` | `5` | Min frames between blinks |
-| `min_width` | `1` | Min blink duration (frames) |
-| `max_width` | `18` | Max blink duration (frames) |
-| `min_score` | `0.50` | Min detection confidence for validity |
-| `yaw_limit` | `0.8` | Max head yaw (radians) for valid frames |
-
-### Return Values
-
-```python
-blinks, nms_events, quality = detect_nms(...)
-```
-
-| Return | Type | Description |
-|--------|------|-------------|
-| `blinks` | `list[BlinkEvent]` | Detected blink events |
-| `nms_events` | `list[NMSEvent]` | All other NMS events |
-| `quality` | `TrackingQuality` | Face tracking quality metrics |
-
-### Event Types
-
-```python
-from sltk.nms.models import BlinkEvent, NMSEvent
-
-# BlinkEvent
-blink = blinks[0]
-print(f"Frame {blink.start_frame}-{blink.end_frame}, "
-      f"score={blink.score:.2f}, "
-      f"duration={blink.duration_frames} frames")
-
-# NMSEvent
-event = nms_events[0]
-print(f"Tier: {event.tier}, Label: {event.label}, "
-      f"Frame {event.start_frame}-{event.end_frame}")
+print(f"{len(blinks)} blinks, {len(nms_events)} NMS events, "
+      f"tracking {quality.detection_rate:.0%}")
 ```
 
 ---
 
-## Export
+## Python API
 
-### ELAN Export
+`detect_nms` is the main entry point; `export_results` writes ELAN/JSON/CSV.
 
-```python
-from sltk.nms.io.exporters import export_elan
+::: sltk.nms.runner
+    options:
+      members:
+        - detect_nms
+        - export_results
 
-export_elan(
-    blinks, nms_events,
-    output_path="nms_output.eaf",
-    video_path="video.mp4",
-    fps=25.0,
-)
-```
+### Event and quality types
 
-### JSON Export
+::: sltk.nms.models
+    options:
+      members:
+        - BlinkEvent
+        - NMSEvent
+        - TrackingQuality
+        - FrameState
 
-```python
-from sltk.nms.io.exporters import export_json
+### Exporters
 
-export_json(blinks, nms_events, quality, output_path="nms_output.json")
-```
-
-### CSV Export
-
-```python
-from sltk.nms.io.exporters import export_csv
-
-export_csv(blinks, nms_events, output_path="nms_output.csv")
-```
+::: sltk.nms.io.exporters
+    options:
+      members:
+        - export_elan
+        - export_json
+        - export_csv
 
 ---
 
 ## CLI
 
 ```bash
-# Detect all NMS
+# All NMS detectors
 sltk nms face_teaser.h5 -o nms_output/ --detectors all
 
 # Blinks only (default)
@@ -150,37 +93,17 @@ sltk nms face_teaser.h5 -o nms_output/ --detectors all --smpl body_nlf.h5
 
 ## Adaptive Thresholds
 
-By default, thresholds are computed adaptively based on the signal statistics of each video. This accounts for variation in signer behavior and recording conditions.
+By default, thresholds are computed adaptively from each video's signal
+statistics. Disable with `no_adaptive=True`, or override individual values via
+the `thresholds=` dict (keys from `THRESHOLD_DEFAULTS`).
 
 ```python
-# Disable adaptive thresholds (use fixed defaults)
-blinks, events, quality = detect_nms("face.h5", detectors={"all"}, no_adaptive=True)
-
-# Override specific thresholds
 blinks, events, quality = detect_nms(
     "face.h5",
     detectors={"all"},
-    thresholds={"nod_threshold": 0.15, "shake_threshold": 0.12},
+    no_adaptive=True,
+    thresholds={"nod_amplitude": 0.015, "shake_amplitude": 0.025},
 )
 ```
-
----
-
-## Tracking Quality
-
-The `TrackingQuality` object reports face tracking reliability:
-
-```python
-quality = detect_nms("face.h5")[2]
-print(f"Detection rate: {quality.detection_rate:.0%}")  # % of frames with face
-print(f"Valid frames: {quality.valid_frames}")
-print(f"Total frames: {quality.total_frames}")
-```
-
-Low detection rates (< 70%) indicate poor face tracking and unreliable NMS results.
-
----
-
-## Tutorial
 
 For a step-by-step walkthrough, see the [NMS & ELAN Tutorial](../tutorials/nms.md).

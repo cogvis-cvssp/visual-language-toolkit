@@ -4,15 +4,55 @@ Configuration management for SLTK.
 Provides centralized path configuration for datasets, annotations,
 and features with environment variable support.
 
-All paths can be configured via environment variables:
-    SLTK_RESEARCH_DATA_ROOT - Base path for research data (default: /vol/research)
-    SLTK_FEATURE_POOL_ROOT - Base path for feature pool (default: /vol/research/SignFeaturePool)
-    SLTK_DATASETS_ROOT - Base path for datasets (default: /vol/research/datasets)
-    SLTK_ANNOTATION_ROOT - Path to unified annotations
-    SLTK_VIDEO_ROOT - Override for video root
-    SLTK_FEATURE_ROOT - Path to extracted features
-    SLTK_DATASET_ROOT - General dataset root override
-    SLTK_IK_SOLVER_ROOT - Path to IK solver installation
+This module is the single documented source of truth for every ``SLTK_*``
+environment variable understood anywhere in the package. The path/runtime
+vars are defined here; the model-weight override vars are owned by
+:mod:`sltk.extraction.weights` (and the download/cache vars by
+:mod:`sltk.weights.hub`) and re-exported below so there is one authoritative
+list. See ``ALL_ENV_VARS`` for the machine-readable registry.
+
+Path roots (defaults target the research network):
+    SLTK_RESEARCH_DATA_ROOT  - Base path for research data (default: /vol/research)
+    SLTK_FEATURE_POOL_ROOT   - Base path for feature pool (default: <research>/SignFeaturePool)
+    SLTK_DATASETS_ROOT       - Base path for datasets (default: <research>/datasets)
+    SLTK_DATASET_ROOT        - General dataset root override (per-dataset subdir)
+    SLTK_ANNOTATION_ROOT     - Path to unified annotation corpus (see annotation_root)
+    SLTK_VIDEO_ROOT          - Override for video root
+    SLTK_FEATURE_ROOT        - Path to extracted features
+    SLTK_IK_SOLVER_ROOT      - Path to IK solver installation
+    SLTK_BSLCP_ROOT          - BSLCP corpus root (default: <datasets>/multiview/BSLCP)
+    SLTK_BSLCP2_ROOT         - BSLCP2 corpus root (default: <datasets>/multiview/BSLCP2)
+
+Weight overrides (owned by sltk.extraction.weights.ENV_OVERRIDES; point each
+at a specific file to bypass bundled/auto-downloaded weights):
+    SLTK_WILOR_CHECKPOINT       - WiLoR hand pose model checkpoint
+    SLTK_WILOR_DETECTOR         - YOLO hand detector for WiLoR
+    SLTK_WILOR_CONFIG           - WiLoR model configuration
+    SLTK_NLF_MODEL              - NLF SMPLX pose estimation model (TorchScript)
+    SLTK_NLF_SMPLX              - SMPLX body model neutral shape
+    SLTK_NLF_DETECTOR           - YOLOv8 body detector for NLF
+    SLTK_SIGNREP_CHECKPOINT     - SignRep video embedding model checkpoint
+    SLTK_SEGMENTOR_CHECKPOINT   - Sign segmentation model checkpoint (resolves "segmentor")
+    SLTK_SEGMENTOR_V2_CHECKPOINT- Sign segmentation v2 checkpoint (resolves "segmentor_v2")
+    SLTK_TEASER_CHECKPOINT      - TEASER FLAME face encoder checkpoint
+    SLTK_TEASER_FACE_DETECTOR   - YOLOv8 face detector for TEASER
+    SLTK_FLAME_MODEL            - FLAME 2020 generic face model (pickle)
+    SLTK_FLAME_CENTROIDS        - K-means centroids for expression classification
+    SLTK_FLAME_INDICES          - Lower-face vertex indices for classification
+    SLTK_SMPLFX_MODEL           - SMPLX neutral body model for SMPLFX fitting
+    SLTK_SMPLFX_SEGMENTATION    - SMPLX vertex segmentation JSON
+    SLTK_SMPLFX_FLAME_MASKS     - FLAME vertex masks (PKL) for SMPLFX face fitting
+    SLTK_SMPLFX_FLAME_CORR      - SMPLX-to-FLAME correspondence mapping (NPY)
+    SLTK_DEPTH_ANYTHING_VITS    - Video Depth Anything ViT-S checkpoint
+    SLTK_DEPTH_ANYTHING_VITL    - Video Depth Anything ViT-L checkpoint
+
+Weight download / cache (owned by sltk.weights.hub):
+    SLTK_WEIGHTS_DIR    - Cache dir for auto-downloaded weights (default: ~/.cache/sltk/weights)
+    SLTK_AUTO_DOWNLOAD  - Set to 1/true/yes to download missing weights without prompting
+
+Runtime flags:
+    SLTK_ENABLE_MPS               - Set to 1 to allow Apple MPS device selection
+    SLTK_STRICT_CHECKPOINT_LOADING- Set to 1 to forbid the unsafe torch.load fallback
 """
 
 from __future__ import annotations
@@ -37,6 +77,14 @@ ENV_RESEARCH_DATA_ROOT = "SLTK_RESEARCH_DATA_ROOT"
 ENV_FEATURE_POOL_ROOT = "SLTK_FEATURE_POOL_ROOT"
 ENV_DATASETS_ROOT = "SLTK_DATASETS_ROOT"
 ENV_IK_SOLVER_ROOT = "SLTK_IK_SOLVER_ROOT"
+
+# Dataset-specific root overrides
+ENV_BSLCP_ROOT = "SLTK_BSLCP_ROOT"
+ENV_BSLCP2_ROOT = "SLTK_BSLCP2_ROOT"
+
+# Runtime behaviour flags (read elsewhere; centralised here for documentation)
+ENV_ENABLE_MPS = "SLTK_ENABLE_MPS"
+ENV_STRICT_CHECKPOINT_LOADING = "SLTK_STRICT_CHECKPOINT_LOADING"
 
 
 def _get_research_data_root() -> Path:
@@ -85,15 +133,15 @@ DEFAULT_DATASET_ROOTS = get_default_dataset_roots()
 DEFAULT_FEATURE_ROOT = _get_feature_pool_root() / "features2"
 
 
-# Dataset-specific paths on research network
-# BSLCP uses custom paths from scratch storage
+# Dataset-specific paths on research network.
+# BSLCP/BSLCP2 live under the multiview datasets root by default; override with
+# SLTK_BSLCP_ROOT / SLTK_BSLCP2_ROOT to point at a local copy. No developer-
+# specific absolute path is baked in here.
 _BSLCP_ROOT = Path(
-    os.environ.get("SLTK_BSLCP_ROOT", "/mnt/fast/nobackup/scratch4weeks/ef0036/videos/bslcp/BSLCP")
+    os.environ.get(ENV_BSLCP_ROOT, str(DEFAULT_DATASET_ROOTS["multiview"] / "BSLCP"))
 )
 _BSLCP2_ROOT = Path(
-    os.environ.get(
-        "SLTK_BSLCP2_ROOT", "/mnt/fast/nobackup/scratch4weeks/ef0036/videos/BSLCP2/BSLCP"
-    )
+    os.environ.get(ENV_BSLCP2_ROOT, str(DEFAULT_DATASET_ROOTS["multiview"] / "BSLCP2"))
 )
 
 DATASET_PATHS: dict[str, dict[str, Any]] = {
@@ -220,14 +268,22 @@ class SLTKConfig:
         PosixPath('/custom/path')
     """
 
-    # Default annotation root is in the SLTK package
+    # Default annotation root is in the SLTK package (works for editable/repo
+    # checkouts). NOTE: this corpus is NOT bundled into pip wheels, so for
+    # pip-installed deployments set SLTK_ANNOTATION_ROOT to an external copy.
     _default_annotation_root: Path = field(
         default_factory=lambda: Path(__file__).parent / "data" / "annotations" / "v1.0"
     )
 
     @property
     def annotation_root(self) -> Path:
-        """Root directory for unified annotation files."""
+        """Root directory for unified annotation files.
+
+        Override with ``SLTK_ANNOTATION_ROOT``. The default resolves to the
+        in-package ``data/annotations/v1.0`` directory, which only exists for
+        editable/repo installs; pip wheels must point the env var at an
+        external copy of the corpus.
+        """
         env_path = os.environ.get(ENV_ANNOTATION_ROOT)
         if env_path:
             return Path(env_path)
@@ -389,3 +445,60 @@ def get_ik_solver_root() -> Path | None:
     if env_val:
         return Path(env_val)
     return None
+
+
+# ============================================================================
+# Authoritative SLTK_* environment-variable registry
+# ============================================================================
+#
+# Single source of truth. Path/runtime vars are defined in this module; the
+# model-weight override names are owned by sltk.extraction.weights and the
+# download/cache names by sltk.weights.hub, and are re-exported here (not
+# redefined) so callers have one list to consult. See the module docstring for
+# human-readable descriptions.
+
+
+def _build_env_var_registry() -> dict[str, dict[str, str]]:
+    """Collect every SLTK_* env var, grouped by category.
+
+    Weight-override and cache var names are imported from their owning modules
+    rather than duplicated, so this registry can never drift out of sync.
+    """
+    # Imported lazily to keep config import cheap and cycle-free; both modules
+    # only depend on stdlib + sltk.exceptions.
+    from sltk.extraction.weights import ENV_OVERRIDES, WEIGHT_DESCRIPTIONS
+
+    weights = {
+        env_var: WEIGHT_DESCRIPTIONS.get(name, "") for name, env_var in ENV_OVERRIDES.items()
+    }
+
+    return {
+        "paths": {
+            ENV_RESEARCH_DATA_ROOT: "Base path for research data (default: /vol/research)",
+            ENV_FEATURE_POOL_ROOT: "Base path for feature pool",
+            ENV_DATASETS_ROOT: "Base path for datasets",
+            ENV_DATASET_ROOT: "General dataset root override (per-dataset subdir)",
+            ENV_ANNOTATION_ROOT: "Path to unified annotation corpus",
+            ENV_VIDEO_ROOT: "Override for video root",
+            ENV_FEATURE_ROOT: "Path to extracted features",
+            ENV_IK_SOLVER_ROOT: "Path to IK solver installation",
+            ENV_BSLCP_ROOT: "BSLCP corpus root",
+            ENV_BSLCP2_ROOT: "BSLCP2 corpus root",
+        },
+        "weights": weights,
+        "weights_cache": {
+            "SLTK_WEIGHTS_DIR": "Cache dir for auto-downloaded weights",
+            "SLTK_AUTO_DOWNLOAD": "Set to 1/true/yes to download missing weights without prompting",
+        },
+        "runtime": {
+            ENV_ENABLE_MPS: "Set to 1 to allow Apple MPS device selection",
+            ENV_STRICT_CHECKPOINT_LOADING: ("Set to 1 to forbid the unsafe torch.load fallback"),
+        },
+    }
+
+
+# Grouped registry: {group_name: {ENV_VAR: description}}.
+ENV_VARS: dict[str, dict[str, str]] = _build_env_var_registry()
+
+# Flat list of every recognised SLTK_* env var name.
+ALL_ENV_VARS: list[str] = sorted(name for group in ENV_VARS.values() for name in group)

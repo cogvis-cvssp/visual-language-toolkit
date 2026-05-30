@@ -224,106 +224,18 @@ class SpottingResult:
         Returns:
             Path to the saved EAF file.
         """
-        from xml.etree.ElementTree import Element, ElementTree, SubElement
-        from xml.etree.ElementTree import indent as xml_indent
+        from sltk.io.elan import write_spotting_eaf
 
-        path = Path(path)
         top_k = self.metadata.get("top_k", 0)
         if self.segments and self.segments[0].top_glosses:
             top_k = len(self.segments[0].top_glosses)
 
-        root = Element("ANNOTATION_DOCUMENT")
-        root.set("xmlns:xsi", "http://www.w3.org/2001/XMLSchema-instance")
-        root.set("xsi:noNamespaceSchemaLocation", "http://www.mpi.nl/tools/elan/EAFv3.0.xsd")
-        root.set("AUTHOR", "sltk_spotter")
-        root.set("FORMAT", "3.0")
-
-        header = SubElement(root, "HEADER")
-        header.set("MEDIA_FILE", "")
-        header.set("TIME_UNITS", "milliseconds")
-
-        if media_path is not None:
-            media_path = Path(media_path).resolve()
-            md = SubElement(header, "MEDIA_DESCRIPTOR")
-            md.set("MEDIA_URL", media_path.as_uri())
-            ext = media_path.suffix.lower()
-            mime = {
-                ".mp4": "video/mp4",
-                ".mov": "video/quicktime",
-                ".avi": "video/x-msvideo",
-                ".mkv": "video/x-matroska",
-            }.get(ext, "video/mp4")
-            md.set("MIME_TYPE", mime)
-            try:
-                rel = media_path.relative_to(path.resolve().parent)
-                md.set("RELATIVE_MEDIA_URL", f"./{rel}")
-            except ValueError:
-                pass
-
-        time_order = SubElement(root, "TIME_ORDER")
-
-        # Create tier pairs: Rank-N and Score-N
-        gloss_tiers = []
-        score_tiers = []
-        for rank in range(1, top_k + 1):
-            gt = SubElement(root, "TIER")
-            gt.set("LINGUISTIC_TYPE_REF", "default-lt")
-            gt.set("TIER_ID", f"Rank-{rank}")
-            gloss_tiers.append(gt)
-
-            st = SubElement(root, "TIER")
-            st.set("LINGUISTIC_TYPE_REF", "default-lt")
-            st.set("TIER_ID", f"Score-{rank}")
-            score_tiers.append(st)
-
-        ts_id = 1
-        for seg in self.segments:
-            # One pair of time slots per segment, shared across all rank tiers
-            ts_start_id = f"ts{ts_id}"
-            ts_start = SubElement(time_order, "TIME_SLOT")
-            ts_start.set("TIME_SLOT_ID", ts_start_id)
-            ts_start.set("TIME_VALUE", str(seg.start_ms))
-            ts_id += 1
-
-            ts_end_id = f"ts{ts_id}"
-            ts_end = SubElement(time_order, "TIME_SLOT")
-            ts_end.set("TIME_SLOT_ID", ts_end_id)
-            ts_end.set("TIME_VALUE", str(seg.end_ms))
-            ts_id += 1
-
-            for g in seg.top_glosses:
-                rank = g["rank"]
-                if rank > top_k:
-                    break
-
-                # Gloss tier
-                ann = SubElement(gloss_tiers[rank - 1], "ANNOTATION")
-                aa = SubElement(ann, "ALIGNABLE_ANNOTATION")
-                aa.set("ANNOTATION_ID", f"a_r{rank}_g_{seg.segment_id}")
-                aa.set("TIME_SLOT_REF1", ts_start_id)
-                aa.set("TIME_SLOT_REF2", ts_end_id)
-                val = SubElement(aa, "ANNOTATION_VALUE")
-                val.text = g["gloss"]
-
-                # Score tier
-                ann2 = SubElement(score_tiers[rank - 1], "ANNOTATION")
-                aa2 = SubElement(ann2, "ALIGNABLE_ANNOTATION")
-                aa2.set("ANNOTATION_ID", f"a_r{rank}_s_{seg.segment_id}")
-                aa2.set("TIME_SLOT_REF1", ts_start_id)
-                aa2.set("TIME_SLOT_REF2", ts_end_id)
-                val2 = SubElement(aa2, "ANNOTATION_VALUE")
-                val2.text = f"{g['similarity']:.4f}"
-
-        lt = SubElement(root, "LINGUISTIC_TYPE")
-        lt.set("LINGUISTIC_TYPE_ID", "default-lt")
-        lt.set("TIME_ALIGNABLE", "true")
-        lt.set("GRAPHIC_REFERENCES", "false")
-
-        xml_indent(root)
-        tree = ElementTree(root)
-        path.parent.mkdir(parents=True, exist_ok=True)
-        tree.write(path, encoding="unicode", xml_declaration=True)
-        return path
+        return write_spotting_eaf(
+            path,
+            self.segments,
+            top_k=top_k,
+            media_path=media_path,
+        )
 
 
 # ---------------------------------------------------------------------------

@@ -47,20 +47,20 @@ logger = logging.getLogger(__name__)
 
 
 def _get_default_video_root() -> Path:
-    """Get default video root from config."""
-    import os
+    """Get default BSLCP video root from config.
 
-    # Use environment variable or hardcoded path to scratch storage
-    custom_root = os.environ.get("SLTK_BSLCP_ROOT")
-    if custom_root:
-        return Path(custom_root)
+    Resolves via :data:`sltk.config.DATASET_PATHS` (``SLTK_BSLCP_ROOT`` env
+    override, otherwise the research-network default). No developer-specific
+    path is hardcoded here; if the data is not present the normal index build
+    surfaces an empty/clear result rather than silently using a fallback.
+    """
+    from sltk.config import get_config
 
-    # Hardcoded path to BSLCP data
-    scratch_path = Path("/mnt/fast/nobackup/scratch4weeks/ef0036/videos/bslcp/BSLCP")
-    if scratch_path.exists():
-        return scratch_path
+    root = get_config().get_dataset_path("bslcp")
+    if root is not None:
+        return root
 
-    # Fallback to research network path
+    # Defensive fallback if the dataset is ever removed from DATASET_PATHS.
     from sltk.config import get_default_dataset_roots
 
     return get_default_dataset_roots()["multiview"] / "BSLCP"

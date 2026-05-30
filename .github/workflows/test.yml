@@ -5,6 +5,8 @@ on:
     branches: [main, master]
   pull_request:
     branches: [main, master]
+  # Allow other workflows (e.g. publish.yml) to reuse this suite as a gate.
+  workflow_call:
 
 jobs:
   lint:
@@ -23,6 +25,10 @@ jobs:
 
   typecheck:
     runs-on: ubuntu-latest
+    # Non-blocking: `mypy sltk` currently exits non-zero because mypy follows the
+    # albumentations -> scikit-image -> tifffile import chain, and tifffile uses
+    # Python 3.12 `type` syntax that fails to parse under python_version = 3.10.
+    # Treat type errors as advisory until that transitive-dep issue is resolved.
     continue-on-error: true
     steps:
       - uses: actions/checkout@v4
@@ -47,7 +53,12 @@ jobs:
       - name: Install dependencies
         run: pip install -e ".[dev,analysis,metrics]"
       - name: Run tests
-        run: pytest --cov=sltk --cov-report=xml --cov-fail-under=40 -m "not gpu"
+        # CI installs only [dev,analysis,metrics] (no torch/cv2/mediapipe), so the
+        # extraction/embedding/visualization modules are import-skipped and show 0%,
+        # pulling total coverage well below a full-env run. The 45% floor reflects that
+        # reduced surface; the full-env target is fail_under=65 in pyproject.toml, which
+        # a local run with all extras (~72%) clears. Raise this once CI installs torch-cpu.
+        run: pytest --cov=sltk --cov-report=xml --cov-fail-under=45 -m "not gpu"
       - name: Upload coverage
         uses: codecov/codecov-action@v4
         if: matrix.python-version == '3.11'
