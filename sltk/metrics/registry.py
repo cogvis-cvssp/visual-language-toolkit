@@ -20,6 +20,8 @@ from __future__ import annotations
 
 from collections.abc import Callable
 
+from sltk.exceptions import MetricsError
+
 # Per-kind name -> callable maps. Kept as plain dicts so introspection helpers
 # and the dispatch wrappers can read them directly.
 TRANSLATION_METRICS: dict[str, Callable] = {}
@@ -97,9 +99,9 @@ def register_metric(name: str, kind: str) -> Callable[[Callable], Callable]:
     try:
         registry = _KIND_REGISTRIES[kind]
     except KeyError:
-        raise ValueError(
+        raise MetricsError(
             f"Unknown metric kind {kind!r}; expected one of {sorted(_KIND_REGISTRIES)}"
-        )
+        ) from None
 
     def _decorator(func: Callable) -> Callable:
         registry[name] = func
@@ -116,9 +118,9 @@ def get_metric(name: str, kind: str) -> Callable:
     try:
         registry = _KIND_REGISTRIES[kind]
     except KeyError:
-        raise ValueError(
+        raise MetricsError(
             f"Unknown metric kind {kind!r}; expected one of {sorted(_KIND_REGISTRIES)}"
-        )
+        ) from None
     return registry[name]
 
 
@@ -133,7 +135,7 @@ def list_metrics(kind: str | None = None) -> list[str] | dict[str, list[str]]:
     try:
         registry = _KIND_REGISTRIES[kind]
     except KeyError:
-        raise ValueError(
+        raise MetricsError(
             f"Unknown metric kind {kind!r}; expected one of {sorted(_KIND_REGISTRIES)}"
-        )
+        ) from None
     return sorted(registry)

@@ -40,6 +40,8 @@ from albumentations.pytorch.transforms import ToTensorV2
 from torch.utils.data import DataLoader, Dataset
 from tqdm import tqdm
 
+from sltk.exceptions import FormatError, ValidationError
+
 logger = logging.getLogger(__name__)
 
 # ---------------------------------------------------------------------------
@@ -563,7 +565,7 @@ def load_segments(json_path):
             elif isinstance(entry, list):
                 segs = entry
             else:
-                raise ValueError(
+                raise FormatError(
                     f"Unsupported segments JSON shape for video {video_id!r}: "
                     f"expected list or dict with 'segments' key, got {type(entry).__name__}"
                 )
@@ -571,7 +573,7 @@ def load_segments(json_path):
                 seg = {**seg, "original_video_id": video_id, "segment_id": seg.get("segment_id", i)}
                 video_segments[video_id].append(seg)
     else:
-        raise ValueError(f"Unsupported segments JSON root type: {type(raw).__name__}")
+        raise FormatError(f"Unsupported segments JSON root type: {type(raw).__name__}")
 
     for vid in video_segments:
         video_segments[vid].sort(key=lambda s: s["segment_id"])
@@ -825,7 +827,7 @@ class SignRepPipeline:
 
         pool_fn = POOLING_METHODS.get(method)
         if pool_fn is None:
-            raise ValueError(
+            raise ValidationError(
                 f"Unknown pooling method '{method}'. "
                 f"Choose from: {list(POOLING_METHODS.keys())}"
             )
@@ -1240,7 +1242,7 @@ class SignRepPipeline:
 
         pool_fn = SEGMENT_POOLING.get(segment_pooling)
         if pool_fn is None:
-            raise ValueError(
+            raise ValidationError(
                 f"Unknown segment pooling '{segment_pooling}'. "
                 f"Choose from: {list(SEGMENT_POOLING.keys())}"
             )
@@ -1443,7 +1445,7 @@ class SignRepPipeline:
 
         pool_fn = SEGMENT_POOLING.get(segment_pooling)
         if pool_fn is None:
-            raise ValueError(
+            raise ValidationError(
                 f"Unknown segment pooling '{segment_pooling}'. "
                 f"Choose from: {list(SEGMENT_POOLING.keys())}"
             )

@@ -70,11 +70,18 @@ class TestSanitizeFilename:
         assert _sanitize_filename("hello_world") == "hello_world"
         assert _sanitize_filename("hello world") == "hello world"
 
-    def test_special_characters(self):
+    @pytest.mark.parametrize(
+        "raw, forbidden_char",
+        [
+            ("path/to/file", "/"),
+            ("file:name", ":"),
+            ("file<name>", "<"),
+        ],
+        ids=["slash", "colon", "angle_bracket"],
+    )
+    def test_special_characters(self, raw, forbidden_char):
         """Test removal of problematic characters."""
-        assert "/" not in _sanitize_filename("path/to/file")
-        assert ":" not in _sanitize_filename("file:name")
-        assert "<" not in _sanitize_filename("file<name>")
+        assert forbidden_char not in _sanitize_filename(raw)
 
     def test_length_limit(self):
         """Test filename length limiting."""
@@ -91,20 +98,31 @@ class TestSanitizeFilename:
 class TestParseTimecode:
     """Tests for timecode parsing."""
 
-    def test_hms_format(self):
-        """Test HH:MM:SS.mmm format."""
-        assert _parse_timecode("00:01:30.500") == 90.5
-        assert _parse_timecode("01:00:00.000") == 3600.0
-        assert _parse_timecode("00:00:01.000") == 1.0
-
-    def test_comma_separator(self):
-        """Test comma as decimal separator (SRT format)."""
-        assert _parse_timecode("00:01:30,500") == 90.5
-
-    def test_invalid_format(self):
-        """Test invalid timecode formats."""
-        assert _parse_timecode("invalid") is None
-        assert _parse_timecode("1:30") is None
+    @pytest.mark.parametrize(
+        "timecode, expected",
+        [
+            # HH:MM:SS.mmm format
+            ("00:01:30.500", 90.5),
+            ("01:00:00.000", 3600.0),
+            ("00:00:01.000", 1.0),
+            # comma as decimal separator (SRT format)
+            ("00:01:30,500", 90.5),
+            # invalid formats
+            ("invalid", None),
+            ("1:30", None),
+        ],
+        ids=[
+            "hms_90s",
+            "hms_1h",
+            "hms_1s",
+            "comma_separator",
+            "invalid_string",
+            "invalid_short",
+        ],
+    )
+    def test_parse_timecode(self, timecode, expected):
+        """Test timecode parsing across valid and invalid formats."""
+        assert _parse_timecode(timecode) == expected
 
 
 class TestParseVTT:

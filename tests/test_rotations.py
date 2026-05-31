@@ -1,6 +1,7 @@
 """Tests for rotation conversion utilities."""
 
 import numpy as np
+import pytest
 
 from sltk.data.rotations import (
     RotationConverter,
@@ -48,26 +49,28 @@ class TestAxisAngleToMatrix:
         # Should recover original (up to sign ambiguity for pi rotations)
         np.testing.assert_array_almost_equal(aa_original, aa_recovered, decimal=5)
 
-    def test_roundtrip_180_degrees(self):
+    @pytest.mark.parametrize(
+        "aa",
+        [
+            [np.pi, 0.0, 0.0],
+            [0.0, np.pi, 0.0],
+            [0.0, 0.0, np.pi],
+            [np.pi / np.sqrt(2), np.pi / np.sqrt(2), 0.0],  # 180 deg about a diagonal
+        ],
+        ids=["x_axis", "y_axis", "z_axis", "diagonal"],
+    )
+    def test_roundtrip_180_degrees(self, aa):
         """180-degree rotations must recover the correct axis.
 
         Regression: the skew-symmetric axis recovery degenerates at theta=pi
         (sin(theta)=0), which previously returned the wrong axis [0,0,pi].
         """
-        pi = np.pi
-        axes = [
-            [pi, 0.0, 0.0],
-            [0.0, pi, 0.0],
-            [0.0, 0.0, pi],
-            [pi / np.sqrt(2), pi / np.sqrt(2), 0.0],  # 180 deg about a diagonal
-        ]
-        for aa in axes:
-            mat = axis_angle_to_matrix(np.array(aa, dtype=np.float64))
-            recovered = matrix_to_axis_angle(mat)
-            # Rotation-by-pi axis is recovered up to overall sign, so compare
-            # via the reconstructed matrix rather than the raw vector.
-            mat2 = axis_angle_to_matrix(recovered)
-            np.testing.assert_allclose(mat, mat2, atol=1e-6)
+        mat = axis_angle_to_matrix(np.array(aa, dtype=np.float64))
+        recovered = matrix_to_axis_angle(mat)
+        # Rotation-by-pi axis is recovered up to overall sign, so compare
+        # via the reconstructed matrix rather than the raw vector.
+        mat2 = axis_angle_to_matrix(recovered)
+        np.testing.assert_allclose(mat, mat2, atol=1e-6)
 
 
 class TestMatrixTo6D:
@@ -114,23 +117,22 @@ class TestRotation6DToMatrix:
 class TestRotationConverter:
     """Tests for RotationConverter class."""
 
-    def test_to_6d(self):
-        """Test conversion to 6D format."""
-        converter = RotationConverter(target_format="rotation_6d")
+    @pytest.mark.parametrize(
+        "target_format, expected_shape",
+        [
+            ("rotation_6d", (6,)),
+            ("rotation_matrix", (3, 3)),
+        ],
+        ids=["to_6d", "to_matrix"],
+    )
+    def test_from_axis_angle_shape(self, target_format, expected_shape):
+        """Test conversion from axis-angle yields the expected output shape."""
+        converter = RotationConverter(target_format=target_format)
 
         aa = np.array([0.1, 0.2, 0.3])
-        r6d = converter.from_axis_angle(aa)
+        out = converter.from_axis_angle(aa)
 
-        assert r6d.shape == (6,)
-
-    def test_to_matrix(self):
-        """Test conversion to matrix format."""
-        converter = RotationConverter(target_format="rotation_matrix")
-
-        aa = np.array([0.1, 0.2, 0.3])
-        mat = converter.from_axis_angle(aa)
-
-        assert mat.shape == (3, 3)
+        assert out.shape == expected_shape
 
     def test_convert_method(self):
         """Test the convert method."""

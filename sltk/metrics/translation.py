@@ -19,6 +19,7 @@ import warnings
 
 import numpy as np
 
+from sltk.exceptions import MetricsError
 from sltk.metrics.registry import TRANSLATION_METRICS, register_metric
 
 logger = logging.getLogger(__name__)
@@ -163,7 +164,7 @@ def translation_metrics(
         >>> print(f"BLEU-4: {scores['bleu4']:.2f}")
     """
     if len(predictions) != len(references):
-        raise ValueError(
+        raise MetricsError(
             f"Length mismatch: {len(predictions)} predictions vs {len(references)} references"
         )
 
@@ -175,7 +176,7 @@ def translation_metrics(
     # hiding typos. Now we fail loudly with the list of valid names.
     unknown = [m for m in metrics if m not in _VALID_TRANSLATION_METRICS]
     if unknown:
-        raise ValueError(
+        raise MetricsError(
             f"Unknown translation metric(s) {unknown}; "
             f"valid names: {sorted(_VALID_TRANSLATION_METRICS)}"
         )
@@ -263,7 +264,7 @@ def bleu_score(
         raise ImportError("sacrebleu required: pip install sltk[metrics]")
 
     if not 1 <= n <= 4:
-        raise ValueError(f"Invalid n-gram order: {n}")
+        raise MetricsError(f"Invalid n-gram order: {n}")
 
     if not predictions:
         return 0.0

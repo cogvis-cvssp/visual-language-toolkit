@@ -392,13 +392,15 @@ See the full [CLI documentation](https://sign-language-toolkit.readthedocs.io/en
 
 | # | Tutorial | Notebook | Description |
 |---|----------|----------|-------------|
-| 01 | [Pose Extraction](https://sign-language-toolkit.readthedocs.io/en/latest/tutorials/extraction/) | [Notebook](notebooks/01_pose_extraction.ipynb) | WiLoR hands, NLF body, TEASER face |
+| 00 | — | [Notebook](notebooks/00_foundations.ipynb) | **Foundations:** core data types, H5 schemas, the extractor contract (start here) |
+| 01 | [Pose Extraction](https://sign-language-toolkit.readthedocs.io/en/latest/tutorials/extraction/) | [Notebook](notebooks/01_pose_extraction.ipynb) | WiLoR hands, NLF body, TEASER face, MediaPipe, RTMPose |
 | 02 | [Segmentation & Spotting](https://sign-language-toolkit.readthedocs.io/en/latest/tutorials/segmentation/) | [Notebook](notebooks/02_segmentation_and_spotting.ipynb) | Sign boundaries, dictionary matching |
 | 03 | [NMS & ELAN](https://sign-language-toolkit.readthedocs.io/en/latest/tutorials/nms/) | [Notebook](notebooks/03_nms_and_elan.ipynb) | Non-manual signals, ELAN file assembly |
 | 04 | [Evaluation Metrics](https://sign-language-toolkit.readthedocs.io/en/latest/tutorials/metrics/) | [Notebook](notebooks/04_evaluation_metrics.ipynb) | Translation, production, segmentation metrics |
 | 05 | [ELAN Files](https://sign-language-toolkit.readthedocs.io/en/latest/tutorials/elan/) | — | Reading, writing, merging annotation files |
 | 06 | [Datasets](https://sign-language-toolkit.readthedocs.io/en/latest/tutorials/datasets/) | — | Loading and exploring sign language corpora |
-| 07 | [Feature Processing](https://sign-language-toolkit.readthedocs.io/en/latest/tutorials/processing/) | — | Pose features and normalization |
+| 07 | [Feature Processing](https://sign-language-toolkit.readthedocs.io/en/latest/tutorials/processing/) | [Notebook](notebooks/08_pose_processing.ipynb) | Pose features and normalization |
+| 10 | [Extending SLTK](https://sign-language-toolkit.readthedocs.io/en/latest/extending/) | [Notebook](notebooks/10_extending_sltk.ipynb) | Add a segmenter, spotter, extractor, metric, format, detector, … |
 
 #
 

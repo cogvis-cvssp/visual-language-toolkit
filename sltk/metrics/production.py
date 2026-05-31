@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from sltk.exceptions import MetricsError
 from sltk.metrics.registry import PRODUCTION_METRICS, register_metric
 
 # =============================================================================
@@ -44,7 +45,7 @@ def mpjpe(
     if joint_weights is not None:
         joint_weights = np.asarray(joint_weights, dtype=np.float64)
         if joint_weights.shape[0] != predictions.shape[1]:
-            raise ValueError(
+            raise MetricsError(
                 f"joint_weights length {joint_weights.shape[0]} != num joints {predictions.shape[1]}"
             )
         # True weighted mean: sum(w_i * d_i) / sum(w_i) over valid joints, so the
@@ -153,9 +154,9 @@ def dtw_mje(
         ref = ref[np.newaxis]
 
     if pred.ndim != 3 or ref.ndim != 3:
-        raise ValueError("Expected (T, N, C) arrays")
+        raise MetricsError("Expected (T, N, C) arrays")
     if pred.shape[1:] != ref.shape[1:]:
-        raise ValueError(
+        raise MetricsError(
             f"Joint/coordinate dimensions must match: {pred.shape[1:]} vs {ref.shape[1:]}"
         )
 
@@ -257,7 +258,7 @@ def fgd(
     if len(predictions) < 2 or len(references) < 2:
         # np.cov of a single sample is degenerate (rank 0), which surfaces later
         # as a cryptic sqrtm LinAlgError. Fail early with a clear message.
-        raise ValueError(
+        raise MetricsError(
             "fgd requires at least 2 pose sequences per set to estimate a "
             f"covariance (got {len(predictions)} predictions, "
             f"{len(references)} references)."
@@ -342,7 +343,7 @@ def _check_ssim_window(image: np.ndarray, win_size: int = 7) -> None:
     """
     spatial = image.shape[:2]
     if min(spatial) < win_size:
-        raise ValueError(
+        raise MetricsError(
             f"Image spatial dims {spatial} are smaller than the SSIM window "
             f"({win_size}x{win_size}); provide images at least {win_size}px on "
             "each side."
@@ -400,7 +401,7 @@ def ssim_video(frames1: np.ndarray, frames2: np.ndarray) -> float:
         raise ImportError("scikit-image required: pip install sltk[metrics-video]")
 
     if frames1.shape[0] != frames2.shape[0]:
-        raise ValueError(f"Frame count mismatch: {frames1.shape[0]} vs {frames2.shape[0]}")
+        raise MetricsError(f"Frame count mismatch: {frames1.shape[0]} vs {frames2.shape[0]}")
     if frames1.shape[0] == 0:
         return float("nan")
     _check_ssim_window(frames1[0])
@@ -466,7 +467,7 @@ def psnr_video(
         Mean PSNR across frames (dB)
     """
     if frames1.shape[0] != frames2.shape[0]:
-        raise ValueError(f"Frame count mismatch: {frames1.shape[0]} vs {frames2.shape[0]}")
+        raise MetricsError(f"Frame count mismatch: {frames1.shape[0]} vs {frames2.shape[0]}")
     if frames1.shape[0] == 0:
         return float("nan")
     if data_range is None:
@@ -509,10 +510,10 @@ def fid(
     exts = ("png", "jpg", "jpeg", "bmp", "tiff", "webp")
     for label, path in (("predictions", predictions_path), ("references", references_path)):
         if not os.path.isdir(path):
-            raise ValueError(f"fid {label}_path is not a directory: {path!r}")
+            raise MetricsError(f"fid {label}_path is not a directory: {path!r}")
         n = sum(len(glob.glob(os.path.join(path, f"*.{e}"))) for e in exts)
         if n < 2:
-            raise ValueError(
+            raise MetricsError(
                 f"fid requires at least 2 images in {label}_path to estimate a "
                 f"covariance (found {n} in {path!r})."
             )
@@ -613,9 +614,9 @@ def _validate_pose_inputs(
         references = references[np.newaxis]
 
     if predictions.ndim != 3 or references.ndim != 3:
-        raise ValueError("Expected (T, N, C) or (N, C) arrays")
+        raise MetricsError("Expected (T, N, C) or (N, C) arrays")
     if predictions.shape != references.shape:
-        raise ValueError(f"Shape mismatch: {predictions.shape} vs {references.shape}")
+        raise MetricsError(f"Shape mismatch: {predictions.shape} vs {references.shape}")
 
     return predictions, references
 
@@ -718,7 +719,7 @@ def _dtw_path(cost: np.ndarray) -> list[tuple[int, int]]:
             D[i, j] = cost[i, j] + min(candidates)
 
     if not np.isfinite(D[T1 - 1, T2 - 1]):
-        raise ValueError(
+        raise MetricsError(
             "DTW failed to reach the destination cell (non-finite accumulated "
             "cost); the cost matrix may be degenerate or contain non-finite "
             "values."

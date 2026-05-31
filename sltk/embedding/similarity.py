@@ -18,6 +18,8 @@ from typing import Any
 import h5py
 import numpy as np
 
+from sltk.exceptions import ValidationError
+
 logger = logging.getLogger(__name__)
 
 
@@ -314,7 +316,7 @@ class EmbeddingStore:
         """
         save_path = Path(path) if path else self.store_path
         if save_path is None:
-            raise ValueError("No save path specified")
+            raise ValidationError("No save path specified")
 
         save_path.parent.mkdir(parents=True, exist_ok=True)
 

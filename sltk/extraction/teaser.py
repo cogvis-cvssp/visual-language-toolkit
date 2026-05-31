@@ -418,39 +418,19 @@ class TeaserExtractor(PoseExtractor):
         output_path: str | Path,
         video_info: dict[str, Any],
     ) -> None:
-        """Save TEASER results in H5 format."""
-        import h5py
+        """Save TEASER results in the canonical dense detection schema."""
+        from sltk.io.detections import DetectionSequence
 
-        output_path = Path(output_path)
-        output_path.parent.mkdir(parents=True, exist_ok=True)
-        ckw = self._get_compression_kwargs(self.config.compress)
-
-        with h5py.File(output_path, "w") as f:
-            # FLAME parameter group
-            flame_grp = f.create_group("flame")
-            for key, value in results["flame"].items():
-                flame_grp.create_dataset(key, data=value, **ckw)
-
-            # Top-level arrays
-            for key in [
-                "pose_params",
-                "cam",
-                "boxes",
-                "boxes_scores",
-                "successful_frames",
-                "frame_idx",
-            ]:
-                if key in results and results[key] is not None:
-                    f.create_dataset(key, data=results[key], **ckw)
-
-            # Optional FLAME landmarks (computed post-hoc by FLAMEProcessor)
-            if "landmarks_2d" in results and results["landmarks_2d"] is not None:
-                f.create_dataset("landmarks_2d", data=results["landmarks_2d"], **ckw)
-
-            # Metadata
-            f.attrs["fps"] = video_info["fps"]
-            f.attrs["num_frames"] = video_info["num_frames"]
-            f.attrs["extractor"] = self.name
+        attrs = {
+            "extractor": self.name,
+            "fps": video_info["fps"],
+            "num_frames": video_info["num_frames"],
+        }
+        if "width" in video_info and "height" in video_info:
+            attrs["resolution"] = (video_info["width"], video_info["height"])
+        DetectionSequence.from_extractor_results(results, attrs).save(
+            Path(output_path), compress=self.config.compress
+        )
 
     # -------------------------------------------------------------------
     # Cleanup

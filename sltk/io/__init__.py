@@ -39,6 +39,12 @@ from sltk.io.converters import (
     get_converter,
     list_converters,
 )
+from sltk.io.detections import (
+    Detection,
+    DetectionSequence,
+    load_detections,
+    save_detections,
+)
 from sltk.io.elan import (
     get_eaf_metadata,
     read_eaf,
@@ -102,6 +108,11 @@ __all__ = [
     "save_poses_h5",
     "load_poses_h5",
     "get_frame_detections",
+    # Unified detection schema (canonical dense layout)
+    "load_detections",
+    "save_detections",
+    "DetectionSequence",
+    "Detection",
     # Unified Annotations
     "read_unified_annotation",
     "write_unified_annotation",

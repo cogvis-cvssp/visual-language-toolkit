@@ -18,6 +18,7 @@ from xml.etree.ElementTree import Element, ElementTree, SubElement, indent
 
 import torch
 
+from sltk.exceptions import FormatError
 from sltk.segmentation.postprocess import extract_segments
 
 
@@ -77,7 +78,7 @@ def save_predictions(
     elif fmt == OutputFormat.ELAN:
         return save_as_elan(predictions, output_path, fps, media_path=media_path)
     else:
-        raise ValueError(f"Unknown output format: {fmt}")
+        raise FormatError(f"Unknown output format: {fmt}")
 
 
 def save_as_pt(

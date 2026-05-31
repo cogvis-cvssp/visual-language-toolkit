@@ -15,11 +15,14 @@ class SLTKError(Exception):
     pass
 
 
-class ConfigurationError(SLTKError):
+class ConfigurationError(SLTKError, ValueError):
     """Configuration or setup errors.
 
     Raised when there are issues with configuration settings, environment
     setup, or invalid parameter combinations.
+
+    Also inherits from the builtin :class:`ValueError` so that callers using
+    ``except ValueError`` continue to catch configuration/value errors.
     """
 
     pass
@@ -137,21 +140,27 @@ class ModelNotFoundError(ExtractionError):
         super().__init__(msg)
 
 
-class ValidationError(SLTKError):
+class ValidationError(SLTKError, ValueError):
     """Data validation failures.
 
     Raised when data fails validation checks, such as shape mismatches,
     invalid values, or constraint violations.
+
+    Also inherits from the builtin :class:`ValueError` so that callers using
+    ``except ValueError`` continue to catch validation errors.
     """
 
     pass
 
 
-class FormatError(SLTKError):
+class FormatError(SLTKError, ValueError):
     """File format or conversion errors.
 
     Raised when there are issues with file formats, unsupported formats,
     or conversion failures between formats.
+
+    Also inherits from the builtin :class:`ValueError` so that callers using
+    ``except ValueError`` continue to catch format errors.
     """
 
     pass
@@ -185,10 +194,13 @@ class SLTKIOError(SLTKError):
     pass
 
 
-class SLTKFileNotFoundError(SLTKIOError):
+class SLTKFileNotFoundError(SLTKIOError, FileNotFoundError):
     """File not found error.
 
     Raised when a required file cannot be found.
+
+    Also inherits from the builtin :class:`FileNotFoundError` so that callers
+    using ``except FileNotFoundError`` continue to catch this error.
 
     Attributes:
         file_path: The path to the file that was not found.
@@ -199,11 +211,15 @@ class SLTKFileNotFoundError(SLTKIOError):
         super().__init__(f"File not found: '{file_path}'")
 
 
-class MetricsError(SLTKError):
+class MetricsError(SLTKError, ValueError):
     """Metrics computation errors.
 
     Raised when there are issues computing metrics, such as
     incompatible inputs or missing dependencies.
+
+    Also inherits from the builtin :class:`ValueError` (metrics errors are
+    typically input-validation/value errors) so that callers using
+    ``except ValueError`` continue to catch them.
     """
 
     pass

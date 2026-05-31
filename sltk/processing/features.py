@@ -14,6 +14,8 @@ from pathlib import Path
 
 import numpy as np
 
+from sltk.exceptions import FormatError
+
 
 def compute_angle_features(
     body_poses: np.ndarray,
@@ -568,7 +570,7 @@ def load_features_from_h5(
                     body_poses = f[key][:]
                     break
             if body_poses is None:
-                raise ValueError(f"Could not find body poses in {mediapipe_path}")
+                raise FormatError(f"Could not find body poses in {mediapipe_path}")
 
         # Get hand poses if available
         left_hand = f["left_hand"][:] if "left_hand" in f else np.zeros((len(body_poses), 21, 3))

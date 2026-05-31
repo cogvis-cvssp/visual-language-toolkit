@@ -16,6 +16,8 @@ from typing import Literal
 
 import numpy as np
 
+from sltk.exceptions import FormatError
+
 RotationFormat = Literal["axis_angle", "rotation_matrix", "rotation_6d"]
 
 
@@ -219,7 +221,7 @@ class RotationConverter:
         elif self.target_format == "rotation_6d":
             return axis_angle_to_6d(data)
         else:
-            raise ValueError(f"Unknown target format: {self.target_format}")
+            raise FormatError(f"Unknown target format: {self.target_format}")
 
     def from_matrix(self, data: np.ndarray) -> np.ndarray:
         """Convert from rotation matrix to target format."""
@@ -230,7 +232,7 @@ class RotationConverter:
         elif self.target_format == "rotation_6d":
             return matrix_to_6d(data)
         else:
-            raise ValueError(f"Unknown target format: {self.target_format}")
+            raise FormatError(f"Unknown target format: {self.target_format}")
 
     def from_6d(self, data: np.ndarray) -> np.ndarray:
         """Convert from 6D representation to target format."""
@@ -241,7 +243,7 @@ class RotationConverter:
         elif self.target_format == "axis_angle":
             return rotation_6d_to_axis_angle(data)
         else:
-            raise ValueError(f"Unknown target format: {self.target_format}")
+            raise FormatError(f"Unknown target format: {self.target_format}")
 
     def convert(self, data: np.ndarray, source_format: RotationFormat) -> np.ndarray:
         """
@@ -261,4 +263,4 @@ class RotationConverter:
         elif source_format == "rotation_6d":
             return self.from_6d(data)
         else:
-            raise ValueError(f"Unknown source format: {source_format}")
+            raise FormatError(f"Unknown source format: {source_format}")

@@ -17,7 +17,7 @@ from typing import Any
 from xml.etree import ElementTree as ET
 
 from sltk.data.core import Segment, SegmentList
-from sltk.exceptions import SLTKFileNotFoundError
+from sltk.exceptions import FormatError, SLTKFileNotFoundError, ValidationError
 from sltk.io.safe_write import (
     FileAlreadyExistsError,
     atomic_write_with_callback,
@@ -640,7 +640,7 @@ def add_tier_to_eaf(
 
     # Prevent overwriting source file
     if source_path.resolve() == output_path.resolve():
-        raise ValueError(
+        raise ValidationError(
             f"Output path cannot be the same as source path: {source_path}. "
             "Please specify a different output file to preserve the original."
         )
@@ -652,7 +652,7 @@ def add_tier_to_eaf(
     # Get existing time slots and find the highest slot number
     time_order = root.find(".//TIME_ORDER")
     if time_order is None:
-        raise ValueError("Invalid ELAN file: missing TIME_ORDER element")
+        raise FormatError("Invalid ELAN file: missing TIME_ORDER element")
 
     existing_slots: dict[str, int] = {}  # slot_id -> time_ms
     max_slot_num = 0
@@ -949,7 +949,7 @@ def merge_tiers(
             )
         # Also prevent overwriting source
         if output_path.resolve() == source_eaf.resolve():
-            raise ValueError(
+            raise ValidationError(
                 f"Output path cannot be the same as source path: {source_eaf}. "
                 "Please specify a different output file to preserve the original."
             )
@@ -1053,7 +1053,7 @@ def safe_add_tier(
 
     # Validate source file first
     if not _validate_eaf_xml(eaf_path):
-        raise RuntimeError(f"Source EAF file has invalid XML structure: {eaf_path}")
+        raise FormatError(f"Source EAF file has invalid XML structure: {eaf_path}")
 
     # Generate default tier name if not provided
     if tier_name is None:
@@ -1086,7 +1086,7 @@ def safe_add_tier(
     if not _validate_eaf_xml(result_path):
         # Remove invalid file
         result_path.unlink(missing_ok=True)
-        raise RuntimeError("Generated EAF file failed XML validation")
+        raise FormatError("Generated EAF file failed XML validation")
 
     return result_path
 

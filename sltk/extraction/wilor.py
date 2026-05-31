@@ -408,31 +408,18 @@ class WiLoRExtractor(PoseExtractor):
         output_path: str | Path,
         video_info: dict[str, Any],
     ) -> None:
-        """Save WiLoR results in native H5 format."""
-        try:
-            import h5py
-        except ImportError:
-            raise ImportError("h5py required for saving")
+        """Save WiLoR results in the canonical dense detection schema."""
+        from sltk.io.detections import DetectionSequence
 
-        output_path = Path(output_path)
-        compression_kwargs = self._get_compression_kwargs(self.config.compress)
-
-        with h5py.File(output_path, "w") as f:
-            # Save detection data
-            for key, value in results.items():
-                if isinstance(value, np.ndarray):
-                    f.create_dataset(key, data=value, **compression_kwargs)
-                elif isinstance(value, dict):
-                    grp = f.create_group(key)
-                    for k, v in value.items():
-                        if isinstance(v, np.ndarray):
-                            grp.create_dataset(k, data=v, **compression_kwargs)
-
-            # Metadata
-            f.attrs["fps"] = video_info["fps"]
-            f.attrs["num_frames"] = video_info["num_frames"]
-            f.attrs["resolution"] = (video_info["width"], video_info["height"])
-            f.attrs["extractor"] = self.name
+        attrs = {
+            "extractor": self.name,
+            "fps": video_info["fps"],
+            "num_frames": video_info["num_frames"],
+            "resolution": (video_info["width"], video_info["height"]),
+        }
+        DetectionSequence.from_extractor_results(results, attrs).save(
+            Path(output_path), compress=self.config.compress
+        )
 
     def extract_from_frames(
         self,

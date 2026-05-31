@@ -29,6 +29,8 @@ from typing import Any
 
 import numpy as np
 
+from sltk.exceptions import ValidationError
+
 logger = logging.getLogger(__name__)
 
 # SHA256 checksums for MediaPipe model files
@@ -117,7 +119,7 @@ def download_with_verification(
             if not verify_checksum(temp_path, expected_hash):
                 actual_hash = compute_model_checksum(temp_path)
                 temp_path.unlink()
-                raise ValueError(
+                raise ValidationError(
                     f"Checksum verification failed for {dest_path.name}. "
                     f"Expected: {expected_hash}, Got: {actual_hash}. "
                     "The downloaded file may be corrupted or tampered with."

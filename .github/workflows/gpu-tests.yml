@@ -1,0 +1,39 @@
+# GPU integration tests (the `-m gpu` suite).
+#
+# REQUIRES A SELF-HOSTED GPU RUNNER registered with the 'gpu' label.
+# Until such a runner exists this workflow is effectively a NO-OP: GitHub will
+# queue the job but it never starts (and so never reports a status) without a
+# matching runner. The hosted ubuntu-latest runners have no GPU, no torch+CUDA,
+# and none of the downloaded model weights these tests need, so they cannot run
+# here. See test.yml for the CPU suite, which runs `-m "not gpu"`.
+#
+# To enable: register a self-hosted runner with labels [self-hosted, gpu] that
+# has a CUDA-capable GPU, then trigger via the weekly schedule or manually from
+# the Actions tab (workflow_dispatch).
+
+name: GPU Tests
+
+on:
+  # Weekly run (Mondays 06:00 UTC). GPU runs are expensive, so they are not
+  # gated on every push/PR -- only the CPU suite in test.yml is.
+  schedule:
+    - cron: "0 6 * * 1"
+  # Allow manual runs from the Actions tab.
+  workflow_dispatch:
+
+jobs:
+  gpu-tests:
+    # No-op until a runner with these labels is registered.
+    runs-on: [self-hosted, gpu]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies (GPU extras)
+        # rtmpose/smplfx are intentionally omitted: they need a special
+        # mim-based install (`mim install mmcv mmdet mmpose`) that pip cannot
+        # resolve. Install those on the runner image separately if needed.
+        run: pip install -e ".[dev,wilor,nlf,teaser,metrics]"
+      - name: Run GPU tests
+        run: pytest -m gpu

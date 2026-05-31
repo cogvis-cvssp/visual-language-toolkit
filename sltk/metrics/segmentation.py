@@ -14,6 +14,7 @@ from typing import Any
 import numpy as np
 
 from sltk.data.core import Segment, SegmentList
+from sltk.exceptions import MetricsError
 
 
 @dataclass
@@ -855,7 +856,7 @@ def confusion_matrix(
     reserved = {"<NONE>", "<FP>", "<FN>"}
     for seg in (*predictions, *references):
         if seg.label in reserved:
-            raise ValueError(
+            raise MetricsError(
                 f"Segment label {seg.label!r} collides with a reserved "
                 f"confusion-matrix bucket key ({sorted(reserved)}); rename the label."
             )

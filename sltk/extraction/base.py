@@ -11,6 +11,7 @@ from typing import Any
 import numpy as np
 
 from sltk.data.core import PoseSequence
+from sltk.exceptions import ValidationError
 
 logger = logging.getLogger(__name__)
 
@@ -311,7 +312,7 @@ def get_video_info(video_path: str | Path) -> dict[str, Any]:
     cap = cv2.VideoCapture(str(video_path))
     try:
         if not cap.isOpened():
-            raise ValueError(f"Could not open video: {video_path}")
+            raise ValidationError(f"Could not open video: {video_path}")
 
         fps = cap.get(cv2.CAP_PROP_FPS)
         if fps <= 0:

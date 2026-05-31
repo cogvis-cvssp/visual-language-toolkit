@@ -248,115 +248,63 @@ class WiLoRFormat:
             keypoints: '2d' or '3d'
             hand: 'left', 'right', or 'both'
         """
-        try:
-            import hdf5plugin  # For LZ4 compression support
-        except ImportError:
-            pass
-        import h5py
+        # Read through the unified detection reader, which handles BOTH the
+        # canonical dense schema and every legacy WiLoR layout (the flat
+        # ``img_idx`` files as well as the sparse ``frame_idx`` ones) — fixing
+        # the historical round-trip mismatch where this loader assumed
+        # ``frame_idx`` but the extractor wrote ``img_idx``.
+        from sltk.io.detections import load_detections
 
-        with h5py.File(path, "r") as f:
-            frame_idx = f["frame_idx"][:]
-            num_frames = frame_idx.shape[0]
+        det = load_detections(path)
+        kpts = det.keypoints_2d if keypoints == "2d" else det.keypoints_3d
+        if kpts is None:
+            raise FeatureNotFoundError(f"kpts_{keypoints}")
+        T, D, num_keypoints, num_coords = kpts.shape
+        right_flags = det.handedness  # (T, D): 1=right, 0=left, -1=unknown
 
-            kpts_key = f"kpts_{keypoints}"
-            if kpts_key not in f:
-                raise FeatureNotFoundError(kpts_key)
-
-            kpts = f[kpts_key][:]
-            right_flags = f["right"][:] if "right" in f else None
-
-            # Get metadata with numpy type conversion
-            from sltk.io.h5 import numpy_to_python
-
-            metadata = {
-                "source_path": str(path),
-                "num_detections": int(kpts.shape[0]),
-            }
-            for attr in ["video_name", "fps", "resolution"]:
-                if attr in f.attrs:
-                    metadata[attr] = numpy_to_python(f.attrs[attr])
-
-        # Reconstruct frame-aligned data using optimized approach
-        # Use frame_idx to map detections back to frames
-        num_keypoints = kpts.shape[1]
-        num_coords = kpts.shape[2]
-
-        # Initialize output array
-        if hand == "both":
-            # Stack left and right hands: (T, 42, C)
-            data = np.zeros((num_frames, num_keypoints * 2, num_coords), dtype=np.float32)
-        else:
-            data = np.zeros((num_frames, num_keypoints, num_coords), dtype=np.float32)
-
-        # For hand=='both' we track per-hand validity as (T, 2) -- column 0 is the
-        # right hand (first num_keypoints), column 1 is the left hand (last
-        # num_keypoints). A hand that is not detected in a frame stays at 0
-        # confidence even if the other hand is present, so downstream consumers
-        # can distinguish a true both-hands frame from a one-hand frame whose
-        # missing hand is zero-filled. Single-hand modes keep the (T,) shape.
-        if hand == "both":
-            confidence = np.zeros((num_frames, 2), dtype=np.float32)
-        else:
-            confidence = np.zeros(num_frames, dtype=np.float32)
-
-        # Pre-compute valid frames mask for efficiency
-        start_indices = frame_idx[:, 0]
-        counts = frame_idx[:, 1]
-        valid_mask = (start_indices >= 0) & (counts > 0)
-        valid_frames = np.where(valid_mask)[0]
+        metadata = {"source_path": str(path), "num_detections": int(det.valid.sum())}
+        for attr in ("video_name", "resolution"):
+            if det.attrs.get(attr) is not None:
+                metadata[attr] = det.attrs[attr]
 
         if hand == "both":
+            # (T, 42, C): right hand in cols 0..20, left hand in cols 21..41.
             if right_flags is None:
-                # Without handedness flags we cannot deterministically assign
-                # detections to the left vs right slots; falling through would
-                # either broadcast-crash or silently produce all-zeros. Fail
-                # loudly instead of corrupting the (T, 42) output.
+                # Without handedness we cannot assign left vs right slots; fail
+                # loudly rather than corrupt the (T, 42) output.
                 raise FormatError(
-                    "WiLoR hand='both' requires a 'right' handedness dataset to "
+                    "WiLoR hand='both' requires a 'right'/handedness dataset to "
                     "separate left/right hands; none found in H5. Load a single "
                     "hand ('left' or 'right') instead."
                 )
-            # Need to separate left/right - can't fully vectorize due to variable counts
-            for frame_num in valid_frames:
-                start_idx = int(start_indices[frame_num])
-                count = int(counts[frame_num])
-                end_idx = start_idx + count
-                frame_kpts = kpts[start_idx:end_idx]
-                frame_right = right_flags[start_idx:end_idx]
-
-                # Use vectorized assignment where possible
-                right_mask = frame_right.astype(bool)
-                left_mask = ~right_mask
-
-                # Set confidence per-hand so a missing hand reads 0, not 1.0.
-                if right_mask.any():
-                    data[frame_num, :num_keypoints] = frame_kpts[right_mask][0]
-                    confidence[frame_num, 0] = 1.0
-                if left_mask.any():
-                    data[frame_num, num_keypoints:] = frame_kpts[left_mask][0]
-                    confidence[frame_num, 1] = 1.0
-        elif len(valid_frames) > 0:
-            # Single hand case - confidence is (T,); mark every detected frame.
-            # Use efficient loop with pre-computed indices for the keypoint fill.
-            confidence[valid_frames] = 1.0
-            for frame_num in valid_frames:
-                start_idx = int(start_indices[frame_num])
-                count = int(counts[frame_num])
-                end_idx = start_idx + count
-                frame_kpts = kpts[start_idx:end_idx]
-
-                if right_flags is not None:
-                    frame_right = right_flags[start_idx:end_idx]
-                    if hand == "right":
-                        mask = frame_right.astype(bool)
-                    else:  # hand == "left"
-                        mask = ~frame_right.astype(bool)
-                    filtered = frame_kpts[mask]
-                else:
-                    filtered = frame_kpts
-
-                if len(filtered) > 0:
-                    data[frame_num] = filtered[0]
+            data = np.zeros((T, num_keypoints * 2, num_coords), dtype=np.float32)
+            # Per-hand validity: col 0 = right present, col 1 = left present.
+            confidence = np.zeros((T, 2), dtype=np.float32)
+            for t in range(T):
+                got_right = got_left = False
+                for d in range(D):
+                    if not det.valid[t, d]:
+                        continue
+                    if right_flags[t, d] == 1 and not got_right:
+                        data[t, :num_keypoints] = kpts[t, d]
+                        confidence[t, 0] = 1.0
+                        got_right = True
+                    elif right_flags[t, d] == 0 and not got_left:
+                        data[t, num_keypoints:] = kpts[t, d]
+                        confidence[t, 1] = 1.0
+                        got_left = True
+        else:
+            want_right = hand == "right"
+            data = np.zeros((T, num_keypoints, num_coords), dtype=np.float32)
+            confidence = np.zeros(T, dtype=np.float32)
+            for t in range(T):
+                for d in range(D):
+                    if not det.valid[t, d]:
+                        continue
+                    if right_flags is None or (int(right_flags[t, d]) == 1) == want_right:
+                        data[t] = kpts[t, d]
+                        confidence[t] = 1.0
+                        break
 
         return PoseSequence(
             data=data,
@@ -401,63 +349,33 @@ class SMPLXFormat:
             fps: Frames per second
             keypoints: '2d' or '3d'
         """
-        try:
-            import hdf5plugin  # For LZ4 compression support
-        except ImportError:
-            pass
-        import h5py
+        # Read through the unified detection reader (handles the canonical dense
+        # schema AND legacy NLF files keyed by img_idx or frame_idx), then take
+        # the first valid detection (one person) per frame.
+        from sltk.io.detections import load_detections
 
-        with h5py.File(path, "r") as f:
-            frame_idx = f["frame_idx"][:]
-            num_frames = frame_idx.shape[0]
+        det = load_detections(path)
+        joints = det.keypoints_2d if keypoints == "2d" else det.keypoints_3d
+        if joints is None:
+            raise FeatureNotFoundError(f"joints{keypoints}")
+        T, D, num_keypoints, num_coords = joints.shape
 
-            joints_key = f"joints{keypoints}"
-            if joints_key not in f:
-                raise FeatureNotFoundError(joints_key)
+        data = np.zeros((T, num_keypoints, num_coords), dtype=np.float32)
+        confidence = np.zeros((T, num_keypoints), dtype=np.float32)
+        # keypoint_scores carries 1/(1+uncertainty) for NLF; fall back to 1.0.
+        ks = det.keypoint_scores
+        for t in range(T):
+            for d in range(D):
+                if not det.valid[t, d]:
+                    continue
+                data[t] = joints[t, d]
+                confidence[t] = ks[t, d] if ks is not None else 1.0
+                break
 
-            joints = f[joints_key][:]
-
-            # Get uncertainty if available
-            uncertainties = None
-            if "joint_uncertainties" in f:
-                uncertainties = f["joint_uncertainties"][:]
-
-            # Get metadata with numpy type conversion
-            from sltk.io.h5 import numpy_to_python
-
-            metadata = {
-                "source_path": str(path),
-                "num_detections": int(joints.shape[0]),
-            }
-            for attr in ["video_name", "fps", "resolution", "fov"]:
-                if attr in f.attrs:
-                    metadata[attr] = numpy_to_python(f.attrs[attr])
-
-        # Reconstruct frame-aligned data using vectorized operations
-        num_keypoints = joints.shape[1]
-        num_coords = joints.shape[2]
-        data = np.zeros((num_frames, num_keypoints, num_coords), dtype=np.float32)
-        confidence = np.zeros((num_frames, num_keypoints), dtype=np.float32)
-
-        # Vectorized sparse-to-dense conversion
-        # Find valid frames (where we have detections)
-        start_indices = frame_idx[:, 0]
-        counts = frame_idx[:, 1]
-        valid_mask = (start_indices >= 0) & (counts > 0)
-        valid_frames = np.where(valid_mask)[0]
-
-        if len(valid_frames) > 0:
-            # Get first detection index for each valid frame
-            detection_indices = start_indices[valid_frames].astype(np.intp)
-
-            # Vectorized assignment - assign all valid frames at once
-            data[valid_frames] = joints[detection_indices]
-
-            if uncertainties is not None:
-                # Convert uncertainty to confidence (inverse relationship)
-                confidence[valid_frames] = 1.0 / (1.0 + uncertainties[detection_indices])
-            else:
-                confidence[valid_frames] = 1.0
+        metadata = {"source_path": str(path), "num_detections": int(det.valid.sum())}
+        for attr in ("video_name", "resolution", "fov"):
+            if det.attrs.get(attr) is not None:
+                metadata[attr] = det.attrs[attr]
 
         return PoseSequence(
             data=data,

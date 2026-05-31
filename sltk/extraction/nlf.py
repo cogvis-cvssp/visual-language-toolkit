@@ -360,39 +360,19 @@ class NLFExtractor(PoseExtractor):
         output_path: str | Path,
         video_info: dict[str, Any],
     ) -> None:
-        """Save NLF results in native H5 format."""
-        try:
-            import h5py
-        except ImportError:
-            raise ImportError("h5py required for saving")
+        """Save NLF results in the canonical dense detection schema."""
+        from sltk.io.detections import DetectionSequence
 
-        output_path = Path(output_path)
-        compression_kwargs = self._get_compression_kwargs(self.config.compress)
-
-        with h5py.File(output_path, "w") as f:
-            # Save main arrays
-            for key in [
-                "joints3d",
-                "joints2d",
-                "joint_uncertainties",
-                "img_idx",
-                "frame_idx",
-                "boxes",
-            ]:
-                if key in results and results[key] is not None:
-                    f.create_dataset(key, data=results[key], **compression_kwargs)
-
-            # Save SMPLX parameters
-            if "smplx" in results:
-                grp = f.create_group("smplx")
-                for key, value in results["smplx"].items():
-                    if isinstance(value, np.ndarray):
-                        grp.create_dataset(key, data=value, **compression_kwargs)
-
-            # Metadata
-            f.attrs["fps"] = video_info["fps"]
-            f.attrs["num_frames"] = video_info["num_frames"]
-            f.attrs["extractor"] = self.name
+        attrs = {
+            "extractor": self.name,
+            "fps": video_info["fps"],
+            "num_frames": video_info["num_frames"],
+        }
+        if "width" in video_info and "height" in video_info:
+            attrs["resolution"] = (video_info["width"], video_info["height"])
+        DetectionSequence.from_extractor_results(results, attrs).save(
+            Path(output_path), compress=self.config.compress
+        )
 
     def extract_from_frames(
         self,

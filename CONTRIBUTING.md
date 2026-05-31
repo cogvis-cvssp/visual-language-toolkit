@@ -41,6 +41,21 @@ The following directories contain vendored third-party code and are excluded fro
 
 Do not modify these unless updating the upstream dependency.
 
+### Docstring standard
+
+Public API uses **Google-style docstrings** with `Args:` / `Returns:` / `Raises:`
+sections. `mkdocstrings` renders these into the API reference.
+
+## Extending SLTK
+
+To add a new extractor backend, dataset loader, metric, pose format, NMS
+detector, or annotation converter, see the
+**[Extending SLTK guide](docs/extending.md)**. Each extension point has a
+concrete recipe listing the exact files to touch, the base class / registry /
+decorator to use, and the canonical existing example to copy from. For the
+subsystem map, dependency direction, and data contracts, see
+[`ARCHITECTURE.md`](ARCHITECTURE.md).
+
 ## Building Documentation
 
 ```bash

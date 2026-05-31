@@ -129,8 +129,12 @@ def _get_detections_for_frame(
 ) -> dict[str, np.ndarray | None]:
     """Extract detection arrays for a single frame from an open H5 file.
 
-    Handles both sparse (``frame_idx``) and flat (``img_idx``) storage.
+    Handles the canonical dense schema as well as the legacy sparse
+    (``frame_idx``) and flat (``img_idx``) storage.
     """
+    if int(f.attrs.get("schema_version", 0)) >= 2:
+        return _get_canonical_frame(_canonical_detseq(f), frame_num, viz_type)
+
     frame_idx = f["frame_idx"][:] if "frame_idx" in f else None
 
     if viz_type == "wilor":
@@ -277,6 +281,64 @@ def _get_mediapipe_frame(f, frame_num, frame_idx):
             "right_hand": (f["right_hand"][frame_num] if "right_hand" in f else None),
         }
     return {"poses": None}
+
+
+_DETSEQ_CACHE: dict = {}
+
+
+def _canonical_detseq(f):
+    """Load (and cache by filename) the canonical DetectionSequence for ``f``."""
+    key = getattr(f, "filename", None) or id(f)
+    if key not in _DETSEQ_CACHE:
+        from sltk.io.detections import load_detections
+
+        _DETSEQ_CACHE[key] = load_detections(key)
+    return _DETSEQ_CACHE[key]
+
+
+def _get_canonical_frame(det, t, viz_type):
+    """Produce the per-format per-frame drawer dict from a canonical DetectionSequence."""
+    slots = [d for d in range(det.num_detections) if det.valid[t, d]] if t < det.num_frames else []
+
+    def stack(arr, empty_shape):
+        if arr is None:
+            return None
+        if not slots:
+            return np.empty(empty_shape, dtype=np.float32)
+        return np.stack([arr[t, d] for d in slots]).astype(np.float32)
+
+    if viz_type == "wilor":
+        right = None
+        if det.handedness is not None and slots:
+            right = np.array([det.handedness[t, d] == 1 for d in slots], dtype=bool)
+        return {"kpts_2d": stack(det.keypoints_2d, (0, 21, 2)), "right": right}
+    if viz_type == "nlf":
+        return {"joints2d": stack(det.keypoints_2d, (0, 55, 2))}
+    if viz_type == "teaser":
+        P = det.params
+        scores = (
+            np.array([det.box_scores[t, d] for d in slots], dtype=np.float32)
+            if det.box_scores is not None and slots
+            else None
+        )
+        return {
+            "boxes": stack(det.boxes, (0, 4)),
+            "scores": scores,
+            "jaw_pose": stack(P.get("flame/jaw_pose"), (0, 3)),
+            "expression": stack(P.get("flame/expression"), (0, 50)),
+            "eyelid_params": stack(P.get("flame/eyelid_params"), (0, 2)),
+            "landmarks_2d": stack(P.get("landmarks_2d"), (0, 0, 2)),
+        }
+    if viz_type == "mediapipe":
+        kp = det.keypoints_3d if det.keypoints_3d is not None else det.keypoints_2d
+        if not slots or kp is None:
+            return {"poses": None}
+        conf = det.keypoint_scores[t, slots[0]] if det.keypoint_scores is not None else None
+        return {"poses": kp[t, slots[0]], "confidence": conf, "left_hand": None, "right_hand": None}
+    if viz_type == "rtmpose":
+        kp = det.keypoints_2d if det.keypoints_2d is not None else det.keypoints_3d
+        return {"keypoints": stack(kp, (0, 133, 3))}
+    return {}
 
 
 def _get_rtmpose_frame(f, frame_num):

@@ -15,6 +15,8 @@ from typing import Any, overload
 
 import numpy as np
 
+from sltk.exceptions import ValidationError
+
 logger = logging.getLogger(__name__)
 
 
@@ -55,9 +57,9 @@ class PoseSequence:
         if not isinstance(self.fps, (int, float)):
             raise TypeError(f"fps must be a number, got {type(self.fps).__name__}")
         if self.fps <= 0:
-            raise ValueError(f"fps must be positive, got {self.fps}")
+            raise ValidationError(f"fps must be positive, got {self.fps}")
         if not np.isfinite(self.fps):
-            raise ValueError(f"fps must be finite, got {self.fps}")
+            raise ValidationError(f"fps must be finite, got {self.fps}")
 
         # Validate data array
         if not isinstance(self.data, np.ndarray):
@@ -71,7 +73,7 @@ class PoseSequence:
                 self.data.shape,
             )
         elif self.data.ndim != 3:
-            raise ValueError(f"Expected 2D or 3D array, got shape {self.data.shape}")
+            raise ValidationError(f"Expected 2D or 3D array, got shape {self.data.shape}")
 
         # Check for NaN values in pose data
         if np.any(np.isnan(self.data)):
@@ -80,7 +82,7 @@ class PoseSequence:
             nan_ratio = nan_count / total_elements
 
             if self.strict_validation and nan_ratio > self.nan_threshold:
-                raise ValueError(
+                raise ValidationError(
                     f"PoseSequence data contains {nan_count} NaN values "
                     f"({nan_ratio * 100:.1f}% of data), exceeding threshold of "
                     f"{self.nan_threshold * 100:.1f}%. Set strict_validation=False "
@@ -276,16 +278,16 @@ class Segment:
             raise TypeError(f"end must be a number, got {type(self.end).__name__}")
 
         if not np.isfinite(self.start):
-            raise ValueError(f"start must be finite, got {self.start}")
+            raise ValidationError(f"start must be finite, got {self.start}")
         # Note: end can be inf to represent "until end of video" when duration unknown
         if np.isnan(self.end):
-            raise ValueError(f"end must not be NaN, got {self.end}")
+            raise ValidationError(f"end must not be NaN, got {self.end}")
 
         if self.start < 0:
-            raise ValueError(f"start must be non-negative, got {self.start}")
+            raise ValidationError(f"start must be non-negative, got {self.start}")
 
         if self.end < self.start:
-            raise ValueError(f"end ({self.end}) must be >= start ({self.start})")
+            raise ValidationError(f"end ({self.end}) must be >= start ({self.start})")
 
         # Validate confidence if provided
         if self.confidence is not None:
@@ -294,7 +296,7 @@ class Segment:
                     f"confidence must be a number, got {type(self.confidence).__name__}"
                 )
             if not np.isfinite(self.confidence):
-                raise ValueError(f"confidence must be finite, got {self.confidence}")
+                raise ValidationError(f"confidence must be finite, got {self.confidence}")
             if self.confidence < 0 or self.confidence > 1:
                 logger.warning(
                     "Segment confidence outside expected [0, 1] range: %.3f",

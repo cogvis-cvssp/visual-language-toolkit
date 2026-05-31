@@ -253,6 +253,42 @@ module = [
 ]
 follow_imports = "skip"
 
+# Third-party packages whose own source mypy must NOT parse/follow.
+# Without this, mypy follows the albumentations -> scikit-image -> tifffile
+# import chain and tifffile (2026.x) uses Python 3.12 `type` statement syntax
+# that fails to parse under python_version = "3.10", aborting the whole run
+# with "errors prevented further checking" (exit 2). These packages ship no
+# usable stubs for our purposes, so skipping their bodies is both correct and
+# lets `mypy sltk` actually type-check our first-party code. This is what makes
+# the test.yml typecheck job blocking instead of advisory.
+[[tool.mypy.overrides]]
+module = [
+    "albumentations.*",
+    "skimage.*",
+    "tifffile.*",
+    "scipy.*",
+    "cv2.*",
+    "mmcv.*",
+    "mmpose.*",
+    "mmdet.*",
+    "mmengine.*",
+    "mediapipe.*",
+    "decord.*",
+    "trimesh.*",
+    "pyrender.*",
+    "smplx.*",
+    "ultralytics.*",
+    "timm.*",
+    "torchvision.*",
+    "pytorch_lightning.*",
+    "yacs.*",
+    "sacrebleu.*",
+    "rouge_score.*",
+    "nltk.*",
+]
+ignore_missing_imports = true
+follow_imports = "skip"
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-v --cov=sltk --cov-config=pyproject.toml"

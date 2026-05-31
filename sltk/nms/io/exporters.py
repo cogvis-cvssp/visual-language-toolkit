@@ -10,6 +10,8 @@ from dataclasses import asdict
 from pathlib import Path
 from xml.dom import minidom
 
+from sltk.exceptions import ValidationError
+
 from ..constants import FPS
 from ..models import BlinkEvent, NMSEvent
 
@@ -180,7 +182,7 @@ def export_elan(
         )
         fps = FPS
     elif fps <= 0:
-        raise ValueError(f"fps must be positive, got {fps!r}")
+        raise ValidationError(f"fps must be positive, got {fps!r}")
 
     pid = participant_id or derive_participant_id(h5_path, media_path)
 

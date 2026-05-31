@@ -24,7 +24,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
-from sltk.exceptions import SLTKFileNotFoundError, SLTKIOError
+from sltk.exceptions import FormatError, SLTKFileNotFoundError, SLTKIOError, ValidationError
 
 _logger = logging.getLogger(__name__)
 
@@ -190,7 +190,7 @@ class ElanDocument:
     def _time_order(self) -> ET.Element:
         el = self._root.find("TIME_ORDER")
         if el is None:
-            raise ValueError("Invalid ELAN file: missing TIME_ORDER")
+            raise FormatError("Invalid ELAN file: missing TIME_ORDER")
         return el
 
     def _index_time_slots(self) -> None:
@@ -418,7 +418,7 @@ class ElanDocument:
         # Check for duplicates
         for tier in self._root.findall("TIER"):
             if tier.get("TIER_ID") == name:
-                raise ValueError(f"Tier already exists: {name!r}")
+                raise ValidationError(f"Tier already exists: {name!r}")
 
         tier_elem = ET.Element("TIER")
         tier_elem.set("LINGUISTIC_TYPE_REF", linguistic_type)
@@ -530,7 +530,7 @@ class ElanDocument:
         elif self._path is not None:
             dest = self._path
         else:
-            raise ValueError(
+            raise ValidationError(
                 "No path specified and document was created with new(). " "Pass a path to save()."
             )
 

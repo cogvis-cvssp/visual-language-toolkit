@@ -25,11 +25,14 @@ jobs:
 
   typecheck:
     runs-on: ubuntu-latest
-    # Non-blocking: `mypy sltk` currently exits non-zero because mypy follows the
-    # albumentations -> scikit-image -> tifffile import chain, and tifffile uses
-    # Python 3.12 `type` syntax that fails to parse under python_version = 3.10.
-    # Treat type errors as advisory until that transitive-dep issue is resolved.
-    continue-on-error: true
+    # Blocking: `mypy sltk` exits 0 cleanly. The previous transitive-dep crash
+    # (mypy followed albumentations -> scikit-image -> tifffile, and tifffile
+    # uses Python 3.12 `type` syntax that fails to parse under
+    # python_version = 3.10) is fixed by the third-party [[tool.mypy.overrides]]
+    # block in pyproject.toml (follow_imports = "skip" for those packages).
+    # If a new third-party import chain ever reintroduces a parse crash, add the
+    # offending top-level module to that override block rather than re-enabling
+    # continue-on-error here.
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

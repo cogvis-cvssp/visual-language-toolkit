@@ -187,23 +187,28 @@ class TestLipIndices:
 class TestExtractLipLandmarks:
     """Tests for extract_lip_landmarks."""
 
-    def test_output_shape(self):
+    @pytest.mark.parametrize(
+        "batch, indices_name",
+        [
+            (5, None),  # default -> ALL_LIP_INDICES
+            (3, "OUTER_LIP_INDICES"),
+        ],
+        ids=["default_all", "custom_outer"],
+    )
+    def test_output_shape(self, batch, indices_name):
         import torch
 
-        from sltk.cropping.lips import ALL_LIP_INDICES, extract_lip_landmarks
+        from sltk.cropping import lips as lips_mod
+        from sltk.cropping.lips import extract_lip_landmarks
 
-        face_lm = torch.randn(5, 478, 2)
-        lip_lm = extract_lip_landmarks(face_lm)
-        assert lip_lm.shape == (5, len(ALL_LIP_INDICES), 2)
-
-    def test_custom_indices(self):
-        import torch
-
-        from sltk.cropping.lips import OUTER_LIP_INDICES, extract_lip_landmarks
-
-        face_lm = torch.randn(3, 478, 2)
-        lip_lm = extract_lip_landmarks(face_lm, indices=OUTER_LIP_INDICES)
-        assert lip_lm.shape == (3, len(OUTER_LIP_INDICES), 2)
+        face_lm = torch.randn(batch, 478, 2)
+        if indices_name is None:
+            indices = lips_mod.ALL_LIP_INDICES
+            lip_lm = extract_lip_landmarks(face_lm)
+        else:
+            indices = getattr(lips_mod, indices_name)
+            lip_lm = extract_lip_landmarks(face_lm, indices=indices)
+        assert lip_lm.shape == (batch, len(indices), 2)
 
 
 # ---------------------------------------------------------------------------
@@ -254,19 +259,20 @@ class TestCropLipsFromLandmarks:
 class TestLipCropConfig:
     """Tests for LipCropConfig dataclass."""
 
-    def test_defaults(self):
+    @pytest.mark.parametrize(
+        "kwargs, expected_output_size, expected_padding_scale",
+        [
+            ({}, 96, 1.5),  # defaults
+            ({"output_size": 128, "padding_scale": 2.0}, 128, 2.0),  # custom
+        ],
+        ids=["defaults", "custom"],
+    )
+    def test_config_values(self, kwargs, expected_output_size, expected_padding_scale):
         from sltk.cropping.lips import LipCropConfig
 
-        cfg = LipCropConfig()
-        assert cfg.output_size == 96
-        assert cfg.padding_scale == 1.5
-
-    def test_custom(self):
-        from sltk.cropping.lips import LipCropConfig
-
-        cfg = LipCropConfig(output_size=128, padding_scale=2.0)
-        assert cfg.output_size == 128
-        assert cfg.padding_scale == 2.0
+        cfg = LipCropConfig(**kwargs)
+        assert cfg.output_size == expected_output_size
+        assert cfg.padding_scale == expected_padding_scale
 
 
 # ---------------------------------------------------------------------------

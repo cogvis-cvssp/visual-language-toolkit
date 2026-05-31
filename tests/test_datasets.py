@@ -359,16 +359,21 @@ class TestDatasetRegistry:
         assert "bslcp" in datasets
         assert "phoenix2014t" in datasets
 
-    def test_list_datasets_for_language(self):
+    @pytest.mark.parametrize(
+        "language, expected_members",
+        [
+            ("asl", ["wlasl", "asldict"]),
+            ("bsl", ["bslcp"]),
+        ],
+        ids=["asl", "bsl"],
+    )
+    def test_list_datasets_for_language(self, language, expected_members):
         """Test listing datasets for specific languages."""
         from sltk.data.datasets import list_datasets_for_language
 
-        asl_datasets = list_datasets_for_language("asl")
-        assert "wlasl" in asl_datasets
-        assert "asldict" in asl_datasets
-
-        bsl_datasets = list_datasets_for_language("bsl")
-        assert "bslcp" in bsl_datasets
+        datasets = list_datasets_for_language(language)
+        for name in expected_members:
+            assert name in datasets
 
     def test_unknown_dataset(self):
         """Test error for unknown dataset."""
@@ -514,7 +519,17 @@ class TestYTSL25DatasetMock:
 
         assert summary.get("annotation_type") == "caption"
 
-    def test_parse_time_fractional_precision(self, mock_ytsl_dir):
+    @pytest.mark.parametrize(
+        "timecode, expected",
+        [
+            ("00:01:02.5", 62.5),
+            ("01:02.25", 62.25),
+            ("00:00:01.123456", 1.123456),
+            ("00:00:02", 2.0),  # no fraction
+        ],
+        ids=["one_digit_frac", "mmss_frac", "six_digit_frac", "no_fraction"],
+    )
+    def test_parse_time_fractional_precision(self, mock_ytsl_dir, timecode, expected):
         """Fractional seconds must scale by digit count, not assume 3-digit ms.
 
         Regression: '.5' previously parsed as 0.005s instead of 0.5s.
@@ -522,10 +537,7 @@ class TestYTSL25DatasetMock:
         from sltk.data.datasets import YTSL25Dataset
 
         ds = YTSL25Dataset(root=mock_ytsl_dir, split="all", language="asl")
-        assert ds._parse_time("00:01:02.5") == pytest.approx(62.5)
-        assert ds._parse_time("01:02.25") == pytest.approx(62.25)
-        assert ds._parse_time("00:00:01.123456") == pytest.approx(1.123456)
-        assert ds._parse_time("00:00:02") == pytest.approx(2.0)  # no fraction
+        assert ds._parse_time(timecode) == pytest.approx(expected)
 
 
 class TestYTASLDatasetMock:

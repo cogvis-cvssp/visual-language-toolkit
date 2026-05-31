@@ -18,6 +18,8 @@ from typing import Any
 
 import numpy as np
 
+from sltk.exceptions import ValidationError
+
 logger = logging.getLogger(__name__)
 
 
@@ -104,7 +106,7 @@ def _resolve_aggregation(aggregation: str) -> str:
     try:
         return _AGGREGATION_TO_POOLING[aggregation]
     except KeyError:
-        raise ValueError(
+        raise ValidationError(
             f"Unknown aggregation: {aggregation!r}. "
             f"Supported: {', '.join(_SUPPORTED_AGGREGATIONS)}"
         ) from None
@@ -272,7 +274,7 @@ class SignRepEmbedder:
                 segment_features.append(latent)
 
         if not segment_features:
-            raise ValueError("Video too short to extract any segments")
+            raise ValidationError("Video too short to extract any segments")
 
         features_array = np.array(segment_features)
 
