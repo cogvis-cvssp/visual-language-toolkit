@@ -1286,6 +1286,7 @@ class TestSpotCommand:
         )
         assert result.exit_code != 0
 
+    @requires_torch
     @patch("sltk.embedding.pipeline.SignRepPipeline")
     def test_spot_success(self, mock_pipeline_cls, runner, tmp_path):
         video = tmp_path / "test.mp4"
@@ -1330,6 +1331,7 @@ class TestSpotCommand:
         assert "HELLO" in result.output
         mock_spot_result.save_eaf.assert_called_once()
 
+    @requires_torch
     @patch("sltk.embedding.pipeline.SignRepPipeline")
     def test_spot_default_output_path(self, mock_pipeline_cls, runner, tmp_path):
         video = tmp_path / "my_clip.mp4"

@@ -1875,13 +1875,17 @@ class TestTranslationMetricsRobustness:
         preds = ["hello world", "how are you today", "the cat sat on the mat"]
         refs = ["hello there", "how are you doing today", "the cat sat on a mat"]
         result = translation_metrics(preds, refs)
-        assert result == {
-            "bleu1": 76.67036788577695,
-            "bleu2": 62.60109323720783,
-            "bleu3": 56.49121006070969,
-            "bleu4": 45.12558641030306,
-            "rouge_l": 0.7407407407407408,
-        }
+        # approx (not exact ==): BLEU is computed in float64 and the last ~2 ULPs
+        # vary across platforms / sacrebleu builds (CI saw ...070975 vs ...070969).
+        assert result == pytest.approx(
+            {
+                "bleu1": 76.67036788577695,
+                "bleu2": 62.60109323720783,
+                "bleu3": 56.49121006070969,
+                "bleu4": 45.12558641030306,
+                "rouge_l": 0.7407407407407408,
+            }
+        )
 
 
 class TestMetricInfoRegistry:

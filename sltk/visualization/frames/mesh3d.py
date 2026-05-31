@@ -368,27 +368,29 @@ def _reconstruct_teaser_for_frame(
     """
     f = h5_file
 
-    # TEASER uses frame_idx for sparse indexing
-    if "frame_idx" not in f:
-        return None
-
-    frame_idx = f["frame_idx"][:]
-
-    # Find detection for this frame
+    # Locate this frame's detection row. Prefer the per-detection frame-number
+    # index (``successful_frames`` / ``img_idx``): this is what BOTH the legacy
+    # TEASER layout and the canonical schema (served through ``open_legacy_h5``)
+    # expose. Only the older legacy files also carry the ``frame_idx`` (T, 2)
+    # ``[start, count]`` sparse table, so fall back to it but do not require it —
+    # requiring it silently dropped faces once TEASER moved to the canonical
+    # schema (which has no ``frame_idx``).
     if "successful_frames" in f:
         successful = f["successful_frames"][:]
         det_mask = successful == frame_num
         if not det_mask.any():
             return None
         idx = int(np.where(det_mask)[0][0])
-    else:
-        # Use frame_idx sparse indexing
+    elif "frame_idx" in f:
+        frame_idx = f["frame_idx"][:]
         if frame_num >= len(frame_idx):
             return None
         start_idx, count = frame_idx[frame_num]
         if start_idx < 0 or count == 0:
             return None
         idx = int(start_idx)
+    else:
+        return None
 
     # Read FLAME params for this detection
     flame_params = {}

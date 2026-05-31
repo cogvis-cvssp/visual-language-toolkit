@@ -469,7 +469,13 @@ def load_detections(path: str | Path) -> DetectionSequence:
     falls back to the legacy per-extractor layouts (WiLoR/NLF ``img_idx``,
     TEASER/MediaPipe ``frame_idx``) so existing files keep working.
     """
-    import hdf5plugin  # noqa: F401 — register LZ4 for compressed legacy/new files
+    try:
+        import hdf5plugin  # noqa: F401 — registers the LZ4 filter for compressed files
+    except ImportError:
+        # hdf5plugin is optional: it is only needed to *decode* LZ4-compressed
+        # datasets. h5py reads gzip/uncompressed files (the writer's fallback when
+        # hdf5plugin is absent) without it, so core reads must not hard-depend on it.
+        pass
 
     path = Path(path)
     with h5py.File(path, "r") as f:

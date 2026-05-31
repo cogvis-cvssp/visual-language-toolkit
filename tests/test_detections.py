@@ -125,6 +125,7 @@ def test_legacy_sweep_is_lossless(tmp_path):
 def test_canonical_resave_round_trips_consumers(tmp_path):
     """A legacy file re-saved as canonical must read back identically AND yield
     identical segmenter features — proving consumers work on canonical output."""
+    pytest.importorskip("torch")  # h5_to_features (segmenter consumer) needs torch
     from sltk.data.formats import load_poses
     from sltk.segmentation.h5_loader import h5_to_features
 
