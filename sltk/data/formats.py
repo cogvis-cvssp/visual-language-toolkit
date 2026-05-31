@@ -279,7 +279,10 @@ class WiLoRFormat:
                 )
             data = np.zeros((T, num_keypoints * 2, num_coords), dtype=np.float32)
             # Per-hand validity: col 0 = right present, col 1 = left present.
-            confidence = np.zeros((T, 2), dtype=np.float32)
+            # Annotated as a plain ndarray because the single-hand branch below
+            # reassigns a 1-D (T,) confidence; without this mypy locks the type
+            # to the 2-D shape inferred here.
+            confidence: np.ndarray = np.zeros((T, 2), dtype=np.float32)
             for t in range(T):
                 got_right = got_left = False
                 for d in range(D):

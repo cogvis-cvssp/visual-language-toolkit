@@ -184,3 +184,35 @@ def test_legacy_frame_idx_densifies(tmp_path):
     assert det.box_scores.shape == (3, 1)
     assert "flame/expression" in det.params
     assert det.keypoints_3d is None  # FLAME has no explicit keypoints
+
+
+def test_from_extractor_results_real_wilor_shape(tmp_path):
+    """The writer path must tolerate the real WiLoR results dict: a scalar
+    ``num_detections`` key and corner-format ``bboxes`` (M, 2, 2)."""
+    from sltk.io.detections import DetectionSequence
+
+    M, T = 5, 4
+    results = {
+        "img_idx": np.array([0, 0, 1, 2, 3], dtype=np.int32),
+        "kpts_3d": np.random.rand(M, 21, 3).astype(np.float32),
+        "bboxes": np.random.rand(M, 2, 2).astype(np.float32),  # corner format
+        "confidence": np.random.rand(M).astype(np.float32),
+        "right": np.array([1, 0, 1, 0, 1], dtype=bool),
+        "cam": np.random.rand(M, 3).astype(np.float32),
+        "mano": {
+            "global_orient": np.random.rand(M, 1, 3, 3).astype(np.float32),
+            "hand_pose": np.random.rand(M, 15, 3, 3).astype(np.float32),
+            "betas": np.random.rand(M, 10).astype(np.float32),
+        },
+        "num_detections": M,  # scalar — must not crash the lossless sweep
+    }
+    det = DetectionSequence.from_extractor_results(
+        results, {"extractor": "wilor", "fps": 24.0, "num_frames": T}
+    )
+    p = tmp_path / "w.h5"
+    det.save(p)
+    rt = load_detections(p)
+    assert rt.num_frames == T
+    assert rt.boxes.shape == (T, rt.num_detections, 4)  # (M,2,2) normalised to xyxy
+    assert "cam" in rt.params  # extra per-detection array preserved
+    assert "num_detections" not in rt.params  # scalar not swept

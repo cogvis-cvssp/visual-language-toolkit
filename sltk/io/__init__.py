@@ -42,7 +42,9 @@ from sltk.io.converters import (
 from sltk.io.detections import (
     Detection,
     DetectionSequence,
+    detection_to_legacy_flat,
     load_detections,
+    open_legacy_h5,
     save_detections,
 )
 from sltk.io.elan import (
@@ -113,6 +115,8 @@ __all__ = [
     "save_detections",
     "DetectionSequence",
     "Detection",
+    "open_legacy_h5",
+    "detection_to_legacy_flat",
     # Unified Annotations
     "read_unified_annotation",
     "write_unified_annotation",

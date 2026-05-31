@@ -393,7 +393,7 @@ See the full [CLI documentation](https://sign-language-toolkit.readthedocs.io/en
 | # | Tutorial | Notebook | Description |
 |---|----------|----------|-------------|
 | 00 | — | [Notebook](notebooks/00_foundations.ipynb) | **Foundations:** core data types, H5 schemas, the extractor contract (start here) |
-| 01 | [Pose Extraction](https://sign-language-toolkit.readthedocs.io/en/latest/tutorials/extraction/) | [Notebook](notebooks/01_pose_extraction.ipynb) | WiLoR hands, NLF body, TEASER face, MediaPipe, RTMPose |
+| 01 | [Pose Extraction](https://sign-language-toolkit.readthedocs.io/en/latest/tutorials/extraction/) | [Notebook](notebooks/01_pose_extraction.ipynb) | WiLoR hands, NLF body, TEASER face, MediaPipe |
 | 02 | [Segmentation & Spotting](https://sign-language-toolkit.readthedocs.io/en/latest/tutorials/segmentation/) | [Notebook](notebooks/02_segmentation_and_spotting.ipynb) | Sign boundaries, dictionary matching |
 | 03 | [NMS & ELAN](https://sign-language-toolkit.readthedocs.io/en/latest/tutorials/nms/) | [Notebook](notebooks/03_nms_and_elan.ipynb) | Non-manual signals, ELAN file assembly |
 | 04 | [Evaluation Metrics](https://sign-language-toolkit.readthedocs.io/en/latest/tutorials/metrics/) | [Notebook](notebooks/04_evaluation_metrics.ipynb) | Translation, production, segmentation metrics |

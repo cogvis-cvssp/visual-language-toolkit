@@ -92,7 +92,7 @@ Adds: scikit-learn, albumentations (required by the SignRep embedding model).
 pip install "signlangtk[all]"
 ```
 
-Installs everything except `rtmpose` and `smplfx` (which require mmcv, installed separately via `mim install mmcv mmdet`).
+Installs everything except `rtmpose` and `smplfx` (which require mmcv, installed separately via `mim install mmcv mmdet`). Note that the `rtmpose` backend is currently experimental and not registered — see the [Extraction API](../api/extraction.md#rtmpose-extractor-experimental).
 
 ### Development Installation
 
@@ -212,7 +212,7 @@ except ImportError:
 
 ### Verify GPU Setup
 
-If you plan to use GPU-accelerated extractors (WiLoR, NLF, TEASER, RTMPose):
+If you plan to use the GPU-accelerated extractors (WiLoR, NLF, TEASER):
 
 ```python
 import torch
@@ -227,7 +227,6 @@ print(f"VRAM: {torch.cuda.get_device_properties(0).total_mem / 1e9:.1f} GB")
     | WiLoR | ~4 GB | `img_batch_size=128` |
     | NLF | ~3 GB | `img_batch_size=64` |
     | TEASER | ~2 GB | `img_batch_size=32` |
-    | RTMPose | ~2 GB | `img_batch_size=32` |
 
     If you get CUDA out-of-memory errors, reduce `img_batch_size` in the
     extractor's config (e.g., `WiLoRConfig(img_batch_size=32)`).

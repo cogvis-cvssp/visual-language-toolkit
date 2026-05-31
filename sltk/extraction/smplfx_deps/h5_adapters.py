@@ -7,7 +7,6 @@ with the SMPLFX optimisation pipeline (``reoptimize_smplfx.py`` conventions).
 from __future__ import annotations
 
 import logging
-from contextlib import contextmanager
 from pathlib import Path
 
 import h5py
@@ -18,62 +17,7 @@ import torch
 logger = logging.getLogger(__name__)
 
 
-def _canonical_to_legacy_flat(det) -> tuple[dict, dict]:
-    """Flatten a canonical DetectionSequence back to the flat per-detection
-    legacy view the fitting adapters expect (``img_idx`` + flat arrays + groups)."""
-    order = [
-        (t, d) for t in range(det.num_frames) for d in range(det.num_detections) if det.valid[t, d]
-    ]
-    img_idx = np.array([t for (t, _) in order], dtype=np.int32)
-
-    def flat(arr):
-        if arr is None:
-            return None
-        if not order:
-            return np.empty((0, *arr.shape[2:]), dtype=arr.dtype)
-        return np.stack([arr[t, d] for (t, d) in order])
-
-    out: dict = {"img_idx": img_idx, "successful_frames": img_idx}
-    if det.keypoints_3d is not None:
-        out["joints3d"] = out["kpts_3d"] = flat(det.keypoints_3d)
-    if det.keypoints_2d is not None:
-        out["joints2d"] = out["kpts_2d"] = flat(det.keypoints_2d)
-    if det.boxes is not None:
-        out["boxes"] = flat(det.boxes)
-    if det.box_scores is not None:
-        out["boxes_scores"] = flat(det.box_scores)
-    if det.handedness is not None and order:
-        out["right"] = np.array([det.handedness[t, d] == 1 for (t, d) in order], dtype=bool)
-    if det.keypoint_scores is not None:
-        # NLF stored uncertainty as keypoint_scores = 1/(1+u); recover u losslessly.
-        ks = np.clip(det.keypoint_scores, 1e-6, 1.0)
-        out["joint_uncertainties"] = flat(1.0 / ks - 1.0)
-    for key, arr in det.params.items():
-        farr = flat(arr)
-        if "/" in key:
-            grp, field = key.split("/", 1)
-            out.setdefault(grp, {})[field] = farr
-        else:
-            out[key] = farr
-    attrs = {**det.attrs, "num_frames": det.num_frames, "fps": det.fps, "extractor": det.extractor}
-    return out, attrs
-
-
-@contextmanager
-def _open_for_fitting(h5_path):
-    """Yield an h5py-like handle: the real file for legacy layouts, or a flat
-    in-memory view reconstructed from the canonical dense schema."""
-    with h5py.File(str(h5_path), "r") as hf:
-        canonical = int(hf.attrs.get("schema_version", 0)) >= 2
-    if not canonical:
-        with h5py.File(str(h5_path), "r") as hf:
-            yield hf
-        return
-    from sltk.io.detections import _MappingH5, load_detections
-
-    flat, attrs = _canonical_to_legacy_flat(load_detections(h5_path))
-    yield _MappingH5(flat, attrs)
-
+from sltk.io.detections import open_legacy_h5 as _open_for_fitting
 
 # ---------------------------------------------------------------------------
 # TEASER (face_teaser.h5) – nearly identical to original readH5FileFLAME

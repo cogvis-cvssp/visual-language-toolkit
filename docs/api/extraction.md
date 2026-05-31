@@ -12,8 +12,11 @@ SLTK provides wrappers for multiple pose estimation models:
 | `WiLoRExtractor` | 3D hand mesh | Yes | MANO parameters |
 | `NLFExtractor` | 3D body mesh | Yes | SMPL-X parameters |
 | `TeaserExtractor` | 3D face params | Yes | FLAME parameters |
-| `RTMPoseExtractor` | 2D/3D keypoints | Yes | 133 COCO-WholeBody keypoints |
 | `PoseUplifter` | 3D from 2D | Optional | Depth estimation |
+
+The registered, CLI-selectable backends are **`mediapipe`, `wilor`, `nlf`, and
+`teaser`** (`list_extractors()`). A fifth wrapper, `RTMPoseExtractor`, ships
+in-tree but is **not currently registered** — see [below](#rtmpose-extractor-experimental).
 
 !!! tip "Tutorial"
     For a step-by-step guide with full examples, see the [Extraction Tutorial](../tutorials/extraction.md).
@@ -22,6 +25,8 @@ SLTK provides wrappers for multiple pose estimation models:
 All extractors subclass `PoseExtractor`, take a config that extends
 `ExtractionConfig`, and return an `ExtractionResult`. Each is lazily imported, so
 `from sltk.extraction import WiLoRExtractor` does not load torch until you use it.
+Whatever backend you run, read its H5 back with the one canonical call,
+[`load_detections`](io.md#unified-detection-schema).
 
 ---
 
@@ -66,7 +71,8 @@ with MediaPipeExtractor() as extractor:
 ## WiLoR Extractor
 
 3D hand mesh with MANO parameters. Output `PoseSequence` has shape `(T, 42, 3)`
-(both hands). See [I/O](io.md) for the sparse-indexed H5 schema.
+(both hands). See [I/O › Unified Detection Schema](io.md#unified-detection-schema)
+for the on-disk H5 layout and how to read it with `load_detections`.
 
 ::: sltk.extraction.wilor
     options:
@@ -105,7 +111,17 @@ FLAME 3D face parameters (jaw, expression, shape, eyelid, head pose). Output
 
 ---
 
-## RTMPose Extractor
+## RTMPose Extractor (experimental)
+
+!!! warning "Not currently registered"
+    `RTMPoseExtractor` ships in-tree but is **not registered** in
+    `sltk.extraction.registry`, so it is absent from `list_extractors()`,
+    `get_extractor()`, and the `sltk extract` CLI. The classes below are still
+    importable directly (`from sltk.extraction.rtmpose import RTMPoseExtractor`)
+    if you want to use the wrapper as-is, and you can re-enable it by adding a
+    `register_extractor("rtmpose", ...)` call (see
+    [Extending SLTK](../extending.md#new-extractor-backend)). It requires the
+    `signlangtk[rtmpose]` extra (`mmpose`, `mmdet`, `mmcv`).
 
 133 COCO-WholeBody keypoints (17 body + 6 foot + 68 face + 42 hand) with optional
 multi-person tracking. Output `(T, 133, 3)` for the primary signer.

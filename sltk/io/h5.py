@@ -410,6 +410,17 @@ def load_poses_h5(
 
     path = Path(path)
 
+    # Canonical dense detection schema (schema_version >= 2): delegate to the
+    # unified reader, flattening the detection axis into a (T, D*K, C) PoseSequence.
+    with h5py.File(path, "r") as _f:
+        if int(_f.attrs.get("schema_version", 0)) >= 2:
+            from sltk.io.detections import load_detections
+
+            ps = load_detections(path).to_pose_sequence()
+            if fps is not None:
+                ps.fps = float(fps)
+            return ps
+
     with h5py.File(path, "r") as f:
         # Load pose data
         if "poses" in f:

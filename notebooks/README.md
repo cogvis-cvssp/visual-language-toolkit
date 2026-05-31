@@ -7,7 +7,7 @@ Interactive tutorials for the Sign Language Toolkit — from raw video to multi-
 | # | Notebook | Description |
 |---|----------|-------------|
 | 00 | [Foundations & Core Data Contracts](00_foundations.ipynb) | **Start here.** `PoseSequence`/`Segment`/`SegmentList`/`Sample`, the H5 schemas, the extractor contract, the `SLTKError` hierarchy, and the weights/env-var table — the vocabulary every other notebook uses |
-| 01 | [Pose Extraction](01_pose_extraction.ipynb) | Extract 3D poses with WiLoR (hands), NLF (body), TEASER (face), MediaPipe & RTMPose |
+| 01 | [Pose Extraction](01_pose_extraction.ipynb) | Extract 3D poses with WiLoR (hands), NLF (body), TEASER (face), plus the MediaPipe CPU baseline |
 | 02 | [Segmentation & Spotting](02_segmentation_and_spotting.ipynb) | Detect sign boundaries, match segments to a gloss dictionary |
 | 03 | [NMS & ELAN](03_nms_and_elan.ipynb) | Detect non-manual signals, build multi-tier ELAN files |
 | 04 | [Evaluation Metrics](04_evaluation_metrics.ipynb) | Translation, production (pose & video), and segmentation metrics |

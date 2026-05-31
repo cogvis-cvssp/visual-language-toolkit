@@ -143,7 +143,7 @@ else:
     print(f"Extraction failed: {result.errors}")
 ```
 
-See the [Extraction Tutorial](../tutorials/extraction.md) for detailed configuration of all five extractors (WiLoR, NLF, TEASER, MediaPipe, RTMPose).
+See the [Extraction Tutorial](../tutorials/extraction.md) for detailed configuration of the four extractors (WiLoR, NLF, TEASER, MediaPipe). New to the data structures? Read [Core Data Types](../concepts/data-types.md) and [Runners](../concepts/runners.md) first.
 
 ## Next Steps
 

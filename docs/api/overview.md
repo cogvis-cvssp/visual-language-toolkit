@@ -76,7 +76,7 @@ SLTK is organized into modules that can be used independently or chained togethe
 | [`sltk.extraction.nlf`](extraction.md) | NLF — Full-body SMPL-X pose |
 | [`sltk.extraction.teaser`](extraction.md) | TEASER — FLAME face parameters |
 | [`sltk.extraction.mediapipe`](extraction.md) | MediaPipe — Holistic (body, hands, face) |
-| [`sltk.extraction.rtmpose`](extraction.md) | RTMPose — Multi-person COCO-WholeBody |
+| [`sltk.extraction.rtmpose`](extraction.md#rtmpose-extractor-experimental) | RTMPose — Multi-person COCO-WholeBody (experimental, not registered) |
 | [`sltk.cropping`](cropping.md) | GPU-accelerated ROI cropping (lips, hands, generic) |
 
 ### Segmentation & NMS
@@ -107,7 +107,8 @@ SLTK is organized into modules that can be used independently or chained togethe
 |--------|-------------|
 | [`sltk.io.elan`](io.md) | Read/write ELAN (.eaf) files |
 | [`sltk.io.elan_roundtrip`](io.md) | XML-preserving ELAN document class |
-| [`sltk.io.h5`](io.md) | HDF5 pose file handling |
+| [`sltk.io.detections`](io.md#unified-detection-schema) | Canonical dense detection schema — `load_detections` / `DetectionSequence` |
+| [`sltk.io.h5`](io.md) | Lower-level HDF5 `PoseSequence` handling |
 
 ### Datasets
 

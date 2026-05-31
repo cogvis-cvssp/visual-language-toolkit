@@ -41,6 +41,7 @@ from __future__ import annotations
 
 import json
 import logging
+from contextlib import contextmanager
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -96,6 +97,8 @@ _LEGACY_HANDLED = frozenset(
         "joint_uncertainties",
         "poses",
         "successful_frames",
+        "num_detections",
+        "num_frames",
     }
 )
 _LEGACY_GROUPS = ("mano", "smplx", "flame")
@@ -116,17 +119,88 @@ class _MappingH5:
         self.attrs = attrs or {}
 
     def __contains__(self, key):
-        return key in self._d
+        if key in self._d:
+            return True
+        if "/" in key:  # h5py-style nested path, e.g. "mano/global_orient"
+            head, rest = key.split("/", 1)
+            return isinstance(self._d.get(head), dict) and rest in self[head]
+        return False
 
     def __getitem__(self, key):
-        v = self._d[key]
-        return _MappingH5(v) if isinstance(v, dict) else np.asarray(v)
+        if key in self._d:
+            v = self._d[key]
+            return _MappingH5(v) if isinstance(v, dict) else np.asarray(v)
+        if "/" in key:
+            head, rest = key.split("/", 1)
+            return self[head][rest]
+        raise KeyError(key)
 
     def keys(self):
         return self._d.keys()
 
     def __iter__(self):
         return iter(self._d)
+
+
+def detection_to_legacy_flat(det) -> tuple[dict, dict]:
+    """Flatten a :class:`DetectionSequence` back to the flat per-detection legacy
+    view (``img_idx`` + flat arrays + nested model groups) that older H5-reading
+    code expects. Used by :func:`open_legacy_h5` to serve canonical files to
+    legacy consumers unchanged."""
+    order = [
+        (t, d) for t in range(det.num_frames) for d in range(det.num_detections) if det.valid[t, d]
+    ]
+    img_idx = np.array([t for (t, _) in order], dtype=np.int32)
+
+    def flat(arr):
+        if arr is None:
+            return None
+        if not order:
+            return np.empty((0, *arr.shape[2:]), dtype=arr.dtype)
+        return np.stack([arr[t, d] for (t, d) in order])
+
+    out: dict = {"img_idx": img_idx, "successful_frames": img_idx}
+    if det.keypoints_3d is not None:
+        out["joints3d"] = out["kpts_3d"] = flat(det.keypoints_3d)
+    if det.keypoints_2d is not None:
+        out["joints2d"] = out["kpts_2d"] = flat(det.keypoints_2d)
+    if det.boxes is not None:
+        out["boxes"] = out["bboxes"] = flat(det.boxes)  # both legacy box-key names
+    if det.box_scores is not None:
+        out["boxes_scores"] = flat(det.box_scores)
+    if det.handedness is not None and order:
+        out["right"] = np.array([det.handedness[t, d] == 1 for (t, d) in order], dtype=bool)
+    if det.keypoint_scores is not None:
+        ks = np.clip(det.keypoint_scores, 1e-6, 1.0)
+        out["joint_uncertainties"] = flat(1.0 / ks - 1.0)  # NLF: recover u from 1/(1+u)
+    for key, arr in det.params.items():
+        farr = flat(arr)
+        if "/" in key:
+            grp, field = key.split("/", 1)
+            out.setdefault(grp, {})[field] = farr
+        else:
+            out[key] = farr
+    attrs = {**det.attrs, "num_frames": det.num_frames, "fps": det.fps, "extractor": det.extractor}
+    return out, attrs
+
+
+@contextmanager
+def open_legacy_h5(path):
+    """Context manager yielding an h5py-like handle for legacy *or* canonical files.
+
+    Legacy files are opened directly with h5py; canonical (``schema_version >= 2``)
+    files are served through an in-memory flat view (:class:`_MappingH5`) that
+    mimics the old per-detection layout, so legacy H5-reading code keeps working
+    without modification.
+    """
+    with h5py.File(str(path), "r") as hf:
+        canonical = int(hf.attrs.get("schema_version", 0)) >= 2
+    if not canonical:
+        with h5py.File(str(path), "r") as hf:
+            yield hf
+        return
+    flat, attrs = detection_to_legacy_flat(load_detections(path))
+    yield _MappingH5(flat, attrs)
 
 
 # ---------------------------------------------------------------------------
@@ -470,12 +544,12 @@ def _scatter(
     return out, valid
 
 
-def _load_legacy(f: h5py.File, path: Path) -> DetectionSequence:
+def _load_legacy(f: h5py.File, path: Path | None = None) -> DetectionSequence:
     extractor = str(f.attrs.get("extractor", f.attrs.get("format", "unknown")))
     num_frames = int(f.attrs.get("num_frames", 0)) or _infer_num_frames(f)
     groups, D = _frame_groups(f, num_frames)
     res = f.attrs.get("resolution")
-    common = dict(
+    common: dict[str, Any] = dict(
         num_frames=num_frames,
         num_detections=D,
         fps=float(f.attrs.get("fps", 25.0)),
@@ -488,14 +562,14 @@ def _load_legacy(f: h5py.File, path: Path) -> DetectionSequence:
         poses = f["poses"][:]  # (T, K, C)
         T, K, C = poses.shape
         kp = poses[:, None, :, :]  # -> (T, 1, K, C)
-        valid = np.ones((T, 1), dtype=bool)
+        mp_valid = np.ones((T, 1), dtype=bool)
         ks = None
         if "confidence" in f and f["confidence"].ndim == 2:  # (T, K) per-keypoint
             ks = f["confidence"][:][:, None, :].astype(np.float32)
         return DetectionSequence(
             num_frames=T,
             num_detections=1,
-            valid=valid,
+            valid=mp_valid,
             fps=float(f.attrs.get("fps", 25.0)),
             extractor="mediapipe",
             keypoint_format="mediapipe_holistic_75",
@@ -508,8 +582,12 @@ def _load_legacy(f: h5py.File, path: Path) -> DetectionSequence:
     kp2 = _key(f, "kpts_2d", "joints2d")
     box = _key(f, "bboxes", "boxes")
 
-    keypoints_3d = keypoints_2d = boxes = box_scores = handedness = None
-    valid = None
+    keypoints_3d: np.ndarray | None = None
+    keypoints_2d: np.ndarray | None = None
+    boxes: np.ndarray | None = None
+    box_scores: np.ndarray | None = None
+    handedness: np.ndarray | None = None
+    valid: np.ndarray | None = None
     if kp3 is not None:
         keypoints_3d, valid = _scatter(f[kp3][:], groups, num_frames, D)
     if kp2 is not None:
@@ -517,8 +595,10 @@ def _load_legacy(f: h5py.File, path: Path) -> DetectionSequence:
         if valid is None:
             valid = v2
     if box is not None:
-        b = f[box][:]
-        if b.shape[1] == 5:  # nlf: xyxy + score
+        b = np.asarray(f[box][:])
+        if b.ndim == 3 and b.shape[1:] == (2, 2):  # corner format (M, 2, 2) -> xyxy
+            b = b.reshape(b.shape[0], 4)
+        if b.ndim == 2 and b.shape[1] == 5:  # nlf: xyxy + score
             box_scores, _ = _scatter(b[:, 4], groups, num_frames, D)
             b = b[:, :4]
         boxes, valid_b = _scatter(b, groups, num_frames, D)
@@ -565,7 +645,7 @@ def _load_legacy(f: h5py.File, path: Path) -> DetectionSequence:
         obj = f[key]
         if not _is_leaf(obj):
             continue
-        arr = obj[:]
+        arr = np.asarray(obj)  # full read; never index a possibly-0-dim handle
         if arr.ndim >= 1 and arr.shape[0] == M and M > 0:
             params[key], _ = _scatter(arr, groups, num_frames, D)
 

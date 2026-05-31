@@ -14,6 +14,14 @@ import numpy as np
 from sltk.visualization.frames._common import _read_exact_frame, logger
 from sltk.visualization.frames.overlay import _draw_detections, _get_detections_for_frame
 
+
+def _open_legacy_h5(path):
+    """Lazy indirection to avoid an import cycle (sltk.io <-> sltk.visualization)."""
+    from sltk.io.detections import open_legacy_h5
+
+    return open_legacy_h5(path)
+
+
 # ---------------------------------------------------------------------------
 # MANO mesh rendering from H5 params
 # ---------------------------------------------------------------------------
@@ -482,7 +490,6 @@ def render_composite_mesh_frame(
         BGR ``(H, W, 3)`` uint8 array with mesh overlay.
     """
     import cv2
-    import h5py
 
     from sltk.visualization.mesh import (
         has_mesh_deps,
@@ -524,7 +531,7 @@ def render_composite_mesh_frame(
 
     # Layer 1: SMPL-X body (back)
     if need_smplx:
-        with h5py.File(str(nlf_h5), "r") as f:
+        with _open_legacy_h5(nlf_h5) as f:
             smplx_result = _reconstruct_smplx_for_frame(f, frame_num, w, h, fov)
         if smplx_result is not None:
             verts, faces, cam_t, fl = smplx_result
@@ -540,7 +547,7 @@ def render_composite_mesh_frame(
 
     # Layer 2: FLAME face (middle)
     if need_teaser:
-        with h5py.File(str(teaser_h5), "r") as f:
+        with _open_legacy_h5(teaser_h5) as f:
             teaser_result = _reconstruct_teaser_for_frame(f, frame_num, w, h)
         if teaser_result is not None:
             verts, faces, cam_t, fl = teaser_result
@@ -548,7 +555,7 @@ def render_composite_mesh_frame(
 
     # Layer 3: MANO hands (front)
     if need_wilor:
-        with h5py.File(str(wilor_h5), "r") as f:
+        with _open_legacy_h5(wilor_h5) as f:
             wilor_result = _reconstruct_wilor_for_frame(
                 f, frame_num, w, h, wilor_focal_length, wilor_model_img_size
             )
@@ -594,7 +601,6 @@ def render_mesh_frame(
         FileNotFoundError: If MANO model data is not found.
     """
     import cv2
-    import h5py
 
     from sltk.visualization.mesh import has_mesh_deps, render_mano_hands
 
@@ -615,7 +621,7 @@ def render_mesh_frame(
 
     h, w = frame.shape[:2]
 
-    with h5py.File(str(h5_path), "r") as f:
+    with _open_legacy_h5(h5_path) as f:
         if "mano" not in f:
             logger.warning("No 'mano' group in H5 — falling back to skeleton overlay")
             dets = _get_detections_for_frame(f, frame_num, "wilor")

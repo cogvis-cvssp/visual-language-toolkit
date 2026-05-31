@@ -64,6 +64,9 @@ nav:
     - Installation: getting-started/installation.md
     - Quick Start: getting-started/quickstart.md
     - Configuration: getting-started/configuration.md
+  - Concepts:
+    - Core Data Types: concepts/data-types.md
+    - Runners & the Model Lifecycle: concepts/runners.md
   - Tutorials:
     - End-to-End Pipeline: tutorials/full_pipeline.md
     - Pose Extraction: tutorials/extraction.md

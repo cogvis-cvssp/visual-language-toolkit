@@ -1,7 +1,7 @@
 <?xml version="1.0" ?>
-<ANNOTATION_DOCUMENT xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" AUTHOR="SLTK" DATE="2026-05-30T12:44:58+00:00" FORMAT="3.0" VERSION="3.0" xsi:noNamespaceSchemaLocation="http://www.mpi.nl/tools/elan/EAFv3.0.xsd">
+<ANNOTATION_DOCUMENT xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" AUTHOR="SLTK" DATE="2026-05-31T15:41:22+00:00" FORMAT="3.0" VERSION="3.0" xsi:noNamespaceSchemaLocation="http://www.mpi.nl/tools/elan/EAFv3.0.xsd">
     <HEADER MEDIA_FILE="" TIME_UNITS="milliseconds">
-        <MEDIA_DESCRIPTOR MEDIA_URL="file:////home/ef0036/Projects/VLT/notebooks/../sample-data/example.mp4" MIME_TYPE="video/mp4" RELATIVE_MEDIA_URL="./example.mp4"/>
+        <MEDIA_DESCRIPTOR MEDIA_URL="file:////home/ef0036/Projects/VLT/sample-data/example.mp4" MIME_TYPE="video/mp4" RELATIVE_MEDIA_URL="./example.mp4"/>
     </HEADER>
     <TIME_ORDER>
         <TIME_SLOT TIME_SLOT_ID="ts1" TIME_VALUE="0"/>
