@@ -1,9 +1,13 @@
+import logging
+
 import torch
 import torch.nn as nn
 import torch.nn.functional as F  # noqa: F401
 
 from sltk.embedding.signrep_models.backbones.hiera_nodec_mae import mae_hiera_base_16x224
 from sltk.embedding.signrep_models.heads.dict_head import ProjectionModel
+
+logger = logging.getLogger(__name__)
 
 
 class Model(nn.Module):
@@ -22,7 +26,15 @@ class Model(nn.Module):
             ckpt = torch.load(ckpt_dir, map_location="cpu", weights_only=True)
 
             res = self.backbone.load_state_dict(ckpt["model_state"], strict=False)
-            print(res)
+            # Route weight-load diagnostics through logging instead of stdout;
+            # unexpected keys are surfaced at WARNING since they often signal a
+            # checkpoint/architecture mismatch.
+            logger.info("backbone load_state_dict result: %s", res)
+            if res.unexpected_keys:
+                logger.warning(
+                    "backbone load_state_dict found unexpected keys: %s",
+                    res.unexpected_keys,
+                )
         self.mask_ratio = mask_ratio
         self.num_features = out_dim
 

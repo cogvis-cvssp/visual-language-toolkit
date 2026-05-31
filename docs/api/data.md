@@ -2,152 +2,22 @@
 
 Core data structures and dataset loaders for SLTK.
 
+These are the canonical formats used throughout the toolkit: all loaders convert
+*to* them and all tools expect them. The signatures below are generated from the
+source docstrings.
+
 ## Core Data Structures
 
-### PoseSequence
-
-Container for pose data with temporal information.
-
 ```python
-from sltk.data import PoseSequence
-import numpy as np
-
-# Create from numpy array
-poses = PoseSequence(
-    data=np.zeros((100, 33, 3)),  # (T, num_keypoints, num_coords)
-    fps=25.0,
-    format="mediapipe",
-    confidence=None,  # Optional (T, num_keypoints)
-    metadata={},
-)
-
-# Properties
-poses.num_frames      # 100
-poses.num_keypoints   # 33
-poses.num_coords      # 3
-poses.duration        # 4.0 seconds
-poses.shape           # (100, 33, 3)
-
-# Slicing
-subset = poses[10:50]     # Get frames 10-50
-frame = poses[0]          # Get first frame
-
-# Save/Load
-poses.save("output.h5")
-poses = PoseSequence.load("output.h5", format="mediapipe", fps=25.0)
-
-# Convert format
-poses_wilor = poses.to_format("wilor")
-
-# Get numpy array
-arr = poses.numpy()
+from sltk.data import PoseSequence, Segment, SegmentList, Sample
 ```
 
-### Segment
+`PoseSequence` holds pose data as `(T, N, C)` (frames × keypoints × coords);
+`Segment` / `SegmentList` hold labelled temporal intervals (used for ELAN tiers
+and gloss annotations); `Sample` is the unified per-datapoint container returned
+by dataset loaders.
 
-A temporal segment with optional label.
-
-```python
-from sltk.data import Segment
-
-seg = Segment(
-    start=1.5,           # Start time in seconds
-    end=2.3,             # End time in seconds
-    label="HELLO",       # Optional label
-    confidence=0.95,     # Optional confidence
-    tier="Gloss",        # ELAN tier name
-    metadata={},         # Additional data
-)
-
-# Properties
-seg.duration    # 0.8
-seg.midpoint    # 1.9
-
-# Methods
-seg.overlaps(other_seg)           # Check overlap
-seg.contains(1.8)                 # Check if time is inside
-seg.intersection(other_seg)       # Get overlap region
-seg.iou(other_seg)                # Intersection over union
-seg.to_frames(fps=25.0)           # Convert to (start_frame, end_frame)
-
-# Create from frames
-seg = Segment.from_frames(38, 58, fps=25.0, label="HELLO")
-```
-
-### SegmentList
-
-Collection of segments with filtering and export methods.
-
-```python
-from sltk.data import SegmentList, Segment
-
-segments = SegmentList([
-    Segment(0.0, 1.0, "HELLO", tier="Gloss"),
-    Segment(1.5, 2.5, "WORLD", tier="Gloss"),
-])
-
-# Iteration
-for seg in segments:
-    print(seg.label)
-
-# Indexing
-first = segments[0]
-subset = segments[1:5]
-
-# Filtering
-gloss_tier = segments.filter_by_tier("Gloss")
-high_conf = segments.filter_by_confidence(0.9)
-greetings = segments.filter_by_label(["HELLO", "HI"])
-short = segments.filter_by_duration(min_duration=0.5, max_duration=2.0)
-
-# Properties
-segments.tiers          # ['Gloss']
-segments.labels         # ['HELLO', 'WORLD']
-segments.unique_labels  # ['HELLO', 'WORLD']
-segments.total_duration # 2.0
-segments.span           # (0.0, 2.5)
-
-# Sorting
-segments.sort()              # In-place sort by start time
-sorted_segs = segments.sorted()  # Return new sorted list
-
-# Export
-segments.to_elan("output.eaf", video_path="video.mp4")
-df = segments.to_dataframe()  # Requires pandas
-
-# Import
-segments = SegmentList.from_elan("annotations.eaf")
-```
-
-### Sample
-
-A single sample from a dataset.
-
-```python
-from sltk.data import Sample
-
-sample = Sample(
-    id="video_001",
-    video_path=Path("video.mp4"),
-    poses=None,                    # PoseSequence if loaded
-    segments=SegmentList([...]),   # Annotations
-    glosses=["HELLO", "WORLD"],    # Gloss labels
-    text="Hello world",            # Translation
-    signer_id="signer_01",
-    dataset="wlasl",
-    split="train",
-    metadata={},
-)
-
-# Check available data
-sample.has_poses()
-sample.has_video()
-sample.has_segments()
-sample.has_text()
-
-# Get duration
-sample.duration  # From poses or segments
-```
+::: sltk.data.core
 
 ---
 
@@ -168,72 +38,29 @@ sample.duration  # From poses or segments
 | YTSL-25 | Multi | Continuous | `YTSL25Dataset` |
 | YT-ASL | ASL | Continuous | `YTASLDataset` |
 
-### Loading Datasets
-
 ```python
-from sltk.data.datasets import get_dataset, list_datasets
+from sltk.data.datasets import get_dataset, list_datasets, WLASLDataset
 
-# List available datasets
 print(list_datasets())
-# ['wlasl', 'asl_citizen', 'asldict', 'how2sign', 'bslcp', 'bobsl', 'phoenix2014t', 'csl_daily', 'ytsl25', 'ytasl']
-
-# Load by name
 dataset = get_dataset("wlasl", root="/path/to/wlasl", split="train")
 
-# Or import directly
-from sltk.data.datasets import WLASLDataset
-
-dataset = WLASLDataset(
-    root="/path/to/wlasl",
-    split="train",
-    num_classes=100,  # WLASL100
-)
+# Or import the loader directly
+dataset = WLASLDataset(root="/path/to/wlasl", split="train", num_classes=100)
 ```
 
-### Dataset Interface
+All loaders subclass `BaseDataset` and share a common interface (`len(dataset)`,
+`dataset[i]`, `dataset.get_by_id(...)`, iteration, `dataset.summary()`). Pass
+`feature_root=` + `load_poses=True` + `pose_format="wilor"` to attach
+pre-extracted poses to each `Sample`.
 
-All datasets implement a common interface:
-
-```python
-# Basic usage
-len(dataset)              # Number of samples
-sample = dataset[0]       # Get sample by index
-sample = dataset.get_by_id("video_001")  # Get by ID
-
-# Iteration
-for sample in dataset:
-    print(sample.id)
-
-# Information
-dataset.summary()         # Dataset statistics
-dataset.get_vocabulary()  # List of glosses
-dataset.get_signers()     # List of signer IDs
-
-# Filtering
-samples = dataset.get_samples_by_gloss("HELLO")
-samples = dataset.filter_by_signer("signer_01")
-```
-
-### Dataset with Poses
-
-Load pre-extracted pose features:
-
-```python
-dataset = BSLCPDataset(
-    root="/path/to/bslcp",
-    feature_root="/path/to/features",  # Directory with .h5 files
-    load_poses=True,
-    pose_format="wilor",  # or "mediapipe"
-)
-
-sample = dataset[0]
-if sample.has_poses():
-    print(sample.poses.shape)
-```
+::: sltk.data.datasets.base
 
 ---
 
 ## Pose Formats
+
+New formats are registered with the `@register_format` decorator (see the
+[Extending SLTK](../extending.md) guide).
 
 ### Supported Formats
 
@@ -241,8 +68,7 @@ if sample.has_poses():
 |--------|-----------|-------------|-------------|
 | `mediapipe` | 543 total | 3D (x,y,z) | MediaPipe Holistic |
 | `wilor` | 42 (hands only) | 3D | WiLoR MANO keypoints |
-| `smplx` | 127 | 3D | SMPL-X body model |
-| `openpose` | 25 body | 2D/3D | OpenPose format |
+| `smplx` | 55 | 3D | SMPL-X / NLF body model |
 
 ### MediaPipe Keypoint Layout
 
@@ -311,27 +137,13 @@ WiLoR extracts 3D hand meshes with 21 keypoints per hand in MANO format:
 
 **Coordinate system:** Real-world 3D coordinates in meters, centered on the wrist.
 
-### Loading Poses
+### Format API
 
-```python
-from sltk.data.formats import load_poses, save_poses
-
-# Load from file
-poses = load_poses("video.h5", format="wilor", fps=25.0)
-
-# Auto-detect format from file
-poses = load_poses("video.npy", fps=25.0)
-
-# Save to file
-save_poses(poses, "output.h5")
-```
-
-### Format Conversion
-
-```python
-from sltk.data.formats import convert_poses
-
-# Convert between formats
-poses_mp = load_poses("mediapipe.h5", format="mediapipe", fps=25.0)
-poses_wilor = convert_poses(poses_mp, target_format="wilor")
-```
+::: sltk.data.formats
+    options:
+      members:
+        - load_poses
+        - save_poses
+        - convert_poses
+        - list_formats
+        - register_format

@@ -5,6 +5,8 @@ on:
     branches: [main, master]
   pull_request:
     branches: [main, master]
+  # Allow other workflows (e.g. publish.yml) to reuse this suite as a gate.
+  workflow_call:
 
 jobs:
   lint:
@@ -23,14 +25,21 @@ jobs:
 
   typecheck:
     runs-on: ubuntu-latest
-    continue-on-error: true
+    # Blocking: `mypy sltk` exits 0 cleanly. The previous transitive-dep crash
+    # (mypy followed albumentations -> scikit-image -> tifffile, and tifffile
+    # uses Python 3.12 `type` syntax that fails to parse under
+    # python_version = 3.10) is fixed by the third-party [[tool.mypy.overrides]]
+    # block in pyproject.toml (follow_imports = "skip" for those packages).
+    # If a new third-party import chain ever reintroduces a parse crash, add the
+    # offending top-level module to that override block rather than re-enabling
+    # continue-on-error here.
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
       - name: Install dependencies
-        run: pip install -e ".[dev,analysis,metrics,data]"
+        run: pip install -e ".[dev,analysis,metrics]"
       - name: Type check
         run: mypy sltk
 
@@ -45,9 +54,14 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
       - name: Install dependencies
-        run: pip install -e ".[dev,analysis,metrics,data]"
+        run: pip install -e ".[dev,analysis,metrics]"
       - name: Run tests
-        run: pytest --cov=sltk --cov-report=xml --cov-fail-under=40 -m "not gpu"
+        # CI installs only [dev,analysis,metrics] (no torch/cv2/mediapipe), so the
+        # extraction/embedding/visualization modules are import-skipped and show 0%,
+        # pulling total coverage well below a full-env run. The 45% floor reflects that
+        # reduced surface; the full-env target is fail_under=65 in pyproject.toml, which
+        # a local run with all extras (~72%) clears. Raise this once CI installs torch-cpu.
+        run: pytest --cov=sltk --cov-report=xml --cov-fail-under=45 -m "not gpu"
       - name: Upload coverage
         uses: codecov/codecov-action@v4
         if: matrix.python-version == '3.11'

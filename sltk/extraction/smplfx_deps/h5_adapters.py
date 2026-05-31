@@ -17,6 +17,8 @@ import torch
 logger = logging.getLogger(__name__)
 
 
+from sltk.io.detections import open_legacy_h5 as _open_for_fitting
+
 # ---------------------------------------------------------------------------
 # TEASER (face_teaser.h5) – nearly identical to original readH5FileFLAME
 # ---------------------------------------------------------------------------
@@ -46,7 +48,7 @@ def load_teaser_for_fitting(
     h5_path = str(h5_path)
     out: dict = {}
 
-    with h5py.File(h5_path, "r") as hf:
+    with _open_for_fitting(h5_path) as hf:
         out["meta"] = {k: hf.attrs[k] for k in hf.attrs.keys()}
 
         for name in ("cam", "pose_params", "successful_frames"):
@@ -329,7 +331,7 @@ def summarize_nlf_persons(h5_path: str | Path) -> list[dict]:
         present, ``coverage`` (fraction of frames), ``median_area``,
         ``mean_confidence``, ``centroid`` ``(x, y)``, and ``first/last_frame``.
     """
-    with h5py.File(str(h5_path), "r") as hf:
+    with _open_for_fitting(h5_path) as hf:
         num_frames = int(hf.attrs.get("num_frames", 0))
         smplx_raw = {k: hf["smplx"][k][()] for k in hf["smplx"].keys()} if "smplx" in hf else {}
         img_idx = hf["img_idx"][()] if "img_idx" in hf else None
@@ -459,7 +461,7 @@ def load_nlf_for_fitting(
         per-frame ``nlf_success`` mask, and ``num_frames`` equal to the dense
         video frame count.
     """
-    with h5py.File(str(h5_path), "r") as hf:
+    with _open_for_fitting(h5_path) as hf:
         attrs = {k: v for k, v in hf.attrs.items()}
 
         if "smplx" not in hf:
@@ -603,7 +605,7 @@ def load_wilor_for_fitting(
     """
     from .utils_smplx import flipPoseRot
 
-    with h5py.File(str(h5_path), "r") as hf:
+    with _open_for_fitting(h5_path) as hf:
         attrs = {k: v for k, v in hf.attrs.items()}
         num_frames = int(attrs["num_frames"])
 
@@ -724,7 +726,7 @@ def load_rtm_for_fitting(
     Returns:
         Dict compatible with ``readRTMDetections`` output.
     """
-    with h5py.File(str(h5_path), "r") as hf:
+    with _open_for_fitting(h5_path) as hf:
         attrs = {k: v for k, v in hf.attrs.items()}
         resolution = attrs["resolution"]  # (H, W)
         is_filtered = bool(attrs.get("filter", True))
@@ -796,7 +798,7 @@ def load_depth_for_fitting(
         Dict keyed by person_id, each with ``depths`` and ``depths_mask`` tensors.
     """
     output: dict = {}
-    with h5py.File(str(h5_path), "r") as hf:
+    with _open_for_fitting(h5_path) as hf:
         output["attrs"] = dict(hf.attrs)
         for person_id in hf.keys():
             grp = hf[person_id]

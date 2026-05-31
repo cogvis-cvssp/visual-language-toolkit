@@ -66,6 +66,37 @@ class TestSegmentationMetrics:
 
         assert metrics_strict["boundary_precision"] < 1.0
 
+    def test_empty_vs_empty_is_perfect(self):
+        """Empty predictions and empty references is a perfect segmentation."""
+        empty = SegmentList([])
+
+        metrics = segmentation_metrics(empty, empty)
+
+        assert metrics["boundary_precision"] == 1.0
+        assert metrics["boundary_recall"] == 1.0
+        assert metrics["boundary_f1"] == 1.0
+        assert metrics["mean_iou"] == 1.0
+
+    def test_mean_iou_matches_comprehensive(self):
+        """segmentation_metrics()['mean_iou'] must equal comprehensive .mean_iou.
+
+        Both route through the same greedy matcher (_match_segments). This is a
+        regression guard against the two diverging greedy strategies that
+        previously gave different mean_iou for the same input.
+        """
+        # Order-sensitive case that previously diverged: a worse prediction
+        # listed first greedily stole the only reference.
+        predictions = SegmentList([Segment(start=0.0, end=2.0), Segment(start=0.0, end=1.0)])
+        references = SegmentList([Segment(start=0.0, end=1.0)])
+
+        a = segmentation_metrics(predictions, references)["mean_iou"]
+        b = comprehensive_segmentation_metrics(
+            predictions, references, iou_threshold=0.0, match_labels=False
+        ).mean_iou
+
+        # Standard greedy-by-best-IoU pairs the perfect [0,1]/[0,1] match.
+        assert a == b == 1.0
+
 
 class TestBoundaryF1:
     """Tests for boundary F1 score."""
@@ -102,6 +133,26 @@ class TestBoundaryF1:
 
         # Some boundaries match (0.0, 2.0), some don't (1.0 vs 1.5)
         assert 0.0 < f1 < 1.0
+
+    def test_empty_vs_empty_is_perfect(self):
+        """Empty predictions and empty references is a perfect segmentation."""
+        empty = SegmentList([])
+
+        assert boundary_f1(empty, empty) == 1.0
+
+    def test_frame_derived_tolerance_boundary_matches(self):
+        """A nominal 0.1s gap derived from frame/fps must match a 0.1s tolerance.
+
+        33/30 == 1.1 evaluates to 1.1000000000000001, so the gap to a 30/30 == 1.0
+        reference boundary is 0.10000000000000009 -- strictly greater than 0.1 in
+        IEEE-754. The epsilon in boundary matching makes this exact-tolerance
+        boundary match (F1 flips from 0.5 to 1.0).
+        """
+        fps = 30.0
+        predictions = SegmentList([Segment(start=0.0, end=33 / fps)])  # ~1.1 (dirty float)
+        references = SegmentList([Segment(start=0.0, end=30 / fps)])  # 1.0
+
+        assert boundary_f1(predictions, references, tolerance_sec=0.1) == 1.0
 
 
 class TestSegmentIoU:
@@ -153,9 +204,13 @@ class TestSegmentIoU:
         empty = SegmentList([])
         non_empty = SegmentList([Segment(start=0.0, end=1.0)])
 
+        # One side empty -> no matches -> 0.0
         assert segment_iou(empty, non_empty) == 0.0
         assert segment_iou(non_empty, empty) == 0.0
-        assert segment_iou(empty, empty) == 0.0
+        # Empty-pred AND empty-ref is a trivially-correct (perfect) segmentation.
+        # This matches comprehensive_segmentation_metrics(empty, empty).mean_iou
+        # and segmentation_metrics(empty, empty)["mean_iou"], which both return 1.0.
+        assert segment_iou(empty, empty) == 1.0
 
 
 class TestFrameAccuracy:
@@ -1107,12 +1162,23 @@ class TestMPJPE:
 
         ref = np.zeros((5, 4, 3))
         pred = np.ones((5, 4, 3))
-        # Weight first joint 2x, rest 1x
-        weights = np.array([2.0, 1.0, 1.0, 1.0])
-        weighted = mpjpe(pred, ref, joint_weights=weights)
         unweighted = mpjpe(pred, ref)
-        # All joints have same error, so weighting changes the mean
-        assert weighted > unweighted
+        # All joints have identical error, so a true weighted MEAN is invariant
+        # to the weights and stays in coordinate units (not scaled by them).
+        assert mpjpe(pred, ref, joint_weights=np.array([2.0, 1.0, 1.0, 1.0])) == pytest.approx(
+            unweighted
+        )
+        assert mpjpe(pred, ref, joint_weights=np.full(4, 3.0)) == pytest.approx(unweighted)
+
+        # With unequal per-joint error, emphasizing the higher-error joint raises
+        # the weighted mean and emphasizing the lower-error joint lowers it.
+        ref2 = np.zeros((1, 2, 3))
+        pred2 = np.zeros((1, 2, 3))
+        pred2[0, 0] = 1.0  # joint 0 error = sqrt(3); joint 1 error = 0
+        base = mpjpe(pred2, ref2)
+        emph_high = mpjpe(pred2, ref2, joint_weights=np.array([3.0, 1.0]))
+        emph_low = mpjpe(pred2, ref2, joint_weights=np.array([1.0, 3.0]))
+        assert emph_high > base > emph_low
 
     def test_shape_mismatch_raises(self):
         from sltk.metrics.production import mpjpe
@@ -1224,6 +1290,108 @@ class TestDTWMJE:
         raw_err = mpjpe(shifted, base)
         assert dtw_err <= raw_err + 1e-10
 
+    def test_skewed_length_matches_full_dtw(self):
+        """Banded DTW must equal full (unbanded) DTW even for skewed lengths.
+
+        Regression for the Sakoe-Chiba band bug: a band of max(T1,T2)//4+1
+        excluded the optimal monotonic path when |T1-T2| exceeded the band
+        (length ratios beyond ~1.4x), over-estimating the distance. The fixed
+        band = max(max(T1,T2)//4+1, |T1-T2|) makes the destination corner always
+        reachable, so the banded result equals the full-DTW optimum exactly.
+        Reference-verified: previously 50-vs-120 was ~36% too high.
+        """
+        from sltk.metrics.production import dtw_mje
+
+        def _full_dtw_mje(pred, ref):
+            pred = np.asarray(pred, float)
+            ref = np.asarray(ref, float)
+            t1, t2 = pred.shape[0], ref.shape[0]
+            cost = np.empty((t1, t2))
+            for i in range(t1):
+                for j in range(t2):
+                    d = pred[i] - ref[j]
+                    v = ~np.isnan(d).any(axis=-1)
+                    dist = np.linalg.norm(np.where(np.isnan(d), 0.0, d), axis=-1)
+                    cost[i, j] = dist[v].mean() if v.any() else 0.0
+            dacc = np.full((t1, t2), np.inf)
+            dacc[0, 0] = cost[0, 0]
+            for i in range(t1):
+                for j in range(t2):
+                    if i == 0 and j == 0:
+                        continue
+                    cand = []
+                    if i > 0:
+                        cand.append(dacc[i - 1, j])
+                    if j > 0:
+                        cand.append(dacc[i, j - 1])
+                    if i > 0 and j > 0:
+                        cand.append(dacc[i - 1, j - 1])
+                    dacc[i, j] = cost[i, j] + min(cand)
+            i, j, n = t1 - 1, t2 - 1, 1
+            while i > 0 or j > 0:
+                if i == 0:
+                    j -= 1
+                elif j == 0:
+                    i -= 1
+                else:
+                    cc = [
+                        (dacc[i - 1, j - 1], i - 1, j - 1),
+                        (dacc[i - 1, j], i - 1, j),
+                        (dacc[i, j - 1], i, j - 1),
+                    ]
+                    _, i, j = min(cc, key=lambda x: x[0])
+                n += 1
+            return dacc[t1 - 1, t2 - 1] / n
+
+        for t1, t2, seed in [(50, 120, 1), (20, 100, 4), (40, 55, 5), (8, 12, 9)]:
+            rng = np.random.RandomState(seed)
+            pred = rng.randn(t1, 4, 3)
+            ref = rng.randn(t2, 4, 3)
+            banded = dtw_mje(pred, ref)
+            full = _full_dtw_mje(pred, ref)
+            # Banded == full DTW optimum (0% error).
+            assert banded == pytest.approx(full, rel=1e-12, abs=1e-12)
+
+    def test_all_nan_frame_excluded_not_rewarded(self):
+        """A fully-NaN frame-pair is excluded (nanmean policy), not scored 0.
+
+        Old behavior gave an all-NaN frame cost 0.0, diluting the mean toward
+        zero (under-counting error). Now it is NaN and dropped, mirroring mpjpe.
+        """
+        from sltk.metrics.production import dtw_mje
+
+        rng = np.random.RandomState(11)
+        pred = rng.randn(4, 4, 3)
+        ref = pred + 0.5  # constant per-frame offset -> error sqrt(3)*0.5
+        expected = np.sqrt(3) * 0.5
+        # NaN out frame 1 in both: that frame-pair has no valid joints.
+        pred_n = pred.copy()
+        ref_n = ref.copy()
+        pred_n[1] = np.nan
+        ref_n[1] = np.nan
+        # Excluded -> stays at the honest constant offset, not diluted toward 0.
+        assert dtw_mje(pred_n, ref_n) == pytest.approx(expected)
+
+    def test_fully_nan_returns_nan(self):
+        from sltk.metrics.production import dtw_mje
+
+        allnan = np.full((4, 4, 3), np.nan)
+        assert np.isnan(dtw_mje(allnan, allnan))
+
+    def test_empty_input_returns_nan(self):
+        from sltk.metrics.production import dtw_mje
+
+        empty = np.empty((0, 4, 3))
+        assert np.isnan(dtw_mje(empty, np.random.randn(5, 4, 3)))
+
+    def test_non_finite_cost_raises(self):
+        from sltk.metrics.production import _dtw_path
+
+        cost = np.full((3, 3), np.inf)
+        cost[0, 0] = 0.0
+        with pytest.raises(ValueError, match="destination"):
+            _dtw_path(cost)
+
 
 class TestAPE:
     """Tests for Average Position Error."""
@@ -1263,6 +1431,58 @@ class TestFGD:
         seqs_b = [np.random.randn(20, 4, 3) + 10.0 for _ in range(50)]
         score = fgd(seqs_a, seqs_b)
         assert score > 1.0
+
+    def test_identical_inputs_exactly_zero(self):
+        from sltk.metrics.production import fgd
+
+        np.random.seed(5)
+        seqs = [np.random.randn(20, 4, 3) for _ in range(30)]
+        assert fgd(seqs, seqs) == pytest.approx(0.0, abs=1e-6)
+
+    def test_single_sample_raises(self):
+        from sltk.metrics.production import fgd
+
+        with pytest.raises(ValueError, match="at least 2"):
+            fgd([np.random.randn(20, 4, 3)], [np.random.randn(20, 4, 3)])
+
+    def test_empty_raises(self):
+        from sltk.metrics.production import fgd
+
+        with pytest.raises(ValueError, match="at least 2"):
+            fgd([], [])
+
+    def test_matches_analytic_gaussian_frechet(self):
+        """The Frechet core ||dmu||^2 + Tr(C1+C2-2 sqrt(C1 C2)) matches the
+        analytic distance between two known Gaussians (within sampling error).
+
+        Verifies the FGD math directly on a controlled feature distribution
+        rather than the pose->feature embedding (which is metric-by-construction
+        but not analytically tractable).
+        """
+        from scipy import linalg
+
+        rng = np.random.RandomState(9)
+        d, n = 6, 4000
+        mu1 = np.zeros(d)
+        mu2 = np.ones(d) * 2.0
+        a = rng.randn(d, d)
+        c1 = a @ a.T / d
+        b = rng.randn(d, d)
+        c2 = b @ b.T / d
+        s1 = rng.multivariate_normal(mu1, c1, n)
+        s2 = rng.multivariate_normal(mu2, c2, n)
+
+        covmean = np.real(linalg.sqrtm(c1 @ c2))
+        analytic = (mu2 - mu1) @ (mu2 - mu1) + np.trace(c1 + c2 - 2 * covmean)
+
+        m1, cc1 = s1.mean(0), np.cov(s1, rowvar=False)
+        m2, cc2 = s2.mean(0), np.cov(s2, rowvar=False)
+        diff = m1 - m2
+        eps = np.eye(d) * 1e-6
+        cm = np.real(linalg.sqrtm((cc1 + eps) @ (cc2 + eps)))
+        empirical = diff @ diff + np.trace(cc1 + cc2 - 2 * cm)
+        # Within 2% of the analytic value (Monte-Carlo sampling error).
+        assert empirical == pytest.approx(analytic, rel=0.02)
 
 
 class TestProductionMetricsWrapper:
@@ -1326,6 +1546,34 @@ class TestSSIM:
         img2 = np.full((64, 64, 3), 255, dtype=np.uint8)
         assert ssim(img1, img2) < 0.1
 
+    def test_uint8_matches_skimage_255(self):
+        """uint8 English case is unchanged vs skimage with data_range=255."""
+        sk = pytest.importorskip("skimage.metrics")
+        from sltk.metrics.production import ssim
+
+        rng = np.random.RandomState(3)
+        a = rng.randint(0, 255, (64, 64, 3), dtype=np.uint8)
+        b = rng.randint(0, 255, (64, 64, 3), dtype=np.uint8)
+        ref = float(sk.structural_similarity(a, b, channel_axis=2, data_range=255))
+        assert ssim(a, b) == pytest.approx(ref)
+
+    def test_argument_order_independent(self):
+        """data_range from BOTH images -> ssim(a,b) == ssim(b,a) for float input."""
+        pytest.importorskip("skimage")
+        from sltk.metrics.production import ssim
+
+        rng = np.random.RandomState(8)
+        a = rng.rand(64, 64, 3) * 0.3
+        b = a + rng.randn(64, 64, 3) * 0.01
+        assert ssim(a, b) == pytest.approx(ssim(b, a))
+
+    def test_too_small_image_raises(self):
+        pytest.importorskip("skimage")
+        from sltk.metrics.production import ssim
+
+        with pytest.raises(ValueError, match="window"):
+            ssim(np.zeros((3, 3, 3), np.uint8), np.zeros((3, 3, 3), np.uint8))
+
 
 class TestPSNR:
     """Tests for Peak Signal-to-Noise Ratio."""
@@ -1350,3 +1598,321 @@ class TestPSNR:
         )
         result = psnr(img, noisy)
         assert 10.0 < result < 50.0
+
+    def test_uint8_matches_skimage_255(self):
+        """uint8 English case unchanged vs skimage with data_range=255."""
+        sk = pytest.importorskip("skimage.metrics")
+        from sltk.metrics.production import psnr
+
+        rng = np.random.RandomState(3)
+        a = rng.randint(0, 255, (64, 64, 3), dtype=np.uint8)
+        b = rng.randint(0, 255, (64, 64, 3), dtype=np.uint8)
+        ref = float(sk.peak_signal_noise_ratio(a, b, data_range=255))
+        assert psnr(a, b) == pytest.approx(ref)
+
+    def test_narrow_range_float_is_sensible(self):
+        """Narrow-range float predictions get a sane positive PSNR.
+
+        Before the fix the data_range was read from image1 only; a narrow [0,
+        0.3] float scored against a peak of 255 produced negative / nonsensical
+        dB. Now the range is inferred from both images and matches skimage with
+        the combined max-min.
+        """
+        sk = pytest.importorskip("skimage.metrics")
+        from sltk.metrics.production import psnr
+
+        rng = np.random.RandomState(8)
+        a = rng.rand(64, 64, 3) * 0.3
+        b = a + rng.randn(64, 64, 3) * 0.01
+        dr = float(max(a.max(), b.max()) - min(a.min(), b.min()))
+        ref = sk.peak_signal_noise_ratio(a, b, data_range=dr)
+        assert psnr(a, b) == pytest.approx(ref)
+        assert psnr(a, b) > 0.0
+
+    def test_argument_order_independent(self):
+        pytest.importorskip("skimage")
+        from sltk.metrics.production import psnr
+
+        rng = np.random.RandomState(8)
+        a = rng.rand(64, 64, 3) * 0.3
+        b = a + rng.randn(64, 64, 3) * 0.01
+        assert psnr(a, b) == pytest.approx(psnr(b, a))
+
+
+class TestVideoQualityEdges:
+    """Edge / empty-input behavior for the video metric variants."""
+
+    def test_psnr_video_empty_returns_nan(self):
+        pytest.importorskip("skimage")
+        from sltk.metrics.production import psnr_video
+
+        empty = np.empty((0, 64, 64, 3), dtype=np.uint8)
+        assert np.isnan(psnr_video(empty, empty))
+
+    def test_ssim_video_empty_returns_nan(self):
+        pytest.importorskip("skimage")
+        from sltk.metrics.production import ssim_video
+
+        empty = np.empty((0, 64, 64, 3), dtype=np.uint8)
+        assert np.isnan(ssim_video(empty, empty))
+
+    def test_ssim_video_consistent_data_range(self):
+        """ssim_video uses a single data_range across frames (uint8 -> 255)."""
+        sk = pytest.importorskip("skimage.metrics")
+        from sltk.metrics.production import ssim_video
+
+        rng = np.random.RandomState(1)
+        v1 = rng.randint(0, 255, (3, 64, 64, 3), dtype=np.uint8)
+        v2 = rng.randint(0, 255, (3, 64, 64, 3), dtype=np.uint8)
+        expected = float(
+            np.mean(
+                [
+                    sk.structural_similarity(v1[t], v2[t], channel_axis=2, data_range=255)
+                    for t in range(3)
+                ]
+            )
+        )
+        assert ssim_video(v1, v2) == pytest.approx(expected)
+
+
+# =============================================================================
+# Multilingual Translation Metrics Tests
+# =============================================================================
+
+
+class TestMultilingualBLEU:
+    """BLEU multilingual support and English backward-compat."""
+
+    def test_english_default_unchanged(self):
+        """lang='en' (default) must reproduce the historical 13a tokenizer."""
+        pytest.importorskip("sacrebleu")
+        from sltk.metrics.translation import _compute_bleu
+
+        preds = ["the cat sat on the mat"]
+        refs = ["the cat sat on a mat"]
+        # Reference values produced by the 13a tokenizer (historical default).
+        explicit_13a = _compute_bleu(preds, refs, tokenize="13a")
+        default = _compute_bleu(preds, refs)
+        assert default == explicit_13a
+
+    def test_chinese_identical_scores_100(self):
+        """Identical Chinese sentence: 13a tokenizer gives 0, 'zh' gives ~100."""
+        pytest.importorskip("sacrebleu")
+        from sltk.metrics.translation import _compute_bleu
+
+        zh = ["猫坐在垫子上"]  # "the cat sits on the mat"
+        broken = _compute_bleu(zh, zh, lang="en")
+        fixed = _compute_bleu(zh, zh, lang="zh")
+        assert broken["bleu4"] == 0.0
+        assert fixed["bleu4"] == 100.0  # exact: clamp removes float-eps overshoot
+
+    def test_score_clamped_to_100(self):
+        """A perfect Chinese match must never exceed 100.0 (clamp)."""
+        pytest.importorskip("sacrebleu")
+        from sltk.metrics.translation import bleu_score
+
+        zh = ["猫坐在垫子上"]
+        assert bleu_score(zh, zh, lang="zh") <= 100.0
+        assert bleu_score(zh, zh, lang="zh") == 100.0
+
+    def test_explicit_tokenize_overrides_lang(self):
+        pytest.importorskip("sacrebleu")
+        from sltk.metrics.translation import _compute_bleu
+
+        zh = ["猫坐在垫子上"]
+        # tokenize='13a' forced even though lang='zh' -> back to broken 0.0
+        assert _compute_bleu(zh, zh, lang="zh", tokenize="13a")["bleu4"] == 0.0
+
+    def test_empty_input_returns_zeros(self):
+        pytest.importorskip("sacrebleu")
+        from sltk.metrics.translation import _compute_bleu, bleu_score
+
+        assert _compute_bleu([], []) == {f"bleu{n}": 0.0 for n in range(1, 5)}
+        assert bleu_score([], []) == 0.0
+
+
+class TestMultilingualROUGE:
+    """ROUGE-L multilingual support and English backward-compat."""
+
+    def test_english_default_unchanged(self):
+        """lang='en' keeps use_stemmer=True and whitespace tokenization."""
+        pytest.importorskip("rouge_score")
+        from sltk.metrics.translation import rouge_score
+
+        preds = ["the cat sat on the mat"]
+        refs = ["the cat sat on a mat"]
+        explicit = rouge_score(preds, refs, use_stemmer=True)
+        default = rouge_score(preds, refs)
+        assert default == explicit
+
+    def test_chinese_identical_scores_one(self):
+        """Char tokenizer makes an identical Chinese sentence score ~1.0."""
+        pytest.importorskip("rouge_score")
+        from sltk.metrics.translation import rouge_score
+
+        zh = ["猫坐在垫子上"]
+        assert rouge_score(zh, zh, lang="zh") == pytest.approx(1.0)
+
+    def test_chinese_different_gives_partial_credit(self):
+        """Different Chinese sentences get char-level partial credit, not 0/1."""
+        pytest.importorskip("rouge_score")
+        from sltk.metrics.translation import rouge_score
+
+        pred = ["猫坐在垫子上"]
+        ref = ["狗坐在垫子上"]  # 1 char differs
+        score = rouge_score(pred, ref, lang="zh")
+        assert 0.0 < score < 1.0
+
+
+class TestMultilingualTER:
+    """TER multilingual support and English backward-compat."""
+
+    def test_english_default_unchanged(self):
+        pytest.importorskip("sacrebleu")
+        from sltk.metrics.translation import ter_score
+
+        preds = ["the cat sat on the mat"]
+        refs = ["the cat sat on a mat"]
+        explicit = ter_score(preds, refs, normalized=False, asian_support=False)
+        assert ter_score(preds, refs) == explicit
+
+    def test_chinese_near_identical_low_score(self):
+        """Near-identical Chinese TER drops from 100 (broken) to a true low."""
+        pytest.importorskip("sacrebleu")
+        from sltk.metrics.translation import ter_score
+
+        pred = ["猫坐在垫子上面"]  # one extra char
+        ref = ["猫坐在垫子上"]
+        broken = ter_score(pred, ref, lang="en")
+        fixed = ter_score(pred, ref, lang="zh")
+        assert broken == 100.0
+        assert fixed < 100.0
+        assert fixed == pytest.approx(100.0 / 6.0)  # 1 edit over 6 ref chars
+
+    def test_empty_input_zero(self):
+        pytest.importorskip("sacrebleu")
+        from sltk.metrics.translation import ter_score
+
+        assert ter_score([], []) == 0.0
+
+
+class TestMultilingualWER:
+    """WER multilingual / char-level support and English backward-compat."""
+
+    def test_english_default_unchanged(self):
+        from sltk.metrics.translation import wer
+
+        preds = ["hello world", "how are you today"]
+        refs = ["hello there", "how are you doing today"]
+        # Default (word-level) must equal the historical behavior.
+        assert wer(preds, refs) == wer(preds, refs, lang="en", char_level=False)
+
+    def test_english_matches_jiwer(self):
+        jiwer = pytest.importorskip("jiwer")
+        from sltk.metrics.translation import wer
+
+        preds = ["hello world", "how are you today", "the cat sat on the mat"]
+        refs = ["hello there", "how are you doing today", "the cat sat on a mat"]
+        ours = wer(preds, refs)
+        ref = jiwer.wer([r.lower() for r in refs], [p.lower() for p in preds])
+        assert ours == pytest.approx(ref)
+
+    def test_chinese_char_level_identical_zero(self):
+        from sltk.metrics.translation import wer
+
+        zh = ["猫坐在垫子上"]
+        assert wer(zh, zh, lang="zh") == 0.0
+
+    def test_chinese_char_level_matches_jiwer(self):
+        jiwer = pytest.importorskip("jiwer")
+        from sltk.metrics.translation import wer
+
+        pred = ["猫坐在垫子上"]
+        ref = ["狗坐在垫子上"]  # 1 of 6 chars differs
+        ours = wer(pred, ref, lang="zh")
+        ref_jiwer = jiwer.wer(
+            [" ".join(list(ref[0]))],
+            [" ".join(list(pred[0]))],
+        )
+        assert ours == pytest.approx(ref_jiwer)
+        assert ours == pytest.approx(1.0 / 6.0)
+
+
+class TestTranslationMetricsRobustness:
+    """translation_metrics name validation, empty input, lang threading."""
+
+    def test_unknown_metric_raises(self):
+        from sltk.metrics.translation import translation_metrics
+
+        with pytest.raises(ValueError, match="Unknown translation metric"):
+            translation_metrics(["a"], ["b"], metrics=["bleu4", "not_a_metric"])
+
+    def test_empty_input_returns_zero_dict(self):
+        from sltk.metrics.translation import translation_metrics
+
+        result = translation_metrics([], [], metrics=["bleu1", "bleu4", "rouge_l"])
+        assert result == {"bleu1": 0.0, "bleu4": 0.0, "rouge_l": 0.0}
+
+    def test_lang_threaded_to_chinese(self):
+        """lang='zh' should fix bleu4/rouge_l/chrf/ter for identical Chinese."""
+        pytest.importorskip("sacrebleu")
+        pytest.importorskip("rouge_score")
+        from sltk.metrics.translation import translation_metrics
+
+        zh = ["猫坐在垫子上"]
+        result = translation_metrics(zh, zh, metrics=["bleu4", "rouge_l", "chrf", "ter"], lang="zh")
+        assert result["bleu4"] == 100.0
+        assert result["rouge_l"] == pytest.approx(1.0)
+        assert result["chrf"] == pytest.approx(100.0)
+        assert result["ter"] == 0.0
+
+    def test_english_default_dict_unchanged(self):
+        """A fixed English corpus must yield the exact same default dict."""
+        pytest.importorskip("sacrebleu")
+        pytest.importorskip("rouge_score")
+        from sltk.metrics.translation import translation_metrics
+
+        preds = ["hello world", "how are you today", "the cat sat on the mat"]
+        refs = ["hello there", "how are you doing today", "the cat sat on a mat"]
+        result = translation_metrics(preds, refs)
+        # approx (not exact ==): BLEU is computed in float64 and the last ~2 ULPs
+        # vary across platforms / sacrebleu builds (CI saw ...070975 vs ...070969).
+        assert result == pytest.approx(
+            {
+                "bleu1": 76.67036788577695,
+                "bleu2": 62.60109323720783,
+                "bleu3": 56.49121006070969,
+                "bleu4": 45.12558641030306,
+                "rouge_l": 0.7407407407407408,
+            }
+        )
+
+
+class TestMetricInfoRegistry:
+    """Tests for the METRIC_INFO scale-metadata map."""
+
+    def test_scale_and_direction(self):
+        from sltk.metrics.registry import get_metric_info
+
+        assert get_metric_info("bleu4") == {"scale": "0-100", "higher_is_better": True}
+        assert get_metric_info("chrf")["scale"] == "0-100"
+        assert get_metric_info("ter") == {"scale": "0-100", "higher_is_better": False}
+        assert get_metric_info("rouge_l") == {"scale": "0-1", "higher_is_better": True}
+        assert get_metric_info("meteor")["scale"] == "0-1"
+        assert get_metric_info("wer") == {"scale": "0-inf", "higher_is_better": False}
+
+    def test_production_and_segmentation_present(self):
+        from sltk.metrics.registry import METRIC_INFO
+
+        for name in ("mpjpe", "pa_mpjpe", "pck", "boundary_f1", "mean_iou"):
+            assert name in METRIC_INFO
+        # MPJPE: unbounded error, lower better.
+        assert METRIC_INFO["mpjpe"] == {"scale": "0-inf", "higher_is_better": False}
+        # PCK: fraction, higher better.
+        assert METRIC_INFO["pck"] == {"scale": "0-1", "higher_is_better": True}
+
+    def test_unknown_metric_raises(self):
+        from sltk.metrics.registry import get_metric_info
+
+        with pytest.raises(KeyError):
+            get_metric_info("does_not_exist")

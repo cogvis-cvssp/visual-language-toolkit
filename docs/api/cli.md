@@ -2,6 +2,15 @@
 
 SLTK provides a comprehensive CLI for the full pipeline — from pose extraction to ELAN output — without writing any Python.
 
+The subcommand reference below is hand-maintained because the CLI is built with
+`argparse`; the programmatic entry point is `sltk.cli.main:main` (installed as the
+`sltk` console script). To add a subcommand, edit `sltk/cli/main.py`.
+
+::: sltk.cli.main
+    options:
+      members:
+        - main
+
 ## Installation
 
 The `sltk` command is installed automatically:
@@ -81,7 +90,7 @@ sltk extract wilor video.mp4 -o video_wilor.h5 \
 
 | Argument | Description |
 |----------|-------------|
-| `backend` | Extraction backend: `wilor`, `nlf`, `teaser`, `mediapipe`, `rtmpose` |
+| `backend` | Extraction backend: `wilor`, `nlf`, `teaser`, `mediapipe` |
 | `video` | Input video file |
 
 **Options:**
@@ -312,6 +321,78 @@ sltk from-elan annotations.eaf --tier Gloss --tier Translation -o segments.json
 |--------|-------------|
 | `-o, --output` | Output JSON file |
 | `--tier` | Tiers to extract (repeatable) |
+
+---
+
+## Unified-annotation commands
+
+These commands convert raw third-party dataset annotations into SLTK's
+dataset-agnostic *unified annotation JSON* and inspect the result. (Distinct
+from `to-elan` / `from-elan`, which work with single `.eaf` files.)
+
+### convert-annotations
+
+Convert a raw dataset's annotations to unified JSON, then (by default) build a
+`manifest.json`.
+
+```bash
+sltk convert-annotations wlasl --source raw/wlasl/ --output unified/wlasl/
+sltk convert-annotations bslcp --source raw/bslcp/ --output unified/bslcp/ --format elan
+```
+
+**Argument:** `dataset` — dataset name (e.g. `wlasl`, `how2sign`, `bslcp`).
+
+**Options:**
+
+| Option | Description |
+|--------|-------------|
+| `-s, --source` | Source directory with raw annotations (required) |
+| `-o, --output` | Output directory for unified annotations (required) |
+| `-f, --format` | Source format (auto-detected if omitted; see `annotation-formats`) |
+| `--generate-manifest / --no-manifest` | Build `manifest.json` after conversion (default: on) |
+
+### validate-annotations
+
+Validate one unified annotation JSON file or a whole directory.
+
+```bash
+sltk validate-annotations unified/wlasl/
+sltk validate-annotations unified/wlasl/00001.json --strict
+```
+
+**Argument:** `path` — a JSON file or directory.
+**Option:** `--strict / --no-strict` — full JSON-schema validation (needs `jsonschema`).
+
+### generate-manifest
+
+(Re)build a `manifest.json` index for a unified annotation directory.
+
+```bash
+sltk generate-manifest unified/wlasl/ --dataset wlasl
+```
+
+**Argument:** `annotation_dir`.
+**Options:** `-d, --dataset` (required), `-f, --format` (original source format).
+
+### annotation-formats
+
+List the annotation formats `convert-annotations` understands (backed by
+`list_converters()`).
+
+```bash
+sltk annotation-formats
+```
+
+### annotation-info
+
+Summarise a unified annotation file, a `manifest.json`, or a directory.
+
+```bash
+sltk annotation-info unified/wlasl/manifest.json
+sltk annotation-info unified/wlasl/00001.json
+```
+
+**Argument:** `path`.
 
 ---
 

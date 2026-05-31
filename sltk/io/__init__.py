@@ -39,7 +39,22 @@ from sltk.io.converters import (
     get_converter,
     list_converters,
 )
-from sltk.io.elan import get_eaf_metadata, read_eaf, write_eaf
+from sltk.io.detections import (
+    Detection,
+    DetectionSequence,
+    detection_to_legacy_flat,
+    load_detections,
+    open_legacy_h5,
+    save_detections,
+)
+from sltk.io.elan import (
+    get_eaf_metadata,
+    read_eaf,
+    safe_add_tier_to_eaf,
+    safe_write_eaf,
+    write_eaf,
+    write_spotting_eaf,
+)
 from sltk.io.h5 import (
     get_frame_detections,
     get_h5_metadata,
@@ -60,8 +75,6 @@ from sltk.io.safe_write import (
     cleanup_old_versions,
     file_lock,
     generate_export_path,
-    safe_add_tier_to_eaf,
-    safe_write_eaf,
     suggest_safe_path,
     versioned_save,
     versioned_save_with_callback,
@@ -89,6 +102,7 @@ __all__ = [
     # ELAN
     "read_eaf",
     "write_eaf",
+    "write_spotting_eaf",
     "get_eaf_metadata",
     # H5
     "load_h5_features",
@@ -96,6 +110,13 @@ __all__ = [
     "save_poses_h5",
     "load_poses_h5",
     "get_frame_detections",
+    # Unified detection schema (canonical dense layout)
+    "load_detections",
+    "save_detections",
+    "DetectionSequence",
+    "Detection",
+    "open_legacy_h5",
+    "detection_to_legacy_flat",
     # Unified Annotations
     "read_unified_annotation",
     "write_unified_annotation",

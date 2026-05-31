@@ -67,15 +67,6 @@ MODEL_SIZES_MB: dict[str, float] = {
     "teaser": 360.0,
 }
 
-# Environment variables for setting custom weight paths per model
-MODEL_ENV_VARS: dict[str, str] = {
-    "wilor": "SLTK_WILOR_CHECKPOINT",
-    "nlf": "SLTK_NLF_MODEL",
-    "signrep": "SLTK_SIGNREP_CHECKPOINT",
-    "segmentor": "SLTK_SEGMENTOR_V2_CHECKPOINT",
-    "teaser": "SLTK_TEASER_CHECKPOINT",
-}
-
 # Map weight registry names (from weights.py) to model groups
 WEIGHT_TO_MODEL: dict[str, str] = {
     "wilor_checkpoint": "wilor",
@@ -89,6 +80,33 @@ WEIGHT_TO_MODEL: dict[str, str] = {
     "segmentor_v2": "segmentor",
     "teaser_checkpoint": "teaser",
 }
+
+
+def _representative_env_var(model: str) -> str:
+    """Pick the canonical override env var to show users for a model group.
+
+    Derived from the authoritative ``ENV_OVERRIDES`` table in
+    :mod:`sltk.extraction.weights` so prompts/errors never advertise a var
+    name that wouldn't actually override the weight (e.g. the "segmentor"
+    group resolves via ``SLTK_SEGMENTOR_CHECKPOINT``, not the v2 variant).
+    """
+    from sltk.extraction.weights import ENV_OVERRIDES
+
+    # Prefer the weight whose registry name matches the model group exactly
+    # (e.g. "segmentor" -> SLTK_SEGMENTOR_CHECKPOINT), falling back to any
+    # weight that belongs to this model group.
+    if model in ENV_OVERRIDES:
+        return ENV_OVERRIDES[model]
+    for weight_name, group in WEIGHT_TO_MODEL.items():
+        if group == model and weight_name in ENV_OVERRIDES:
+            return ENV_OVERRIDES[weight_name]
+    return "SLTK_WEIGHTS_DIR"
+
+
+# Environment variable to advertise per model group when prompting the user.
+# Built from the authoritative ENV_OVERRIDES table in weights.py rather than
+# redefined here, so the two modules can never disagree.
+MODEL_ENV_VARS: dict[str, str] = {model: _representative_env_var(model) for model in MODEL_FILES}
 
 
 def get_cache_dir() -> Path:

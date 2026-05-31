@@ -159,10 +159,19 @@ class TestBOBSLDataset:
             annotation_type="subtitles",
         )
 
+        # Subtitle datasets must produce a non-negative video count
+        assert len(dataset) >= 0
         print(f"BOBSL subtitles: {len(dataset)} videos")
 
         if len(dataset) > 0:
             sample = dataset[0]
+            # A loaded sample must be a Sample with iterable segments
+            assert isinstance(sample, Sample)
+            assert sample.dataset == "bobsl"
+            assert sample.segments is not None
+            for seg in sample.segments:
+                assert seg.start >= 0
+                assert seg.end >= seg.start
             print(f"Sample {sample.id} has {len(sample.segments)} subtitle segments")
 
     @pytest.mark.skipif(not BOBSL_ROOT.exists(), reason="BOBSL data not available")
@@ -177,6 +186,9 @@ class TestBOBSLDataset:
         )
 
         vocab = dataset.get_vocabulary(min_count=10)
+        # Vocabulary must be a collection of string words
+        assert vocab is not None
+        assert all(isinstance(w, str) for w in vocab)
         print(f"Vocabulary (min_count=10): {len(vocab)} words")
         if vocab:
             print(f"Sample words: {vocab[:10]}")
@@ -193,6 +205,10 @@ class TestBOBSLDataset:
         )
 
         stats = dataset.get_split_stats()
+        # Split stats must be a dict reporting the sample count
+        assert isinstance(stats, dict)
+        assert "num_samples" in stats
+        assert stats["num_samples"] == len(dataset)
         print(f"BOBSL train stats: {stats}")
 
 
@@ -249,6 +265,9 @@ class TestASLDictDataset:
         dataset = ASLDictDataset(root=ASLDICT_ROOT)
         sources = dataset.get_sources()
 
+        # Sources must be a list of string identifiers
+        assert isinstance(sources, list)
+        assert all(isinstance(s, str) for s in sources)
         print(f"ASLDict sources: {sources}")
 
     @pytest.mark.skipif(not ASLDICT_ROOT.exists(), reason="ASLDict data not available")
@@ -260,12 +279,16 @@ class TestASLDictDataset:
 
         # Find a common word
         word_counts = dataset.get_word_counts()
+        assert isinstance(word_counts, dict)
         if word_counts:
             # Get a word with multiple entries
             multi_entry_words = [w for w, c in word_counts.items() if c > 1]
             if multi_entry_words:
                 word = multi_entry_words[0]
                 entries = dataset.filter_by_word(word)
+                # filter_by_word must return exactly the entries counted for that word
+                assert isinstance(entries, list)
+                assert len(entries) == word_counts[word]
                 print(f"Word '{word}' has {len(entries)} entries")
 
 
@@ -336,16 +359,21 @@ class TestDatasetRegistry:
         assert "bslcp" in datasets
         assert "phoenix2014t" in datasets
 
-    def test_list_datasets_for_language(self):
+    @pytest.mark.parametrize(
+        "language, expected_members",
+        [
+            ("asl", ["wlasl", "asldict"]),
+            ("bsl", ["bslcp"]),
+        ],
+        ids=["asl", "bsl"],
+    )
+    def test_list_datasets_for_language(self, language, expected_members):
         """Test listing datasets for specific languages."""
         from sltk.data.datasets import list_datasets_for_language
 
-        asl_datasets = list_datasets_for_language("asl")
-        assert "wlasl" in asl_datasets
-        assert "asldict" in asl_datasets
-
-        bsl_datasets = list_datasets_for_language("bsl")
-        assert "bslcp" in bsl_datasets
+        datasets = list_datasets_for_language(language)
+        for name in expected_members:
+            assert name in datasets
 
     def test_unknown_dataset(self):
         """Test error for unknown dataset."""
@@ -490,6 +518,26 @@ class TestYTSL25DatasetMock:
         summary = dataset.summary()
 
         assert summary.get("annotation_type") == "caption"
+
+    @pytest.mark.parametrize(
+        "timecode, expected",
+        [
+            ("00:01:02.5", 62.5),
+            ("01:02.25", 62.25),
+            ("00:00:01.123456", 1.123456),
+            ("00:00:02", 2.0),  # no fraction
+        ],
+        ids=["one_digit_frac", "mmss_frac", "six_digit_frac", "no_fraction"],
+    )
+    def test_parse_time_fractional_precision(self, mock_ytsl_dir, timecode, expected):
+        """Fractional seconds must scale by digit count, not assume 3-digit ms.
+
+        Regression: '.5' previously parsed as 0.005s instead of 0.5s.
+        """
+        from sltk.data.datasets import YTSL25Dataset
+
+        ds = YTSL25Dataset(root=mock_ytsl_dir, split="all", language="asl")
+        assert ds._parse_time(timecode) == pytest.approx(expected)
 
 
 class TestYTASLDatasetMock:

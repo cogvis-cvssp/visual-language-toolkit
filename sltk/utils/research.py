@@ -11,6 +11,7 @@ Provides common workflows for researchers:
 from __future__ import annotations
 
 import json
+import logging
 from collections import Counter
 from collections.abc import Iterator, Sequence
 from dataclasses import asdict, dataclass, field
@@ -20,6 +21,8 @@ from typing import Any
 import numpy as np
 
 from sltk.exceptions import ConfigurationError, UnsupportedFormatError
+
+logger = logging.getLogger(__name__)
 
 
 @dataclass
@@ -86,6 +89,7 @@ def compute_dataset_statistics(
     tier_counts: Counter[str] = Counter()
     glosses_per_sample = []
     signers = set()
+    num_failed = 0  # files that could not be parsed; excluded from num_samples
 
     for elan_path in elan_files:
         try:
@@ -109,7 +113,11 @@ def compute_dataset_statistics(
             if "_" in stem:
                 signer = stem.split("_")[0]
                 signers.add(signer)
-        except Exception:
+        except Exception as exc:
+            # Log and skip unreadable/malformed files so partial results are
+            # detectable rather than silently computed over a subset.
+            logger.warning("Skipping %s: %s", elan_path, exc)
+            num_failed += 1
             continue
 
     # Compute statistics
@@ -122,7 +130,8 @@ def compute_dataset_statistics(
 
     return DatasetStats(
         name=name,
-        num_samples=len(elan_files),
+        # Exclude files that failed to parse so the sample count is not overstated.
+        num_samples=len(elan_files) - num_failed,
         num_segments=len(all_durations),
         total_duration_sec=float(durations_array.sum()),
         vocabulary_size=len(gloss_counter),
@@ -233,7 +242,9 @@ def find_gloss_examples(
                             "context_after": context_after,
                         }
                     )
-        except Exception:
+        except Exception as exc:
+            # Log and skip unreadable/malformed files so silent gaps are detectable.
+            logger.warning("Skipping %s: %s", elan_path, exc)
             continue
 
     return examples
@@ -300,7 +311,9 @@ def export_segments_for_training(
                     record["context_after"] = "|".join(g for g in context_after if g)
 
                 all_records.append(record)
-        except Exception:
+        except Exception as exc:
+            # Log and skip unreadable/malformed files so silent gaps are detectable.
+            logger.warning("Skipping %s: %s", elan_path, exc)
             continue
 
     # Write output
@@ -352,7 +365,9 @@ def create_vocabulary_mapping(
             for seg in segments:
                 if seg.label:
                     gloss_counter[seg.label] += 1
-        except Exception:
+        except Exception as exc:
+            # Log and skip unreadable/malformed files so silent gaps are detectable.
+            logger.warning("Skipping %s: %s", elan_path, exc)
             continue
 
     # Filter by frequency
@@ -487,12 +502,16 @@ def compute_pose_coverage(
 
     poses = load_poses_h5(pose_path)
 
-    # Valid frames (any non-zero keypoint)
-    valid_mask = np.any(poses.data != 0, axis=(1, 2))
+    # Valid frames (any non-zero keypoint). Reduce over all non-frame axes so
+    # this works for both 3D (T, N, C) and 2D (T, N*C) pose data.
+    valid_mask = np.any(poses.data != 0, axis=tuple(range(1, poses.data.ndim)))
 
-    # High-confidence frames
+    # High-confidence frames. confidence may be (T, N) or (T,); only average
+    # over keypoints when it is 2D, otherwise it is already per-frame.
     if poses.confidence is not None:
-        high_conf_mask = np.mean(poses.confidence, axis=-1) >= threshold
+        conf = poses.confidence
+        per_frame_conf = conf.mean(axis=-1) if conf.ndim == 2 else conf
+        high_conf_mask = per_frame_conf >= threshold
     else:
         high_conf_mask = valid_mask
 

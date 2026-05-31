@@ -14,6 +14,7 @@ Key principles:
 
 from __future__ import annotations
 
+import errno
 import logging
 import os
 import re
@@ -42,10 +43,23 @@ class SafeWriteError(Exception):
     pass
 
 
-class FileExistsError(SafeWriteError):
-    """Raised when attempting to overwrite an existing file without permission."""
+class FileAlreadyExistsError(SafeWriteError):
+    """Raised when attempting to overwrite an existing file without permission.
+
+    Note: this is intentionally named differently from the builtin
+    ``FileExistsError`` (an ``OSError`` subclass) to avoid shadowing it within
+    this module. ``FileExistsError`` below remains as a backward-compatible
+    alias for existing importers.
+    """
 
     pass
+
+
+# Backward-compatible alias for code/tests that import ``FileExistsError`` from
+# this module. New code should prefer ``FileAlreadyExistsError``. Defined after
+# the canonical class so all internal raises/excepts reference the non-shadowing
+# name above.
+FileExistsError = FileAlreadyExistsError  # noqa: A001 (intentional public alias)
 
 
 class AtomicWriteError(SafeWriteError):
@@ -143,17 +157,39 @@ def file_lock(path: Path, exclusive: bool = True, timeout: float = 10.0):
             except OSError:
                 pass
 
-            # Clean up lock file if we created it
-            try:
-                if lock_path.exists():
-                    lock_path.unlink()
-            except OSError:
-                pass
+            # Deliberately do NOT unlink the lock file. fcntl/flock locks are
+            # bound to the inode, not the path; unlinking on release allows a
+            # later open() to create a *new* inode and acquire a second
+            # "exclusive" lock while another holder still references the old
+            # inode, breaking mutual exclusion. Leaving a persistent .lock
+            # sentinel is harmless and avoids that inode-replacement race.
 
 
 # ============================================================================
 # Atomic Write Operations
 # ============================================================================
+
+
+def _fsync_parent_dir(path: Path) -> None:
+    """Fsync the directory containing ``path`` so a rename/link is durable.
+
+    On POSIX, the durability of a directory entry change (rename/link/unlink) is
+    only guaranteed after fsync() on the parent directory fd. No-ops on Windows,
+    where opening a directory for fsync is not supported.
+    """
+    if sys.platform == "win32":
+        return
+    try:
+        dir_fd = os.open(path.parent, os.O_DIRECTORY)
+    except OSError:
+        # Some filesystems disallow opening the directory; best-effort durability.
+        return
+    try:
+        os.fsync(dir_fd)
+    except OSError:
+        pass
+    finally:
+        os.close(dir_fd)
 
 
 def atomic_write(
@@ -190,7 +226,7 @@ def atomic_write(
 
     # Check if file exists
     if path.exists() and not overwrite:
-        raise FileExistsError(
+        raise FileAlreadyExistsError(
             f"File already exists: {path}. "
             "Use overwrite=True to replace, or use versioned_save() for auto-versioning."
         )
@@ -213,7 +249,12 @@ def atomic_write(
         if isinstance(content, str):
             content = content.encode(encoding)
 
-        os.write(temp_fd, content)
+        # os.write may perform a short write (return fewer bytes than requested),
+        # so loop until the entire buffer is on disk to avoid silent truncation.
+        view = memoryview(content)
+        total = 0
+        while total < len(view):
+            total += os.write(temp_fd, view[total:])
         os.fsync(temp_fd)  # Ensure data is on disk
         os.close(temp_fd)
         temp_fd = None
@@ -226,15 +267,47 @@ def atomic_write(
             else:
                 os.chmod(temp_path, 0o664)
 
-        # Atomic rename
-        os.replace(temp_path, path)
+        # Commit the temp file into place.
+        if overwrite:
+            # os.replace atomically clobbers any existing destination.
+            os.replace(temp_path, path)
+        else:
+            # No-overwrite path: os.link fails atomically with FileExistsError
+            # if the target appeared after the earlier exists() check (closes the
+            # TOCTOU gap), then drop the temp file. Falls back to os.replace if
+            # the filesystem does not support hard links.
+            try:
+                os.link(temp_path, path)
+            except OSError as link_err:
+                if link_err.errno == errno.EEXIST:
+                    # Target raced into existence; never clobber when overwrite=False.
+                    raise FileAlreadyExistsError(
+                        f"File already exists: {path}. "
+                        "Use overwrite=True to replace, "
+                        "or use versioned_save() for auto-versioning."
+                    ) from link_err
+                if link_err.errno in (errno.EPERM, errno.EXDEV, errno.ENOSYS):
+                    # Hard links unsupported here; fall back to atomic replace.
+                    os.replace(temp_path, path)
+                else:
+                    raise
+            else:
+                os.unlink(temp_path)
         temp_path = None
+
+        # Fsync the parent directory so the rename/link (a directory entry change)
+        # is durable across a crash; not supported on Windows.
+        _fsync_parent_dir(path)
 
         logger.debug(f"Atomically wrote {len(content)} bytes to {path}")
         return path
 
+    except FileAlreadyExistsError:
+        raise
+
     except Exception as e:
-        raise AtomicWriteError(f"Failed to atomically write to {path}: {e}")
+        # Preserve the original cause (e.g. ENOSPC, permission errors) via "from e".
+        raise AtomicWriteError(f"Failed to atomically write to {path}: {e}") from e
 
     finally:
         # Clean up on failure
@@ -283,7 +356,7 @@ def atomic_write_with_callback(
 
     # Check if file exists
     if path.exists() and not overwrite:
-        raise FileExistsError(
+        raise FileAlreadyExistsError(
             f"File already exists: {path}. "
             "Use overwrite=True to replace, or use versioned_save() for auto-versioning."
         )
@@ -306,6 +379,15 @@ def atomic_write_with_callback(
         # Call the write function
         write_func(temp_path)
 
+        # Fsync the data the callback wrote before renaming, mirroring the
+        # durability guarantee of atomic_write(); otherwise a crash after the
+        # rename could leave a zero-length/partial committed file.
+        fd = os.open(temp_path, os.O_RDONLY)
+        try:
+            os.fsync(fd)
+        finally:
+            os.close(fd)
+
         # Set permissions (skip on Windows — POSIX bits not supported)
         if sys.platform != "win32":
             if path.exists():
@@ -313,18 +395,41 @@ def atomic_write_with_callback(
             else:
                 os.chmod(temp_path, 0o664)
 
-        # Atomic rename
-        os.replace(temp_path, path)
+        # Commit the temp file into place (see atomic_write for rationale).
+        if overwrite:
+            os.replace(temp_path, path)
+        else:
+            # No-overwrite: link atomically fails if the target raced in, never
+            # clobbering it; fall back to replace where hard links are unsupported.
+            try:
+                os.link(temp_path, path)
+            except OSError as link_err:
+                if link_err.errno == errno.EEXIST:
+                    raise FileAlreadyExistsError(
+                        f"File already exists: {path}. "
+                        "Use overwrite=True to replace, "
+                        "or use versioned_save() for auto-versioning."
+                    ) from link_err
+                if link_err.errno in (errno.EPERM, errno.EXDEV, errno.ENOSYS):
+                    os.replace(temp_path, path)
+                else:
+                    raise
+            else:
+                os.unlink(temp_path)
         temp_path = None
+
+        # Fsync the parent directory so the rename/link survives a crash.
+        _fsync_parent_dir(path)
 
         logger.debug(f"Atomically wrote file via callback to {path}")
         return path
 
-    except FileExistsError:
+    except FileAlreadyExistsError:
         raise
 
     except Exception as e:
-        raise AtomicWriteError(f"Failed to atomically write to {path}: {e}")
+        # Preserve the original cause via "from e" for ENOSPC/permission detail.
+        raise AtomicWriteError(f"Failed to atomically write to {path}: {e}") from e
 
     finally:
         if temp_path is not None:
@@ -521,7 +626,8 @@ def backup_file(
         logger.info(f"Created backup: {backup_path}")
         return backup_path
     except Exception as e:
-        raise BackupError(f"Failed to create backup of {path}: {e}")
+        # Preserve the original cause for ENOSPC/permission diagnostics.
+        raise BackupError(f"Failed to create backup of {path}: {e}") from e
 
 
 def backup_before_modify(
@@ -706,173 +812,6 @@ def suggest_safe_path(
 
 
 # ============================================================================
-# Safe ELAN Export Integration
-# ============================================================================
-
-
-def safe_write_eaf(
-    segments: Any,  # SegmentList
-    output_path: str | Path,
-    video_path: str | Path | None = None,
-    author: str = "SLTK",
-    tier_types: dict[str, str] | None = None,
-    overwrite: bool = False,
-    auto_version: bool = True,
-) -> Path:
-    """
-    Safely write segments to an ELAN .eaf file.
-
-    Wraps the standard write_eaf function with safe write operations.
-    By default, will auto-version if the file exists rather than failing.
-
-    Args:
-        segments: SegmentList to export
-        output_path: Output .eaf file path
-        video_path: Optional path to linked video file
-        author: Author name for ELAN file metadata
-        tier_types: Optional mapping of tier names to linguistic types
-        overwrite: If True, allow overwriting existing files
-        auto_version: If True and file exists (and not overwrite),
-                     automatically create versioned file
-
-    Returns:
-        Path to created .eaf file
-
-    Raises:
-        FileExistsError: If file exists, overwrite=False, and auto_version=False
-
-    Example:
-        >>> safe_write_eaf(segments, "output.eaf", video_path="video.mp4")
-        PosixPath('output.eaf')  # or 'output_v001.eaf' if original exists
-    """
-    from sltk.io.elan import write_eaf
-
-    output_path = Path(output_path)
-
-    # Check if file exists and handle accordingly
-    if output_path.exists() and not overwrite:
-        if auto_version:
-            # Generate versioned path
-            output_path = generate_export_path(
-                output_path,
-                suffix="",
-                timestamp=False,
-                output_dir=output_path.parent,
-            )
-            # Actually use versioned naming
-            stem = output_path.stem
-            parent = output_path.parent
-            ext = output_path.suffix
-
-            version_pattern = re.compile(rf"^{re.escape(stem)}_v(\d{{3}}){re.escape(ext)}$")
-            highest_version = 0
-            for existing in parent.iterdir():
-                match = version_pattern.match(existing.name)
-                if match:
-                    highest_version = max(highest_version, int(match.group(1)))
-
-            next_version = highest_version + 1
-            output_path = parent / f"{stem}_v{next_version:03d}{ext}"
-            logger.info(f"File exists, auto-versioning to: {output_path}")
-        else:
-            raise FileExistsError(
-                f"File already exists: {output_path}. "
-                "Set overwrite=True to replace or auto_version=True for automatic versioning."
-            )
-
-    # Use atomic write with callback
-    def _write(path: Path) -> None:
-        write_eaf(segments, path, video_path=video_path, author=author, tier_types=tier_types)
-
-    return atomic_write_with_callback(output_path, _write, overwrite=True)
-
-
-def safe_add_tier_to_eaf(
-    source_path: str | Path,
-    segments: Any,  # SegmentList
-    output_path: str | Path | None = None,
-    tier_name: str = "AI_Segmentation",
-    linguistic_type: str = "default-lt",
-    backup_original: bool = True,
-) -> dict[str, Path | None]:
-    """
-    Safely add a new tier to an existing ELAN file.
-
-    Creates a new file with the added tier, never modifying the original.
-    Optionally creates a backup of the original file.
-
-    Args:
-        source_path: Path to existing .eaf file
-        segments: SegmentList with annotations to add as new tier
-        output_path: Path for new .eaf file. If None, auto-generates path.
-        tier_name: Name for the new tier
-        linguistic_type: Linguistic type reference for the tier
-        backup_original: Whether to create a backup of the source file
-
-    Returns:
-        Dictionary with paths: {"output": Path, "backup": Path | None}
-
-    Example:
-        >>> result = safe_add_tier_to_eaf(
-        ...     "original.eaf",
-        ...     ai_segments,
-        ...     tier_name="AI_Predictions"
-        ... )
-        >>> print(result["output"])
-        PosixPath('original_AI_20260202_143022.eaf')
-    """
-    from sltk.io.elan import add_tier_to_eaf
-
-    source_path = Path(source_path)
-    result: dict[str, Path | None] = {"output": None, "backup": None}
-
-    # Create backup if requested
-    if backup_original and source_path.exists():
-        result["backup"] = backup_file(source_path)
-
-    # Generate output path if not provided
-    if output_path is None:
-        output_path = generate_export_path(
-            source_path,
-            suffix="_AI",
-            timestamp=True,
-        )
-    else:
-        output_path = Path(output_path)
-
-        # Ensure we don't overwrite the source
-        if output_path.resolve() == source_path.resolve():
-            output_path = generate_export_path(
-                source_path,
-                suffix="_AI",
-                timestamp=True,
-            )
-            logger.warning(f"Output path same as source, auto-generating: {output_path}")
-
-        # Check if output exists
-        if output_path.exists():
-            output_path = generate_export_path(
-                output_path,
-                suffix="",
-                timestamp=True,
-            )
-
-    # Perform the tier addition with atomic write
-    def _add_tier(path: Path) -> None:
-        add_tier_to_eaf(
-            source_path,
-            segments,
-            path,
-            tier_name=tier_name,
-            linguistic_type=linguistic_type,
-        )
-
-    result["output"] = atomic_write_with_callback(output_path, _add_tier, overwrite=False)
-
-    return result
-
-
-# ============================================================================
 # Cleanup Utilities
 # ============================================================================
 
@@ -979,3 +918,18 @@ def cleanup_old_backups(
                 logger.warning(f"Failed to delete {path}: {e}")
 
     return to_delete
+
+
+# The ELAN-specific safe writers now live in ``sltk.io.elan`` (next to
+# ``write_eaf``), keeping this module a purely generic atomic-write utility.
+# These names are re-exported lazily for backward compatibility so existing
+# importers (``from sltk.io.safe_write import safe_write_eaf``) keep working
+# without recreating an ``elan -> safe_write -> elan`` import cycle: the import
+# of ``sltk.io.elan`` only happens on attribute access, after both modules have
+# finished loading.
+def __getattr__(name: str):
+    if name in ("safe_write_eaf", "safe_add_tier_to_eaf"):
+        from sltk.io import elan
+
+        return getattr(elan, name)
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")

@@ -10,6 +10,8 @@ from dataclasses import asdict
 from pathlib import Path
 from xml.dom import minidom
 
+from sltk.exceptions import ValidationError
+
 from ..constants import FPS
 from ..models import BlinkEvent, NMSEvent
 
@@ -103,30 +105,36 @@ def clean_label(tier: str, raw_label: str) -> str:
 
 
 def export_csv(blinks: list[BlinkEvent], path: str, nms_events: list[NMSEvent] | None = None):
-    """Write blink and NMS events to CSV."""
+    """Write blink and NMS events to a single valid CSV at ``path``.
+
+    Blink and NMS records have different columns, so when both are present they
+    are written into one rectangular table with a leading ``type`` column and the
+    union of both field sets (missing cells left blank). This keeps a single
+    valid CSV that standard consumers (pandas, csv.DictReader) load correctly,
+    instead of the previous two stacked header rows in one file.
+    """
     if not blinks and not nms_events:
         return
-    total = 0
+
+    rows: list[dict] = []
+    for b in blinks:
+        rows.append({"type": "blink", **asdict(b)})
+    for e in nms_events or []:
+        rows.append({"type": "nms", **asdict(e)})
+
+    # Union of all columns, 'type' first, remaining in first-seen order.
+    fieldnames: list[str] = ["type"]
+    for row in rows:
+        for key in row:
+            if key not in fieldnames:
+                fieldnames.append(key)
+
     with open(path, "w", newline="") as f:
-        if blinks:
-            writer = csv.DictWriter(f, fieldnames=list(asdict(blinks[0]).keys()))
-            writer.writeheader()
-            for b in blinks:
-                writer.writerow(asdict(b))
-            total += len(blinks)
-        if nms_events:
-            nms_fields = list(asdict(nms_events[0]).keys())
-            if not blinks:
-                writer = csv.DictWriter(f, fieldnames=nms_fields)
-                writer.writeheader()
-            else:
-                f.write("\n")
-                writer = csv.DictWriter(f, fieldnames=nms_fields)
-                writer.writeheader()
-            for e in nms_events:
-                writer.writerow(asdict(e))
-            total += len(nms_events)
-    logger.info("Exported %d events to %s", total, path)
+        writer = csv.DictWriter(f, fieldnames=fieldnames, restval="")
+        writer.writeheader()
+        writer.writerows(rows)
+
+    logger.info("Exported %d events to %s", len(rows), path)
 
 
 def export_json(blinks: list[BlinkEvent], path: str, nms_events: list[NMSEvent] | None = None):
@@ -144,14 +152,37 @@ def export_elan(
     blinks: list[BlinkEvent],
     path: str,
     media_path: str = "",
-    fps: float = FPS,
+    fps: float | None = None,
     nms_events: list[NMSEvent] | None = None,
     participant_id: str | None = None,
     h5_path: str = "",
 ):
-    """Write annotations to an ELAN (.eaf) file with BSL corpus conventions."""
+    """Write annotations to an ELAN (.eaf) file with BSL corpus conventions.
+
+    Args:
+        fps: True frame rate of the source video, used for every frame->ms
+            timestamp conversion. The real value is stored on the TEASER H5 as
+            ``f.attrs['fps']`` and should be threaded through by the caller. If
+            omitted (``None``) we fall back to the package default and emit a
+            warning, because assuming the wrong frame rate silently scales every
+            exported timestamp/duration by ``actual_fps / FPS``.
+    """
     if not blinks and not nms_events:
         return
+
+    # nms-2: do not silently assume FPS. Warn when the caller did not supply a
+    # frame rate so non-25fps video corruption is at least visible in logs.
+    if fps is None:
+        logger.warning(
+            "export_elan called without fps; assuming %s. Pass the source "
+            "video frame rate (TEASER H5 f.attrs['fps']) to avoid scaling all "
+            "ELAN timestamps by actual_fps/%s.",
+            FPS,
+            FPS,
+        )
+        fps = FPS
+    elif fps <= 0:
+        raise ValidationError(f"fps must be positive, got {fps!r}")
 
     pid = participant_id or derive_participant_id(h5_path, media_path)
 

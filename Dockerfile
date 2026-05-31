@@ -16,7 +16,11 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 COPY pyproject.toml .
 COPY sltk ./sltk
 
-RUN pip install --no-cache-dir -e .
+# Install with extras so the advertised CLI commands (extract/pipeline/segment/
+# nms/spot) actually run: torch (wilor/nlf), mediapipe (teaser), and
+# opencv-python (vis) live only in optional extras. The vis extra also
+# justifies the libgl1/libglib2.0-0 apt deps installed above for OpenCV.
+RUN pip install --no-cache-dir -e ".[wilor,nlf,teaser,vis]"
 
 # Create non-root user and ensure config dir is writable
 RUN useradd --create-home --shell /bin/bash sltk \

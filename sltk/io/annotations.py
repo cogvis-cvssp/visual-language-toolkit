@@ -320,7 +320,12 @@ def validate_annotation(
                 errors.append(f"Schema file not found: {schema_path}")
 
         except ImportError:
-            errors.append("jsonschema not installed for strict validation")
+            # Surface an install path so the optional strict-validation
+            # feature is discoverable at the point of failure.
+            errors.append(
+                "jsonschema not installed for strict validation "
+                "(install with: pip install jsonschema)"
+            )
 
     return len(errors) == 0, errors
 

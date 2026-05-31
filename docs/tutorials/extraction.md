@@ -1,6 +1,6 @@
 # Pose Extraction
 
-This tutorial covers extracting pose data from sign language videos using SLTK's extraction backends: **WiLoR** (3D hands), **NLF** (full-body SMPL-X), **TEASER** (FLAME face), **MediaPipe** (lightweight holistic), and **RTMPose** (multi-person whole-body).
+This tutorial covers extracting pose data from sign language videos using SLTK's extraction backends: **WiLoR** (3D hands), **NLF** (full-body SMPL-X), **TEASER** (FLAME face), and **MediaPipe** (lightweight holistic). A fifth backend, **RTMPose** (multi-person whole-body), ships in-tree but is [not currently registered](#rtmpose-experimental-multi-person-whole-body).
 
 ## Overview
 
@@ -29,7 +29,6 @@ Weights are downloaded from HuggingFace Hub on first use (with confirmation prom
 | Just hands | WiLoR | Best 3D hand accuracy |
 | Just face | TEASER | FLAME parametric model |
 | Just body | NLF | 55-joint SMPL-X |
-| Multi-person scenes | RTMPose | Built-in person tracking |
 
 ### GPU Memory Requirements
 
@@ -38,7 +37,6 @@ Weights are downloaded from HuggingFace Hub on first use (with confirmation prom
 | WiLoR | ~4 GB | `img_batch_size=128` | 32 |
 | NLF | ~3 GB | `img_batch_size=64` | 16 |
 | TEASER | ~2 GB | `img_batch_size=32` | 8 |
-| RTMPose | ~2 GB | `img_batch_size=32` | 8 |
 | MediaPipe | CPU only | N/A | N/A |
 
 ---
@@ -71,45 +69,61 @@ print(f"FPS: {result.fps}")
 
 ### H5 Output Structure
 
-WiLoR uses sparse frame indexing — each detection stores which frame it belongs to via `img_idx`:
+Every extractor — WiLoR included — writes the **canonical dense detection
+schema** (`schema_version = 2`). Each array's leading axes are
+`(num_frames, num_detections)`: frame first, then the detection *slot*. For
+WiLoR, `num_detections = 2` (one slot per hand), and a `valid` mask marks which
+slots are real in each frame.
 
 ```
 video_wilor.h5
 ├── attrs
+│   ├── schema_version   2
+│   ├── extractor        "wilor"
 │   ├── fps              float
-│   ├── num_frames       int
+│   ├── num_frames       T
+│   ├── num_detections   2
+│   ├── keypoint_format  "mano_21"
 │   └── resolution       (H, W)
-├── img_idx              (M,)                      # frame index per detection
-├── kpts_3d              (M, 21, 3)                # 3D hand keypoints
-├── kpts_2d              (M, 21, 2)                # 2D projections
-├── right                (M,)                      # True = right hand
-├── confidence           (M,)                      # detection score
-├── bboxes               (M, 4)                    # hand bounding boxes
-└── mano/
-    ├── hand_pose        (M, 15, 3, 3)             # joint rotation matrices
-    ├── global_orient    (M, 1, 3, 3)              # wrist rotation
-    └── betas            (M, 10)                   # shape coefficients
+├── valid                (T, 2)        bool      # real (True) vs zero-padded slot
+├── keypoints_3d         (T, 2, 21, 3)           # 3D hand keypoints
+├── keypoints_2d         (T, 2, 21, 2)           # 2D projections
+├── boxes                (T, 2, 4)               # hand bounding boxes (xyxy)
+├── box_scores           (T, 2)                  # per-hand detection score
+├── handedness           (T, 2)        int8      # 0=left, 1=right, -1=n/a
+└── params/
+    ├── mano/hand_pose      (T, 2, 15, 3, 3)     # joint rotation matrices
+    ├── mano/global_orient  (T, 2, 1, 3, 3)      # wrist rotation
+    └── mano/betas          (T, 2, 10)           # shape coefficients
 ```
 
-Where `M` = total number of hand detections across all frames.
-
-To read detections for a specific frame:
+Read it back with the single canonical call — `load_detections` — which works
+for *any* extractor and returns a `DetectionSequence`:
 
 ```python
-import h5py
-import numpy as np
+from sltk.io import load_detections
 
-with h5py.File("video_wilor.h5", "r") as f:
-    img_idx = f["img_idx"][:]
-    kpts = f["kpts_3d"][:]
-    right = f["right"][:]
+det = load_detections("video_wilor.h5")
+print(det.num_frames, det.num_detections, det.keypoint_format)  # T 2 mano_21
 
-    # Get hands visible at frame 100
-    mask = img_idx == 100
-    frame_kpts = kpts[mask]          # (N_hands, 21, 3)
-    frame_right = right[mask]        # which are right hands
-    print(f"Frame 100: {mask.sum()} hands detected")
+# Get the real hand detections visible at frame 100 (padded slots are skipped)
+for hand in det[100]:
+    side = {0: "left", 1: "right"}.get(hand.handedness, "n/a")
+    print(side, hand.keypoints_3d.shape)        # e.g. right (21, 3)
+print(f"Frame 100: {len(det[100])} hands detected")
+
+# Or use the raw dense arrays directly
+det.keypoints_3d   # (T, 2, 21, 3)
+det.valid          # (T, 2) bool mask
+det.counts         # (T,) hands per frame
 ```
+
+!!! note "Legacy files still work"
+    `load_detections` also reads the older sparse per-extractor layouts (WiLoR/NLF
+    `img_idx`, TEASER/MediaPipe `frame_idx`) and densifies them transparently, so
+    older H5 files keep loading. See
+    [I/O › Unified Detection Schema](../api/io.md#unified-detection-schema) for the
+    full spec.
 
 ## NLF — Full-Body SMPL-X
 
@@ -182,7 +196,16 @@ with MediaPipeExtractor(config) as ext:
     result = ext.extract_from_video("video.mp4", "video_mediapipe.h5")
 ```
 
-## RTMPose — Multi-Person Whole-Body
+## RTMPose (experimental) — Multi-Person Whole-Body
+
+!!! warning "Not currently registered"
+    The RTMPose wrapper ships in-tree but is **not registered** with
+    `sltk.extraction.registry`, so it does not appear in `list_extractors()`,
+    `get_extractor()`, or the `sltk extract` CLI. The example below still works
+    if you import the classes directly and have installed `signlangtk[rtmpose]`
+    (`mmpose`, `mmdet`, `mmcv`); to make it CLI-selectable, add a
+    `register_extractor("rtmpose", ...)` call as described in
+    [Extending SLTK](../extending.md#new-extractor-backend).
 
 RTMPose provides 133 COCO-WholeBody keypoints (17 body + 6 foot + 68 face + 42 hand) per person, with multi-person tracking.
 

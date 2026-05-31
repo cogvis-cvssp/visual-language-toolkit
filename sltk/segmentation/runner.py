@@ -53,7 +53,13 @@ class InferenceRunner:
             device = "cuda" if torch.cuda.is_available() else "cpu"
         self.device = torch.device(device)
 
-        # Load checkpoint to extract hyperparameters
+        # Load checkpoint to extract hyperparameters.
+        # NOTE: weights_only=False is required because Lightning checkpoints store
+        # rich metadata (nested hyper_parameters dicts and PosixPath objects) that
+        # the restricted unpickler cannot handle. This deserializes arbitrary
+        # pickled objects, so it is an arbitrary-code-execution boundary: only load
+        # segmentor checkpoints from a trusted source (the bundled weights dir or a
+        # SLTK_SEGMENTOR_CHECKPOINT path you control).
         ckpt = torch.load(checkpoint_path, map_location="cpu", weights_only=False)
         hp = ckpt["hyper_parameters"]
         model_config = hp["model_config"]
@@ -63,10 +69,18 @@ class InferenceRunner:
         self.temp_conv_kernel = model_config["encoder"].get("temp_conv_kernel", 3)
         self._try_detect_window_size(ckpt)
 
-        # Instantiate model and load state dict manually
-        from sltk.segmentation.model import Transformer_Encoder
+        # The gloss head is irrelevant to BIO inference (only sign_layer is used)
+        # but its size must match the checkpoint or strict load_state_dict fails.
+        # Derive it from the checkpoint rather than hardcoding a magic constant.
+        from sltk.segmentation.model import DEFAULT_GLOSS_VOCAB_SIZE, Transformer_Encoder
 
-        dummy_dataset = self._make_dummy_dataset(model_config)
+        gloss_weight = ckpt["state_dict"].get("gloss_layer.weight")
+        gloss_vocab_size = (
+            int(gloss_weight.shape[0]) if gloss_weight is not None else DEFAULT_GLOSS_VOCAB_SIZE
+        )
+
+        # Instantiate model and load state dict manually
+        dummy_dataset = self._make_dummy_dataset(model_config, gloss_vocab_size)
         self.model = Transformer_Encoder(
             model_config=model_config,
             train_batch_size=hp.get("train_batch_size", 64),
@@ -95,12 +109,17 @@ class InferenceRunner:
             return
         self.window_size = 25
 
-    def _make_dummy_dataset(self, model_config: dict):
-        """Create a minimal dummy dataset for model initialization."""
+    def _make_dummy_dataset(self, model_config: dict, gloss_vocab_size: int):
+        """Create a minimal dummy dataset for model initialization.
+
+        ``gloss_vocab_size`` sizes the (inference-irrelevant) gloss head so the
+        checkpoint's ``gloss_layer`` weights load under ``strict=True``; it is
+        read from the checkpoint by the caller instead of hardcoded.
+        """
 
         class DummyTrain:
             input_size = 192
-            gloss_vocab = list(range(11265))
+            gloss_vocab = list(range(gloss_vocab_size))
             fps = 50
             subsample_pose = 1
 
@@ -176,9 +195,12 @@ class InferenceRunner:
 
         sign_level, _ = self.model.model_forward(**batch)
 
-        # Stitch: all full windows + the remainder crop
+        # Stitch: all full windows + the remainder crop. The remainder window was
+        # right-padded with zeros to the full window length, so the temporal conv
+        # + src_mask place its real predictions at the FRONT [0:a_overlap]; the
+        # tail [a_overlap:] is zero-padded garbage. Slice the valid prefix.
         if a_overlap > 0 and len(chunks) > 1:
-            sign_crop = sign_level[-1, -a_overlap:]
+            sign_crop = sign_level[-1, :a_overlap]
             sign_level = sign_level[:-1].flatten(0, 1)
             sign_level = torch.cat((sign_level, sign_crop), dim=0)
         else:
@@ -229,7 +251,7 @@ class InferenceRunner:
 # Thread-safe singleton
 # ---------------------------------------------------------------------------
 
-_runner: InferenceRunner | None = None
+_runners: dict[tuple[str | None, str], InferenceRunner] = {}
 _runner_lock = threading.Lock()
 
 
@@ -237,18 +259,23 @@ def get_runner(
     checkpoint_path: Path | str | None = None,
     device: str = "auto",
 ) -> InferenceRunner:
-    """Get or create the singleton InferenceRunner.
+    """Get or create a cached InferenceRunner for ``(checkpoint_path, device)``.
 
-    Thread-safe with double-checked locking.
+    Runners are cached per ``(checkpoint, device)`` key, so switching checkpoints
+    or devices within a process builds a fresh runner instead of silently reusing
+    the first one. Thread-safe with double-checked locking.
     """
-    global _runner
-    if _runner is not None:
-        return _runner
+    key = (str(checkpoint_path) if checkpoint_path is not None else None, device)
+    runner = _runners.get(key)
+    if runner is not None:
+        return runner
     with _runner_lock:
-        if _runner is not None:
-            return _runner
-        _runner = InferenceRunner(checkpoint_path=checkpoint_path, device=device)
-        return _runner
+        runner = _runners.get(key)
+        if runner is not None:
+            return runner
+        runner = InferenceRunner(checkpoint_path=checkpoint_path, device=device)
+        _runners[key] = runner
+        return runner
 
 
 # ---------------------------------------------------------------------------

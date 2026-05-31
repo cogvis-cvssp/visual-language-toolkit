@@ -468,9 +468,16 @@ class TestSignRepEmbedderIntegration:
         assert abs(norm - 1.0) < 1e-4, f"Expected norm ~1.0, got {norm}"
 
     def test_embed_video_all_aggregations(self, embedder):
-        for agg in ["mean", "max", "first", "last"]:
+        # Only 'mean' and 'max' are supported; 'first'/'last' were removed because
+        # they silently disagreed between the embedder and the pipeline pooling.
+        for agg in ["mean", "max"]:
             result = embedder.embed_video(str(EXAMPLE_VIDEO), aggregation=agg)
             assert result.shape == (768,), f"Aggregation '{agg}' produced shape {result.shape}"
+
+    def test_embed_video_unsupported_aggregation_raises(self, embedder):
+        for agg in ["first", "last", "median"]:
+            with pytest.raises(ValueError):
+                embedder.embed_video(str(EXAMPLE_VIDEO), aggregation=agg)
 
     def test_embed_video_return_all_segments(self, embedder):
         result = embedder.embed_video(

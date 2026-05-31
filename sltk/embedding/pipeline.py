@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import json
 import logging
+import os
 import re
 import threading
 from collections import defaultdict
@@ -38,6 +39,8 @@ import torch.nn.functional as F
 from albumentations.pytorch.transforms import ToTensorV2
 from torch.utils.data import DataLoader, Dataset
 from tqdm import tqdm
+
+from sltk.exceptions import FormatError, ValidationError
 
 logger = logging.getLogger(__name__)
 
@@ -223,106 +226,18 @@ class SpottingResult:
         Returns:
             Path to the saved EAF file.
         """
-        from xml.etree.ElementTree import Element, ElementTree, SubElement
-        from xml.etree.ElementTree import indent as xml_indent
+        from sltk.io.elan import write_spotting_eaf
 
-        path = Path(path)
         top_k = self.metadata.get("top_k", 0)
         if self.segments and self.segments[0].top_glosses:
             top_k = len(self.segments[0].top_glosses)
 
-        root = Element("ANNOTATION_DOCUMENT")
-        root.set("xmlns:xsi", "http://www.w3.org/2001/XMLSchema-instance")
-        root.set("xsi:noNamespaceSchemaLocation", "http://www.mpi.nl/tools/elan/EAFv3.0.xsd")
-        root.set("AUTHOR", "sltk_spotter")
-        root.set("FORMAT", "3.0")
-
-        header = SubElement(root, "HEADER")
-        header.set("MEDIA_FILE", "")
-        header.set("TIME_UNITS", "milliseconds")
-
-        if media_path is not None:
-            media_path = Path(media_path).resolve()
-            md = SubElement(header, "MEDIA_DESCRIPTOR")
-            md.set("MEDIA_URL", media_path.as_uri())
-            ext = media_path.suffix.lower()
-            mime = {
-                ".mp4": "video/mp4",
-                ".mov": "video/quicktime",
-                ".avi": "video/x-msvideo",
-                ".mkv": "video/x-matroska",
-            }.get(ext, "video/mp4")
-            md.set("MIME_TYPE", mime)
-            try:
-                rel = media_path.relative_to(path.resolve().parent)
-                md.set("RELATIVE_MEDIA_URL", f"./{rel}")
-            except ValueError:
-                pass
-
-        time_order = SubElement(root, "TIME_ORDER")
-
-        # Create tier pairs: Rank-N and Score-N
-        gloss_tiers = []
-        score_tiers = []
-        for rank in range(1, top_k + 1):
-            gt = SubElement(root, "TIER")
-            gt.set("LINGUISTIC_TYPE_REF", "default-lt")
-            gt.set("TIER_ID", f"Rank-{rank}")
-            gloss_tiers.append(gt)
-
-            st = SubElement(root, "TIER")
-            st.set("LINGUISTIC_TYPE_REF", "default-lt")
-            st.set("TIER_ID", f"Score-{rank}")
-            score_tiers.append(st)
-
-        ts_id = 1
-        for seg in self.segments:
-            # One pair of time slots per segment, shared across all rank tiers
-            ts_start_id = f"ts{ts_id}"
-            ts_start = SubElement(time_order, "TIME_SLOT")
-            ts_start.set("TIME_SLOT_ID", ts_start_id)
-            ts_start.set("TIME_VALUE", str(seg.start_ms))
-            ts_id += 1
-
-            ts_end_id = f"ts{ts_id}"
-            ts_end = SubElement(time_order, "TIME_SLOT")
-            ts_end.set("TIME_SLOT_ID", ts_end_id)
-            ts_end.set("TIME_VALUE", str(seg.end_ms))
-            ts_id += 1
-
-            for g in seg.top_glosses:
-                rank = g["rank"]
-                if rank > top_k:
-                    break
-
-                # Gloss tier
-                ann = SubElement(gloss_tiers[rank - 1], "ANNOTATION")
-                aa = SubElement(ann, "ALIGNABLE_ANNOTATION")
-                aa.set("ANNOTATION_ID", f"a_r{rank}_g_{seg.segment_id}")
-                aa.set("TIME_SLOT_REF1", ts_start_id)
-                aa.set("TIME_SLOT_REF2", ts_end_id)
-                val = SubElement(aa, "ANNOTATION_VALUE")
-                val.text = g["gloss"]
-
-                # Score tier
-                ann2 = SubElement(score_tiers[rank - 1], "ANNOTATION")
-                aa2 = SubElement(ann2, "ALIGNABLE_ANNOTATION")
-                aa2.set("ANNOTATION_ID", f"a_r{rank}_s_{seg.segment_id}")
-                aa2.set("TIME_SLOT_REF1", ts_start_id)
-                aa2.set("TIME_SLOT_REF2", ts_end_id)
-                val2 = SubElement(aa2, "ANNOTATION_VALUE")
-                val2.text = f"{g['similarity']:.4f}"
-
-        lt = SubElement(root, "LINGUISTIC_TYPE")
-        lt.set("LINGUISTIC_TYPE_ID", "default-lt")
-        lt.set("TIME_ALIGNABLE", "true")
-        lt.set("GRAPHIC_REFERENCES", "false")
-
-        xml_indent(root)
-        tree = ElementTree(root)
-        path.parent.mkdir(parents=True, exist_ok=True)
-        tree.write(path, encoding="unicode", xml_declaration=True)
-        return path
+        return write_spotting_eaf(
+            path,
+            self.segments,
+            top_k=top_k,
+            media_path=media_path,
+        )
 
 
 # ---------------------------------------------------------------------------
@@ -600,10 +515,15 @@ def parse_gloss_name(filename_stem):
 
 
 def find_overlapping_windows(frame_indices, segment_length, seg_start, seg_end):
-    """Find window indices overlapping [seg_start, seg_end). Vectorized."""
+    """Find window indices overlapping the inclusive segment [seg_start, seg_end].
+
+    Windows are [start, start + segment_length). seg_end is inclusive, so a
+    window touching only the final frame (start == seg_end) still overlaps.
+    Vectorized.
+    """
     starts = frame_indices
     ends = starts + segment_length
-    mask = (starts < seg_end) & (ends > seg_start)
+    mask = (starts <= seg_end) & (ends > seg_start)
     return np.where(mask)[0]
 
 
@@ -645,7 +565,7 @@ def load_segments(json_path):
             elif isinstance(entry, list):
                 segs = entry
             else:
-                raise ValueError(
+                raise FormatError(
                     f"Unsupported segments JSON shape for video {video_id!r}: "
                     f"expected list or dict with 'segments' key, got {type(entry).__name__}"
                 )
@@ -653,7 +573,7 @@ def load_segments(json_path):
                 seg = {**seg, "original_video_id": video_id, "segment_id": seg.get("segment_id", i)}
                 video_segments[video_id].append(seg)
     else:
-        raise ValueError(f"Unsupported segments JSON root type: {type(raw).__name__}")
+        raise FormatError(f"Unsupported segments JSON root type: {type(raw).__name__}")
 
     for vid in video_segments:
         video_segments[vid].sort(key=lambda s: s["segment_id"])
@@ -692,8 +612,23 @@ def load_model(checkpoint_path, device):
     logger.info("Loading checkpoint: %s", checkpoint_path)
     try:
         checkpoint = torch.load(checkpoint_path, map_location="cpu", weights_only=True)
-    except Exception:
-        logger.warning("weights_only=True failed, retrying with weights_only=False")
+    except Exception as exc:
+        # weights_only=False unpickles arbitrary objects, which executes any code
+        # embedded in a crafted checkpoint (RCE). Only load SignRep checkpoints
+        # from a trusted source. Security-conscious deployments can force the safe
+        # path with SLTK_STRICT_CHECKPOINT_LOADING=1 (no unsafe fallback).
+        if os.environ.get("SLTK_STRICT_CHECKPOINT_LOADING") == "1":
+            raise RuntimeError(
+                f"Safe checkpoint load (weights_only=True) failed for {checkpoint_path}: "
+                f"{exc}. Unset SLTK_STRICT_CHECKPOINT_LOADING to allow the unsafe "
+                "full-unpickle fallback for trusted checkpoints."
+            ) from exc
+        logger.warning(
+            "weights_only=True failed for %s (%s); retrying with weights_only=False "
+            "(unsafe full unpickle -- only do this for trusted checkpoints).",
+            checkpoint_path,
+            exc,
+        )
         checkpoint = torch.load(checkpoint_path, map_location="cpu", weights_only=False)
 
     if isinstance(checkpoint, dict) and "model" in checkpoint:
@@ -734,7 +669,15 @@ def load_model(checkpoint_path, device):
         )
 
     if not has_trained_heads:
-        logger.warning("Trained heads not found. Dictionary mode will use center-window heuristic.")
+        # The activity head is untrained, so its softmax outputs would be
+        # meaningless. We skip running it entirely (need_active is gated on this
+        # flag downstream) and persist active_probs as zeros. Activity-weighted
+        # pooling is unavailable; use a window-position method ("middle") instead.
+        logger.warning(
+            "Trained activity head not found. Activity probabilities are unavailable "
+            "and will be saved as zeros; activity-weighted pooling is disabled "
+            "(use method='middle' for dictionary extraction)."
+        )
 
     param_count = sum(p.numel() for p in model.parameters())
     logger.info("Parameters: %s", f"{param_count:,}")
@@ -873,7 +816,10 @@ class SignRepPipeline:
         Returns:
             DictionaryResult with the pooled feature and metadata.
         """
-        result = self._extract_batched(video_path, stride, need_active=True)
+        # Only request activity probs when the model has a trained activity head;
+        # otherwise the head holds untrained weights and its probs are meaningless.
+        need_active = getattr(self.model, "_has_trained_heads", False)
+        result = self._extract_batched(video_path, stride, need_active=need_active)
         if result is None:
             raise RuntimeError(f"No valid segments in {video_path}")
 
@@ -881,7 +827,7 @@ class SignRepPipeline:
 
         pool_fn = POOLING_METHODS.get(method)
         if pool_fn is None:
-            raise ValueError(
+            raise ValidationError(
                 f"Unknown pooling method '{method}'. "
                 f"Choose from: {list(POOLING_METHODS.keys())}"
             )
@@ -969,7 +915,10 @@ class SignRepPipeline:
         Returns:
             ContinuousResult with L2-normalized features.
         """
-        result = self._extract_batched(video_path, stride, need_active=True)
+        # Only request activity probs when the model has a trained activity head;
+        # otherwise the head holds untrained weights and its probs are meaningless.
+        need_active = getattr(self.model, "_has_trained_heads", False)
+        result = self._extract_batched(video_path, stride, need_active=need_active)
         if result is None:
             raise RuntimeError(f"No valid segments in {video_path}")
 
@@ -1048,7 +997,10 @@ class SignRepPipeline:
 
                 dir_features = []
                 for npz_path in tqdm(npz_files, desc=f"Loading dictionary ({p.name})"):
-                    data = np.load(npz_path, allow_pickle=True)
+                    # allow_pickle defaults to False: these .npz files hold only
+                    # plain ndarray data and may be shared between researchers, so
+                    # object pickling must stay off (pickle in .npz is an RCE vector).
+                    data = np.load(npz_path)
 
                     feat = None
                     for key in [
@@ -1152,7 +1104,7 @@ class SignRepPipeline:
                         start_frame=seg_start,
                         end_frame=seg_end,
                         start_ms=frame_to_ms(seg_start, fps),
-                        end_ms=frame_to_ms(seg_end, fps),
+                        end_ms=frame_to_ms(seg_end + 1, fps),  # end_frame is inclusive
                         start_timestamp=seg.get("start_timestamp", ""),
                         end_timestamp=seg.get("end_timestamp", ""),
                         num_windows=0,
@@ -1190,7 +1142,7 @@ class SignRepPipeline:
                     start_frame=seg_start,
                     end_frame=seg_end,
                     start_ms=frame_to_ms(seg_start, fps),
-                    end_ms=frame_to_ms(seg_end, fps),
+                    end_ms=frame_to_ms(seg_end + 1, fps),  # end_frame is inclusive
                     start_timestamp=seg.get("start_timestamp", ""),
                     end_timestamp=seg.get("end_timestamp", ""),
                     num_windows=len(win_idx),
@@ -1239,15 +1191,30 @@ class SignRepPipeline:
             frame_indices_np = features.frame_indices
             fps = features.fps
         elif isinstance(features, (str, Path)):
-            data = np.load(str(features), allow_pickle=True)
+            # allow_pickle stays False (default): only ndarray data is read.
+            data = np.load(str(features))
+            feats_np = None
             for key in ["latents", "features"]:
                 if key in data:
                     feats_np = data[key].astype(np.float32)
                     break
+            if feats_np is None:
+                raise KeyError(
+                    f"No feature array found in {features}: expected one of "
+                    f"'latents'/'features', got {list(data.keys())}"
+                )
             frame_indices_np = data["frame_indices"].astype(np.int64)
             fps = float(data.get("fps", 25.0))
         elif isinstance(features, np.ndarray):
             feats_np = features
+            # A bare array carries no frame indices, so we fall back to the
+            # default continuous-extraction stride (4) and fps (25). This is only
+            # correct for features extracted with those settings.
+            logger.warning(
+                "spot() received a bare feature array without frame indices; "
+                "assuming stride=4 and fps=25. Pass a ContinuousResult or an .npz "
+                "with 'frame_indices'/'fps' for other extraction settings."
+            )
             frame_indices_np = np.arange(len(features)) * 4
             fps = 25.0
         else:
@@ -1275,7 +1242,7 @@ class SignRepPipeline:
 
         pool_fn = SEGMENT_POOLING.get(segment_pooling)
         if pool_fn is None:
-            raise ValueError(
+            raise ValidationError(
                 f"Unknown segment pooling '{segment_pooling}'. "
                 f"Choose from: {list(SEGMENT_POOLING.keys())}"
             )
@@ -1394,7 +1361,7 @@ class SignRepPipeline:
                     start_frame=seg["start_frame"],
                     end_frame=seg["end_frame"],
                     start_ms=frame_to_ms(seg["start_frame"], fps),
-                    end_ms=frame_to_ms(seg["end_frame"], fps),
+                    end_ms=frame_to_ms(seg["end_frame"] + 1, fps),  # end_frame is inclusive
                     start_timestamp=seg.get("start_timestamp", ""),
                     end_timestamp=seg.get("end_timestamp", ""),
                     num_windows=1,
@@ -1478,7 +1445,7 @@ class SignRepPipeline:
 
         pool_fn = SEGMENT_POOLING.get(segment_pooling)
         if pool_fn is None:
-            raise ValueError(
+            raise ValidationError(
                 f"Unknown segment pooling '{segment_pooling}'. "
                 f"Choose from: {list(SEGMENT_POOLING.keys())}"
             )
@@ -1489,11 +1456,20 @@ class SignRepPipeline:
                 logger.warning("%s not found, skipping %s", npz_path, video_id)
                 continue
 
-            data = np.load(npz_path, allow_pickle=True)
+            # allow_pickle defaults to False: these .npz files hold only plain
+            # ndarray data and may be shared between researchers, so object
+            # pickling must stay off (pickle in .npz is an RCE vector).
+            data = np.load(npz_path)
+            feats_np = None
             for key in [feature_key, "latents", "features"]:
                 if key in data:
                     feats_np = data[key].astype(np.float32)
                     break
+            if feats_np is None:
+                raise KeyError(
+                    f"No feature array found in {npz_path}: expected one of "
+                    f"{[feature_key, 'latents', 'features']}, got {list(data.keys())}"
+                )
             frame_indices_np = data["frame_indices"].astype(np.int64)
             fps = float(data.get("fps", 25.0))
 
@@ -1535,12 +1511,18 @@ class SignRepPipeline:
 
 _pipeline: SignRepPipeline | None = None
 _pipeline_lock = threading.Lock()
-_pipeline_error: str | None = None
 
 
 def get_pipeline(device: str = "auto", **kwargs) -> SignRepPipeline:
-    """Thread-safe lazy singleton for the SignRep pipeline."""
-    global _pipeline, _pipeline_error
+    """Thread-safe lazy singleton for the SignRep pipeline.
+
+    Construction failures are not cached: a transient cause (e.g. a missing
+    checkpoint that is later placed, or a CUDA OOM) can be recovered by simply
+    calling again, without restarting the process. Note that once the singleton
+    is built, later ``device``/``kwargs`` are ignored; call ``reset_pipeline()``
+    first to rebuild with different settings.
+    """
+    global _pipeline
 
     if _pipeline is not None:
         return _pipeline
@@ -1548,11 +1530,19 @@ def get_pipeline(device: str = "auto", **kwargs) -> SignRepPipeline:
     with _pipeline_lock:
         if _pipeline is not None:
             return _pipeline
-        if _pipeline_error is not None:
-            raise RuntimeError(f"Pipeline init failed: {_pipeline_error}")
-        try:
-            _pipeline = SignRepPipeline(device=device, **kwargs)
-            return _pipeline
-        except Exception as e:
-            _pipeline_error = str(e)
-            raise
+        # Let each call retry construction; do not cache the error so a
+        # recoverable failure does not become permanent for the process lifetime.
+        _pipeline = SignRepPipeline(device=device, **kwargs)
+        return _pipeline
+
+
+def reset_pipeline() -> None:
+    """Clear the cached SignRep pipeline so the next get_pipeline() rebuilds it.
+
+    Useful after fixing a failed construction (e.g. downloading a missing
+    checkpoint) or to rebuild on a different device/checkpoint.
+    """
+    global _pipeline
+
+    with _pipeline_lock:
+        _pipeline = None

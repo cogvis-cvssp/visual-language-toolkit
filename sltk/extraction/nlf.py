@@ -308,11 +308,16 @@ class NLFExtractor(PoseExtractor):
         confidence = np.zeros((num_frames, 55), dtype=np.float32)
         uncertainties = results.get("joint_uncertainties", None)
 
-        # Fill in detected poses using per-detection img_idx
-        # Take first detection per frame (overwritten if multiple)
+        # Fill in detected poses using per-detection img_idx.
+        # Take the FIRST detection per frame: detections are iterated in order,
+        # so we skip any frame that is already filled rather than letting later
+        # detections overwrite it (multi-person clips would otherwise silently
+        # select the last-encountered, arbitrary person).
+        filled = np.zeros(num_frames, dtype=bool)
         for det_idx in range(len(img_idx)):
             frame = int(img_idx[det_idx])
-            if 0 <= frame < num_frames and det_idx < len(joints3d):
+            if 0 <= frame < num_frames and det_idx < len(joints3d) and not filled[frame]:
+                filled[frame] = True
                 data[frame] = joints3d[det_idx]
                 if uncertainties is not None and det_idx < len(uncertainties):
                     confidence[frame] = 1.0 - np.clip(uncertainties[det_idx], 0, 1)
@@ -355,39 +360,19 @@ class NLFExtractor(PoseExtractor):
         output_path: str | Path,
         video_info: dict[str, Any],
     ) -> None:
-        """Save NLF results in native H5 format."""
-        try:
-            import h5py
-        except ImportError:
-            raise ImportError("h5py required for saving")
+        """Save NLF results in the canonical dense detection schema."""
+        from sltk.io.detections import DetectionSequence
 
-        output_path = Path(output_path)
-        compression_kwargs = self._get_compression_kwargs(self.config.compress)
-
-        with h5py.File(output_path, "w") as f:
-            # Save main arrays
-            for key in [
-                "joints3d",
-                "joints2d",
-                "joint_uncertainties",
-                "img_idx",
-                "frame_idx",
-                "boxes",
-            ]:
-                if key in results and results[key] is not None:
-                    f.create_dataset(key, data=results[key], **compression_kwargs)
-
-            # Save SMPLX parameters
-            if "smplx" in results:
-                grp = f.create_group("smplx")
-                for key, value in results["smplx"].items():
-                    if isinstance(value, np.ndarray):
-                        grp.create_dataset(key, data=value, **compression_kwargs)
-
-            # Metadata
-            f.attrs["fps"] = video_info["fps"]
-            f.attrs["num_frames"] = video_info["num_frames"]
-            f.attrs["extractor"] = self.name
+        attrs = {
+            "extractor": self.name,
+            "fps": video_info["fps"],
+            "num_frames": video_info["num_frames"],
+        }
+        if "width" in video_info and "height" in video_info:
+            attrs["resolution"] = (video_info["width"], video_info["height"])
+        DetectionSequence.from_extractor_results(results, attrs).save(
+            Path(output_path), compress=self.config.compress
+        )
 
     def extract_from_frames(
         self,
@@ -453,6 +438,10 @@ class NLFExtractor(PoseExtractor):
             frames = torch.from_numpy(raw_frames2).to(self.config.device)
 
         results = self._processor.process_frames(frames, base_frame_idx=0)
+        # Mirror extract_from_video: process_frames returns None when no person
+        # is detected, so guard before indexing into the result dict.
+        if results is None:
+            return {}
 
         return results.get("smplx", {})
 

@@ -48,6 +48,27 @@ def numpy_to_python(value: Any) -> Any:
     return value
 
 
+def _try_json_loads(value: str) -> Any:
+    """
+    Best-effort decode of a JSON string back into a Python structure.
+
+    Used to symmetrically reverse the json.dumps() that save_poses_h5 applies to
+    list/dict metadata before storing it in H5 string attrs. Non-JSON strings
+    (plain text metadata) are returned unchanged.
+    """
+    import json
+
+    try:
+        decoded = json.loads(value)
+    except (json.JSONDecodeError, TypeError, ValueError):
+        return value
+    # Only treat as structured if it decoded to a container; otherwise keep the
+    # original string so plain numeric/text strings aren't reinterpreted.
+    if isinstance(decoded, (list, dict)):
+        return decoded
+    return value
+
+
 def load_h5_features(
     path: str | Path,
     features: list[str] | None = None,
@@ -126,7 +147,13 @@ def get_h5_metadata(path: str | Path) -> dict[str, Any]:
     with h5py.File(path, "r") as f:
         # Get file-level attributes with numpy type conversion
         for key in f.attrs.keys():
-            metadata[key] = numpy_to_python(f.attrs[key])
+            value = numpy_to_python(f.attrs[key])
+            # save_poses_h5 json.dumps() list/dict extra metadata into string attrs;
+            # decode symmetrically so list/dict values come back as structures,
+            # not raw JSON strings.
+            if isinstance(value, str):
+                value = _try_json_loads(value)
+            metadata[key] = value
 
         # Add computed metadata
         if "frame_idx" in f:
@@ -207,9 +234,16 @@ def _extract_frames(
     # For detection arrays, we need to handle variable detections per frame
     # For simplicity, take first detection per frame
 
+    # Per-frame zero row shaped like a single detection. Use data.shape[1:] rather
+    # than np.zeros_like(data[0]) so this works even when data has zero rows.
+    zero_row = np.zeros(data.shape[1:], dtype=data.dtype)
+
     result_list = []
     for frame_num in frames:
+        # Out-of-range frame: append a zero row (not `continue`) so the output
+        # length always equals len(frames) and stays positionally aligned.
         if frame_num >= len(frame_idx):
+            result_list.append(zero_row)
             continue
 
         start_idx, count = frame_idx[frame_num]
@@ -217,11 +251,12 @@ def _extract_frames(
             result_list.append(data[start_idx])
         else:
             # No detection - use zeros
-            result_list.append(np.zeros_like(data[0]))
+            result_list.append(zero_row)
 
     if result_list:
         return np.stack(result_list)
-    return np.array([])
+    # No frames requested: return a correctly-shaped empty array, not np.array([]).
+    return np.empty((0,) + data.shape[1:], dtype=data.dtype)
 
 
 def save_poses_h5(
@@ -375,6 +410,17 @@ def load_poses_h5(
 
     path = Path(path)
 
+    # Canonical dense detection schema (schema_version >= 2): delegate to the
+    # unified reader, flattening the detection axis into a (T, D*K, C) PoseSequence.
+    with h5py.File(path, "r") as _f:
+        if int(_f.attrs.get("schema_version", 0)) >= 2:
+            from sltk.io.detections import load_detections
+
+            ps = load_detections(path).to_pose_sequence()
+            if fps is not None:
+                ps.fps = float(fps)
+            return ps
+
     with h5py.File(path, "r") as f:
         # Load pose data
         if "poses" in f:
@@ -402,6 +448,23 @@ def load_poses_h5(
 
         # Load metadata
         metadata = {}
+
+        # Load caller-supplied file-level extra metadata (written by save_poses_h5
+        # into f.attrs) so it round-trips. Skip the reserved/computed attrs that
+        # are exposed as dedicated PoseSequence fields. list/dict values were
+        # json.dumps()'d on save, so decode them symmetrically here.
+        _reserved_attrs = {"fps", "format", "num_frames", "num_keypoints", "num_coords"}
+        for key in f.attrs.keys():
+            if key in _reserved_attrs:
+                continue
+            value = f.attrs[key]
+            if isinstance(value, bytes):
+                value = value.decode()
+            if isinstance(value, str):
+                value = _try_json_loads(value)
+            metadata[key] = value
+
+        # Pose-specific metadata group takes precedence over file-level attrs.
         if "metadata" in f:
             meta_group = f["metadata"]
             for key in meta_group.attrs.keys():
@@ -415,6 +478,11 @@ def load_poses_h5(
                     except (json.JSONDecodeError, TypeError):
                         pass
                 metadata[key] = value
+            # Also read ndarray metadata stored as datasets (write/read symmetry):
+            # save_poses_h5 writes np.ndarray values as datasets, not attrs.
+            for key in meta_group.keys():
+                if isinstance(meta_group[key], h5py.Dataset):
+                    metadata[key] = meta_group[key][:]
 
     return PoseSequence(
         data=data,
@@ -427,6 +495,10 @@ def load_poses_h5(
 
 def _load_sparse_poses(f) -> np.ndarray:
     """Load poses from sparse WiLoR/SMPLX format."""
+    import logging
+
+    logger = logging.getLogger(__name__)
+
     kpts_3d = f["kpts_3d"][:]
     frame_idx = f["frame_idx"][:] if "frame_idx" in f else None
 
@@ -448,10 +520,33 @@ def _load_sparse_poses(f) -> np.ndarray:
             start, count = frame_idx[frame]
             start, count = int(start), int(count)
             if start >= 0 and count > 0:
+                seen_sides: set[bool] = set()
                 for i in range(min(count, 2)):  # Max 2 hands
                     det_idx = start + i
                     if det_idx < len(kpts_3d):
-                        is_right = right_mask[det_idx] if det_idx < len(right_mask) else True
+                        if det_idx < len(right_mask):
+                            is_right = bool(right_mask[det_idx])
+                        else:
+                            # Missing right_mask entry: warn instead of silently
+                            # assuming a side, which can mislabel the hand.
+                            logger.warning(
+                                "right_mask has no entry for detection %d (frame %d); "
+                                "defaulting to right hand",
+                                det_idx,
+                                frame,
+                            )
+                            is_right = True
+                        # Two same-side detections in one frame would overwrite each
+                        # other, leaving the opposite hand all-zero. Warn rather than
+                        # silently producing a wrong pose layout.
+                        if is_right in seen_sides:
+                            logger.warning(
+                                "frame %d has multiple %s-hand detections; "
+                                "later detection overwrites earlier in pose layout",
+                                frame,
+                                "right" if is_right else "left",
+                            )
+                        seen_sides.add(is_right)
                         offset = 21 if is_right else 0
                         data[frame, offset : offset + 21] = kpts_3d[det_idx]
     else:

@@ -37,7 +37,7 @@ def build_activation(activation: str = "relu"):
     elif activation == "gelu":
         return nn.GELU
     elif activation == "tanh":
-        return torch.tanh
+        return nn.Tanh
     elif activation == "swish":
         return nn.SiLU
     else:

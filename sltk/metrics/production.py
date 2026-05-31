@@ -9,11 +9,15 @@ from __future__ import annotations
 
 import numpy as np
 
+from sltk.exceptions import MetricsError
+from sltk.metrics.registry import PRODUCTION_METRICS, register_metric
+
 # =============================================================================
 # Pose Metrics
 # =============================================================================
 
 
+@register_metric("mpjpe", kind="production")
 def mpjpe(
     predictions: np.ndarray,
     references: np.ndarray,
@@ -41,14 +45,21 @@ def mpjpe(
     if joint_weights is not None:
         joint_weights = np.asarray(joint_weights, dtype=np.float64)
         if joint_weights.shape[0] != predictions.shape[1]:
-            raise ValueError(
+            raise MetricsError(
                 f"joint_weights length {joint_weights.shape[0]} != num joints {predictions.shape[1]}"
             )
-        dist = dist * joint_weights[np.newaxis, :]
+        # True weighted mean: sum(w_i * d_i) / sum(w_i) over valid joints, so the
+        # result stays in coordinate units and uniform weights leave it unchanged
+        # (consistent with pck/dtw_mje). `dist` is NaN on invalid joints, so
+        # nansum skips them and the weight mass only counts valid joints.
+        weighted = dist * joint_weights[np.newaxis, :]
+        weight_mass = float((valid.astype(np.float64) * joint_weights[np.newaxis, :]).sum())
+        return float(np.nansum(weighted) / max(weight_mass, 1e-12))
 
     return float(np.nanmean(dist))
 
 
+@register_metric("pa_mpjpe", kind="production")
 def pa_mpjpe(
     predictions: np.ndarray,
     references: np.ndarray,
@@ -79,6 +90,7 @@ def pa_mpjpe(
     return mpjpe(aligned, references, joint_weights=joint_weights)
 
 
+@register_metric("pck", kind="production")
 def pck(
     predictions: np.ndarray,
     references: np.ndarray,
@@ -113,6 +125,7 @@ def pck(
     return float(correct.sum() / max(valid.sum(), 1))
 
 
+@register_metric("dtw_mje", kind="production")
 def dtw_mje(
     predictions: np.ndarray,
     references: np.ndarray,
@@ -141,15 +154,24 @@ def dtw_mje(
         ref = ref[np.newaxis]
 
     if pred.ndim != 3 or ref.ndim != 3:
-        raise ValueError("Expected (T, N, C) arrays")
+        raise MetricsError("Expected (T, N, C) arrays")
     if pred.shape[1:] != ref.shape[1:]:
-        raise ValueError(
+        raise MetricsError(
             f"Joint/coordinate dimensions must match: {pred.shape[1:]} vs {ref.shape[1:]}"
         )
 
     T1, T2 = pred.shape[0], ref.shape[0]
 
-    # Build cost matrix: cost[i, j] = mean joint error between frame i and j
+    if T1 == 0 or T2 == 0:
+        # No frames to align on at least one side: undefined error. Return NaN
+        # consistently with mpjpe's empty/all-invalid behavior.
+        return float("nan")
+
+    # Build cost matrix: cost[i, j] = mean joint error between frame i and j.
+    # An all-NaN frame-pair (no jointly-valid joints) gets cost NaN -- NOT 0.0 --
+    # so it is excluded from the path mean rather than rewarded as a perfect
+    # match. This mirrors mpjpe, where an all-invalid frame becomes NaN and is
+    # dropped by nanmean instead of counting as zero error.
     cost = np.empty((T1, T2))
     for i in range(T1):
         for j in range(T2):
@@ -159,16 +181,24 @@ def dtw_mje(
             if joint_weights is not None:
                 dist = dist * np.asarray(joint_weights, dtype=np.float64)
                 valid_w = valid.astype(float) * np.asarray(joint_weights)
-                cost[i, j] = dist[valid].sum() / max(valid_w.sum(), 1e-12)
+                cost[i, j] = (
+                    dist[valid].sum() / max(valid_w.sum(), 1e-12) if valid.any() else np.nan
+                )
             else:
-                cost[i, j] = dist[valid].mean() if valid.any() else 0.0
+                cost[i, j] = dist[valid].mean() if valid.any() else np.nan
 
-    # Try fast DTW via dtaidistance, fall back to numpy
-    path = _dtw_path(cost)
+    # DTW alignment is driven by a finite cost matrix; treat any all-NaN cells
+    # as 0.0 for the *alignment* decision (so the warping path can still pass
+    # through them when forced) but exclude them from the reported mean below.
+    align_cost = np.where(np.isnan(cost), 0.0, cost)
+    path = _dtw_path(align_cost)
 
-    # Mean cost along optimal path
-    total = sum(cost[i, j] for i, j in path)
-    return float(total / len(path))
+    # Mean cost along optimal path, excluding all-NaN frame-pairs (nanmean
+    # policy). If every cell on the path is NaN, the result is NaN.
+    path_costs = np.array([cost[i, j] for i, j in path], dtype=np.float64)
+    if np.all(np.isnan(path_costs)):
+        return float("nan")
+    return float(np.nanmean(path_costs))
 
 
 def ape(
@@ -187,13 +217,23 @@ def ape(
     """
     predictions, references = _validate_pose_inputs(predictions, references)
 
+    if predictions.shape[0] == 0:
+        # No frames -> empty per-frame error array (avoids nanmean-of-empty warns).
+        return np.empty((0,), dtype=np.float64)
+
     diff = predictions - references
     valid = ~np.isnan(diff).any(axis=-1)  # (T, N)
     dist = np.linalg.norm(np.where(np.isnan(diff), 0.0, diff), axis=-1)  # (T, N)
     dist = np.where(valid, dist, np.nan)
 
-    # Mean over joints per frame
-    return np.nanmean(dist, axis=1)  # (T,)
+    # Mean over joints per frame. A frame with all joints invalid yields NaN for
+    # that frame (suppress the expected all-NaN-slice warning).
+    with np.errstate(invalid="ignore"):
+        import warnings
+
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", category=RuntimeWarning)
+            return np.nanmean(dist, axis=1)  # (T,)
 
 
 def fgd(
@@ -214,6 +254,15 @@ def fgd(
         FGD score (lower is better)
     """
     from scipy import linalg
+
+    if len(predictions) < 2 or len(references) < 2:
+        # np.cov of a single sample is degenerate (rank 0), which surfaces later
+        # as a cryptic sqrtm LinAlgError. Fail early with a clear message.
+        raise MetricsError(
+            "fgd requires at least 2 pose sequences per set to estimate a "
+            f"covariance (got {len(predictions)} predictions, "
+            f"{len(references)} references)."
+        )
 
     def _extract_features(sequences: list[np.ndarray]) -> np.ndarray:
         features = []
@@ -244,11 +293,19 @@ def fgd(
 
     diff = mu_pred - mu_ref
 
-    # Stable sqrt of product of covariances
+    # Frechet distance: ||mu1 - mu2||^2 + Tr(C1 + C2 - 2 sqrt(C1 C2)).
+    # A small diagonal offset keeps the product positive-definite so sqrtm is
+    # numerically stable for low-rank / near-singular covariances.
     eps = np.eye(sigma_pred.shape[0]) * 1e-6
     covmean = linalg.sqrtm((sigma_pred + eps) @ (sigma_ref + eps))
-    # Numerical stability: take real part
+    # sqrtm can return tiny imaginary components from round-off even when the
+    # product is real-symmetric-PSD; discard them after checking they are small.
     if np.iscomplexobj(covmean):
+        if not np.allclose(covmean.imag, 0.0, atol=1e-3):
+            # Re-symmetrize to recover a real sqrt rather than silently dropping
+            # a meaningful imaginary part.
+            offset = np.eye(sigma_pred.shape[0]) * eps[0, 0]
+            covmean = linalg.sqrtm((sigma_pred + offset) @ (sigma_ref + offset))
         covmean = np.real(covmean)
 
     fgd_val = diff @ diff + np.trace(sigma_pred + sigma_ref - 2.0 * covmean)
@@ -258,6 +315,39 @@ def fgd(
 # =============================================================================
 # Video Quality Metrics
 # =============================================================================
+
+
+def _infer_data_range(*images: np.ndarray) -> float:
+    """Infer a robust dynamic range from dtype/values across all given images.
+
+    255 for uint8 (the canonical 8-bit peak), otherwise the combined max-min
+    over every supplied image (falling back to 1.0 when the range is 0 so it is
+    never degenerate). Inferring from *both* images -- not just the first -- makes
+    :func:`ssim` and :func:`psnr` argument-order-independent and avoids scoring a
+    narrow-range float prediction against an inflated peak (which produces
+    negative / nonsensical PSNR).
+    """
+    if all(img.dtype == np.uint8 for img in images):
+        return 255.0
+    lo = min(float(img.min()) for img in images)
+    hi = max(float(img.max()) for img in images)
+    data_range = hi - lo
+    return data_range if data_range != 0 else 1.0
+
+
+def _check_ssim_window(image: np.ndarray, win_size: int = 7) -> None:
+    """Raise a clear error if an image is smaller than the SSIM window.
+
+    skimage's ``structural_similarity`` otherwise fails deep inside with an
+    opaque message when ``min(H, W) < win_size``.
+    """
+    spatial = image.shape[:2]
+    if min(spatial) < win_size:
+        raise MetricsError(
+            f"Image spatial dims {spatial} are smaller than the SSIM window "
+            f"({win_size}x{win_size}); provide images at least {win_size}px on "
+            "each side."
+        )
 
 
 def ssim(image1: np.ndarray, image2: np.ndarray) -> float:
@@ -276,15 +366,11 @@ def ssim(image1: np.ndarray, image2: np.ndarray) -> float:
     except ImportError:
         raise ImportError("scikit-image required: pip install sltk[metrics-video]")
 
+    _check_ssim_window(image1)
     multichannel = image1.ndim == 3
-    # Use dtype-based data_range for robustness (avoids 0 range for uniform images)
-    data_range: float
-    if image1.dtype == np.uint8:
-        data_range = 255.0
-    else:
-        data_range = float(image1.max() - image1.min())
-        if data_range == 0:
-            data_range = 1.0
+    # Infer data_range from BOTH images so the score is argument-order-independent
+    # and correct for narrow-range float predictions.
+    data_range = _infer_data_range(image1, image2)
     return float(
         structural_similarity(
             image1,
@@ -299,6 +385,9 @@ def ssim_video(frames1: np.ndarray, frames2: np.ndarray) -> float:
     """
     Mean SSIM over paired video frames.
 
+    A single ``data_range`` is inferred from BOTH full videos and applied to
+    every frame so per-frame SSIM values are comparable.
+
     Args:
         frames1: First video, shape (T, H, W) or (T, H, W, C)
         frames2: Second video, same shape
@@ -306,20 +395,42 @@ def ssim_video(frames1: np.ndarray, frames2: np.ndarray) -> float:
     Returns:
         Mean SSIM across frames
     """
+    try:
+        from skimage.metrics import structural_similarity
+    except ImportError:
+        raise ImportError("scikit-image required: pip install sltk[metrics-video]")
+
     if frames1.shape[0] != frames2.shape[0]:
-        raise ValueError(f"Frame count mismatch: {frames1.shape[0]} vs {frames2.shape[0]}")
-    scores = [ssim(frames1[t], frames2[t]) for t in range(frames1.shape[0])]
+        raise MetricsError(f"Frame count mismatch: {frames1.shape[0]} vs {frames2.shape[0]}")
+    if frames1.shape[0] == 0:
+        return float("nan")
+    _check_ssim_window(frames1[0])
+    multichannel = frames1.ndim == 4
+    data_range = _infer_data_range(frames1, frames2)
+    scores = [
+        structural_similarity(
+            frames1[t],
+            frames2[t],
+            channel_axis=2 if multichannel else None,
+            data_range=data_range,
+        )
+        for t in range(frames1.shape[0])
+    ]
     return float(np.mean(scores))
 
 
-def psnr(image1: np.ndarray, image2: np.ndarray, data_range: float = 255.0) -> float:
+def psnr(image1: np.ndarray, image2: np.ndarray, data_range: float | None = None) -> float:
     """
     Peak Signal-to-Noise Ratio between two images.
 
     Args:
         image1: First image array
         image2: Second image array
-        data_range: Dynamic range of the images (default 255 for uint8)
+        data_range: Dynamic range of the images. If None (default), it is
+            auto-detected from dtype/values of BOTH images the same way
+            :func:`ssim` does (255 for uint8, else combined max-min), so float
+            frames in [0, 1] are not silently scored against a peak of 255 and
+            the result does not depend on argument order.
 
     Returns:
         PSNR in dB (higher is better)
@@ -329,27 +440,38 @@ def psnr(image1: np.ndarray, image2: np.ndarray, data_range: float = 255.0) -> f
     except ImportError:
         raise ImportError("scikit-image required: pip install sltk[metrics-video]")
 
+    if data_range is None:
+        data_range = _infer_data_range(image1, image2)
     return float(peak_signal_noise_ratio(image1, image2, data_range=data_range))
 
 
 def psnr_video(
     frames1: np.ndarray,
     frames2: np.ndarray,
-    data_range: float = 255.0,
+    data_range: float | None = None,
 ) -> float:
     """
     Mean PSNR over paired video frames.
 
+    When ``data_range`` is None, a single range is inferred from BOTH full
+    videos and applied to every frame so per-frame dB are directly comparable
+    (rather than re-inferring a different peak per frame).
+
     Args:
         frames1: First video, shape (T, H, W) or (T, H, W, C)
         frames2: Second video, same shape
-        data_range: Dynamic range of the images
+        data_range: Dynamic range of the images. If None (default), inferred
+            once from both videos (see :func:`psnr`).
 
     Returns:
         Mean PSNR across frames (dB)
     """
     if frames1.shape[0] != frames2.shape[0]:
-        raise ValueError(f"Frame count mismatch: {frames1.shape[0]} vs {frames2.shape[0]}")
+        raise MetricsError(f"Frame count mismatch: {frames1.shape[0]} vs {frames2.shape[0]}")
+    if frames1.shape[0] == 0:
+        return float("nan")
+    if data_range is None:
+        data_range = _infer_data_range(frames1, frames2)
     scores = [psnr(frames1[t], frames2[t], data_range=data_range) for t in range(frames1.shape[0])]
     return float(np.mean(scores))
 
@@ -378,6 +500,23 @@ def fid(
         from pytorch_fid import fid_score
     except ImportError:
         raise ImportError("pytorch-fid required: pip install sltk[metrics-video]")
+
+    import glob
+    import os
+
+    # FID estimates a covariance over the Inception features; a single image per
+    # set is degenerate (np.cov rank 0 -> cryptic sqrtm LinAlgError downstream).
+    # Validate up front with a clear message.
+    exts = ("png", "jpg", "jpeg", "bmp", "tiff", "webp")
+    for label, path in (("predictions", predictions_path), ("references", references_path)):
+        if not os.path.isdir(path):
+            raise MetricsError(f"fid {label}_path is not a directory: {path!r}")
+        n = sum(len(glob.glob(os.path.join(path, f"*.{e}"))) for e in exts)
+        if n < 2:
+            raise MetricsError(
+                f"fid requires at least 2 images in {label}_path to estimate a "
+                f"covariance (found {n} in {path!r})."
+            )
 
     return float(
         fid_score.calculate_fid_given_paths(
@@ -424,14 +563,22 @@ def production_metrics(
 
     results = {}
 
+    # Dispatch table closes over this call's inputs/params and resolves each
+    # registered metric via the shared registry. ``ape_mean`` is not a directly
+    # registered scalar metric -- it post-reduces ``ape`` (which returns a
+    # per-frame array) -- so it stays a bespoke closure here.
+    reg = PRODUCTION_METRICS
     dispatch = {
-        "mpjpe": lambda: mpjpe(predictions, references, joint_weights=joint_weights),
-        "pa_mpjpe": lambda: pa_mpjpe(predictions, references, joint_weights=joint_weights),
-        "pck": lambda: pck(
+        "mpjpe": lambda: reg["mpjpe"](predictions, references, joint_weights=joint_weights),
+        "pa_mpjpe": lambda: reg["pa_mpjpe"](predictions, references, joint_weights=joint_weights),
+        "pck": lambda: reg["pck"](
             predictions, references, threshold=pck_threshold, joint_weights=joint_weights
         ),
-        "dtw_mje": lambda: dtw_mje(predictions, references, joint_weights=joint_weights),
-        "ape_mean": lambda: float(ape(predictions, references).mean()),
+        "dtw_mje": lambda: reg["dtw_mje"](predictions, references, joint_weights=joint_weights),
+        # nanmean so a single all-NaN (dropped) frame does not poison the scalar,
+        # consistent with mpjpe's NaN handling. Guard T=0 (empty) to return NaN
+        # instead of emitting a nanmean-of-empty RuntimeWarning.
+        "ape_mean": lambda: _safe_ape_mean(ape(predictions, references)),
     }
 
     for m in metrics:
@@ -444,6 +591,14 @@ def production_metrics(
 # =============================================================================
 # Internal Helpers
 # =============================================================================
+
+
+def _safe_ape_mean(per_frame: np.ndarray) -> float:
+    """Mean of per-frame APE, NaN for empty / all-NaN input (no warnings)."""
+    per_frame = np.asarray(per_frame, dtype=np.float64)
+    if per_frame.size == 0 or np.all(np.isnan(per_frame)):
+        return float("nan")
+    return float(np.nanmean(per_frame))
 
 
 def _validate_pose_inputs(
@@ -459,9 +614,9 @@ def _validate_pose_inputs(
         references = references[np.newaxis]
 
     if predictions.ndim != 3 or references.ndim != 3:
-        raise ValueError("Expected (T, N, C) or (N, C) arrays")
+        raise MetricsError("Expected (T, N, C) or (N, C) arrays")
     if predictions.shape != references.shape:
-        raise ValueError(f"Shape mismatch: {predictions.shape} vs {references.shape}")
+        raise MetricsError(f"Shape mismatch: {predictions.shape} vs {references.shape}")
 
     return predictions, references
 
@@ -521,18 +676,30 @@ def _dtw_path(cost: np.ndarray) -> list[tuple[int, int]]:
     """
     Compute DTW optimal path given a cost matrix.
 
-    Uses Sakoe-Chiba band for efficiency. Falls back to full DTW
-    if dtaidistance is not available.
+    Uses a Sakoe-Chiba band for efficiency. The band half-width is
+    ``max(max(T1, T2) // 4 + 1, abs(T1 - T2))``: the ``abs(T1 - T2)`` term is
+    essential, since with only ``max(T1, T2) // 4 + 1`` the destination corner
+    ``(T1 - 1, T2 - 1)`` becomes unreachable whenever the length difference
+    exceeds the band (length ratios beyond ~1.4x), which forces the path through
+    high-cost off-diagonal cells and over-estimates the distance. Including
+    ``abs(T1 - T2)`` guarantees the optimal monotonic warping path is always
+    inside the band, so the banded result matches full (unbanded) DTW exactly.
 
     Args:
         cost: Cost matrix of shape (T1, T2)
 
     Returns:
         List of (i, j) index pairs along optimal path
+
+    Raises:
+        ValueError: If the optimal accumulated cost is non-finite, which would
+            indicate the destination corner was never reached (a degenerate
+            cost matrix or an over-restrictive band).
     """
     T1, T2 = cost.shape
-    # Sakoe-Chiba band width
-    band = max(T1, T2) // 4 + 1
+    # Sakoe-Chiba band half-width. The abs(T1 - T2) term keeps the destination
+    # corner reachable for skewed-length pairs (see docstring).
+    band = max(max(T1, T2) // 4 + 1, abs(T1 - T2))
 
     # Accumulated cost matrix
     D = np.full((T1, T2), np.inf)
@@ -550,6 +717,13 @@ def _dtw_path(cost: np.ndarray) -> list[tuple[int, int]]:
             if i > 0 and j > 0:
                 candidates.append(D[i - 1, j - 1])
             D[i, j] = cost[i, j] + min(candidates)
+
+    if not np.isfinite(D[T1 - 1, T2 - 1]):
+        raise MetricsError(
+            "DTW failed to reach the destination cell (non-finite accumulated "
+            "cost); the cost matrix may be degenerate or contain non-finite "
+            "values."
+        )
 
     # Traceback
     path = [(T1 - 1, T2 - 1)]

@@ -6,7 +6,13 @@ on:
       - "v*"
 
 jobs:
+  # Gate: run the full lint + typecheck + test suite before building/publishing.
+  # Reuses test.yml via workflow_call so the release path can never skip CI.
+  test:
+    uses: ./.github/workflows/test.yml
+
   build:
+    needs: test
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

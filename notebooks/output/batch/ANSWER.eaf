@@ -1,0 +1,59 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ANNOTATION_DOCUMENT AUTHOR="SLTK" DATE="2026-05-30T12:42:58+00:00" FORMAT="3.0" VERSION="3.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.mpi.nl/tools/elan/EAFv3.0.xsd">
+    <HEADER MEDIA_FILE="" TIME_UNITS="milliseconds">
+        <MEDIA_DESCRIPTOR MEDIA_URL="file:////home/ef0036/Projects/VLT/notebooks/../sample-data/spotting_dictionary/ANSWER.mp4" MIME_TYPE="video/mp4" RELATIVE_MEDIA_URL="./ANSWER.mp4" />
+    </HEADER>
+    <TIME_ORDER>
+        <TIME_SLOT TIME_SLOT_ID="ts1" TIME_VALUE="1233" />
+        <TIME_SLOT TIME_SLOT_ID="ts2" TIME_VALUE="1500" />
+        <TIME_SLOT TIME_SLOT_ID="ts3" TIME_VALUE="667" />
+        <TIME_SLOT TIME_SLOT_ID="ts4" TIME_VALUE="833" />
+        <TIME_SLOT TIME_SLOT_ID="ts5" TIME_VALUE="1200" />
+        <TIME_SLOT TIME_SLOT_ID="ts6" TIME_VALUE="1533" />
+        <TIME_SLOT TIME_SLOT_ID="ts7" TIME_VALUE="2066" />
+        <TIME_SLOT TIME_SLOT_ID="ts8" TIME_VALUE="2233" />
+        <TIME_SLOT TIME_SLOT_ID="ts9" TIME_VALUE="33" />
+        <TIME_SLOT TIME_SLOT_ID="ts10" TIME_VALUE="2300" />
+        <TIME_SLOT TIME_SLOT_ID="ts11" TIME_VALUE="1900" />
+        <TIME_SLOT TIME_SLOT_ID="ts12" TIME_VALUE="2033" />
+    </TIME_ORDER>
+    <TIER LINGUISTIC_TYPE_REF="default-lt" TIER_ID="Segmentation">
+        <ANNOTATION>
+            <ALIGNABLE_ANNOTATION ANNOTATION_ID="a1" TIME_SLOT_REF1="ts1" TIME_SLOT_REF2="ts2">
+                <ANNOTATION_VALUE>SIGN</ANNOTATION_VALUE>
+            </ALIGNABLE_ANNOTATION>
+        </ANNOTATION>
+    </TIER>
+    <TIER LINGUISTIC_TYPE_REF="default-lt" TIER_ID="BLINK">
+        <ANNOTATION>
+            <ALIGNABLE_ANNOTATION ANNOTATION_ID="a2" TIME_SLOT_REF1="ts3" TIME_SLOT_REF2="ts4">
+                <ANNOTATION_VALUE>blink</ANNOTATION_VALUE>
+            </ALIGNABLE_ANNOTATION>
+        </ANNOTATION>
+        <ANNOTATION>
+            <ALIGNABLE_ANNOTATION ANNOTATION_ID="a3" TIME_SLOT_REF1="ts5" TIME_SLOT_REF2="ts6">
+                <ANNOTATION_VALUE>blink</ANNOTATION_VALUE>
+            </ALIGNABLE_ANNOTATION>
+        </ANNOTATION>
+        <ANNOTATION>
+            <ALIGNABLE_ANNOTATION ANNOTATION_ID="a4" TIME_SLOT_REF1="ts7" TIME_SLOT_REF2="ts8">
+                <ANNOTATION_VALUE>blink</ANNOTATION_VALUE>
+            </ALIGNABLE_ANNOTATION>
+        </ANNOTATION>
+    </TIER>
+    <TIER LINGUISTIC_TYPE_REF="default-lt" TIER_ID="MOUTH-MOVEMENT">
+        <ANNOTATION>
+            <ALIGNABLE_ANNOTATION ANNOTATION_ID="a5" TIME_SLOT_REF1="ts9" TIME_SLOT_REF2="ts10">
+                <ANNOTATION_VALUE>mouth movement</ANNOTATION_VALUE>
+            </ALIGNABLE_ANNOTATION>
+        </ANNOTATION>
+    </TIER>
+    <TIER LINGUISTIC_TYPE_REF="default-lt" TIER_ID="EYE-SQUINT">
+        <ANNOTATION>
+            <ALIGNABLE_ANNOTATION ANNOTATION_ID="a6" TIME_SLOT_REF1="ts11" TIME_SLOT_REF2="ts12">
+                <ANNOTATION_VALUE>eye squint</ANNOTATION_VALUE>
+            </ALIGNABLE_ANNOTATION>
+        </ANNOTATION>
+    </TIER>
+    <LINGUISTIC_TYPE LINGUISTIC_TYPE_ID="default-lt" TIME_ALIGNABLE="true" GRAPHIC_REFERENCES="false" />
+</ANNOTATION_DOCUMENT>

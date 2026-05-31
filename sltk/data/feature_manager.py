@@ -15,10 +15,13 @@ from __future__ import annotations
 
 import json
 import logging
+import threading
 from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
 from typing import Any
+
+from sltk.exceptions import ConfigurationError
 
 logger = logging.getLogger(__name__)
 
@@ -320,7 +323,7 @@ class FeatureConnectionManager:
         """
         config = self.get_config(dataset_name)
         if config is None:
-            raise ValueError(f"No feature configuration found for dataset: {dataset_name}")
+            raise ConfigurationError(f"No feature configuration found for dataset: {dataset_name}")
 
         if feature_types is None:
             feature_types = list(FEATURE_DEPENDENCIES.keys())
@@ -443,7 +446,9 @@ class FeatureConnectionManager:
         if availability is None:
             availability = self._load_cache(dataset_name)
             if not availability:
-                raise ValueError(f"No scan data available for {dataset_name}. Run scan first.")
+                raise ConfigurationError(
+                    f"No scan data available for {dataset_name}. Run scan first."
+                )
 
         # Resolve all required features including dependencies
         required = self._resolve_dependencies(target_features)
@@ -541,11 +546,20 @@ class FeatureConnectionManager:
 
 # Module-level instance for convenience
 _manager: FeatureConnectionManager | None = None
+_manager_lock = threading.Lock()
 
 
 def get_feature_manager() -> FeatureConnectionManager:
-    """Get the global feature connection manager instance."""
+    """Get the global feature connection manager instance.
+
+    Thread-safe using double-checked locking so concurrent first access
+    does not construct (and silently discard the in-memory scan cache of)
+    duplicate FeatureConnectionManager instances.
+    """
     global _manager
     if _manager is None:
-        _manager = FeatureConnectionManager()
+        with _manager_lock:
+            # Double-check after acquiring lock
+            if _manager is None:
+                _manager = FeatureConnectionManager()
     return _manager

@@ -34,6 +34,7 @@ Usage:
     print(sample.poses)     # WiLoR hand poses
 """
 
+import logging
 import re
 from pathlib import Path
 
@@ -42,22 +43,24 @@ from sltk.data.datasets.base import BaseDataset
 from sltk.exceptions import SampleNotFoundError
 from sltk.io.elan import get_eaf_tiers, read_eaf
 
+logger = logging.getLogger(__name__)
+
 
 def _get_default_video_root() -> Path:
-    """Get default video root from config."""
-    import os
+    """Get default BSLCP video root from config.
 
-    # Use environment variable or hardcoded path to scratch storage
-    custom_root = os.environ.get("SLTK_BSLCP_ROOT")
-    if custom_root:
-        return Path(custom_root)
+    Resolves via :data:`sltk.config.DATASET_PATHS` (``SLTK_BSLCP_ROOT`` env
+    override, otherwise the research-network default). No developer-specific
+    path is hardcoded here; if the data is not present the normal index build
+    surfaces an empty/clear result rather than silently using a fallback.
+    """
+    from sltk.config import get_config
 
-    # Hardcoded path to BSLCP data
-    scratch_path = Path("/mnt/fast/nobackup/scratch4weeks/ef0036/videos/bslcp/BSLCP")
-    if scratch_path.exists():
-        return scratch_path
+    root = get_config().get_dataset_path("bslcp")
+    if root is not None:
+        return root
 
-    # Fallback to research network path
+    # Defensive fallback if the dataset is ever removed from DATASET_PATHS.
     from sltk.config import get_default_dataset_roots
 
     return get_default_dataset_roots()["multiview"] / "BSLCP"
@@ -129,6 +132,10 @@ class BSLCPDataset(BaseDataset):
 
         self.gloss_tiers = gloss_tiers or self.GLOSS_TIERS
         self.signer_filter = signer_filter
+
+        # Memoized vocabulary; computing it iterates every sample and re-parses
+        # every EAF, so cache the result for repeated calls (e.g. from summary()).
+        self._vocabulary_cache: list[str] | None = None
 
         # Store pose format mapping
         self._pose_format = pose_format
@@ -202,6 +209,7 @@ class BSLCPDataset(BaseDataset):
                 break
 
         # Load annotations
+        eaf_parse_error: str | None = None
         try:
             # Get available tiers
             available_tiers = get_eaf_tiers(eaf_path)
@@ -214,8 +222,11 @@ class BSLCPDataset(BaseDataset):
             else:
                 # Load all tiers if no gloss tiers found
                 segments = read_eaf(eaf_path)
-        except Exception:
-            # Return sample with error info
+        except Exception as e:
+            # Log the failure and record it in metadata so a corrupt/unreadable
+            # EAF is not silently indistinguishable from a genuinely empty session.
+            logger.warning("Failed to parse EAF for sample %s (%s): %s", sample_id, eaf_path, e)
+            eaf_parse_error = str(e)
             segments = SegmentList()
 
         # Extract glosses from segments
@@ -241,6 +252,9 @@ class BSLCPDataset(BaseDataset):
             metadata={
                 "eaf_path": str(eaf_path),
                 "session_type": self._extract_session_type(sample_id),
+                # None when parsing succeeded; error string when the EAF could
+                # not be parsed (so downstream stats can exclude failed sessions).
+                "eaf_parse_error": eaf_parse_error,
             },
         )
 
@@ -296,7 +310,14 @@ class BSLCPDataset(BaseDataset):
                 format=self._pose_format,
                 fps=self.fps,
             )
-        except Exception:
+        except Exception as e:
+            # Log rather than silently swallow so unreadable pose files are visible.
+            logger.warning(
+                "Failed to load poses for sample %s (%s): %s",
+                sample_id,
+                feature_path,
+                e,
+            )
             return None
 
     def get_signers(self) -> list[str]:
@@ -311,9 +332,17 @@ class BSLCPDataset(BaseDataset):
         return [sid for sid in self._index if self._extract_signer_id(sid) == signer]
 
     def get_vocabulary(self) -> list[str]:
-        """Get unique glosses across all samples."""
+        """Get unique glosses across all samples.
+
+        The result is memoized after the first call because building it
+        iterates every sample and re-parses every EAF from disk.
+        """
+        if self._vocabulary_cache is not None:
+            return self._vocabulary_cache
+
         vocab = set()
         for sample in self:
             if sample.glosses:
                 vocab.update(sample.glosses)
-        return sorted(vocab)
+        self._vocabulary_cache = sorted(vocab)
+        return self._vocabulary_cache

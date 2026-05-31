@@ -31,10 +31,14 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+# Private base extra so the torch pin lives in one place. Backend extras below
+# reference signlangtk[torch-base] (mirroring the metrics-neural -> metrics pattern).
+torch-base = ["torch>=2.0.0"]
+
 # Pose extraction backends
 mediapipe = ["mediapipe>=0.10.20"]
 wilor = [
-    "torch>=2.0.0",
+    "signlangtk[torch-base]",
     "smplx>=0.1.28",
     "pytorch-lightning>=2.0.0",
     "yacs>=0.1.8",
@@ -42,14 +46,14 @@ wilor = [
     "timm>=0.9.0",
     "dill>=0.3.0",
 ]
-nlf = ["torch>=2.0.0"]
+nlf = ["signlangtk[torch-base]"]
 teaser = [
-    "torch>=2.0.0",
+    "signlangtk[torch-base]",
     "mediapipe>=0.10.20",
     "timm>=0.9.0",
 ]
 rtmpose = [
-    "torch>=2.0.0",
+    "signlangtk[torch-base]",
     "mmpose>=1.1.0",
     "mmdet>=3.0.0",
     "mmengine>=0.7.0",
@@ -58,21 +62,27 @@ rtmpose = [
     "decord>=0.6.0",
 ]
 smplfx = [
-    "torch>=2.0.0",
+    "signlangtk[torch-base]",
     "smplx>=0.1.28",
     "h5py>=3.10.0",
     "hdf5plugin>=4.0.0",
     "decord>=0.6.0",
 ]
 
-# Deep learning
-torch = ["torch>=2.0.0", "torchvision>=0.15.0"]
-
-# Data loading (for LMDB support)
-data = ["lmdb>=1.4.0", "msgpack>=1.0.0"]
+# Deep learning (torch + torchvision)
+torch = ["signlangtk[torch-base]", "torchvision>=0.15.0"]
 
 # Metrics (lightweight text metrics, no model downloads)
+# sacrebleu ships built-in 'zh' (Chinese) and 'char' tokenizers, so Chinese
+# evaluation works out of the box via lang="zh". Japanese/Korean MeCab
+# tokenizers need the metrics-cjk extra below (otherwise lang="ja"/"ko" fall
+# back to character-level tokenization with a warning).
 metrics = ["sacrebleu>=2.3.0", "rouge-score>=0.1.2"]
+
+# Optional CJK word-segmentation tokenizers for Japanese (ja-mecab) and
+# Korean (ko-mecab) BLEU/TER. Without these, lang="ja"/"ko" use sacrebleu's
+# 'char' tokenizer (still correct, just character- rather than word-level).
+metrics-cjk = ["sacrebleu[ja]>=2.3.0", "sacrebleu[ko]>=2.3.0"]
 
 # Neural metrics requiring model downloads
 metrics-neural = [
@@ -87,11 +97,17 @@ metrics-video = [
     "pytorch-fid>=0.3.0",
 ]
 
-# Embedding model + clustering metrics (scikit-learn for metrics, albumentations for SignRep)
-analysis = ["scikit-learn>=1.3.0", "albumentations>=1.3.0"]
+# Embedding model augmentation (albumentations for SignRep)
+analysis = ["albumentations>=1.3.0"]
+
+# Unified-annotation schema validation
+validation = ["jsonschema>=4.0"]
+
+# Tabular export (pandas DataFrame conversion)
+tables = ["pandas>=2.0"]
 
 # Visualization
-vis = ["matplotlib>=3.7.0", "opencv-python>=4.8.0"]
+vis = ["opencv-python>=4.8.0"]
 
 # 3D mesh rendering (optional, for MANO/FLAME mesh overlays)
 mesh-viz = [
@@ -116,9 +132,12 @@ docs = [
     "pymdown-extensions>=10.0",
 ]
 
-# All optional deps (except dev)
-# rtmpose and smplfx excluded: mmcv requires special install via `mim install mmcv mmdet`
-all = ["signlangtk[mediapipe,torch,data,metrics,metrics-neural,metrics-video,analysis,vis,mesh-viz,teaser,wilor,nlf]"]
+# All pip-installable optional deps (except dev/docs).
+# NOTE: rtmpose and smplfx are intentionally OMITTED here because they require a
+# special mim-based install (`mim install mmcv mmdet`) that pip cannot resolve.
+# Install those backends separately, e.g. `pip install signlangtk[rtmpose]` then
+# `mim install mmcv mmdet mmpose`.
+all = ["signlangtk[mediapipe,torch,metrics,metrics-neural,metrics-video,analysis,validation,tables,vis,mesh-viz,teaser,wilor,nlf]"]
 
 [project.scripts]
 sltk = "sltk.cli.main:main"
@@ -135,6 +154,20 @@ build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
 include = ["sltk*"]
+
+# Ship only small, runtime-loaded non-.py assets in the wheel.
+# Explicit globs are used (NOT include-package-data) on purpose: the v1.0
+# annotation corpus under sltk/data/annotations/v1.0/ is ~527MB (81k JSON files)
+# and is INTENTIONALLY EXCLUDED from the wheel. Obtain it separately and point
+# the toolkit at it via the SLTK_ANNOTATION_ROOT environment variable.
+[tool.setuptools.package-data]
+sltk = [
+    "py.typed",
+    # JSON schemas used by sltk/io/annotations.py for strict validation
+    "data/annotations/schema/*.json",
+    # Vertex-index asset loaded at runtime by sltk/extraction/smplfx_fitting.py
+    "extraction/smplfx_deps/assets/*.json",
+]
 
 [tool.black]
 line-length = 100
@@ -204,7 +237,6 @@ exclude = [
     "sltk/extraction/teaser_deps",
     "sltk/embedding/signrep_models/backbones",
     "sltk/segmentation/transformer",
-    "sltk/segmentation/_signsegmentor_v2",
 ]
 
 # Per-module overrides to skip vendored code even when imported
@@ -218,8 +250,43 @@ module = [
     "sltk.extraction.teaser_deps.*",
     "sltk.embedding.signrep_models.backbones.*",
     "sltk.segmentation.transformer.*",
-    "sltk.segmentation._signsegmentor_v2.*",
 ]
+follow_imports = "skip"
+
+# Third-party packages whose own source mypy must NOT parse/follow.
+# Without this, mypy follows the albumentations -> scikit-image -> tifffile
+# import chain and tifffile (2026.x) uses Python 3.12 `type` statement syntax
+# that fails to parse under python_version = "3.10", aborting the whole run
+# with "errors prevented further checking" (exit 2). These packages ship no
+# usable stubs for our purposes, so skipping their bodies is both correct and
+# lets `mypy sltk` actually type-check our first-party code. This is what makes
+# the test.yml typecheck job blocking instead of advisory.
+[[tool.mypy.overrides]]
+module = [
+    "albumentations.*",
+    "skimage.*",
+    "tifffile.*",
+    "scipy.*",
+    "cv2.*",
+    "mmcv.*",
+    "mmpose.*",
+    "mmdet.*",
+    "mmengine.*",
+    "mediapipe.*",
+    "decord.*",
+    "trimesh.*",
+    "pyrender.*",
+    "smplx.*",
+    "ultralytics.*",
+    "timm.*",
+    "torchvision.*",
+    "pytorch_lightning.*",
+    "yacs.*",
+    "sacrebleu.*",
+    "rouge_score.*",
+    "nltk.*",
+]
+ignore_missing_imports = true
 follow_imports = "skip"
 
 [tool.pytest.ini_options]
@@ -230,6 +297,7 @@ markers = [
     "api: marks tests that test API endpoints",
     "integration: marks integration tests",
     "gpu: marks tests requiring GPU",
+    "visualization: marks tests exercising visualization/overlay rendering",
 ]
 
 # GPU / model-inference modules excluded from coverage.
@@ -270,22 +338,21 @@ omit = [
     # Sign segmentation neural model (torch + weights)
     "sltk/segmentation/model.py",
     "sltk/segmentation/runner.py",
-    "sltk/segmentation/segmenter_v2.py",
     "sltk/segmentation/h5_loader.py",
     "sltk/segmentation/output.py",
+    # postprocess.py imports torch at module top level and is eagerly imported by
+    # sltk/segmentation/__init__.py, so it cannot be imported (or covered) on a CPU CI runner.
+    "sltk/segmentation/postprocess.py",
     "sltk/segmentation/transformer/*",
     "sltk/segmentation/transformer/**/*",
-    "sltk/segmentation/_signsegmentor_v2/*",
-    "sltk/segmentation/_signsegmentor_v2/**/*",
     # Mesh / skeleton overlay rendering (torch + trimesh/opencv)
     "sltk/visualization/frames.py",
     "sltk/visualization/mesh.py",
     "sltk/visualization/pipeline.py",
-    "sltk/nms/overlay/*",
-    "sltk/nms/overlay/**/*",
 ]
 
 [tool.coverage.report]
+fail_under = 65
 exclude_lines = [
     "pragma: no cover",
     "if TYPE_CHECKING:",
@@ -322,17 +389,15 @@ omit = [
     # Sign segmentation neural model (torch + weights)
     "sltk/segmentation/model.py",
     "sltk/segmentation/runner.py",
-    "sltk/segmentation/segmenter_v2.py",
     "sltk/segmentation/h5_loader.py",
     "sltk/segmentation/output.py",
+    # postprocess.py imports torch at module top level and is eagerly imported by
+    # sltk/segmentation/__init__.py, so it cannot be imported (or covered) on a CPU CI runner.
+    "sltk/segmentation/postprocess.py",
     "sltk/segmentation/transformer/*",
     "sltk/segmentation/transformer/**/*",
-    "sltk/segmentation/_signsegmentor_v2/*",
-    "sltk/segmentation/_signsegmentor_v2/**/*",
     # Mesh / skeleton overlay rendering (torch + trimesh/opencv)
     "sltk/visualization/frames.py",
     "sltk/visualization/mesh.py",
     "sltk/visualization/pipeline.py",
-    "sltk/nms/overlay/*",
-    "sltk/nms/overlay/**/*",
 ]

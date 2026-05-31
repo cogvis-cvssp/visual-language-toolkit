@@ -32,11 +32,35 @@ Usage:
 
 import csv
 import json
+import logging
 from pathlib import Path
 from typing import Any
 
 from sltk.data.core import Sample, Segment, SegmentList
 from sltk.data.datasets.base import BaseDataset
+
+logger = logging.getLogger(__name__)
+
+
+def _extract_video_id(row: dict[str, str]) -> str:
+    """Extract a video id from a CSV row across known column namings.
+
+    Handles the official ASL-Citizen ``Video file`` column as well as
+    ``video_id`` / ``id`` / ``filename`` variants (case-insensitive).
+    """
+    for key in ("video_id", "id", "filename", "Video file", "video", "Video"):
+        if row.get(key):
+            return row[key]
+    for k, v in row.items():
+        if v and k.lower().replace(" ", "").replace("_", "") in {
+            "videofile",
+            "videoid",
+            "video",
+            "filename",
+            "id",
+        }:
+            return v
+    return ""
 
 
 class ASLCitizenDataset(BaseDataset):
@@ -136,18 +160,46 @@ class ASLCitizenDataset(BaseDataset):
         return metadata
 
     def _load_split_files(self) -> dict[str, list[str]]:
-        """Load split file lists."""
-        splits = {}
+        """Load per-split id lists from ``{split}.txt`` or ``{split}.csv``.
+
+        The official ASL-Citizen distribution ships ``train.csv``/``val.csv``/
+        ``test.csv`` (with a ``Video file`` column and gloss/participant fields)
+        rather than ``.txt`` lists, so both layouts are supported. Glosses and
+        signer ids found in the split CSVs backfill ``self._metadata`` for any
+        ids not already present.
+        """
+        splits: dict[str, list[str]] = {}
 
         split_dir = self._root / "splits"
         if not split_dir.exists():
             split_dir = self._root
 
         for split_name in ["train", "val", "test"]:
-            split_file = split_dir / f"{split_name}.txt"
-            if split_file.exists():
-                with open(split_file, encoding="utf-8") as f:
+            txt_file = split_dir / f"{split_name}.txt"
+            csv_file = split_dir / f"{split_name}.csv"
+            if txt_file.exists():
+                with open(txt_file, encoding="utf-8") as f:
                     splits[split_name] = [Path(line.strip()).stem for line in f if line.strip()]
+            elif csv_file.exists():
+                ids: list[str] = []
+                with open(csv_file, encoding="utf-8") as f:
+                    for row in csv.DictReader(f):
+                        raw_id = _extract_video_id(row)
+                        if not raw_id:
+                            continue
+                        vid_id = Path(raw_id).stem
+                        ids.append(vid_id)
+                        if vid_id not in self._metadata:
+                            self._metadata[vid_id] = {
+                                "gloss": row.get("Gloss", "")
+                                or row.get("gloss", "")
+                                or row.get("label", ""),
+                                "signer_id": row.get("Participant ID", "")
+                                or row.get("participant_id", "")
+                                or row.get("signer_id", ""),
+                                "split": split_name,
+                            }
+                splits[split_name] = ids
 
         return splits
 
@@ -158,17 +210,31 @@ class ASLCitizenDataset(BaseDataset):
             return self._split_files[self.split]
 
         # Otherwise, filter metadata by split field
-        if self._metadata:
+        if self._metadata and (
+            self.split == "all" or any(m.get("split") for m in self._metadata.values())
+        ):
             return [
                 vid_id
                 for vid_id, meta in self._metadata.items()
                 if meta.get("split", "") == self.split or self.split == "all"
             ]
 
-        # Fallback: scan video directory
+        # Fallback: scan video directory. There is no split information here, so
+        # returning every video for a specific split would silently contaminate
+        # train/val/test. Only do so for split == "all"; warn loudly otherwise.
         video_dir = self.root / "videos"
         if video_dir.exists():
-            return [p.stem for p in video_dir.glob("*.mp4")]
+            all_ids = [p.stem for p in video_dir.glob("*.mp4")]
+            if self.split != "all":
+                logger.warning(
+                    "ASL Citizen: no split information found (no %s.txt/.csv and no "
+                    "populated 'split' field); returning ALL %d videos for split=%r. "
+                    "This risks train/val/test contamination -- provide split files.",
+                    self.split,
+                    len(all_ids),
+                    self.split,
+                )
+            return all_ids
 
         return []
 

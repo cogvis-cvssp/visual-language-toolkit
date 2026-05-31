@@ -11,6 +11,7 @@ from typing import Any
 import numpy as np
 
 from sltk.data.core import PoseSequence
+from sltk.exceptions import ValidationError
 
 logger = logging.getLogger(__name__)
 
@@ -311,7 +312,7 @@ def get_video_info(video_path: str | Path) -> dict[str, Any]:
     cap = cv2.VideoCapture(str(video_path))
     try:
         if not cap.isOpened():
-            raise ValueError(f"Could not open video: {video_path}")
+            raise ValidationError(f"Could not open video: {video_path}")
 
         fps = cap.get(cv2.CAP_PROP_FPS)
         if fps <= 0:
@@ -357,26 +358,29 @@ def read_video_frames(
         raise ImportError("opencv-python required: pip install opencv-python")
 
     cap = cv2.VideoCapture(str(video_path))
+    # Wrap the decode path in try/finally so the capture handle is always
+    # released even if cap.set/cap.read/cvtColor/np.array raises (corrupt
+    # frame, MemoryError), matching get_video_info() above.
+    try:
+        if end_frame is None:
+            end_frame = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
 
-    if end_frame is None:
-        end_frame = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
+        from tqdm import tqdm
 
-    from tqdm import tqdm
+        frames = []
+        cap.set(cv2.CAP_PROP_POS_FRAMES, start_frame)
+        total = (end_frame - start_frame + step - 1) // step
 
-    frames = []
-    cap.set(cv2.CAP_PROP_POS_FRAMES, start_frame)
-    total = (end_frame - start_frame + step - 1) // step
-
-    truncated_at = None
-    for i in tqdm(range(start_frame, end_frame, step), total=total, desc="Reading video"):
-        ret, frame = cap.read()
-        if not ret:
-            truncated_at = i
-            break
-        # Convert BGR to RGB
-        frames.append(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
-
-    cap.release()
+        truncated_at = None
+        for i in tqdm(range(start_frame, end_frame, step), total=total, desc="Reading video"):
+            ret, frame = cap.read()
+            if not ret:
+                truncated_at = i
+                break
+            # Convert BGR to RGB
+            frames.append(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
+    finally:
+        cap.release()
 
     # CAP_PROP_FRAME_COUNT is an estimate for many codecs; a failed read mid-
     # stream silently truncates the clip and desyncs frame indices from other

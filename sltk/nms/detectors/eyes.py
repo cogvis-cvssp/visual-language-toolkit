@@ -5,7 +5,7 @@ from scipy.ndimage import gaussian_filter1d, median_filter
 
 from ..constants import FPS
 from ..models import NMSEvent
-from ..processing.utils import build_idx_to_frame, mask_to_regions, merge_regions
+from ..processing.utils import as_valid_mask, build_idx_to_frame, mask_to_regions, merge_regions
 
 
 def detect_eyebrow_events(
@@ -19,6 +19,7 @@ def detect_eyebrow_events(
     min_duration_frames=2,
     idx_to_frame=None,
     pose=None,
+    fps=FPS,
 ):
     """Detect eyebrow raise and furrow from expression coefficients."""
     if idx_to_frame is None:
@@ -28,6 +29,7 @@ def detect_eyebrow_events(
     if expression is None or expression.shape[1] < 38:
         return events
 
+    valid = as_valid_mask(valid, len(expression))
     raise_indices = [8, 37]
     furrow_indices = [7, 15, 17]
 
@@ -69,6 +71,11 @@ def detect_eyebrow_events(
         raise_active[conflict & ~raise_wins] = False
         furrow_active[conflict & raise_wins] = False
 
+    # Suppress detection on per-frame invalid samples that segment bridging
+    # may have embedded inside a segment.
+    raise_active &= valid
+    furrow_active &= valid
+
     for tier, score, sign, active in [
         ("EYEBROW-RAISE", raise_smooth, 1, raise_active),
         ("EYEBROW-FURROW", furrow_smooth, -1, furrow_active),
@@ -99,7 +106,7 @@ def detect_eyebrow_events(
 
                 mag = abs(peak_val)
                 amp_score = float(np.clip((mag - threshold_std) / (2 * threshold_std), 0, 1))
-                dur_score = float(np.clip(duration / (FPS * 0.4), 0, 1))
+                dur_score = float(np.clip(duration / (fps * 0.4), 0, 1))
                 confidence = 0.6 * amp_score + 0.4 * dur_score
 
                 label = "eyebrow raise" if sign > 0 else "eyebrow furrow"
@@ -111,7 +118,7 @@ def detect_eyebrow_events(
                         end_frame=idx_to_frame.get(global_end, global_end),
                         peak_frame=idx_to_frame.get(global_peak, global_peak),
                         peak_value=peak_val,
-                        duration_ms=duration * (1000.0 / FPS),
+                        duration_ms=duration * (1000.0 / fps),
                         confidence=float(np.clip(confidence, 0, 1)),
                         label=label,
                     )
@@ -131,6 +138,7 @@ def detect_eye_gaze_events(
     threshold_factor=1.5,
     min_duration_frames=2,
     idx_to_frame=None,
+    fps=FPS,
 ):
     """Detect gaze shift events from SMPL eye pose data."""
     if idx_to_frame is None:
@@ -140,6 +148,7 @@ def detect_eye_gaze_events(
     if leye_pose is None or reye_pose is None:
         return events
 
+    valid = as_valid_mask(valid, len(leye_pose))
     both_valid = ~(np.isnan(leye_pose[:, 0]) | np.isnan(reye_pose[:, 0]))
     gaze = np.full((len(leye_pose), 2), np.nan, dtype=np.float64)
     gaze[both_valid, 0] = (leye_pose[both_valid, 0] + reye_pose[both_valid, 0]) / 2.0
@@ -181,6 +190,9 @@ def detect_eye_gaze_events(
         yaw_thresh = threshold_factor * yaw_std
         magnitude = np.sqrt((pitch_dev / pitch_std) ** 2 + (yaw_dev / yaw_std) ** 2)
         shift_mask = magnitude > threshold_factor
+        # Suppress detection on per-frame invalid samples that segment bridging
+        # may have embedded inside this segment.
+        shift_mask &= valid[seg_start:seg_end]
 
         regions = mask_to_regions(shift_mask)
         regions = merge_regions(regions, gap=3)
@@ -208,7 +220,7 @@ def detect_eye_gaze_events(
             global_peak = seg_start + peak_idx
 
             mag_score = float(np.clip((peak_val - threshold_factor) / (2 * threshold_factor), 0, 1))
-            dur_score = float(np.clip(duration / (FPS * 0.2), 0, 1))
+            dur_score = float(np.clip(duration / (fps * 0.2), 0, 1))
             confidence = 0.6 * mag_score + 0.4 * dur_score
 
             events.append(
@@ -218,7 +230,7 @@ def detect_eye_gaze_events(
                     end_frame=idx_to_frame.get(global_end, global_end),
                     peak_frame=idx_to_frame.get(global_peak, global_peak),
                     peak_value=peak_val,
-                    duration_ms=duration * (1000.0 / FPS),
+                    duration_ms=duration * (1000.0 / fps),
                     confidence=float(np.clip(confidence, 0, 1)),
                     label=label,
                 )
@@ -239,10 +251,12 @@ def detect_eye_squint(
     baseline_window=251,
     blink_events=None,
     idx_to_frame=None,
+    fps=FPS,
 ):
     """Detect sustained eye squint (partial closure) from eyelid parameters."""
     if idx_to_frame is None:
         idx_to_frame = build_idx_to_frame(successful_frames)
+    valid = as_valid_mask(valid, len(eyelid))
     events = []
 
     blink_mask = np.zeros(len(eyelid), dtype=bool)
@@ -269,6 +283,9 @@ def detect_eye_squint(
 
         seg_blink = blink_mask[seg_start:seg_end]
         squint_mask &= ~seg_blink
+        # Suppress detection on per-frame invalid samples that segment bridging
+        # may have embedded inside this segment.
+        squint_mask &= valid[seg_start:seg_end]
 
         regions = mask_to_regions(squint_mask)
         regions = merge_regions(regions, gap=3)
@@ -288,7 +305,7 @@ def detect_eye_squint(
 
             mean_dev = float(np.mean(seg_dev))
             amp_score = float(np.clip((mean_dev - threshold) / (3 * threshold), 0, 1))
-            dur_score = float(np.clip(duration / (FPS * 1.0), 0, 1))
+            dur_score = float(np.clip(duration / (fps * 1.0), 0, 1))
             confidence = 0.5 * amp_score + 0.5 * dur_score
 
             events.append(
@@ -298,7 +315,7 @@ def detect_eye_squint(
                     end_frame=idx_to_frame.get(global_end, global_end),
                     peak_frame=idx_to_frame.get(global_peak, global_peak),
                     peak_value=peak_val,
-                    duration_ms=duration * (1000.0 / FPS),
+                    duration_ms=duration * (1000.0 / fps),
                     confidence=float(np.clip(confidence, 0, 1)),
                     label="eye squint",
                 )

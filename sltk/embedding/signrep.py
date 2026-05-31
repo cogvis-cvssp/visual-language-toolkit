@@ -18,6 +18,8 @@ from typing import Any
 
 import numpy as np
 
+from sltk.exceptions import ValidationError
+
 logger = logging.getLogger(__name__)
 
 
@@ -78,13 +80,36 @@ class SignRepConfig:
     )
 
 
-# Mapping from old aggregation names to pipeline pooling methods
+# Mapping from old aggregation names to pipeline pooling methods.
+#
+# Only 'mean' and 'max' are meaningful and behave identically across both the
+# embed_video (pipeline pooling) and embed_frames (in-process) code paths.
+# 'first'/'last' previously aliased to the pipeline 'middle' pooling in
+# embed_video while embed_frames implemented them literally, so the two entry
+# points returned different embeddings for the same logical request. Rather than
+# silently disagree, they are no longer supported (see _resolve_aggregation).
 _AGGREGATION_TO_POOLING = {
     "mean": "mean_pool",
     "max": "max_pool",
-    "first": "middle",
-    "last": "middle",
 }
+
+# Aggregation names accepted by both embed_video and embed_frames.
+_SUPPORTED_AGGREGATIONS = tuple(_AGGREGATION_TO_POOLING)
+
+
+def _resolve_aggregation(aggregation: str) -> str:
+    """Validate an aggregation name and return its pipeline pooling method.
+
+    Raises ValueError for unknown/unsupported aggregations so that embed_video
+    and embed_frames share one consistent contract.
+    """
+    try:
+        return _AGGREGATION_TO_POOLING[aggregation]
+    except KeyError:
+        raise ValidationError(
+            f"Unknown aggregation: {aggregation!r}. "
+            f"Supported: {', '.join(_SUPPORTED_AGGREGATIONS)}"
+        ) from None
 
 
 class SignRepEmbedder:
@@ -163,7 +188,7 @@ class SignRepEmbedder:
 
         Args:
             video_path: Path to video file
-            aggregation: How to aggregate segment embeddings ('mean', 'max', 'first', 'last')
+            aggregation: How to aggregate segment embeddings ('mean' or 'max')
             return_all_segments: If True, return all segment embeddings
 
         Returns:
@@ -172,7 +197,8 @@ class SignRepEmbedder:
         """
         self._load_pipeline()
 
-        method = _AGGREGATION_TO_POOLING.get(aggregation, "mean_pool")
+        # Validate consistently with embed_frames (raises on unknown/unsupported).
+        method = _resolve_aggregation(aggregation)
         result = self._pipeline.extract_dictionary(
             video_path,
             method=method,
@@ -200,12 +226,16 @@ class SignRepEmbedder:
 
         Args:
             frames: Video frames as (T, H, W, C) numpy array (RGB)
-            aggregation: How to aggregate segment embeddings
+            aggregation: How to aggregate segment embeddings ('mean' or 'max')
             return_all_segments: If True, return all segment embeddings
 
         Returns:
             Embedding vector or dict with all segments
         """
+        # Validate up front so embed_frames and embed_video reject the same
+        # unsupported aggregations (including the removed 'first'/'last').
+        _resolve_aggregation(aggregation)
+
         self._load_pipeline()
         import torch
 
@@ -244,21 +274,15 @@ class SignRepEmbedder:
                 segment_features.append(latent)
 
         if not segment_features:
-            raise ValueError("Video too short to extract any segments")
+            raise ValidationError("Video too short to extract any segments")
 
         features_array = np.array(segment_features)
 
-        # Aggregate
+        # Aggregate (aggregation already validated above).
         if aggregation == "mean":
             embedding = features_array.mean(axis=0)
-        elif aggregation == "max":
+        else:  # "max"
             embedding = features_array.max(axis=0)
-        elif aggregation == "first":
-            embedding = features_array[0]
-        elif aggregation == "last":
-            embedding = features_array[-1]
-        else:
-            raise ValueError(f"Unknown aggregation: {aggregation}")
 
         # L2-normalize
         norm = np.linalg.norm(embedding)

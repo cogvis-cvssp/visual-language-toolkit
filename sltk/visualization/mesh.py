@@ -114,28 +114,34 @@ def render_mano_hands(
         is_right_list = [True] * len(vertices_list)
 
     renderer = pyrender.OffscreenRenderer(viewport_width=w, viewport_height=h, point_size=1.0)
-    scene = pyrender.Scene(bg_color=[0, 0, 0, 0.0], ambient_light=(0.3, 0.3, 0.3))
+    # try/finally guarantees the EGL/OpenGL context is released even if scene
+    # construction or render() raises (otherwise GPU contexts leak per frame).
+    try:
+        scene = pyrender.Scene(bg_color=[0, 0, 0, 0.0], ambient_light=(0.3, 0.3, 0.3))
 
-    for verts, cam_t, is_right in zip(vertices_list, cam_t_list, is_right_list):
-        vertex_colors = np.array([(*mesh_color, 1.0)] * verts.shape[0])
-        f = full_faces if is_right else faces_left
-        mesh = trimesh.Trimesh(verts.copy() + cam_t.copy(), f.copy(), vertex_colors=vertex_colors)
-        rot = trimesh.transformations.rotation_matrix(np.radians(180), [1, 0, 0])
-        mesh.apply_transform(rot)
-        scene.add(pyrender.Mesh.from_trimesh(mesh))
+        for verts, cam_t, is_right in zip(vertices_list, cam_t_list, is_right_list):
+            vertex_colors = np.array([(*mesh_color, 1.0)] * verts.shape[0])
+            f = full_faces if is_right else faces_left
+            mesh = trimesh.Trimesh(
+                verts.copy() + cam_t.copy(), f.copy(), vertex_colors=vertex_colors
+            )
+            rot = trimesh.transformations.rotation_matrix(np.radians(180), [1, 0, 0])
+            mesh.apply_transform(rot)
+            scene.add(pyrender.Mesh.from_trimesh(mesh))
 
-    camera_pose = np.eye(4)
-    camera = pyrender.IntrinsicsCamera(
-        fx=focal_length, fy=focal_length, cx=w / 2.0, cy=h / 2.0, zfar=1e12
-    )
-    scene.add(camera, pose=camera_pose)
+        camera_pose = np.eye(4)
+        camera = pyrender.IntrinsicsCamera(
+            fx=focal_length, fy=focal_length, cx=w / 2.0, cy=h / 2.0, zfar=1e12
+        )
+        scene.add(camera, pose=camera_pose)
 
-    for node in _create_raymond_lights():
-        scene.add_node(node)
+        for node in _create_raymond_lights():
+            scene.add_node(node)
 
-    color, _ = renderer.render(scene, flags=pyrender.RenderFlags.RGBA)
-    color = color.astype(np.float32) / 255.0
-    renderer.delete()
+        color, _ = renderer.render(scene, flags=pyrender.RenderFlags.RGBA)
+        color = color.astype(np.float32) / 255.0
+    finally:
+        renderer.delete()
 
     valid_mask = color[:, :, 3:4]
     output = color[:, :, :3] * valid_mask + (1 - valid_mask) * image[:, :, ::-1]
@@ -173,28 +179,32 @@ def render_smplx_body(
     image = frame.astype(np.float32) / 255.0
 
     renderer = pyrender.OffscreenRenderer(viewport_width=w, viewport_height=h, point_size=1.0)
-    scene = pyrender.Scene(bg_color=[0, 0, 0, 0.0], ambient_light=(0.3, 0.3, 0.3))
+    # try/finally guarantees the EGL/OpenGL context is released even if scene
+    # construction or render() raises (otherwise GPU contexts leak per frame).
+    try:
+        scene = pyrender.Scene(bg_color=[0, 0, 0, 0.0], ambient_light=(0.3, 0.3, 0.3))
 
-    vertex_colors = np.array([(*mesh_color, 1.0)] * vertices.shape[0])
-    mesh = trimesh.Trimesh(
-        vertices.copy() + cam_t.copy(), faces.copy(), vertex_colors=vertex_colors
-    )
-    rot = trimesh.transformations.rotation_matrix(np.radians(180), [1, 0, 0])
-    mesh.apply_transform(rot)
-    scene.add(pyrender.Mesh.from_trimesh(mesh))
+        vertex_colors = np.array([(*mesh_color, 1.0)] * vertices.shape[0])
+        mesh = trimesh.Trimesh(
+            vertices.copy() + cam_t.copy(), faces.copy(), vertex_colors=vertex_colors
+        )
+        rot = trimesh.transformations.rotation_matrix(np.radians(180), [1, 0, 0])
+        mesh.apply_transform(rot)
+        scene.add(pyrender.Mesh.from_trimesh(mesh))
 
-    camera_pose = np.eye(4)
-    camera = pyrender.IntrinsicsCamera(
-        fx=focal_length, fy=focal_length, cx=w / 2.0, cy=h / 2.0, zfar=1e12
-    )
-    scene.add(camera, pose=camera_pose)
+        camera_pose = np.eye(4)
+        camera = pyrender.IntrinsicsCamera(
+            fx=focal_length, fy=focal_length, cx=w / 2.0, cy=h / 2.0, zfar=1e12
+        )
+        scene.add(camera, pose=camera_pose)
 
-    for node in _create_raymond_lights():
-        scene.add_node(node)
+        for node in _create_raymond_lights():
+            scene.add_node(node)
 
-    color, _ = renderer.render(scene, flags=pyrender.RenderFlags.RGBA)
-    color = color.astype(np.float32) / 255.0
-    renderer.delete()
+        color, _ = renderer.render(scene, flags=pyrender.RenderFlags.RGBA)
+        color = color.astype(np.float32) / 255.0
+    finally:
+        renderer.delete()
 
     valid_mask = color[:, :, 3:4]
     output = color[:, :, :3] * valid_mask + (1 - valid_mask) * image[:, :, ::-1]
@@ -244,32 +254,36 @@ def render_flame_face(
     image = frame.astype(np.float32) / 255.0
 
     renderer = pyrender.OffscreenRenderer(viewport_width=w, viewport_height=h, point_size=1.0)
-    scene = pyrender.Scene(bg_color=[0, 0, 0, 0.0], ambient_light=(0.3, 0.3, 0.3))
+    # try/finally guarantees the EGL/OpenGL context is released even if scene
+    # construction or render() raises (otherwise GPU contexts leak per frame).
+    try:
+        scene = pyrender.Scene(bg_color=[0, 0, 0, 0.0], ambient_light=(0.3, 0.3, 0.3))
 
-    # Map image-natural cam_t (image-y-down, +Z = depth into scene) into
-    # pyrender OpenGL camera space (image-y-up, -Z = into scene). See note
-    # in the docstring — this replaces the 180° X-rotation used by the
-    # MANO/SMPL-X renderers, which is wrong for FLAME.
-    cam_t_flip = np.array([1.0, -1.0, -1.0], dtype=np.float32)
+        # Map image-natural cam_t (image-y-down, +Z = depth into scene) into
+        # pyrender OpenGL camera space (image-y-up, -Z = into scene). See note
+        # in the docstring — this replaces the 180° X-rotation used by the
+        # MANO/SMPL-X renderers, which is wrong for FLAME.
+        cam_t_flip = np.array([1.0, -1.0, -1.0], dtype=np.float32)
 
-    for verts, cam_t in zip(vertices_list, cam_t_list):
-        vertex_colors = np.array([(*mesh_color, 1.0)] * verts.shape[0])
-        positioned = verts + (cam_t * cam_t_flip)
-        mesh = trimesh.Trimesh(positioned, faces.copy(), vertex_colors=vertex_colors)
-        scene.add(pyrender.Mesh.from_trimesh(mesh))
+        for verts, cam_t in zip(vertices_list, cam_t_list):
+            vertex_colors = np.array([(*mesh_color, 1.0)] * verts.shape[0])
+            positioned = verts + (cam_t * cam_t_flip)
+            mesh = trimesh.Trimesh(positioned, faces.copy(), vertex_colors=vertex_colors)
+            scene.add(pyrender.Mesh.from_trimesh(mesh))
 
-    camera_pose = np.eye(4)
-    camera = pyrender.IntrinsicsCamera(
-        fx=focal_length, fy=focal_length, cx=w / 2.0, cy=h / 2.0, zfar=1e12
-    )
-    scene.add(camera, pose=camera_pose)
+        camera_pose = np.eye(4)
+        camera = pyrender.IntrinsicsCamera(
+            fx=focal_length, fy=focal_length, cx=w / 2.0, cy=h / 2.0, zfar=1e12
+        )
+        scene.add(camera, pose=camera_pose)
 
-    for node in _create_raymond_lights():
-        scene.add_node(node)
+        for node in _create_raymond_lights():
+            scene.add_node(node)
 
-    color, _ = renderer.render(scene, flags=pyrender.RenderFlags.RGBA)
-    color = color.astype(np.float32) / 255.0
-    renderer.delete()
+        color, _ = renderer.render(scene, flags=pyrender.RenderFlags.RGBA)
+        color = color.astype(np.float32) / 255.0
+    finally:
+        renderer.delete()
 
     valid_mask = color[:, :, 3:4]
     output = color[:, :, :3] * valid_mask + (1 - valid_mask) * image[:, :, ::-1]

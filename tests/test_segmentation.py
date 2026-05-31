@@ -241,7 +241,28 @@ class TestSaveAsJson:
         assert seg["start_frame"] == 1
         assert seg["end_frame"] == 2
         assert seg["start_sec"] == pytest.approx(0.1)
-        assert seg["end_sec"] == pytest.approx(0.2)
+        # Exclusive end: the inclusive last frame (2) ends at (2 + 1) / fps,
+        # matching the ELAN writer's end_ms convention.
+        assert seg["end_sec"] == pytest.approx(0.3)
+
+    def test_adjacent_signs_split_on_begin(self, tmp_path):
+        """A BEGIN(2) must split two adjacent signs with no OUT between them.
+
+        Regression for the writer that merged adjacent signs into one segment.
+        """
+        from sltk.segmentation.output import save_as_json
+
+        # Two signs back-to-back: BEGIN,IN,IN | BEGIN,IN  -> must be 2 segments
+        predictions = {"test": torch.tensor([0, 2, 1, 1, 2, 1, 0])}
+        out = save_as_json(predictions, tmp_path / "out.json", fps=25.0)
+
+        with open(out) as f:
+            data = json.load(f)
+
+        segs = data["test"]["segments"]
+        assert len(segs) == 2
+        assert (segs[0]["start_frame"], segs[0]["end_frame"]) == (1, 3)
+        assert (segs[1]["start_frame"], segs[1]["end_frame"]) == (4, 5)
 
 
 class TestSaveAsElan:
@@ -340,16 +361,33 @@ class TestInferenceRunnerConstruction:
 
 
 class TestGetRunner:
-    """Test thread-safe singleton."""
+    """Test the per-(checkpoint, device) cached runner."""
 
-    def test_singleton_returns_same_instance(self):
+    def test_cached_runner_returned_for_same_key(self):
         import sltk.segmentation.runner as runner_mod
 
         mock_runner = MagicMock()
-        original = runner_mod._runner
+        original = dict(runner_mod._runners)
         try:
-            runner_mod._runner = mock_runner
+            runner_mod._runners[(None, "auto")] = mock_runner
             result = runner_mod.get_runner()
             assert result is mock_runner
         finally:
-            runner_mod._runner = original
+            runner_mod._runners.clear()
+            runner_mod._runners.update(original)
+
+    def test_different_checkpoint_builds_separate_runner(self):
+        import sltk.segmentation.runner as runner_mod
+
+        mock_a = MagicMock()
+        mock_b = MagicMock()
+        original = dict(runner_mod._runners)
+        try:
+            runner_mod._runners[("ckptA", "auto")] = mock_a
+            runner_mod._runners[("ckptB", "auto")] = mock_b
+            # A later call with a different checkpoint must NOT return the first.
+            assert runner_mod.get_runner(checkpoint_path="ckptA") is mock_a
+            assert runner_mod.get_runner(checkpoint_path="ckptB") is mock_b
+        finally:
+            runner_mod._runners.clear()
+            runner_mod._runners.update(original)

@@ -162,8 +162,11 @@ class How2SignDataset(BaseDataset):
                     or row.get("text", "")
                 )
 
-                start_time = float(row.get("START_REALIGNED", 0) or row.get("start", 0) or 0)
-                end_time = float(row.get("END_REALIGNED", 0) or row.get("end", 0) or 0)
+                # Timing cells in realigned/scraped CSVs can be malformed
+                # (e.g. 'NaN', whitespace, repeated headers). Parse defensively
+                # so one bad row can't abort loading the whole annotation file.
+                start_time = self._safe_float(row.get("START_REALIGNED") or row.get("start"))
+                end_time = self._safe_float(row.get("END_REALIGNED") or row.get("end"))
 
                 samples.append(
                     {
@@ -178,6 +181,18 @@ class How2SignDataset(BaseDataset):
 
         return samples
 
+    @staticmethod
+    def _safe_float(value: Any, default: float = 0.0) -> float:
+        """Convert a CSV timing cell to float, falling back to default on bad input."""
+        if value is None:
+            return default
+        try:
+            return float(value)
+        except (ValueError, TypeError):
+            # Malformed timing cell (e.g. 'NaN' text, stray header, whitespace);
+            # treat as missing rather than crashing dataset construction.
+            return default
+
     def _load_index(self) -> list[str]:
         """Get sample IDs for current split."""
         samples = self._annotations.get(self.split, [])
@@ -185,13 +200,12 @@ class How2SignDataset(BaseDataset):
 
     def _load_sample(self, sample_id: str) -> Sample:
         """Load a single How2Sign sample."""
-        # Find sample in annotations
-        samples = self._annotations.get(self.split, [])
-        sample_meta = None
-        for s in samples:
-            if s["id"] == sample_id:
-                sample_meta = s
-                break
+        # O(1) lookup via an id->meta index built once (a per-sample linear scan
+        # makes full iteration O(n^2)).
+        if not hasattr(self, "_by_id"):
+            samples = self._annotations.get(self.split, [])
+            self._by_id = {s["id"]: s for s in samples}
+        sample_meta = self._by_id.get(sample_id)
 
         if sample_meta is None:
             raise SampleNotFoundError(sample_id, self.NAME)

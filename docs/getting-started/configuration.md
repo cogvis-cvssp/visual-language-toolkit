@@ -37,16 +37,6 @@ export SLTK_FEATURE_POOL_ROOT="/vol/research/SignFeaturePool"
 export SLTK_DATASETS_ROOT="/vol/research/datasets"
 ```
 
-### API Server
-
-```bash
-# CORS origins allowed by the API
-export SLTK_CORS_ORIGINS="http://localhost:5173,http://localhost:3000"
-
-# Filesystem paths the API is allowed to access
-export SLTK_ALLOWED_PATHS="/vol/research,/home,/data"
-```
-
 ## Extractor Configuration
 
 Each extractor has its own config dataclass. Pass it when constructing the extractor:

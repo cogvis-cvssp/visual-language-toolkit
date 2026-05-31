@@ -16,6 +16,8 @@ from typing import NamedTuple
 import numpy as np
 import torch
 
+from sltk.exceptions import ValidationError
+
 logger = logging.getLogger(__name__)
 
 
@@ -290,7 +292,7 @@ class SMPLFXFitter:
                 num_frames,
             )
         if num_frames <= 0:
-            raise ValueError(
+            raise ValidationError(
                 "No common frames across modalities "
                 f"(RTM={rtm_T}, WiLoR={wilor_T}, NLF={nlf_T})."
             )

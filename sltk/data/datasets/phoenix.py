@@ -165,13 +165,13 @@ class Phoenix2014TDataset(BaseDataset):
     def _load_sample(self, sample_id: str) -> Sample:
         """Load a single Phoenix-2014T sample."""
         split_name = self._get_split_name()
-        samples = self._annotations.get(split_name, [])
 
-        sample_meta = None
-        for s in samples:
-            if s["id"] == sample_id:
-                sample_meta = s
-                break
+        # O(1) lookup via an id->meta index built once (a per-sample linear scan
+        # makes full iteration O(n^2)).
+        if not hasattr(self, "_by_id"):
+            samples = self._annotations.get(split_name, [])
+            self._by_id = {s["id"]: s for s in samples}
+        sample_meta = self._by_id.get(sample_id)
 
         if sample_meta is None:
             raise SampleNotFoundError(sample_id, self.NAME)

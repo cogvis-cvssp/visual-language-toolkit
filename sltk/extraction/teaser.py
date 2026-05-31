@@ -192,28 +192,31 @@ class TeaserExtractor(PoseExtractor):
             all_results: list[dict[str, Any]] = []
             n_batches = (total_frames + batch_size - 1) // batch_size
 
-            pbar = tqdm(
-                range(0, total_frames, batch_size), total=n_batches, desc="TEASER inference"
-            )
-            for batch_start in pbar:
-                batch_frames: list[np.ndarray] = []
-                batch_indices: list[int] = []
+            # Ensure the VideoCapture is always released, even if inference raises
+            # (e.g. OOM / shape error) inside the loop below.
+            try:
+                pbar = tqdm(
+                    range(0, total_frames, batch_size), total=n_batches, desc="TEASER inference"
+                )
+                for batch_start in pbar:
+                    batch_frames: list[np.ndarray] = []
+                    batch_indices: list[int] = []
 
-                for idx in range(batch_start, min(batch_start + batch_size, total_frames)):
-                    ret, frame = cap.read()
-                    if not ret:
+                    for idx in range(batch_start, min(batch_start + batch_size, total_frames)):
+                        ret, frame = cap.read()
+                        if not ret:
+                            break
+                        batch_frames.append(frame)  # BGR uint8
+                        batch_indices.append(idx)
+
+                    if not batch_frames:
                         break
-                    batch_frames.append(frame)  # BGR uint8
-                    batch_indices.append(idx)
 
-                if not batch_frames:
-                    break
-
-                pbar.set_postfix(frames=f"{batch_start + len(batch_frames)}/{total_frames}")
-                batch_result = self._processor.process_frames(batch_frames, batch_indices)
-                all_results.append(batch_result)
-
-            cap.release()
+                    pbar.set_postfix(frames=f"{batch_start + len(batch_frames)}/{total_frames}")
+                    batch_result = self._processor.process_frames(batch_frames, batch_indices)
+                    all_results.append(batch_result)
+            finally:
+                cap.release()
 
             # Merge batches
             merged = self._merge_batch_results(all_results, total_frames)
@@ -415,39 +418,19 @@ class TeaserExtractor(PoseExtractor):
         output_path: str | Path,
         video_info: dict[str, Any],
     ) -> None:
-        """Save TEASER results in H5 format."""
-        import h5py
+        """Save TEASER results in the canonical dense detection schema."""
+        from sltk.io.detections import DetectionSequence
 
-        output_path = Path(output_path)
-        output_path.parent.mkdir(parents=True, exist_ok=True)
-        ckw = self._get_compression_kwargs(self.config.compress)
-
-        with h5py.File(output_path, "w") as f:
-            # FLAME parameter group
-            flame_grp = f.create_group("flame")
-            for key, value in results["flame"].items():
-                flame_grp.create_dataset(key, data=value, **ckw)
-
-            # Top-level arrays
-            for key in [
-                "pose_params",
-                "cam",
-                "boxes",
-                "boxes_scores",
-                "successful_frames",
-                "frame_idx",
-            ]:
-                if key in results and results[key] is not None:
-                    f.create_dataset(key, data=results[key], **ckw)
-
-            # Optional FLAME landmarks (computed post-hoc by FLAMEProcessor)
-            if "landmarks_2d" in results and results["landmarks_2d"] is not None:
-                f.create_dataset("landmarks_2d", data=results["landmarks_2d"], **ckw)
-
-            # Metadata
-            f.attrs["fps"] = video_info["fps"]
-            f.attrs["num_frames"] = video_info["num_frames"]
-            f.attrs["extractor"] = self.name
+        attrs = {
+            "extractor": self.name,
+            "fps": video_info["fps"],
+            "num_frames": video_info["num_frames"],
+        }
+        if "width" in video_info and "height" in video_info:
+            attrs["resolution"] = (video_info["width"], video_info["height"])
+        DetectionSequence.from_extractor_results(results, attrs).save(
+            Path(output_path), compress=self.config.compress
+        )
 
     # -------------------------------------------------------------------
     # Cleanup

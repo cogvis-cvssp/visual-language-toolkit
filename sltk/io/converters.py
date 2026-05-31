@@ -220,7 +220,10 @@ def convert_wlasl_json(
             fps = instance.get("fps", 25)
 
             segments = []
-            if start is not None and end is not None and fps:
+            # WLASL uses frame_end == -1 (and frame_start can be -1) to mean
+            # "whole clip / unknown". Only emit a bounded segment when the frame
+            # range is valid (end > start > = 0); otherwise leave segments empty.
+            if start is not None and end is not None and fps and end > 0 and end > start:
                 start_sec = start / fps
                 end_sec = end / fps
                 segments.append(

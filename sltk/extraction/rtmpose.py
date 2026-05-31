@@ -174,7 +174,10 @@ class RTMPoseExtractor(PoseExtractor):
             return ExtractionResult(errors=[f"Cannot open video: {e}"])
 
         total_frames = len(vr)
-        fps = round(vr.get_avg_fps())
+        # Preserve fractional fps (e.g. 29.97, 23.976) to keep frame->time
+        # mapping accurate and consistent with the other extractors; rounding
+        # here drifts downstream timestamps/segment alignment.
+        fps = float(vr.get_avg_fps())
         frame_shape: tuple[int, int] = tuple(vr[0].shape[:2])  # type: ignore[assignment]
         batch_size = self.config.img_batch_size
 

@@ -29,6 +29,8 @@ from typing import Any
 
 import numpy as np
 
+from sltk.exceptions import ValidationError
+
 logger = logging.getLogger(__name__)
 
 # SHA256 checksums for MediaPipe model files
@@ -117,7 +119,7 @@ def download_with_verification(
             if not verify_checksum(temp_path, expected_hash):
                 actual_hash = compute_model_checksum(temp_path)
                 temp_path.unlink()
-                raise ValueError(
+                raise ValidationError(
                     f"Checksum verification failed for {dest_path.name}. "
                     f"Expected: {expected_hash}, Got: {actual_hash}. "
                     "The downloaded file may be corrupted or tampered with."
@@ -517,6 +519,33 @@ class MediaPipeExtractor(PoseExtractor):
             self.load_model()
 
         num_frames = len(frames)
+
+        # Empty input: emit a stable zero-length schema instead of crashing in
+        # the np.concatenate below (empty lists -> 1-D (0,) arrays that cannot
+        # be concatenated on axis=1). Always 75 keypoints (33 body + 21 + 21).
+        if num_frames == 0:
+            empty_data = np.zeros((0, 75, 3), dtype=np.float32)
+            empty_conf = np.zeros((0, 75), dtype=np.float32)
+            poses = PoseSequence(
+                data=empty_data,
+                fps=fps,
+                format="mediapipe",
+                confidence=empty_conf,
+                metadata={
+                    "num_body_keypoints": 33,
+                    "num_hand_keypoints": 21,
+                    "keypoint_order": ["body", "left_hand", "right_hand"],
+                    "extractor": self.name,
+                    "video_mode": self.config.use_video_mode and not self._use_legacy_api,
+                },
+            )
+            return ExtractionResult(
+                poses=poses,
+                num_frames=0,
+                num_detections=0,
+                fps=fps,
+                metadata=poses.metadata,
+            )
 
         # Initialize storage
         body_data = []

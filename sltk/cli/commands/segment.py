@@ -1,0 +1,233 @@
+"""Segmentation and gloss-spotting commands: ``segment``, ``spot``."""
+
+from pathlib import Path
+
+import click
+
+from sltk.cli._helpers import _VIDEO_EXTENSIONS, _open_in_elan
+
+
+@click.command("segment")
+@click.argument("input_path", type=click.Path(exists=True))
+@click.option(
+    "--output", "-o", type=click.Path(), default=None, help="Output path (.json, .eaf, or .pt)"
+)
+@click.option(
+    "--format",
+    "-f",
+    "output_format",
+    type=click.Choice(["json", "elan", "pt"]),
+    default="json",
+    help="Output format",
+)
+@click.option(
+    "--fps", type=float, default=None, help="Video FPS (auto-detected from video/H5 if omitted)"
+)
+@click.option("--video", type=click.Path(), default=None, help="Video path to link in ELAN output")
+@click.option("--device", "-d", default="auto", help="Torch device")
+@click.option(
+    "--batch-size",
+    "-b",
+    type=int,
+    default=None,
+    help="WiLoR batch size (only when input is a video)",
+)
+@click.option(
+    "--keep-h5/--no-keep-h5", default=True, help="Keep intermediate WiLoR H5 when input is a video"
+)
+@click.option(
+    "--open", "open_elan", is_flag=True, default=False, help="Open the output .eaf in ELAN"
+)
+def segment(input_path, output, output_format, fps, video, device, batch_size, keep_h5, open_elan):
+    """Segment signs from WiLoR H5 features or directly from video.
+
+    INPUT_PATH can be a .h5 file, a directory of .h5 files, or a video file.
+    When a video is given, WiLoR hand extraction runs automatically first.
+
+    \b
+    Examples:
+      sltk segment video_wilor.h5
+      sltk segment video.mp4                          # auto-extracts WiLoR first
+      sltk segment video.mp4 -f elan -o segments.eaf
+      sltk segment video_wilor.h5 -o segments.eaf -f elan --video video.mp4
+      sltk segment poses/ -o results.json
+    """
+    from sltk.segmentation.output import OutputFormat
+    from sltk.segmentation.postprocess import extract_segments
+    from sltk.segmentation.runner import segment_h5
+
+    input_p = Path(input_path)
+    is_video = input_p.is_file() and input_p.suffix.lower() in _VIDEO_EXTENSIONS
+    h5_input = input_path
+    extracted_fps = None
+
+    # ── If input is a video, run WiLoR extraction first ────────
+    if is_video:
+        import torch
+
+        wilor_h5 = str(input_p.with_name(f"{input_p.stem}_wilor.h5"))
+
+        click.echo(f"[1/2] Extracting WiLoR hands from {input_p.name}...")
+        click.echo("  This requires a CUDA GPU and ~2.5 GB of model weights.")
+
+        try:
+            from sltk.extraction.wilor import WiLoRConfig, WiLoRExtractor
+
+            config = WiLoRConfig(device=device)
+            if batch_size is not None:
+                config.img_batch_size = batch_size
+
+            with WiLoRExtractor(config) as ext:
+                click.echo("  Loading WiLoR model...")
+                ext.load_model()
+                click.echo("  Running hand detection + pose estimation...")
+                wilor_result = ext.extract_from_video(str(input_p), wilor_h5)
+
+            extracted_fps = wilor_result.fps
+            if torch.cuda.is_available():
+                torch.cuda.empty_cache()
+
+            click.echo(
+                f"  Done: {wilor_result.num_frames} frames, "
+                f"{wilor_result.num_detections} hand detections, "
+                f"{extracted_fps:.1f} FPS"
+            )
+            click.echo(f"  WiLoR H5: {wilor_h5}")
+
+        except RuntimeError as e:
+            if "CUDA" in str(e) or "out of memory" in str(e):
+                raise click.ClickException(
+                    f"GPU error during WiLoR extraction: {e}\n"
+                    "Try reducing --batch-size or using --device cpu"
+                )
+            raise click.ClickException(f"WiLoR extraction failed: {e}")
+        except Exception as e:
+            raise click.ClickException(f"WiLoR extraction failed: {e}")
+
+        h5_input = wilor_h5
+        # Default video link to the input video for ELAN output
+        if video is None:
+            video = str(input_p)
+
+        step_label = "[2/2] "
+    else:
+        step_label = ""
+
+    # ── Resolve FPS ────────────────────────────────────────────
+    if fps is None:
+        fps = extracted_fps or 25.0
+
+    # ── Resolve output path ────────────────────────────────────
+    fmt_map = {"json": OutputFormat.JSON, "elan": OutputFormat.ELAN, "pt": OutputFormat.PT}
+    fmt = fmt_map[output_format]
+
+    if output is None:
+        suffix = {"json": ".json", "elan": ".eaf", "pt": ".pt"}[output_format]
+        stem = input_p.stem if is_video else Path(h5_input).stem
+        output = str(input_p.with_name(f"{stem}_segments{suffix}"))
+
+    # ── Run segmentation ───────────────────────────────────────
+    click.echo(f"{step_label}Segmenting{' ' + Path(h5_input).name if not is_video else ''}...")
+    click.echo("  Loading segmentation model (~180 MB)...")
+
+    try:
+        predictions = segment_h5(
+            h5_input,
+            output_path=output,
+            output_format=fmt,
+            fps=fps,
+            media_path=video,
+            checkpoint_path=None,
+        )
+
+        for name, labels in predictions.items():
+            segs = extract_segments(labels)
+            n_frames = len(labels)
+            click.echo(f"  {name}: {len(segs)} segments ({n_frames} frames)")
+
+        click.echo(f"  Output: {output}")
+
+        # Clean up intermediate H5 if requested
+        if is_video and not keep_h5:
+            Path(wilor_h5).unlink(missing_ok=True)
+            click.echo(f"  Removed intermediate: {wilor_h5}")
+
+        if open_elan and output_format == "elan":
+            click.echo("\nOpening in ELAN...")
+            _open_in_elan(output)
+
+    except FileNotFoundError as e:
+        raise click.ClickException(str(e))
+    except Exception as e:
+        raise click.ClickException(f"Segmentation failed: {e}")
+
+
+@click.command("spot")
+@click.argument("video", type=click.Path(exists=True))
+@click.option(
+    "--segments", "-s", type=click.Path(exists=True), required=True, help="Segments JSON file"
+)
+@click.option(
+    "--dictionary",
+    "-D",
+    type=click.Path(exists=True),
+    multiple=True,
+    required=True,
+    help="Dictionary directory (repeatable)",
+)
+@click.option("--output", "-o", type=click.Path(), default=None, help="Output .eaf path")
+@click.option("--top-k", "-k", type=int, default=10, help="Top-K glosses per segment")
+@click.option("--stride", type=int, default=4, help="Frame stride for feature extraction")
+@click.option(
+    "--pooling", type=click.Choice(["max", "mean"]), default="max", help="Segment pooling strategy"
+)
+def spot(video, segments, dictionary, output, top_k, stride, pooling):
+    """Spot glosses in video segments using SignRep.
+
+    Matches each detected segment against a dictionary of known signs
+    by cosine similarity of 768-dim visual embeddings.
+
+    \b
+    Examples:
+      sltk spot video.mp4 -s segments.json -D dict/ -o spotted.eaf
+      sltk spot video.mp4 -s segments.json -D dict1/ -D dict2/ -k 5
+    """
+    from sltk.embedding.pipeline import SignRepPipeline
+
+    video_path = Path(video)
+    if output is None:
+        output = str(video_path.with_name(f"{video_path.stem}_spotted.eaf"))
+
+    click.echo(f"Spotting glosses in {video_path.name}...")
+
+    try:
+        pipeline = SignRepPipeline()
+        result = pipeline.spot_from_video(
+            video_path=str(video),
+            segments_json=segments,
+            dictionary_dirs=[str(d) for d in dictionary],
+            top_k=top_k,
+            stride=stride,
+            segment_pooling=pooling,
+        )
+
+        click.echo(f"  Segments matched: {len(result.segments)}")
+
+        # Show top matches for first few segments
+        for seg in result.segments[:5]:
+            if seg.top_glosses:
+                best = seg.top_glosses[0]
+                click.echo(
+                    f"    {seg.start_ms}ms–{seg.end_ms}ms: "
+                    f"{best['gloss']} ({best['similarity']:.3f})"
+                )
+        if len(result.segments) > 5:
+            click.echo(f"    ... and {len(result.segments) - 5} more")
+
+        result.save_eaf(output, media_path=str(video))
+        click.echo(f"  Output: {output}")
+
+    except FileNotFoundError as e:
+        raise click.ClickException(str(e))
+    except Exception as e:
+        raise click.ClickException(f"Gloss spotting failed: {e}")

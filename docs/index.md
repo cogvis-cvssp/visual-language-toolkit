@@ -139,7 +139,8 @@ Running the full pipeline on a video generates an ELAN file with these tiers:
 
 ## Extraction Backends
 
-Five pose estimation backends share the same interface:
+Four pose estimation backends share the same interface (a fifth, RTMPose, ships
+in-tree but is not currently registered):
 
 | Extractor | Output | GPU | Use Case |
 |-----------|--------|-----|----------|
@@ -147,7 +148,6 @@ Five pose estimation backends share the same interface:
 | **NLF** | 55 SMPL-X body joints + parameters | Yes | Full-body pose, eye gaze (NMS) |
 | **TEASER** | FLAME face params (jaw, expression, eyelid) | Yes | Non-manual signal detection |
 | **MediaPipe** | 33 body + 42 hand + 468 face landmarks | No | Quick prototyping, CPU-only |
-| **RTMPose** | 133 COCO-WholeBody, multi-person | Yes | Multi-signer scenes |
 
 ```python
 # All extractors follow the same pattern
@@ -189,7 +189,7 @@ print(f"{sample.glosses[0]}: {sample.video_path}")
 Step-by-step guides for every part of the toolkit:
 
 - **[End-to-End Pipeline](tutorials/full_pipeline.md)** — Video to multi-tier ELAN file in 5 steps
-- **[Pose Extraction](tutorials/extraction.md)** — WiLoR hands, NLF body, TEASER face, MediaPipe, RTMPose
+- **[Pose Extraction](tutorials/extraction.md)** — WiLoR hands, NLF body, TEASER face, MediaPipe
 - **[Sign Segmentation](tutorials/segmentation.md)** — Automatic sign boundary detection with BIO labels
 - **[Gloss Spotting](tutorials/similarity.md)** — Dictionary matching with SignRep embeddings
 - **[Non-Manual Signals](tutorials/nms.md)** — Blinks, nods, shakes, mouth, gaze detection
@@ -203,6 +203,11 @@ Step-by-step guides for every part of the toolkit:
 - [Installation](getting-started/installation.md) — Install options, GPU setup, weight management
 - [Quick Start](getting-started/quickstart.md) — Load a dataset, extract poses, run the pipeline
 - [Configuration](getting-started/configuration.md) — Environment variables and extractor configs
+
+## Concepts
+
+- [Core Data Types](concepts/data-types.md) — `PoseSequence`, `Segment`/`SegmentList`, `Sample`, `DetectionSequence`, `ExtractionResult`
+- [Runners & the Model Lifecycle](concepts/runners.md) — load-once / run-many: extractors, the segmentation runner, NMS, and embedding
 
 ## API Reference
 

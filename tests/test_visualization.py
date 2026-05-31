@@ -100,11 +100,11 @@ class TestSkeletonDrawing:
         kpts = rng.uniform(0.2, 0.8, (33, 3)).astype(np.float32)
         confidence = np.zeros(33, dtype=np.float32)  # All zero confidence
 
+        before = frame.copy()
         draw_mediapipe_skeleton(frame, kpts, confidence)
-        # With zero confidence, nothing should be drawn (connections skipped)
-        # Some edge connections may still draw if endpoints aren't both checked,
-        # but the main point is that most drawing is suppressed
-        # We just verify it doesn't crash
+        # With all-zero confidence every joint is below the 0.1 threshold, so no
+        # drawing should occur and the black frame must be left untouched.
+        assert np.array_equal(frame, before)
 
     def test_draw_wilor_hands(self):
         """draw_wilor_hands draws hand detections."""
@@ -671,17 +671,6 @@ class TestPipelineEdgeCases:
         source = tmp_path / "overlay.mp4"
         source.write_bytes(b"original mp4v content")
         original_content = source.read_bytes()
-
-        # Mock ffmpeg to fail
-        with patch("shutil.which", return_value="/usr/bin/ffmpeg"):
-            with patch(
-                "subprocess.run",
-                side_effect=Exception("ffmpeg segfault"),
-            ):
-                # _reencode_h264 catches (CalledProcessError, TimeoutExpired, OSError)
-                # but a generic Exception is NOT caught -- this would propagate!
-                # Let's test with the actual caught exceptions:
-                pass
 
         # Test with CalledProcessError (which IS caught)
         import subprocess

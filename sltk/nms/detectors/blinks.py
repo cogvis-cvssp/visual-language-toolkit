@@ -6,7 +6,7 @@ from scipy.signal import find_peaks, peak_widths
 
 from ..constants import EXPR_BLINK_INDICES, FPS
 from ..models import BlinkEvent
-from ..processing.utils import build_idx_to_frame
+from ..processing.utils import as_valid_mask, build_idx_to_frame
 
 
 def detect_blinks_in_segment(
@@ -117,11 +117,13 @@ def detect_blinks(
     min_confidence=0.10,
     expression=None,
     idx_to_frame=None,
+    fps=FPS,
     verbose=False,
 ):
     """Detect blinks across all valid segments."""
     if idx_to_frame is None:
         idx_to_frame = build_idx_to_frame(successful_frames)
+    valid = as_valid_mask(valid, len(eyelid))
 
     all_blinks = []
     rejected = 0
@@ -143,6 +145,12 @@ def detect_blinks(
             global_left = seg_start + peak["left"]
             global_right = seg_start + peak["right"]
 
+            # Skip blinks whose peak lands on a per-frame invalid sample that
+            # segment bridging may have embedded inside this segment.
+            if not valid[global_idx]:
+                rejected += 1
+                continue
+
             conf = compute_confidence(
                 peak,
                 seg_signal,
@@ -155,9 +163,9 @@ def detect_blinks(
                 rejected += 1
                 continue
 
-            width_ms = peak["width_frames"] * (1000.0 / FPS)
+            width_ms = peak["width_frames"] * (1000.0 / fps)
             duration_frames = peak["right"] - peak["left"] + 1
-            duration_ms = duration_frames * (1000.0 / FPS)
+            duration_ms = duration_frames * (1000.0 / fps)
 
             all_blinks.append(
                 BlinkEvent(

@@ -1,253 +1,187 @@
 # I/O Module
 
-File I/O for ELAN annotations and HDF5 pose files.
+File I/O for ELAN annotations, detection/pose HDF5 files, unified annotations,
+and annotation-format converters.
 
-## ELAN Files
-
-Read and write ELAN annotation files (.eaf format).
-
-### Reading ELAN Files
+## Overview
 
 ```python
-from sltk.io import read_eaf, get_eaf_tiers, get_eaf_metadata
-
-# Read all annotations
-segments = read_eaf("annotations.eaf")
-print(f"Loaded {len(segments)} segments")
-
-for seg in segments:
-    print(f"{seg.start:.2f}s - {seg.end:.2f}s: {seg.label} (tier: {seg.tier})")
-
-# Read specific tiers only
-gloss_segments = read_eaf("annotations.eaf", tiers=["Gloss", "DominantHand"])
-
-# Include empty annotations
-all_segments = read_eaf("annotations.eaf", include_empty=True)
-
-# Get tier names without loading all data
-tiers = get_eaf_tiers("annotations.eaf")
-print(f"Available tiers: {tiers}")
-
-# Get file metadata
-metadata = get_eaf_metadata("annotations.eaf")
-print(f"Author: {metadata['author']}")
-print(f"Date: {metadata['date']}")
-print(f"Media files: {metadata['media_files']}")
+from sltk.io import read_eaf, write_eaf, load_detections, load_poses_h5
 ```
 
-### Writing ELAN Files
+- **ELAN** (`sltk.io.elan`) — read/write `.eaf` annotation files to/from
+  `SegmentList`. An XML-preserving round-trip document lives in
+  `sltk.io.elan_roundtrip.ElanDocument`.
+- **Unified detection schema** (`sltk.io.detections`) — the canonical, dense
+  HDF5 layout every extractor writes (`schema_version = 2`). Read *any*
+  extractor's output with one call, `load_detections(path)` → a
+  [`DetectionSequence`](#unified-detection-schema). This is the recommended way
+  to consume extractor output.
+- **HDF5 pose files** (`sltk.io.h5`) — the lower-level `PoseSequence`
+  reader/writer (`load_poses_h5` / `save_poses_h5`) and the feature helper
+  `load_h5_features` used by the segmenter.
+- **Unified annotations** (`sltk.io.annotations`) — the dataset-agnostic JSON
+  annotation format and manifest helpers, plus the canonical tier-name
+  constants (`TIER_GLOSS`, `TIER_MOUTHING`, …).
+- **Converters** (`sltk.io.converters`) — register/convert third-party
+  annotation formats to unified JSON via `@register_converter`
+  (see [Extending SLTK](../extending.md)).
+- **Safe writes** (`sltk.io.safe_write`) — atomic writes, versioning, and
+  backups for `.eaf` files.
 
 ```python
-from sltk.io import write_eaf
-from sltk.data import Segment, SegmentList
-
-# Create segments
-segments = SegmentList([
-    Segment(0.0, 1.5, "HELLO", tier="Gloss"),
-    Segment(1.5, 3.0, "WORLD", tier="Gloss"),
-    Segment(0.0, 1.5, "greeting", tier="Translation"),
-])
-
-# Write to file
-write_eaf(
-    segments,
-    "output.eaf",
-    video_path="source.mp4",  # Link to video
-    author="SLTK",
-)
-
-# Or use SegmentList method
-segments.to_elan("output.eaf", video_path="source.mp4")
-```
-
-### Round-trip Conversion
-
-```python
+# ELAN round-trip
 from sltk.io import read_eaf, write_eaf
-
-# Load, modify, save
 segments = read_eaf("input.eaf")
-
-# Filter to specific tier
 gloss_only = segments.filter_by_tier("Gloss")
-
-# Modify labels
-for seg in gloss_only:
-    seg.label = seg.label.upper()
-
-# Save
-write_eaf(gloss_only, "output.eaf")
+write_eaf(gloss_only, "output.eaf", video_path="source.mp4")
 ```
+
+---
+
+## ELAN
+
+::: sltk.io.elan
+    options:
+      members:
+        - read_eaf
+        - write_eaf
+        - get_eaf_metadata
+        - get_eaf_tiers
+        - add_tier_to_eaf
+        - merge_tiers
+
+---
+
+## Unified Detection Schema
+
+Every extractor (MediaPipe, WiLoR, NLF, TEASER) writes the **same canonical,
+dense HDF5 layout** — `schema_version = 2`. Instead of learning a different
+on-disk shape per backend, you read all of them with one function,
+`load_detections(path)`, which returns a `DetectionSequence`.
+
+**The dense layout.** Every array's first two axes are
+`(num_frames, num_detections)` — frame first, then the detection *slot*.
+`num_detections` (`D`) is one fixed value per file: the maximum detections in
+any frame (`2` for both hands, `1` for a single body or face). Frames with
+fewer detections leave their trailing slots zero-filled, and a boolean `valid`
+mask `(T, D)` records which slots are real.
+
+```
+keypoints_2d    (T, D, K, 2)  float32   optional
+keypoints_3d    (T, D, K, 3)  float32   optional
+keypoint_scores (T, D, K)     float32   optional, per-keypoint confidence
+boxes           (T, D, 4)     float32   xyxy, optional
+box_scores      (T, D)        float32   per-detection confidence, optional
+valid           (T, D)        bool      real (True) vs zero-padded (False)
+handedness      (T, D)        int8      0=left, 1=right, -1=n/a  (hand models)
+person_id       (T, D)        int32     track / person id        (body models)
+params/<name>   (T, D, ...)   float32   model params (mano/ smplx/ flame/ …)
+```
+
+`load_detections` **also reads the older per-extractor layouts** (WiLoR/NLF
+`img_idx`, TEASER/MediaPipe `frame_idx`) and densifies them on the fly, so
+existing files keep working unchanged.
+
+```python
+from sltk.io import load_detections
+
+det = load_detections("recording_wilor.h5")   # same call for ANY extractor
+print(det.num_frames, det.num_detections, det.keypoint_format)  # e.g. 300 2 mano_21
+
+# Index by frame -> the real Detection objects in that frame (padding skipped)
+for d in det[100]:
+    print(d.slot, d.handedness, d.keypoints_3d.shape)   # 0 1 (21, 3)
+
+# Or work with the raw dense arrays directly
+det.keypoints_3d        # (T, D, K, 3) ndarray
+det.valid               # (T, D) bool mask
+det.counts              # (T,) number of real detections per frame
+
+# Flatten the detection axis for legacy (T, N, C) consumers
+poses = det.to_pose_sequence()          # WiLoR both-hands -> PoseSequence (T, 42, 3)
+```
+
+Write the canonical schema with `save_detections(...)`, or build a sequence
+in memory and call `.save()`:
+
+```python
+from sltk.io import save_detections, DetectionSequence
+
+# From an extractor's results dict (legacy-keyed flat arrays + model params):
+seq = DetectionSequence.from_extractor_results(results, attrs={"fps": 25.0})
+seq.save("out_wilor.h5")
+```
+
+For code that still expects the old flat per-detection H5 (e.g. an external
+script), `open_legacy_h5(path)` yields an h5py-like handle that serves *either*
+a legacy or a canonical file through the old layout.
+
+::: sltk.io.detections
+    options:
+      members:
+        - load_detections
+        - save_detections
+        - DetectionSequence
+        - Detection
+        - open_legacy_h5
 
 ---
 
 ## HDF5 Pose Files
 
-Read and write pose data in HDF5 format.
+Lower-level `PoseSequence` read/write. Most code should prefer
+[`load_detections`](#unified-detection-schema) above; these helpers remain for
+direct `PoseSequence` round-trips and for the segmenter's feature loader
+(`load_h5_features`).
 
-### Loading Poses
-
-```python
-from sltk.io import load_poses_h5, load_h5_features, get_h5_metadata
-
-# Load as PoseSequence
-poses = load_poses_h5("video.h5")
-print(f"Frames: {poses.num_frames}")
-print(f"FPS: {poses.fps}")
-print(f"Format: {poses.format}")
-
-# Override FPS if needed
-poses = load_poses_h5("video.h5", fps=30.0)
-
-# Load raw features (for custom processing)
-features = load_h5_features(
-    "video_wilor.h5",
-    features=["kpts_3d", "mano/hand_pose"],  # Specific keys
-    frames=[0, 100, 200],  # Specific frames
-)
-
-# Get metadata without loading data
-metadata = get_h5_metadata("video_wilor.h5")
-print(f"Format: {metadata.get('format')}")
-print(f"Num frames: {metadata.get('num_frames')}")
-print(f"Features: {metadata.get('features')}")
-```
-
-### Saving Poses
-
-```python
-from sltk.io import save_poses_h5
-from sltk.data import PoseSequence
-import numpy as np
-
-# Create PoseSequence
-poses = PoseSequence(
-    data=np.random.randn(100, 33, 3).astype(np.float32),
-    fps=25.0,
-    format="mediapipe",
-    confidence=np.random.rand(100, 33).astype(np.float32),
-    metadata={"source": "video.mp4"},
-)
-
-# Save with compression
-save_poses_h5(
-    poses,
-    "output.h5",
-    metadata={"processed_by": "sltk"},
-    compress=True,  # LZ4 compression if available
-)
-
-# Or use PoseSequence method
-poses.save("output.h5")
-```
-
-### Sparse Frame Indexing
-
-WiLoR and NLF outputs use sparse indexing — each detection stores its frame index in `img_idx`:
-
-```python
-import h5py
-import numpy as np
-
-with h5py.File("video_wilor.h5", "r") as f:
-    img_idx = f["img_idx"][:]       # (M,) — frame index per detection
-    kpts_3d = f["kpts_3d"][:]       # (M, 21, 3)
-
-    # Get detections for frame 100
-    mask = img_idx == 100
-    if mask.any():
-        frame_keypoints = kpts_3d[mask]
-        print(f"Frame 100 has {mask.sum()} hand detections")
-    else:
-        print("No hands detected in frame 100")
-```
+::: sltk.io.h5
+    options:
+      members:
+        - load_poses_h5
+        - save_poses_h5
+        - load_h5_features
+        - get_h5_metadata
+        - get_frame_detections
 
 ---
 
-## Format Conversion
+## Unified Annotations
 
-### Between Pose Formats
-
-```python
-from sltk.data.formats import load_poses, save_poses, convert_poses
-
-# Load from any supported format
-poses = load_poses("input.npy", format="mediapipe", fps=25.0)
-
-# Convert format
-poses_wilor = convert_poses(poses, target_format="wilor")
-
-# Save in different format
-save_poses(poses, "output.h5")
-```
-
-### Supported File Extensions
-
-| Extension | Format | Notes |
-|-----------|--------|-------|
-| `.h5`, `.hdf5` | HDF5 | Recommended for large files |
-| `.npy` | NumPy | Simple array format |
-| `.npz` | NumPy compressed | Multiple arrays |
-| `.pt` | PyTorch | Tensor format |
+::: sltk.io.annotations
+    options:
+      members:
+        - read_unified_annotation
+        - write_unified_annotation
+        - validate_annotation
+        - read_manifest
+        - write_manifest
+        - generate_manifest
+        - list_samples
 
 ---
 
-## Common Patterns
+## Converters
 
-### Processing Multiple Files
+::: sltk.io.converters
+    options:
+      members:
+        - register_converter
+        - get_converter
+        - list_converters
+        - convert_dataset
+        - convert_elan
 
-```python
-from sltk.io import read_eaf, save_poses_h5
-from pathlib import Path
+---
 
-eaf_dir = Path("annotations/")
-output_dir = Path("processed/")
-output_dir.mkdir(exist_ok=True)
+## Safe Writes
 
-for eaf_file in eaf_dir.glob("*.eaf"):
-    segments = read_eaf(eaf_file)
-
-    # Process...
-    filtered = segments.filter_by_tier("Gloss")
-
-    # Save
-    output_file = output_dir / eaf_file.with_suffix(".processed.eaf").name
-    filtered.to_elan(output_file)
-```
-
-### Merging Annotations
-
-```python
-from sltk.io import read_eaf, write_eaf
-from sltk.data import SegmentList
-
-# Load from multiple files
-all_segments = SegmentList()
-
-for eaf_file in eaf_files:
-    segments = read_eaf(eaf_file)
-    # Add source file to metadata
-    for seg in segments:
-        seg.metadata["source_file"] = eaf_file.stem
-    all_segments.extend(list(segments))
-
-# Sort and save
-all_segments.sort()
-write_eaf(all_segments, "merged.eaf")
-```
-
-### Extracting Clips
-
-```python
-from sltk.io import load_poses_h5
-
-# Load full pose sequence
-poses = load_poses_h5("video.h5")
-
-# Extract segment
-start_frame = int(1.5 * poses.fps)  # 1.5 seconds
-end_frame = int(3.0 * poses.fps)    # 3.0 seconds
-
-segment_poses = poses[start_frame:end_frame]
-segment_poses.save("segment.h5")
-```
+::: sltk.io.safe_write
+    options:
+      members:
+        - atomic_write
+        - safe_write_eaf
+        - safe_add_tier_to_eaf
+        - versioned_save
+        - backup_file
+        - file_lock

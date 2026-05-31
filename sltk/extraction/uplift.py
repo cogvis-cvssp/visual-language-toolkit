@@ -114,7 +114,18 @@ class PoseUplifter:
                 raise ConfigurationError("Camera matrices required for triangulation")
             data_3d = self._uplift_triangulation(data_2d, camera_matrices)
         elif method == "ik":
-            data_3d = self._uplift_ik(data_2d)
+            # The IK path's forward kinematics ignores parent-chain rotation
+            # composition and uses a fixed 0.1 m bone length, while its
+            # orthographic projection is compared against pixel-space 2D targets.
+            # Those incompatible scales mean the optimization cannot converge to
+            # anatomically meaningful 3D, so it would silently return degenerate
+            # output. Disable until a real kinematic solver (proper FK +
+            # perspective projection with intrinsics) is implemented.
+            raise NotImplementedError(
+                "IK uplift (method='ik') is not yet implemented correctly and "
+                "is disabled to avoid returning degenerate 3D poses. Use "
+                "method='mlp' or method='triangulation' instead."
+            )
         else:
             raise ConfigurationError(
                 f"Unknown uplift method: {method}. Valid methods: mlp, triangulation, ik"
@@ -153,8 +164,11 @@ class PoseUplifter:
             depth_pred = self._mlp_model(poses_flat)
             depth = depth_pred.reshape(T, N, 1).cpu().numpy()
 
-        # Combine 2D + depth
-        poses_3d = np.concatenate([poses_2d, depth], axis=-1)
+        # The MLP sees normalized 2D inputs, so its predicted depth lives in the
+        # normalized coordinate frame. Build the 3D pose from the normalized x,y
+        # (not the raw pixel coords) so that (x, y, z) share a single, consistent
+        # scale/origin instead of mixing pixel and normalized units.
+        poses_3d = np.concatenate([poses_normalized, depth], axis=-1)
 
         return poses_3d.astype(np.float32)
 
@@ -227,7 +241,6 @@ class PoseUplifter:
     ) -> np.ndarray:
         """Uplift using multi-view triangulation."""
         T, N, _ = poses_2d.shape
-        camera_matrices.shape[0]
 
         if poses_2d.ndim == 4:
             # Multiple camera views: (T, num_cams, N, 2)
@@ -281,7 +294,11 @@ class PoseUplifter:
         _, _, Vt = np.linalg.svd(A)
         X = Vt[-1]
 
-        # Convert from homogeneous
+        # Convert from homogeneous, guarding against a near-zero homogeneous
+        # coordinate (degenerate / near-parallel views, point near infinity)
+        # which would otherwise yield inf/NaN that silently corrupt poses_3d.
+        if abs(X[3]) < 1e-8:
+            return np.full(3, np.nan, dtype=X.dtype)
         return X[:3] / X[3]
 
     def _uplift_ik(self, poses_2d: np.ndarray) -> np.ndarray:

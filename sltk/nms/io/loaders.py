@@ -15,6 +15,42 @@ from ..constants import EXPR_BLINK_INDICES, FPS
 from ..models import TrackingQuality
 
 
+def _read_teaser_canonical(h5_path: str, load_expression: bool, load_nms: bool):
+    """Read canonical TEASER detections into the per-detected-frame flat arrays
+    ``load_teaser_data`` expects (eyelid_both, successful_frames, boxes, pose,
+    scores, expression, jaw_pose)."""
+    from sltk.io.detections import load_detections
+
+    det = load_detections(h5_path)
+    sf = np.where(det.valid[:, 0])[0].astype(np.int64)  # video frames with a face
+
+    def param(key):
+        a = det.params.get(key)
+        return a[sf, 0] if a is not None else None
+
+    eyelid_both = det.params["flame/eyelid_params"][sf, 0].astype(np.float64)
+    boxes = det.boxes[sf, 0].astype(np.float32) if det.boxes is not None else None
+    pose = param("pose_params")
+    pose = pose.astype(np.float32) if pose is not None else None
+    scores = det.box_scores[sf, 0].astype(np.float64) if det.box_scores is not None else None
+
+    jaw_pose = None
+    if load_nms:
+        jp = param("flame/jaw_pose")
+        jaw_pose = jp.astype(np.float64) if jp is not None else None
+
+    expression = None
+    if (load_expression or load_nms) and det.params.get("flame/expression") is not None:
+        expr_full = det.params["flame/expression"][sf, 0].astype(np.float64)
+        if load_nms:
+            expression = expr_full
+        else:
+            vi = [i for i in EXPR_BLINK_INDICES if i < expr_full.shape[1]]
+            expression = expr_full[:, vi] if vi else None
+
+    return eyelid_both, sf, boxes, pose, scores, expression, jaw_pose
+
+
 def load_teaser_data(
     h5_path: str, person: str = "0", load_expression: bool = False, load_nms: bool = False
 ):
@@ -24,35 +60,43 @@ def load_teaser_data(
     a TrackingQuality assessment.
     """
     with h5py.File(h5_path, "r") as f:
-        # Support both person-grouped (f["0"]/flame/...) and flat (f/flame/...) formats
-        if person in f and isinstance(f[person], h5py.Group):
-            grp = f[person]
-        elif "flame" in f:
-            # Flat format: data at root level (single-person TEASER output)
-            grp = f
-        else:
-            available = list(f.keys())
-            raise KeyError(f"Person '{person}' not in {h5_path}. Available: {available}")
+        canonical = int(f.attrs.get("schema_version", 0)) >= 2
 
-        eyelid_both = grp["flame/eyelid_params"][:].astype(np.float64)
-        successful_frames = grp["successful_frames"][:].astype(np.int64)
-
-        boxes = grp["boxes"][:].astype(np.float32) if "boxes" in grp else None
-        pose = grp["pose_params"][:].astype(np.float32) if "pose_params" in grp else None
-        scores = grp["boxes_scores"][:].astype(np.float64) if "boxes_scores" in grp else None
-
-        jaw_pose = None
-        if load_nms and "flame/jaw_pose" in grp:
-            jaw_pose = grp["flame/jaw_pose"][:].astype(np.float64)
-
-        expression = None
-        if (load_expression or load_nms) and "flame/expression" in grp:
-            expr_full = grp["flame/expression"][:].astype(np.float64)
-            if load_nms:
-                expression = expr_full
+    if canonical:
+        # Canonical dense schema: read via the unified reader, then collapse to
+        # the per-detected-frame flat arrays the rest of this function expects.
+        eyelid_both, successful_frames, boxes, pose, scores, expression, jaw_pose = (
+            _read_teaser_canonical(h5_path, load_expression, load_nms)
+        )
+    else:
+        with h5py.File(h5_path, "r") as f:
+            # Support person-grouped (f["0"]/flame/...) and flat (f/flame/...) formats
+            if person in f and isinstance(f[person], h5py.Group):
+                grp = f[person]
+            elif "flame" in f:
+                grp = f  # flat format: single-person TEASER output at root
             else:
-                valid_indices = [i for i in EXPR_BLINK_INDICES if i < expr_full.shape[1]]
-                expression = expr_full[:, valid_indices] if valid_indices else None
+                available = list(f.keys())
+                raise KeyError(f"Person '{person}' not in {h5_path}. Available: {available}")
+
+            eyelid_both = grp["flame/eyelid_params"][:].astype(np.float64)
+            successful_frames = grp["successful_frames"][:].astype(np.int64)
+            boxes = grp["boxes"][:].astype(np.float32) if "boxes" in grp else None
+            pose = grp["pose_params"][:].astype(np.float32) if "pose_params" in grp else None
+            scores = grp["boxes_scores"][:].astype(np.float64) if "boxes_scores" in grp else None
+
+            jaw_pose = None
+            if load_nms and "flame/jaw_pose" in grp:
+                jaw_pose = grp["flame/jaw_pose"][:].astype(np.float64)
+
+            expression = None
+            if (load_expression or load_nms) and "flame/expression" in grp:
+                expr_full = grp["flame/expression"][:].astype(np.float64)
+                if load_nms:
+                    expression = expr_full
+                else:
+                    valid_indices = [i for i in EXPR_BLINK_INDICES if i < expr_full.shape[1]]
+                    expression = expr_full[:, valid_indices] if valid_indices else None
 
     n = len(eyelid_both)
 
@@ -125,10 +169,40 @@ def load_smpl_eye_data(
 
     try:
         with h5py.File(str(smpl_path), "r") as f:
-            frame_idx = f["frame_idx"][:]
-            smpl_boxes = f["boxes"][:]
-            leye_raw = f["smplx/leye_pose"][:]
-            reye_raw = f["smplx/reye_pose"][:]
+            canonical = int(f.attrs.get("schema_version", 0)) >= 2
+        if canonical:
+            # Canonical dense NLF: flatten valid detections back to the flat
+            # per-detection rows + frame_idx CSR the matching loop below uses.
+            from sltk.io.detections import load_detections
+
+            det = load_detections(smpl_path)
+            leye_p = det.params.get("smplx/leye_pose")
+            reye_p = det.params.get("smplx/reye_pose")
+            if leye_p is None or reye_p is None:
+                return None, None
+            frame_idx = np.zeros((det.num_frames, 2), dtype=np.int64)
+            leye_list, reye_list, box_list = [], [], []
+            cursor = 0
+            for t in range(det.num_frames):
+                count = 0
+                for d in range(det.num_detections):
+                    if not det.valid[t, d]:
+                        continue
+                    leye_list.append(leye_p[t, d])
+                    reye_list.append(reye_p[t, d])
+                    box_list.append(det.boxes[t, d] if det.boxes is not None else np.zeros(4))
+                    count += 1
+                frame_idx[t] = [cursor, count]
+                cursor += count
+            leye_raw = np.asarray(leye_list, dtype=np.float64).reshape(-1, leye_p.shape[-1])
+            reye_raw = np.asarray(reye_list, dtype=np.float64).reshape(-1, reye_p.shape[-1])
+            smpl_boxes = np.asarray(box_list, dtype=np.float64).reshape(-1, 4)
+        else:
+            with h5py.File(str(smpl_path), "r") as f:
+                frame_idx = f["frame_idx"][:]
+                smpl_boxes = f["boxes"][:]
+                leye_raw = f["smplx/leye_pose"][:]
+                reye_raw = f["smplx/reye_pose"][:]
     except (KeyError, OSError) as e:
         if verbose:
             print(f"  Warning: Cannot load SMPL eye data from {smpl_path}: {e}")
