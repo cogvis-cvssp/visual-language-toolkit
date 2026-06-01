@@ -536,7 +536,7 @@ class PoseUplifter:
 def uplift_poses(
     poses_2d: PoseSequence | np.ndarray,
     method: str = "mlp",
-    **kwargs,
+    **kwargs: Any,
 ) -> PoseSequence:
     """
     Quick 2D to 3D pose conversion.

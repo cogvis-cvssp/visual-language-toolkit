@@ -7,27 +7,22 @@ Ported from SignRepID into VLT's module structure. Provides three modes:
   2. continuous   -- full video -> dense sliding-window features
   3. spot         -- match segments against dictionary features
 
-Usage:
-    from sltk.embedding.pipeline import SignRepPipeline
+Split into a :class:`SignRepVideoEmbedder` (the model + extraction) and a
+:class:`SignRepSpotter` (dictionary build + matching, consuming any embedder).
+Use the registry accessors rather than constructing directly:
 
-    pipeline = SignRepPipeline()
-    result = pipeline.extract_dictionary("sign.mp4", method="middle")
-    result = pipeline.extract_continuous("video.mp4", stride=4)
-    result = pipeline.spot_from_video(
-        "video.mp4", "segments.json", ["dict_feats/"], top_k=20,
-    )
+    from sltk.embedding import get_spotter
+
+    spotter = get_spotter("signrep")
+    result = spotter.extract_dictionary("sign.mp4", method="middle")
+    result = spotter.spot_from_video("video.mp4", "segments.json", ["dict/"], top_k=20)
 """
 
 from __future__ import annotations
 
-import json
 import logging
 import os
-import re
-import threading
-from collections import defaultdict
 from collections.abc import Sequence
-from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
@@ -40,17 +35,31 @@ from albumentations.pytorch.transforms import ToTensorV2
 from torch.utils.data import DataLoader, Dataset
 from tqdm import tqdm
 
-from sltk.exceptions import FormatError, ValidationError
+from sltk.embedding.base import BaseSpotter, BaseVideoEmbedder, SpotterConfig
+from sltk.embedding.signrep import SignRepConfig
+from sltk.embedding.spotting_core import (
+    FEATURE_DIM,
+    POOLING_METHODS,
+    SEGMENT_LENGTH,
+    SEGMENT_POOLING,
+    VIDEO_EXTENSIONS,
+    ContinuousResult,
+    DictionaryIndex,
+    DictionaryResult,
+    SegmentMatch,
+    SpottingResult,
+    find_overlapping_windows,
+    frame_to_ms,
+    load_segments,
+    parse_gloss_name,
+)
+from sltk.exceptions import ValidationError
 
 logger = logging.getLogger(__name__)
 
 # ---------------------------------------------------------------------------
-# Constants
+# Constants (SEGMENT_LENGTH / FEATURE_DIM / VIDEO_EXTENSIONS come from spotting_core)
 # ---------------------------------------------------------------------------
-
-SEGMENT_LENGTH = 16
-FEATURE_DIM = 768
-VIDEO_EXTENSIONS = {".mp4", ".avi", ".mov", ".mkv", ".webm"}
 
 MODEL_PARAMS = {
     "ckpt_dir": None,
@@ -74,170 +83,6 @@ MODEL_PARAMS = {
         },
     },
 }
-
-
-# ---------------------------------------------------------------------------
-# Data classes
-# ---------------------------------------------------------------------------
-
-
-@dataclass
-class DictionaryResult:
-    """Result of dictionary feature extraction for a single video."""
-
-    feature: np.ndarray  # (768,) pooled feature vector
-    all_features: np.ndarray  # (N_windows, 768) all window features
-    active_probs: np.ndarray  # (N_windows,) activity probabilities
-    frame_indices: np.ndarray  # (N_windows,) start frame per window
-    fps: float
-    total_frames: int
-    pooling_method: str
-    source_path: str
-
-    def save_npz(self, path: str | Path):
-        """Save in backward-compatible .npz format."""
-        np.savez(
-            str(path),
-            features=self.all_features,
-            best_feature=self.feature,
-            best_latent=self.feature,
-            active_probs=self.active_probs,
-            frame_indices=self.frame_indices,
-            fps=np.float32(self.fps),
-            total_frames=np.int32(self.total_frames),
-            segment_length=np.int32(SEGMENT_LENGTH),
-            mode="dictionary",
-            pooling_method=self.pooling_method,
-        )
-
-
-@dataclass
-class ContinuousResult:
-    """Result of continuous feature extraction for a single video."""
-
-    features: np.ndarray  # (N_windows, 768) L2-normalized
-    active_probs: np.ndarray  # (N_windows,)
-    frame_indices: np.ndarray  # (N_windows,)
-    fps: float
-    total_frames: int
-    stride: int
-
-    def save_npz(self, path: str | Path):
-        """Save in backward-compatible .npz format."""
-        np.savez(
-            str(path),
-            features=self.features,
-            latents=self.features,
-            active_probs=self.active_probs,
-            frame_indices=self.frame_indices,
-            fps=np.float32(self.fps),
-            total_frames=np.int32(self.total_frames),
-            stride=np.int32(self.stride),
-            segment_length=np.int32(SEGMENT_LENGTH),
-            mode="continuous",
-        )
-
-
-@dataclass
-class DictionaryIndex:
-    """A loaded dictionary ready for retrieval."""
-
-    features: torch.Tensor  # (N_dict, 768) L2-normalized
-    glosses: list[str]
-    filenames: list[str]
-    source_dirs: list[str]
-    file_paths: list[str]
-
-    def to(self, device):
-        self.features = self.features.to(device)
-        return self
-
-    def __len__(self):
-        return len(self.glosses)
-
-
-@dataclass
-class SegmentMatch:
-    """Top-K matches for a single segment."""
-
-    segment_id: int
-    video_id: str
-    start_frame: int
-    end_frame: int
-    start_ms: int
-    end_ms: int
-    start_timestamp: str
-    end_timestamp: str
-    num_windows: int
-    top_glosses: list[dict]
-
-    def to_dict(self):
-        return {
-            "video_id": self.video_id,
-            "segment_id": self.segment_id,
-            "start_frame": self.start_frame,
-            "end_frame": self.end_frame,
-            "start_ms": self.start_ms,
-            "end_ms": self.end_ms,
-            "start_timestamp": self.start_timestamp,
-            "end_timestamp": self.end_timestamp,
-            "num_windows": self.num_windows,
-            "top_glosses": self.top_glosses,
-        }
-
-
-@dataclass
-class SpottingResult:
-    """Complete spotting results."""
-
-    segments: list[SegmentMatch]
-    metadata: dict[str, Any]
-
-    def save_json(self, path: str | Path):
-        """Save results to JSON."""
-        output = {
-            "metadata": self.metadata,
-            "segments": [s.to_dict() for s in self.segments],
-        }
-        Path(path).parent.mkdir(parents=True, exist_ok=True)
-        with open(path, "w") as f:
-            json.dump(output, f, indent=2)
-
-    def to_dict(self):
-        return {
-            "metadata": self.metadata,
-            "segments": [s.to_dict() for s in self.segments],
-        }
-
-    def save_eaf(
-        self,
-        path: str | Path,
-        media_path: str | Path | None = None,
-    ) -> Path:
-        """Save spotting results as an ELAN EAF file with one tier per rank.
-
-        Creates tiers Rank-1 through Rank-K, each containing the gloss name
-        as the annotation value, plus matching Score-1 through Score-K tiers.
-
-        Args:
-            path: Output EAF file path.
-            media_path: Optional video path for MEDIA_DESCRIPTOR.
-
-        Returns:
-            Path to the saved EAF file.
-        """
-        from sltk.io.elan import write_spotting_eaf
-
-        top_k = self.metadata.get("top_k", 0)
-        if self.segments and self.segments[0].top_glosses:
-            top_k = len(self.segments[0].top_glosses)
-
-        return write_spotting_eaf(
-            path,
-            self.segments,
-            top_k=top_k,
-            media_path=media_path,
-        )
 
 
 # ---------------------------------------------------------------------------
@@ -452,135 +297,6 @@ class PreloadedVideoSegmentDataset(Dataset):
 # ---------------------------------------------------------------------------
 
 
-def pool_middle(features, active_probs=None, **kwargs):
-    """Take the feature from the center window."""
-    mid_idx = len(features) // 2
-    return features[mid_idx]
-
-
-def pool_max(features, active_probs=None, **kwargs):
-    """Element-wise max across all windows."""
-    return features.max(dim=0).values
-
-
-def pool_mean(features, active_probs=None, **kwargs):
-    """Simple average across all windows."""
-    return features.mean(dim=0)
-
-
-POOLING_METHODS = {
-    "middle": pool_middle,
-    "max_pool": pool_max,
-    "mean_pool": pool_mean,
-}
-
-
-# ---------------------------------------------------------------------------
-# Segment pooling strategies (for spotting)
-# ---------------------------------------------------------------------------
-
-
-def segment_pool_max(sims):
-    """Max similarity across windows per dictionary entry."""
-    return sims.max(dim=0).values
-
-
-def segment_pool_mean(sims):
-    """Mean similarity across windows per dictionary entry."""
-    return sims.mean(dim=0)
-
-
-def segment_pool_softmax(sims, temperature=0.1):
-    """Softmax-weighted similarity across windows."""
-    weights = torch.softmax(sims / temperature, dim=0)
-    return (sims * weights).sum(dim=0)
-
-
-SEGMENT_POOLING = {
-    "max": segment_pool_max,
-    "mean": segment_pool_mean,
-    "softmax_weighted": segment_pool_softmax,
-}
-
-
-# ---------------------------------------------------------------------------
-# Helpers
-# ---------------------------------------------------------------------------
-
-
-def parse_gloss_name(filename_stem):
-    """Strip numeric ID suffix: ADDRESS2-5675 -> ADDRESS2."""
-    match = re.match(r"^(.+)-\d+$", filename_stem)
-    return match.group(1) if match else filename_stem
-
-
-def find_overlapping_windows(frame_indices, segment_length, seg_start, seg_end):
-    """Find window indices overlapping the inclusive segment [seg_start, seg_end].
-
-    Windows are [start, start + segment_length). seg_end is inclusive, so a
-    window touching only the final frame (start == seg_end) still overlaps.
-    Vectorized.
-    """
-    starts = frame_indices
-    ends = starts + segment_length
-    mask = (starts <= seg_end) & (ends > seg_start)
-    return np.where(mask)[0]
-
-
-def frame_to_ms(frame_idx, fps):
-    """Convert frame index to milliseconds."""
-    return int(round(frame_idx / fps * 1000))
-
-
-def load_segments(json_path):
-    """Load segments JSON grouped by original_video_id.
-
-    Accepts three formats produced by different parts of the pipeline:
-
-    1. **Flat list** — ``[{"original_video_id": "...", "segment_id": 0,
-       "start_frame": ..., "end_frame": ...}, ...]`` (spotting/batch format).
-    2. **Per-video dict with metadata** — ``{"<video_stem>": {"fps": ...,
-       "segments": [{"start_frame": ..., "end_frame": ...}, ...]}}`` (the
-       output of ``sltk.segmentation.runner.segment_h5``).
-    3. **Per-video dict of lists** — ``{"<video_stem>": [{"start_frame": ...,
-       "end_frame": ...}, ...]}`` (the simpler dict variant).
-
-    Missing ``segment_id`` is auto-assigned by position; missing
-    ``original_video_id`` is filled from the dict key.
-    """
-    with open(json_path) as f:
-        raw = json.load(f)
-
-    video_segments = defaultdict(list)
-
-    if isinstance(raw, list):
-        # Flat list — expects original_video_id on each entry.
-        for seg in raw:
-            video_segments[seg["original_video_id"]].append(seg)
-    elif isinstance(raw, dict):
-        # Per-video dict from segment_h5 (with metadata wrapper) or simpler form.
-        for video_id, entry in raw.items():
-            if isinstance(entry, dict) and "segments" in entry:
-                segs = entry["segments"]
-            elif isinstance(entry, list):
-                segs = entry
-            else:
-                raise FormatError(
-                    f"Unsupported segments JSON shape for video {video_id!r}: "
-                    f"expected list or dict with 'segments' key, got {type(entry).__name__}"
-                )
-            for i, seg in enumerate(segs):
-                seg = {**seg, "original_video_id": video_id, "segment_id": seg.get("segment_id", i)}
-                video_segments[video_id].append(seg)
-    else:
-        raise FormatError(f"Unsupported segments JSON root type: {type(raw).__name__}")
-
-    for vid in video_segments:
-        video_segments[vid].sort(key=lambda s: s["segment_id"])
-
-    return video_segments
-
-
 # ---------------------------------------------------------------------------
 # Model loading
 # ---------------------------------------------------------------------------
@@ -690,53 +406,35 @@ def load_model(checkpoint_path, device):
 
 
 # ---------------------------------------------------------------------------
-# Pipeline
+# Embedder backend
 # ---------------------------------------------------------------------------
 
 
-class SignRepPipeline:
-    """Unified inference pipeline for SignRep.
+class SignRepVideoEmbedder(BaseVideoEmbedder):
+    """SignRep video embedder: owns the model and all video -> feature extraction."""
 
-    Three modes:
-      1. extract_dictionary() -- isolated sign -> single pooled feature
-      2. extract_continuous() -- full video -> dense features
-      3. spot() / spot_from_video() -- match against dictionary
+    def __init__(self, config: SignRepConfig | None = None):
+        self.config = config or SignRepConfig()
+        self.model: Any = None
+        self._device: Any = None
+        self.amp = False
+        self.active_index = 1
+        self._transform: Any = None
 
-    Example:
-        pipeline = SignRepPipeline()
-        result = pipeline.extract_dictionary("sign.mp4", method="middle")
-        result = pipeline.extract_continuous("video.mp4", stride=4)
-        result = pipeline.spot_from_video(
-            "video.mp4", "segments.json", ["dict_feats/"], top_k=20,
-        )
-    """
-
-    def __init__(
-        self,
-        checkpoint: str | Path | None = None,
-        device: str = "auto",
-        amp: bool = True,
-        batch_size: int = 8,
-        num_workers: int = 4,
-        preload: bool = False,
-        active_index: int = 1,
-    ):
+    # -- lifecycle ----------------------------------------------------------
+    def load(self) -> None:
+        if self.model is not None:
+            return
         from sltk.utils.device import resolve_device
 
-        device = resolve_device(device)
-        # Fallback if user explicitly passed "cuda" but it's not available
+        device = resolve_device(self.config.device)
         if device.startswith("cuda") and not torch.cuda.is_available():
             logger.warning("CUDA not available, falling back to CPU")
             device = "cpu"
+        self._device = torch.device(device)
+        self.amp = self.config.amp and (device not in ("cpu", "mps"))
 
-        self.device = torch.device(device)
-        self.amp = amp and (device not in ("cpu", "mps"))
-        self.batch_size = batch_size
-        self.num_workers = num_workers
-        self.preload = preload
-        self.active_index = active_index
-
-        # Resolve checkpoint path
+        checkpoint = self.config.checkpoint_path
         if checkpoint is None:
             from sltk.extraction.weights import get_weight_path
 
@@ -746,26 +444,50 @@ class SignRepPipeline:
                     "SignRep checkpoint not found. Place ckpt.pt at "
                     "sltk/weights/signrep/ckpt.pt or set SLTK_SIGNREP_CHECKPOINT."
                 )
+        self.model = load_model(str(checkpoint), self._device)
 
-        self.model = load_model(str(checkpoint), self.device)
+    def is_loaded(self) -> bool:
+        return self.model is not None
 
-    # ----- core extraction loop -----
+    def close(self) -> None:
+        self.model = None
 
-    def _extract_batched(self, video_path, stride, need_active=True):
-        """Core batched extraction. Returns tensors on GPU."""
-        DatasetClass = PreloadedVideoSegmentDataset if self.preload else VideoSegmentDataset
+    # -- properties ---------------------------------------------------------
+    @property
+    def embedding_dim(self) -> int:
+        return self.config.out_dim
+
+    @property
+    def device(self) -> Any:
+        self.load()
+        return self._device
+
+    @property
+    def segment_length(self) -> int:
+        return SEGMENT_LENGTH
+
+    @property
+    def supports_active_probs(self) -> bool:
+        self.load()
+        return bool(getattr(self.model, "_has_trained_heads", False))
+
+    # -- windowed contract (consumed by the spotter) ------------------------
+    def embed_windows(self, video_path, stride, need_active=True):
+        """Core batched extraction. Returns GPU tensors (or None if no windows)."""
+        self.load()
+        DatasetClass = PreloadedVideoSegmentDataset if self.config.preload else VideoSegmentDataset
         dataset = DatasetClass(video_path=str(video_path), stride=stride)
 
         if len(dataset) == 0:
             return None
 
-        effective_workers = 0 if self.preload else self.num_workers
+        effective_workers = 0 if self.config.preload else self.config.num_workers
         dataloader = DataLoader(
             dataset,
-            batch_size=self.batch_size,
+            batch_size=self.config.batch_size,
             shuffle=False,
             num_workers=effective_workers,
-            pin_memory=(str(self.device) != "cpu"),
+            pin_memory=(str(self._device) != "cpu"),
             drop_last=False,
             persistent_workers=effective_workers > 0,
         )
@@ -776,10 +498,10 @@ class SignRepPipeline:
 
         with torch.inference_mode():
             for batch_segments, batch_starts in dataloader:
-                batch_segments = batch_segments.to(self.device, non_blocking=True)
+                batch_segments = batch_segments.to(self._device, non_blocking=True)
 
                 if self.amp:
-                    with torch.amp.autocast(self.device.type):
+                    with torch.amp.autocast(self._device.type):
                         outputs = self.model.inference_forward(
                             batch_segments, need_active=need_active
                         )
@@ -797,6 +519,141 @@ class SignRepPipeline:
         active_probs = torch.cat(all_active_probs, dim=0).float() if all_active_probs else None
 
         return features, active_probs, frame_indices, dataset.fps, dataset.total_frames
+
+    def embed_segment_crops(self, video_path, segments):
+        """Embed the centered crop of each segment. Returns (features, seg_indices, fps)."""
+        self.load()
+        dataset = SegmentCropDataset(
+            video_path=str(video_path),
+            segments=segments,
+            segment_length=SEGMENT_LENGTH,
+        )
+        fps = dataset.fps
+
+        dataloader = DataLoader(
+            dataset,
+            batch_size=self.config.batch_size,
+            shuffle=False,
+            num_workers=0,
+            pin_memory=(str(self._device) != "cpu"),
+            drop_last=False,
+        )
+
+        all_features = []
+        all_seg_indices = []
+        with torch.inference_mode():
+            for batch_segments, batch_indices in dataloader:
+                batch_segments = batch_segments.to(self._device, non_blocking=True)
+                if self.amp:
+                    with torch.amp.autocast(self._device.type):
+                        outputs = self.model.inference_forward(batch_segments, need_active=False)
+                else:
+                    outputs = self.model.inference_forward(batch_segments, need_active=False)
+                all_features.append(outputs["latent"])
+                all_seg_indices.append(batch_indices)
+
+        features = torch.cat(all_features, dim=0).float()
+        seg_indices = torch.cat(all_seg_indices, dim=0)
+        return features, seg_indices, fps
+
+    # -- duck-typed contract (consumed by SimilaritySearch) -----------------
+    def embed_video(self, video_path, aggregation="mean", return_all_segments=False):
+        """Embed a clip into one pooled, L2-normalized vector."""
+        from sltk.embedding.signrep import _resolve_aggregation
+
+        method = _resolve_aggregation(aggregation)
+        result = self.embed_windows(
+            video_path, self.config.stride, need_active=self.supports_active_probs
+        )
+        if result is None:
+            raise RuntimeError(f"No valid segments in {video_path}")
+        features_gpu, active_probs_gpu, _frame_indices, _fps, _total = result
+        pooled = POOLING_METHODS[method](features_gpu, active_probs=active_probs_gpu)
+        pooled = F.normalize(pooled.unsqueeze(0), dim=1).squeeze(0)
+        feature = pooled.cpu().numpy()
+        if return_all_segments:
+            all_f = features_gpu.cpu().numpy()
+            return {
+                "embedding": feature,
+                "segments": all_f,
+                "latents": all_f,
+                "num_segments": len(all_f),
+            }
+        return feature
+
+    def embed_frames(self, frames, aggregation="mean", return_all_segments=False):
+        """Embed an in-memory ``(T, H, W, C)`` RGB frame array."""
+        from sltk.embedding.signrep import _resolve_aggregation
+
+        method = _resolve_aggregation(aggregation)
+        self.load()
+        if self._transform is None:
+            self._transform = FrameTransform()
+
+        transformed = torch.stack([self._transform(f) for f in frames])  # (T, C, H, W)
+
+        segment_features = []
+        stride = self.config.stride
+        with torch.inference_mode():
+            for i in range(0, transformed.shape[0], stride):
+                segment = transformed[i : i + SEGMENT_LENGTH]
+                if segment.shape[0] < SEGMENT_LENGTH:
+                    continue
+                segment = segment.unsqueeze(0).permute(0, 2, 1, 3, 4).to(self._device)
+                if self.amp:
+                    with torch.amp.autocast(self._device.type):
+                        output = self.model.inference_forward(segment)
+                else:
+                    output = self.model.inference_forward(segment)
+                segment_features.append(output["latent"][0].cpu().numpy())
+
+        if not segment_features:
+            raise ValidationError("Video too short to extract any segments")
+
+        features_array = np.array(segment_features)
+        # Dispatch on the *resolved* pooling method (not the raw aggregation
+        # string) so this in-process numpy path stays consistent with
+        # embed_video's POOLING_METHODS lookup.
+        embedding = (
+            features_array.mean(axis=0) if method == "mean_pool" else features_array.max(axis=0)
+        )
+        norm = np.linalg.norm(embedding)
+        if norm > 0:
+            embedding = embedding / norm
+
+        if return_all_segments:
+            return {
+                "embedding": embedding,
+                "segments": features_array,
+                "latents": features_array,
+                "num_segments": len(segment_features),
+            }
+        return embedding
+
+
+# ---------------------------------------------------------------------------
+# Spotter backend
+# ---------------------------------------------------------------------------
+
+
+class SignRepSpotter(BaseSpotter):
+    """SignRep gloss spotter: dictionary build + cosine matching over an embedder.
+
+    Example:
+        from sltk.embedding import get_spotter
+        spotter = get_spotter("signrep")
+        result = spotter.extract_dictionary("sign.mp4", method="middle")
+        result = spotter.spot_from_video("video.mp4", "segments.json", ["dict/"])
+    """
+
+    def __init__(
+        self, embedder: BaseVideoEmbedder | None = None, config: SpotterConfig | None = None
+    ):
+        super().__init__(embedder or SignRepVideoEmbedder(), config)
+
+    @property
+    def name(self) -> str:
+        return "signrep"
 
     # ----- Mode 1: dictionary -----
 
@@ -818,8 +675,8 @@ class SignRepPipeline:
         """
         # Only request activity probs when the model has a trained activity head;
         # otherwise the head holds untrained weights and its probs are meaningless.
-        need_active = getattr(self.model, "_has_trained_heads", False)
-        result = self._extract_batched(video_path, stride, need_active=need_active)
+        need_active = self.embedder.supports_active_probs
+        result = self.embedder.embed_windows(video_path, stride, need_active=need_active)
         if result is None:
             raise RuntimeError(f"No valid segments in {video_path}")
 
@@ -917,8 +774,8 @@ class SignRepPipeline:
         """
         # Only request activity probs when the model has a trained activity head;
         # otherwise the head holds untrained weights and its probs are meaningless.
-        need_active = getattr(self.model, "_has_trained_heads", False)
-        result = self._extract_batched(video_path, stride, need_active=need_active)
+        need_active = self.embedder.supports_active_probs
+        result = self.embedder.embed_windows(video_path, stride, need_active=need_active)
         if result is None:
             raise RuntimeError(f"No valid segments in {video_path}")
 
@@ -1068,7 +925,7 @@ class SignRepPipeline:
         )
 
         return DictionaryIndex(
-            features=features.to(self.device),
+            features=features.to(self.embedder.device),
             glosses=glosses,
             filenames=filenames,
             source_dirs=source_dirs,
@@ -1221,7 +1078,7 @@ class SignRepPipeline:
             raise TypeError(f"Unsupported features type: {type(features)}")
 
         # Move features to GPU, ensure fp32, and L2-normalize
-        feats_gpu = torch.from_numpy(feats_np).float().to(self.device)
+        feats_gpu = torch.from_numpy(feats_np).float().to(self.embedder.device)
         feats_gpu = F.normalize(feats_gpu, dim=1)
 
         # Resolve segments
@@ -1290,39 +1147,7 @@ class SignRepPipeline:
             SpottingResult with matches per segment.
         """
         video_path = Path(video_path)
-        dataset = SegmentCropDataset(
-            video_path=str(video_path),
-            segments=segments,
-            segment_length=SEGMENT_LENGTH,
-        )
-        fps = dataset.fps
-
-        effective_workers = 0
-        dataloader = DataLoader(
-            dataset,
-            batch_size=self.batch_size,
-            shuffle=False,
-            num_workers=effective_workers,
-            pin_memory=(str(self.device) != "cpu"),
-            drop_last=False,
-        )
-
-        # Extract one feature per segment
-        all_features = []
-        all_seg_indices = []
-        with torch.inference_mode():
-            for batch_segments, batch_indices in dataloader:
-                batch_segments = batch_segments.to(self.device, non_blocking=True)
-                if self.amp:
-                    with torch.amp.autocast(self.device.type):
-                        outputs = self.model.inference_forward(batch_segments, need_active=False)
-                else:
-                    outputs = self.model.inference_forward(batch_segments, need_active=False)
-                all_features.append(outputs["latent"])
-                all_seg_indices.append(batch_indices)
-
-        features = torch.cat(all_features, dim=0).float()
-        seg_indices = torch.cat(all_seg_indices, dim=0)
+        features, seg_indices, fps = self.embedder.embed_segment_crops(video_path, segments)
 
         # L2-normalize and compute similarities
         features = F.normalize(features, dim=1)
@@ -1473,7 +1298,7 @@ class SignRepPipeline:
             frame_indices_np = data["frame_indices"].astype(np.int64)
             fps = float(data.get("fps", 25.0))
 
-            feats_gpu = torch.from_numpy(feats_np).float().to(self.device)
+            feats_gpu = torch.from_numpy(feats_np).float().to(self.embedder.device)
             feats_gpu = F.normalize(feats_gpu, dim=1)
 
             with torch.inference_mode():
@@ -1503,46 +1328,3 @@ class SignRepPipeline:
         result.save_json(output_path)
         logger.info("Results saved to %s", output_path)
         return result
-
-
-# ---------------------------------------------------------------------------
-# Thread-safe singleton
-# ---------------------------------------------------------------------------
-
-_pipeline: SignRepPipeline | None = None
-_pipeline_lock = threading.Lock()
-
-
-def get_pipeline(device: str = "auto", **kwargs) -> SignRepPipeline:
-    """Thread-safe lazy singleton for the SignRep pipeline.
-
-    Construction failures are not cached: a transient cause (e.g. a missing
-    checkpoint that is later placed, or a CUDA OOM) can be recovered by simply
-    calling again, without restarting the process. Note that once the singleton
-    is built, later ``device``/``kwargs`` are ignored; call ``reset_pipeline()``
-    first to rebuild with different settings.
-    """
-    global _pipeline
-
-    if _pipeline is not None:
-        return _pipeline
-
-    with _pipeline_lock:
-        if _pipeline is not None:
-            return _pipeline
-        # Let each call retry construction; do not cache the error so a
-        # recoverable failure does not become permanent for the process lifetime.
-        _pipeline = SignRepPipeline(device=device, **kwargs)
-        return _pipeline
-
-
-def reset_pipeline() -> None:
-    """Clear the cached SignRep pipeline so the next get_pipeline() rebuilds it.
-
-    Useful after fixing a failed construction (e.g. downloading a missing
-    checkpoint) or to rebuild on a different device/checkpoint.
-    """
-    global _pipeline
-
-    with _pipeline_lock:
-        _pipeline = None

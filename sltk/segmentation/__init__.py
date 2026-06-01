@@ -1,35 +1,79 @@
-"""Sign language video segmentation (v2).
+"""Sign language video segmentation.
 
-Uses a Transformer encoder with two-stream hand processing on WiLoR
-hand pose features (192-dim H5 files). Produces BIO labels:
-OUT=0, IN=1, BEGIN=2.
+Backends turn per-frame features into per-frame **BIO** labels (``OUT=0``,
+``IN=1``, ``BEGIN=2``); the model-agnostic downstream layer converts those into
+segments / ELAN / JSON. The default ``"transformer"`` backend is a two-stream
+Transformer encoder over 192-dim WiLoR hand features.
 
 Example:
-    from sltk.segmentation import get_runner, segment_h5
+    from sltk.segmentation import get_segmenter, save_predictions, OutputFormat
 
-    # One-shot segmentation
-    predictions = segment_h5("video_features.h5", "output.json")
+    seg = get_segmenter("transformer")          # cached; loads the model once
+    predictions = seg.run_h5("features.h5")     # {name: BIO tensor}
+    save_predictions(predictions, "out.eaf", OutputFormat.ELAN, fps=25.0)
 
-    # Reusable runner
-    runner = get_runner()
-    predictions = runner.run_h5("features_dir/")
+Add a new segmenter via ``register_segmenter`` + a ``BaseSegmenter`` subclass
+(see ``docs/extending.md``).
 """
 
-from sltk.segmentation.h5_loader import h5_to_features, load_h5_directory
-from sltk.segmentation.output import OutputFormat, save_predictions
-from sltk.segmentation.postprocess import extract_segments, label_fixes, merge_begin_tags
-from sltk.segmentation.runner import (
-    InferenceRunner,
-    get_runner,
-    segment_features,
-    segment_h5,
+# Torch-free eager imports (base + registry + cache do not import torch).
+from sltk.segmentation.base import BaseSegmenter, InputSpec, SegmenterConfig
+from sltk.segmentation.cache import get_segmenter, reset_segmenters
+from sltk.segmentation.registry import (
+    SEGMENTERS,
+    get_segmenter_class,
+    list_segmenters,
+    register_segmenter,
 )
 
+
+def __getattr__(name):
+    """Lazily import torch-dependent symbols so ``import sltk`` stays torch-free."""
+    if name in ("TransformerSegmenter", "TransformerSegmenterConfig"):
+        from sltk.segmentation.transformer_segmenter import (
+            TransformerSegmenter,
+            TransformerSegmenterConfig,
+        )
+
+        return locals()[name]
+
+    if name in ("OutputFormat", "save_predictions"):
+        from sltk.segmentation.output import OutputFormat, save_predictions
+
+        return locals()[name]
+
+    if name in ("label_fixes", "extract_segments", "merge_begin_tags"):
+        from sltk.segmentation.postprocess import (
+            extract_segments,
+            label_fixes,
+            merge_begin_tags,
+        )
+
+        return locals()[name]
+
+    if name in ("h5_to_features", "load_h5_directory"):
+        from sltk.segmentation.h5_loader import h5_to_features, load_h5_directory
+
+        return locals()[name]
+
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+
+
 __all__ = [
-    "InferenceRunner",
-    "get_runner",
-    "segment_h5",
-    "segment_features",
+    # Base classes + registry
+    "BaseSegmenter",
+    "SegmenterConfig",
+    "InputSpec",
+    "register_segmenter",
+    "get_segmenter_class",
+    "list_segmenters",
+    "SEGMENTERS",
+    "get_segmenter",
+    "reset_segmenters",
+    # Default backend
+    "TransformerSegmenter",
+    "TransformerSegmenterConfig",
+    # Model-agnostic downstream layer
     "OutputFormat",
     "save_predictions",
     "label_fixes",

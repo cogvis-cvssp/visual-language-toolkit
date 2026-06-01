@@ -185,8 +185,7 @@ def crop_lips_from_video(
 
         - **crops**: ``(T_det, 3, output_size, output_size)`` float32 array.
         - **frame_indices**: ``(T_det,)`` int32 array of source frame indices.
-        - **bboxes**: ``(T_det, 4)`` float32 lip bounding boxes
-          ``[x_min, y_min, x_max, y_max]``.
+        - **bboxes**: ``(T_det, 4)`` float32 lip bounding boxes ``[x_min, y_min, x_max, y_max]``.
     """
     import cv2
 

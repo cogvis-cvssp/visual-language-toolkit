@@ -1,25 +1,43 @@
 # Runners & the Model Lifecycle
 
-Most of SLTK's heavy lifting is done by **runners** — objects (or functions)
-that load a model once and then process many inputs. They all follow the same
-shape, so once you understand one you understand the rest:
+Most of SLTK's heavy lifting is done by **runners** — objects that load a model
+once and then process many inputs. Every heavy subsystem now follows the **same
+shape**, so once you understand one you understand the rest:
+
+> an **ABC base class** + a **`Config` dataclass** + a **lazy by-name registry**
+> + a **cached `get_*()` accessor** that loads the model once and reuses it.
+
+This is the pose-extraction pattern, applied uniformly across the codebase. The
+lifecycle is always the same:
 
 > **load the model once → run inference many times → release resources.**
 
-This page explains the four runner-style entry points and how they cache the
-expensive model load:
+| Subsystem | Base class | Config | Accessor | Produces |
+|-----------|-----------|--------|----------|----------|
+| [Extraction](#extractors) | `PoseExtractor` | `WiLoRConfig`, … | class / `get_extractor` | H5 + [`ExtractionResult`](data-types.md#extractionresult-and-extractionconfig) |
+| [Segmentation](#segmentation) | `BaseSegmenter` | `SegmenterConfig` | `get_segmenter` | per-frame BIO labels |
+| [Non-manual signals](#non-manual-signals) | `BaseNMSDetector` | `NMSConfig` | `get_nms_detector` | blink + NMS events |
+| [Embedding](#embedding) | `BaseVideoEmbedder` | `SignRepConfig` | `get_embedder` | embeddings |
+| [Spotting](#embedding) | `BaseSpotter` | `SpotterConfig` | `get_spotter` | gloss matches |
 
-| Subsystem | Entry point | Loads | Produces |
-|-----------|-------------|-------|----------|
-| [Extraction](#extractors) | `WiLoRExtractor`, `TeaserExtractor`, … (a `PoseExtractor`) | a pose/mesh model | H5 + [`ExtractionResult`](data-types.md#extractionresult-and-extractionconfig) |
-| [Segmentation](#the-segmentation-runner) | `get_runner()` → `InferenceRunner` | a Transformer checkpoint | per-frame BIO labels |
-| [Non-manual signals](#the-nms-runner) | `detect_nms(...)` | nothing (pure numpy) | blink + NMS events |
-| [Embedding / spotting](#the-embedding-pipeline) | `get_pipeline()` → `SignRepPipeline` | a SignRep checkpoint | embeddings / gloss matches |
+Every accessor shares the same guarantees:
 
-Why this pattern matters: model weights are large and slow to load (seconds,
-gigabytes of VRAM). A runner amortises that cost across every frame, clip, or
-file you feed it — so **never** construct a fresh extractor/runner per video in
-a loop; build it once and reuse it.
+- **Lazy registry.** Backends are registered by name as *strings* (module +
+  class names). `import sltk` and `list_*()` never pull torch — the heavy import
+  happens only when you call the accessor.
+- **Cached, load-once.** The first call builds the config (resolving device +
+  checkpoint), loads the model, and caches the instance keyed on
+  `(name, checkpoint/config, device)`. Repeated calls return the same loaded
+  object. Caching is thread-safe (double-checked locking).
+- **By-name + swappable.** `get_segmenter("transformer")`,
+  `get_nms_detector("teaser")`, `get_embedder("signrep")` resolve a registered
+  backend; pass a `config=` to swap a checkpoint or tune behaviour, and a
+  *different* backend name selects a different implementation entirely.
+
+Why this matters: model weights are large and slow to load (seconds, gigabytes
+of VRAM). The cached accessor amortises that cost across every frame, clip, or
+file — so **never** rebuild a runner per video in a loop; let the accessor hand
+you the cached one.
 
 ---
 
@@ -40,6 +58,14 @@ with WiLoRExtractor(cfg) as ext:           # 2. context manager -> auto cleanup
     # ext is still loaded here — call extract_from_video again for more clips
     if result.success:
         print(result.num_detections, "detections")
+```
+
+You can also resolve an extractor by name through the registry, exactly like the
+other subsystems:
+
+```python
+from sltk.extraction import get_extractor
+ext = get_extractor("wilor")               # cached, loaded once
 ```
 
 Key behaviours of the lifecycle:
@@ -88,44 +114,49 @@ See the [Extraction tutorial](../tutorials/extraction.md) and
 
 ---
 
-## The segmentation runner
+## Segmentation
 
-Sign segmentation is a textbook runner: load a Transformer checkpoint once,
-then predict BIO labels (`0=OUT`, `1=IN`, `2=BEGIN`) for any number of feature
-sequences. The class is `sltk.segmentation.runner.InferenceRunner`, but you
-rarely construct it directly — `get_runner()` returns a **process-wide cached**
-instance keyed on `(checkpoint_path, device)`:
+Sign segmentation is a textbook runner: load a Transformer checkpoint once, then
+predict BIO labels (`0=OUT`, `1=IN`, `2=BEGIN`) for any number of feature
+sequences. The base class is `sltk.segmentation.base.BaseSegmenter`; the default
+backend is `"transformer"` (`TransformerSegmenter`). You rarely construct it
+directly — `get_segmenter()` returns a **process-wide cached** instance keyed on
+`(name, checkpoint_path, device)`:
 
 ```python
-from sltk.segmentation import get_runner, segment_h5, segment_features
-from sltk.segmentation.h5_loader import h5_to_features
+from sltk.segmentation import get_segmenter
 
-runner = get_runner()                       # builds + caches on first call
-runner = get_runner()                       # same object, no reload
-labels = runner.predict(h5_to_features("hands.h5"))   # (T,) BIO tensor
+seg = get_segmenter("transformer")          # builds + loads + caches on first call
+seg = get_segmenter("transformer")          # same object, no reload
+labels = seg.predict(seg.load_features("hands.h5"))   # (T,) BIO tensor
 ```
 
-The caching is thread-safe (double-checked locking) and **per key** — asking
-for a different checkpoint or device builds a fresh runner instead of silently
+The caching is thread-safe (double-checked locking) and **per key** — asking for
+a different checkpoint or device builds a fresh segmenter instead of silently
 reusing the first:
 
 ```python
-get_runner(checkpoint_path="experiment.ckpt", device="cuda:1")   # separate cache entry
+from sltk.segmentation import TransformerSegmenterConfig
+
+seg = get_segmenter("transformer", config=TransformerSegmenterConfig(
+    checkpoint_path="experiment.ckpt", device="cuda:1",
+))   # separate cache entry
 ```
 
-The checkpoint is resolved (when `checkpoint_path` is `None`) from
-`SLTK_SEGMENTOR_CHECKPOINT` or the bundled weights directory. Two convenience
-wrappers sit on top of the cached runner:
+The checkpoint is resolved (when `checkpoint_path` is `None`) by the config's
+`__post_init__` from `SLTK_SEGMENTOR_CHECKPOINT` or the bundled weights
+directory. The segmenter runs on a single `.h5` file (or a directory of them)
+and pairs with `save_predictions` for file output:
 
 ```python
-from sltk.segmentation import OutputFormat
+from sltk.segmentation import save_predictions, OutputFormat
 
 # One-shot file -> file (handles a single .h5 or a directory of them)
-segment_h5("hands.h5", "out.eaf", output_format=OutputFormat.ELAN,
-           fps=25.0, media_path="clip.mp4")
+preds = seg.run_h5("hands.h5")              # {video_name: (T,) BIO tensor}
+save_predictions(preds, "out.eaf", OutputFormat.ELAN, fps=25.0, media_path="clip.mp4")
 
 # Pre-loaded features -> labels
-segment_features(features, include_begin=True)
+labels = seg.predict(features, include_begin=True)
 ```
 
 Turn the labels into time segments with `extract_segments`:
@@ -136,70 +167,87 @@ spans = extract_segments(labels)   # [(start_frame, end_frame), ...]
 ```
 
 !!! note "Swapping the model"
-    `InferenceRunner` hard-codes the `Transformer_Encoder` architecture, so a
-    *new* checkpoint of the same architecture needs **no code** — just point
-    `checkpoint_path` (or `SLTK_SEGMENTOR_CHECKPOINT`) at it. A *different*
-    architecture follows the BIO-tensor contract instead; see
+    The `"transformer"` backend wraps the `Transformer_Encoder` architecture, so
+    a *new* checkpoint of the same architecture needs **no code** — just point
+    `TransformerSegmenterConfig(checkpoint_path=...)` (or
+    `SLTK_SEGMENTOR_CHECKPOINT`) at it. A *different* architecture is a new
+    backend: subclass `BaseSegmenter` and `register_segmenter(...)`; see
     [Extending SLTK › New segmenter](../extending.md#new-segmenter).
 
 See the [Segmentation tutorial](../tutorials/segmentation.md).
 
 ---
 
-## The NMS runner
+## Non-manual signals
 
-Non-manual-signal detection is a **functional** runner — there's no model to
-load, so the entry point is a single function, `detect_nms`, that reads a TEASER
-H5, runs the requested detectors, and returns events:
+Non-manual-signal detection follows the same shape, even though the `"teaser"`
+backend holds no heavy torch model (it's numpy/scipy). The base class is
+`sltk.nms.base.BaseNMSDetector` and the config is `NMSConfig`;
+`get_nms_detector()` returns a cached detector:
 
 ```python
-from sltk.nms.runner import detect_nms, export_results
+from sltk.nms import get_nms_detector, NMSConfig
 
-blinks, nms_events, quality = detect_nms(
-    "clip_teaser.h5",
+det = get_nms_detector("teaser", config=NMSConfig(
     detectors={"all"},     # or a subset: {"blink", "nod", "mouth", "gaze"}
-)
+))
+result = det.detect("clip_teaser.h5")
+blinks, nms_events, quality = result        # DetectionResult is tuple-unpackable
 
 # Optional second step: serialise to ELAN / CSV / JSON
-paths = export_results(
-    blinks, nms_events, "clip_teaser.h5",
+paths = det.export(
+    result, "clip_teaser.h5",
     output_dir="nms_out/", formats=["elan", "csv"],
     media_path="clip.mp4",
 )
 ```
 
-`detect_nms` reads the true `fps` from the H5, computes validity masks and
-(optionally) adaptive thresholds, then dispatches to each registered detector.
-The `detectors` set selects which signals run (`{"all"}` expands to
-`ALL_DETECTORS`: nod, shake, tilt, mouth, eyebrow, gaze, squint, lips — plus
-`blink`). Thresholds fall back **user override → adaptive → default**
+`detect()` reads the true `fps` from the H5, computes validity masks and
+(optionally) adaptive thresholds, then dispatches to each registered *signal*
+detector. The `NMSConfig.detectors` set selects which signals run (`{"all"}`
+expands to `ALL_DETECTORS`: nod, shake, tilt, mouth, eyebrow, gaze, squint,
+lips — plus `blink`). Thresholds fall back **user override → adaptive → default**
 (`THRESHOLD_DEFAULTS` in `sltk/nms/constants.py`).
 
-Gaze additionally needs NLF eye pose; point `smpl_path`/`smpl_root` at the NLF
-H5 or it is skipped. See the [Non-Manual Signals tutorial](../tutorials/nms.md)
-and, to add your own detector, [Extending SLTK › New NMS detector](../extending.md#new-nms-detector).
+Gaze additionally needs NLF eye pose; point `NMSConfig(smpl_path=...)` /
+`smpl_root` at the NLF H5 or it is skipped.
+
+!!! note "Two registries"
+    `get_nms_detector` selects the detector *backend* (which model/pipeline);
+    today only `"teaser"`. The per-*signal* detectors (blink, nod, mouth, …) have
+    their own `@register_detector` registry in `sltk.nms.detectors.registry`,
+    which the `teaser` backend uses internally — a separate, lower level.
+
+See the [Non-Manual Signals tutorial](../tutorials/nms.md) and, to add your own,
+[Extending SLTK › New NMS detector](../extending.md#new-nms-detector).
 
 ---
 
-## The embedding pipeline
+## Embedding
 
-Gloss spotting uses the same load-once pattern. `get_pipeline()` returns a
-cached `SignRepPipeline` (loads the SignRep checkpoint once); the similarity
-layer is duck-typed so any embedder with `embed_video` / `is_loaded` /
-`embedding_dim` plugs in:
+Gloss spotting splits into two registry-driven backends that compose: an
+**embedder** (`BaseVideoEmbedder`) turns video into vectors, and a **spotter**
+(`BaseSpotter`) matches segments against a dictionary using an embedder.
+`get_embedder()` and `get_spotter()` are the cached accessors; the reference
+backend is `"signrep"` for both:
 
 ```python
-from sltk.embedding import get_pipeline
+from sltk.embedding import get_embedder, get_spotter
 from sltk.embedding.similarity import SimilaritySearch, EmbeddingStore
 
-pipe = get_pipeline()                         # cached SignRep model
-search = SimilaritySearch(pipe, store=EmbeddingStore("index.h5"))
+embedder = get_embedder("signrep")            # cached SignRep model (768-dim)
+search = SimilaritySearch(embedder, store=EmbeddingStore("index.h5"))
 search.index_video("hello.mp4", gloss="HELLO")
 search.find_similar("query.mp4", top_k=5)
+
+spotter = get_spotter("signrep")              # wires in a cached embedder
+result = spotter.spot_from_video("clip.mp4", "segments.json", ["dict/"])
 ```
 
-The reference backend (`SignRepEmbedder`) is checkpoint-swappable via
-`SignRepPipeline(checkpoint=...)` or `SLTK_SIGNREP_CHECKPOINT`. See the
+The reference embedder is checkpoint-swappable via config kwargs on
+`get_embedder("signrep", checkpoint=...)` or `SLTK_SIGNREP_CHECKPOINT`. The
+spotter's `embedder=` argument lets you swap the embedding backend independently
+of the matching logic. See the
 [Gloss Spotting tutorial](../tutorials/similarity.md) and
 [Extending SLTK › New spotter / embedding backend](../extending.md#new-spotter-embedding-backend).
 

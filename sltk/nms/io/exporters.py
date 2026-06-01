@@ -112,10 +112,11 @@ def export_csv(blinks: list[BlinkEvent], path: str, nms_events: list[NMSEvent] |
     union of both field sets (missing cells left blank). This keeps a single
     valid CSV that standard consumers (pandas, csv.DictReader) load correctly,
     instead of the previous two stacked header rows in one file.
-    """
-    if not blinks and not nms_events:
-        return
 
+    Always writes a file (a header-only CSV when there are no events) so the path
+    recorded by ``NonManualSignalDetector.export`` is guaranteed to exist,
+    matching :func:`export_json` / :func:`export_elan`.
+    """
     rows: list[dict] = []
     for b in blinks:
         rows.append({"type": "blink", **asdict(b)})
@@ -166,10 +167,11 @@ def export_elan(
             omitted (``None``) we fall back to the package default and emit a
             warning, because assuming the wrong frame rate silently scales every
             exported timestamp/duration by ``actual_fps / FPS``.
-    """
-    if not blinks and not nms_events:
-        return
 
+    Always writes a file (a valid empty annotation document when there are no
+    events) so the path recorded by ``NonManualSignalDetector.export`` is
+    guaranteed to exist, matching :func:`export_json` / :func:`export_csv`.
+    """
     # nms-2: do not silently assume FPS. Warn when the caller did not supply a
     # frame rate so non-25fps video corruption is at least visible in logs.
     if fps is None:

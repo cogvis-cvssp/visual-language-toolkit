@@ -10,20 +10,23 @@ For the bigger picture (subsystem map, dependency direction, data contracts,
 H5 schemas) read the [Architecture](architecture.md) page.
 
 !!! note "How registration works"
-    SLTK has **five flavours of extension point** — match the recipe to the flavour:
+    SLTK has **four flavours of extension point** — match the recipe to the flavour:
 
     | Flavour | Mechanism | Points |
     |---------|-----------|--------|
-    | Decorator registry | `@register_*(...)` records into a module dict; found by `list_*()` / `get_*()` | pose format, annotation converter, metric, NMS detector |
-    | Function registry | `register_extractor(name, module=…, extractor_class=…, config_class=…)` — a **function** call with string import-coordinates (lazy, no torch import), *not* a decorator | extractor backend |
+    | Decorator registry | `@register_*(...)` records into a module dict; found by `list_*()` / `get_*()` | pose format, annotation converter, metric, per-signal NMS detector |
+    | Lazy-string registry | `register_*(name, module=…, class=…, config_class=…)` — a **function** call with string import-coordinates (lazy, no torch import), resolved through a cached `get_*()` accessor | extractor, segmenter, embedder, spotter, NMS detector backend |
     | Base class + dict | subclass an ABC, then add a `DATASETS` entry | dataset loader |
-    | Duck-typed contract | implement methods/attributes; pass the object in (no registration) | spotter / embedding backend |
-    | Convention only | produce the right output contract; reuse the shared downstream layer (no registry yet) | segmenter |
+    | Dispatch convention | produce the right output contract; reuse the shared downstream layer | visualization drawer, CLI subcommand |
 
-    All four `@register_*` decorators (`@register_format`, `@register_converter`,
-    `@register_metric`, `@register_detector`) **and** `register_extractor(...)`
-    are live today. For a runnable, CPU-only walkthrough of every recipe below
-    (including a worked new segmenter and new spotter), see
+    Every heavy backend now shares the **same shape** — an ABC base class + a
+    `Config` dataclass + a lazy by-name registry + a cached `get_*()` accessor
+    (`register_extractor`/`get_extractor`, `register_segmenter`/`get_segmenter`,
+    `register_embedder`/`get_embedder`, `register_spotter`/`get_spotter`,
+    `register_nms_detector`/`get_nms_detector`). The `@register_*` decorators
+    (`@register_format`, `@register_converter`, `@register_metric`,
+    `@register_detector`) are live too. For a runnable, CPU-only walkthrough of
+    every recipe below (including a worked new segmenter and new spotter), see
     **`notebooks/10_extending_sltk.ipynb`**.
 
 All public functions and classes follow the **Google docstring style** with
@@ -288,7 +291,18 @@ densification reference), with `SMPLXFormat` and `MediaPipeFormat` alongside it.
 Add a non-manual-signal detector (a new behaviour detected from TEASER/NLF face
 data, emitted as `NMSEvent`s on its own ELAN tier).
 
-**Files to touch**
+!!! info "Two NMS registries — pick the level"
+    Most additions are a new **per-signal** detector (blink, nod, mouth, …) that
+    plugs into the existing `"teaser"` backend — that's the recipe below, using
+    the `@register_detector` decorator registry in
+    `sltk/nms/detectors/registry.py`. A whole new detection **backend** (a
+    different model/pipeline that produces events) is the higher level: subclass
+    `sltk.nms.base.BaseNMSDetector` + an `NMSConfig`, then
+    `register_nms_detector("name", module=…, detector_class=…, config_class=…)`
+    in `sltk/nms/registry.py`, and resolve via `get_nms_detector("name")` —
+    exactly the extractor/segmenter shape.
+
+**Files to touch (new per-signal detector)**
 
 1. `sltk/nms/detectors/<name>.py` — the `detect_<name>(...)` function that returns
    `list[NMSEvent]` (or add to an existing module, e.g. `head.py`, `mouth.py`,
@@ -299,21 +313,22 @@ data, emitted as `NMSEvent`s on its own ELAN tier).
    any tunable defaults to `THRESHOLD_DEFAULTS`.
 4. `sltk/nms/detectors/__init__.py` — re-export the new `detect_<name>` function.
 5. `sltk/nms/detectors/pipeline.py` — only if the detector needs a *new signal*:
-   add it to the `ctx` dict built in `detect_all_nms`. And `sltk/nms/runner.py`
+   add it to the `ctx` dict built in `detect_all_nms`. And `sltk/nms/teaser_detector.py`
    only if that signal must be loaded from the H5 (gaze, e.g., loads NLF eye pose).
 
 **Pattern**
 
-There is no detector class. Each detector is a `detect_<name>(...)` function
-returning `list[NMSEvent]` (`sltk.nms.models.NMSEvent`) tagged with its ELAN
-`tier`/`label`. It is wired into the pipeline through the **declarative registry**
+Each per-signal detector is a `detect_<name>(...)` function returning
+`list[NMSEvent]` (`sltk.nms.models.NMSEvent`) tagged with its ELAN `tier`/`label`.
+It is wired into the pipeline through the **declarative registry**
 (`sltk/nms/detectors/registry.py`): `@register_detector(name, requires=(...))`
 appends a `DetectorSpec(name, requires, run)` to `DETECTOR_REGISTRY`. The
 orchestrator `detect_all_nms` iterates that registry, **skips specs whose
 `requires` context signals are `None` or were not requested**, and invokes each
 `run(ctx, events)` — which reads what it needs from `ctx` and appends events. The
-public entry point is `sltk.nms.runner.detect_nms`, which selects detectors via
-the `detectors` set (`{"all"}` expands to `ALL_DETECTORS`).
+`"teaser"` backend (`get_nms_detector("teaser").detect(...)`) drives this,
+selecting detectors via `NMSConfig.detectors` (`{"all"}` expands to
+`ALL_DETECTORS`).
 
 ```python
 # sltk/nms/detectors/mysignal.py
@@ -384,54 +399,90 @@ exported from `sltk/io/__init__.py`.
 
 ## New segmenter
 
-Add a sign-boundary detector (turns per-frame features into segments).
+Add a sign-boundary detector (turns per-frame features into per-frame BIO
+labels). Segmenters use the same registry shape as extractors: a `BaseSegmenter`
+ABC + a `SegmenterConfig`, registered lazily by name and resolved through the
+cached `get_segmenter(name, config=...)` accessor.
 
-!!! info "There is no segmenter base class or registry"
-    `sltk.segmentation.runner.InferenceRunner` hard-codes the `Transformer_Encoder`
-    architecture loaded from a Lightning `.ckpt`. So extension means one of two
-    things — most users want (A); contributing (B)'s registry is welcome.
-
-**(A) Same architecture, new weights — no code.** Train/obtain a checkpoint with
-the same `Transformer_Encoder` config and point SLTK at it. The gloss-head size is
-auto-derived from the checkpoint.
+**(A) Same architecture, new weights — no code.** The `"transformer"` backend
+wraps the `Transformer_Encoder` architecture loaded from a Lightning `.ckpt`. For
+a new checkpoint of the *same* architecture, just point its config at it (the
+gloss-head size is auto-derived from the checkpoint):
 
 ```python
-from sltk.segmentation import get_runner, segment_h5
-get_runner(checkpoint_path="my.ckpt")            # cached per (path, device)
-segment_h5("hands.h5", "out.eaf", checkpoint_path="my.ckpt")
+from sltk.segmentation import get_segmenter, TransformerSegmenterConfig
+seg = get_segmenter("transformer",
+                    config=TransformerSegmenterConfig(checkpoint_path="my.ckpt"))
+seg.run_h5("hands.h5")                       # cached per (name, full config)
 # or: export SLTK_SEGMENTOR_CHECKPOINT=/path/to/my.ckpt   (used when checkpoint_path is None)
 ```
 
-**(B) A brand-new boundary model.** There is no plug-in point, so the contract is
-the *output*, not a base class: produce a 1-D per-frame **BIO** label tensor
-(`0=OUT, 1=IN, 2=BEGIN`), then reuse the **model-agnostic downstream layer** to get
-JSON/ELAN/PT export for free:
+**(B) A brand-new boundary model — a new backend.** Subclass
+`sltk.segmentation.base.BaseSegmenter` + a `SegmenterConfig` subclass, then
+register it. The base provides `load_features`, `run_h5`, and the
+context-manager lifecycle; you implement the four abstract members. `predict`
+must return a 1-D per-frame **BIO** label tensor (`0=OUT, 1=IN, 2=BEGIN`); the
+model-agnostic downstream layer (`postprocess.py` / `output.py`) gives you
+JSON/ELAN/PT export for free.
 
 ```python
+# sltk/segmentation/mysegmenter.py
+from dataclasses import dataclass
 import torch
-from sltk.segmentation.h5_loader import h5_to_features        # WiLoR -> (T, 192) features
-from sltk.segmentation.postprocess import label_fixes, extract_segments
-from sltk.segmentation.output import save_predictions, OutputFormat
+from sltk.segmentation.base import BaseSegmenter, InputSpec, SegmenterConfig
+from sltk.segmentation.postprocess import label_fixes
 
-class MySegmenter:
-    def predict(self, features: torch.Tensor) -> torch.Tensor:  # -> (T,) BIO labels
-        labels = ...                       # your model: 0=OUT, 1=IN
-        return label_fixes(labels)         # inserts BEGIN(2) tags, like InferenceRunner
+@dataclass
+class MySegmenterConfig(SegmenterConfig):
+    crop_scale: float = 1.0
 
-bio = MySegmenter().predict(h5_to_features("hands.h5"))
-save_predictions({"clip": bio}, "out.eaf", OutputFormat.ELAN, fps=25.0, media_path="clip.mp4")
+class MySegmenter(BaseSegmenter):
+    @property
+    def name(self) -> str:
+        return "mysegmenter"
+
+    @property
+    def input_spec(self) -> InputSpec:                  # the feature contract
+        return InputSpec(feature_dim=192, source_format="wilor", fps=50.0)
+
+    def load_model(self, **kwargs) -> None:
+        self._model = ...                               # lazy heavy import here
+        self._initialized = True
+
+    def predict(self, features: torch.Tensor, include_begin=None) -> torch.Tensor:
+        if not self._initialized:
+            self.load_model()
+        labels = ...                                    # your model: 0=OUT, 1=IN
+        return label_fixes(labels)                      # inserts BEGIN(2) tags
 ```
 
-The 192-dim feature contract is `h5_loader.h5_to_features` (per hand:
+Then register it lazily (string coordinates, no torch import at registration):
+
+```python
+# sltk/segmentation/registry.py (next to the existing register_segmenter(...) call)
+register_segmenter(
+    "mysegmenter",
+    module="sltk.segmentation.mysegmenter",
+    segmenter_class="MySegmenter",
+    config_class="MySegmenterConfig",
+)
+```
+
+`get_segmenter("mysegmenter")` now returns a cached, loaded instance and the name
+appears in `list_segmenters()`. The default 192-dim feature contract
+(`source_format="wilor"`) is loaded by `BaseSegmenter.load_features` (per hand:
 `global_orient` 6D + 15 joints × 6D = 96; two hands = 192). If your model needs
-different inputs, supply your own loader producing `(T, D)`.
+different inputs, set a different `input_spec.source_format` and override
+`load_features` to produce `(T, D)`.
 
-**Files to touch:** `sltk/segmentation/runner.py` (your runner/class) + export from
-`sltk/segmentation/__init__.py`; reuse `postprocess.py` + `output.py` unchanged;
-`sltk/cli/commands/segment.py` if CLI-exposed.
+**Files to touch:** `sltk/segmentation/<name>.py` (your `BaseSegmenter` subclass +
+config), `sltk/segmentation/registry.py` (the `register_segmenter(...)` call);
+reuse `postprocess.py` + `output.py` unchanged; `sltk/cli/commands/segment.py` /
+`--segmenter` choices if CLI-exposed.
 
-**Canonical example:** `sltk/segmentation/runner.py:InferenceRunner.predict` (BIO
-inference) and the shared contract in `postprocess.extract_segments` /
+**Canonical example:** `sltk/segmentation/transformer_segmenter.py`
+(`TransformerSegmenter` / `TransformerSegmenterConfig`, registered in
+`registry.py`) and the shared contract in `postprocess.extract_segments` /
 `output.save_predictions`. **Hands-on:** `notebooks/10_extending_sltk.ipynb` §1.
 
 ---
@@ -439,48 +490,87 @@ inference) and the shared contract in `postprocess.extract_segments` /
 ## New spotter / embedding backend
 
 Add a gloss-spotting / video-embedding model, a new pooling strategy, or a new
-similarity index.
+similarity index. Embedders and spotters are two parallel registries that
+compose: an **embedder** turns video into vectors, a **spotter** matches segments
+against a dictionary using an embedder. Both use the registry shape — a base
+class + a config + a lazy registry + a cached `get_*()` accessor.
 
-**(A) A new embedding backend — duck-typed, no registration.**
-`sltk.embedding.similarity.SimilaritySearch(embedder)` accepts *any* object
-exposing three members; it never imports the concrete backend:
+**(A) A new embedder backend.** Subclass
+`sltk.embedding.base.BaseVideoEmbedder` + a config, then register it. The
+embedder owns the heavy model and exposes both the duck-typed contract
+`SimilaritySearch` needs (`embed_video` / `embed_frames` / `is_loaded` /
+`embedding_dim`) and the windowed contract a spotter consumes (`embed_windows` /
+`embed_segment_crops`).
 
 ```python
-class MyEmbedder:
-    embedding_dim = 768
-    def is_loaded(self) -> bool: ...
-    def embed_video(self, video_path) -> np.ndarray: ...   # the embedding vector
+# sltk/embedding/myembedder.py
+from dataclasses import dataclass
+from sltk.embedding.base import BaseVideoEmbedder
 
-from sltk.embedding.similarity import SimilaritySearch, EmbeddingStore
-search = SimilaritySearch(MyEmbedder(), store=EmbeddingStore("index.h5"))
-search.index_video("clip.mp4", gloss="HELLO"); search.find_similar("query.mp4", top_k=5)
+@dataclass
+class MyEmbedderConfig:
+    device: str = "auto"
+
+class MyEmbedder(BaseVideoEmbedder):
+    @property
+    def embedding_dim(self) -> int: return 768
+    def load(self) -> None: ...
+    def is_loaded(self) -> bool: ...
+    def embed_video(self, video_path, aggregation="mean", return_all_segments=False): ...
+    # ...plus embed_frames / embed_windows / embed_segment_crops / device / segment_length
 ```
 
-The reference backend is `SignRepEmbedder` (`signrep.py`); checkpoint-swap the
-existing model with `SignRepPipeline(checkpoint=...)` or
-`SLTK_SIGNREP_CHECKPOINT`. The index is `EmbeddingStore` (HDF5 cosine store) and
-the kernel is `compute_cosine_similarity` / `compute_cosine_distance_matrix` —
-swap either independently.
+```python
+# sltk/embedding/registry.py
+register_embedder(
+    "myembedder",
+    module="sltk.embedding.myembedder",
+    embedder_class="MyEmbedder",
+    config_class="MyEmbedderConfig",
+)
+```
 
-**(B) A new pooling strategy — append to a dict.** Two registries in
-`sltk/embedding/pipeline.py`: `POOLING_METHODS` pools a dictionary clip's windows
-into one vector (`(features, active_probs=None, **kw) -> vector`, consumed by
-`SignRepPipeline.extract_dictionary`); `SEGMENT_POOLING` pools a query segment's
-per-window similarities (`(sims) -> per-entry scores`, consumed by
-`_match_segments`). Define a function and insert it.
+`get_embedder("myembedder")` returns a cached, loaded instance.
+`SimilaritySearch(get_embedder("myembedder"))` then indexes/searches with it; the
+index is `EmbeddingStore` (HDF5 cosine store) and the kernel is
+`compute_cosine_similarity` / `compute_cosine_distance_matrix` — swap either
+independently.
+
+**(B) A new spotter backend.** Subclass `sltk.embedding.base.BaseSpotter` (it
+consumes a `BaseVideoEmbedder`) and `register_spotter(...)`; resolve via
+`get_spotter("myspotter", embedder="signrep")`. The reference backend is
+`"signrep"` for both embedder and spotter; the reference embedder is
+checkpoint-swappable via `get_embedder("signrep", checkpoint=...)` or
+`SLTK_SIGNREP_CHECKPOINT`.
 
 ```python
-from sltk.embedding.pipeline import POOLING_METHODS, SEGMENT_POOLING
+# sltk/embedding/registry.py
+register_spotter("myspotter", module="sltk.embedding.myspotter", spotter_class="MySpotter")
+```
+
+**(C) A new pooling strategy — append to a dict.** Two registries in
+`sltk/embedding/spotting_core.py` (re-exported from `sltk.embedding`):
+`POOLING_METHODS` pools a dictionary clip's windows into one vector
+(`(features, active_probs=None, **kw) -> vector`, consumed by
+`extract_dictionary`); `SEGMENT_POOLING` pools a query segment's per-window
+similarities (`(sims) -> per-entry scores`, consumed when matching). Define a
+function and insert it.
+
+```python
+from sltk.embedding import POOLING_METHODS, SEGMENT_POOLING
 POOLING_METHODS["my_pool"] = lambda features, active_probs=None, **kw: features.mean(0)
 SEGMENT_POOLING["my_seg"] = lambda sims: sims.median(dim=0).values
 ```
 
-**Files to touch:** `sltk/embedding/pipeline.py` (`POOLING_METHODS`/`SEGMENT_POOLING`);
-a new embedder class + `sltk/embedding/__init__.py` `__all__`/`__getattr__` if public.
+**Files to touch:** a new embedder/spotter class under `sltk/embedding/` +
+`sltk/embedding/registry.py` (`register_embedder` / `register_spotter`);
+`sltk/embedding/spotting_core.py` for new pooling; `sltk/embedding/__init__.py`
+`__all__`/`__getattr__` if public.
 
-**Canonical example:** `sltk/embedding/similarity.py:SimilaritySearch.__init__`
-(duck typing), `SignRepEmbedder` (reference backend), and the
-`pool_*` / `segment_pool_*` functions in `pipeline.py`. **Hands-on:**
+**Canonical example:** `sltk/embedding/pipeline.py:SignRepVideoEmbedder` /
+`SignRepSpotter` (reference backends, registered in `registry.py`),
+`sltk/embedding/similarity.py:SimilaritySearch` (consumes any
+`BaseVideoEmbedder`), and the `pool_*` / `segment_pool_*` functions. **Hands-on:**
 `notebooks/10_extending_sltk.ipynb` §2.
 
 ---
@@ -544,9 +634,10 @@ commands), wired in `sltk/cli/main.py`.
 
 ## Checklist before opening a PR
 
-- [ ] Use the right seam: a `@register_*` decorator, `register_extractor(...)`,
-      a base class (`BaseDataset` / `PoseExtractor`), or the duck-typed embedder /
-      BIO-tensor segmenter contract — so the new thing is discoverable.
+- [ ] Use the right seam: a `@register_*` decorator, a lazy-string registry
+      (`register_extractor` / `register_segmenter` / `register_embedder` /
+      `register_spotter` / `register_nms_detector`), or a base-class + dict
+      (`BaseDataset`) — so the new thing is discoverable through its `get_*()`.
 - [ ] Google-style docstrings with `Args` / `Returns` / `Raises` on public API.
 - [ ] Add it to the relevant `__all__` (and `DATASETS` / `EXTRACTOR_BACKENDS` /
       `ALL_DETECTORS` / `_TRANSLATION_DISPATCH_ORDER` / `METRIC_INFO` as applicable).

@@ -55,10 +55,15 @@ pytestmark = [
 
 @pytest.fixture(scope="module")
 def runner():
-    """Load the real segmentation runner on GPU (once per module)."""
-    from sltk.segmentation.runner import InferenceRunner
+    """Load the real segmenter on GPU (once per module)."""
+    from sltk.segmentation.transformer_segmenter import (
+        TransformerSegmenter,
+        TransformerSegmenterConfig,
+    )
 
-    return InferenceRunner(checkpoint_path=CHECKPOINT)
+    seg = TransformerSegmenter(TransformerSegmenterConfig(checkpoint_path=str(CHECKPOINT)))
+    seg.load_model()
+    return seg
 
 
 # ---------------------------------------------------------------------------

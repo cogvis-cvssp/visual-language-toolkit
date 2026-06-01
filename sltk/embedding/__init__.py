@@ -1,34 +1,64 @@
 """
-Sign language video embedding and similarity search.
+Sign language video embedding and gloss spotting.
 
-This module provides:
-- SignRepPipeline: Full inference pipeline with dictionary extraction,
-  continuous features, and gloss spotting
-- SignRepEmbedder: Backward-compatible wrapper for simple embedding
-- Cross-dataset similarity search using cosine similarity
-- Self-contained SignRep model architecture (Hiera backbone + projection heads)
+Two registry-driven extension points (mirroring pose extraction):
+
+* **Embedders** turn video into vectors — ``BaseVideoEmbedder`` + ``register_embedder``;
+  the reference backend is ``"signrep"`` (``SignRepVideoEmbedder``).
+* **Spotters** match segments against a dictionary — ``BaseSpotter`` +
+  ``register_spotter``; the reference backend is ``"signrep"`` (``SignRepSpotter``).
 
 Example:
-    from sltk.embedding import SignRepPipeline, SignRepEmbedder
+    from sltk.embedding import get_spotter, get_embedder
 
-    # Full pipeline
-    pipeline = SignRepPipeline()
-    result = pipeline.extract_dictionary("sign.mp4", method="middle")
-    result = pipeline.spot_from_video("video.mp4", "segments.json", ["dicts/"])
+    spotter = get_spotter("signrep")                 # cached; loads the model once
+    result = spotter.spot_from_video("video.mp4", "segments.json", ["dict/"])
 
-    # Simple embedding (backward-compatible)
-    embedder = SignRepEmbedder()
-    embedding = embedder.embed_video("video.mp4")
-
-    # Similarity search
-    from sltk.embedding import SimilaritySearch
-    search = SimilaritySearch(embedder)
-    matches = search.find_similar("query_video.mp4", datasets=["wlasl", "bslcp"])
+    embedder = get_embedder("signrep")
+    vec = embedder.embed_video("clip.mp4")           # duck-typed; drives SimilaritySearch
 """
 
+# Torch-free eager imports (base + registry + signrep config do not import torch).
+from sltk.embedding.base import BaseSpotter, BaseVideoEmbedder, SpotterConfig
+from sltk.embedding.registry import (
+    EMBEDDERS,
+    SPOTTERS,
+    get_embedder,
+    get_embedder_class,
+    get_spotter,
+    get_spotter_class,
+    list_embedders,
+    list_spotters,
+    register_embedder,
+    register_spotter,
+    reset_embedders,
+    reset_spotters,
+)
+from sltk.embedding.signrep import SignRepConfig
+
 __all__ = [
-    # Full pipeline
-    "SignRepPipeline",
+    # Base classes + registries
+    "BaseVideoEmbedder",
+    "BaseSpotter",
+    "SpotterConfig",
+    "register_embedder",
+    "register_spotter",
+    "get_embedder",
+    "get_spotter",
+    "get_embedder_class",
+    "get_spotter_class",
+    "list_embedders",
+    "list_spotters",
+    "reset_embedders",
+    "reset_spotters",
+    "EMBEDDERS",
+    "SPOTTERS",
+    # Config
+    "SignRepConfig",
+    # Default backends (lazy — pull torch)
+    "SignRepVideoEmbedder",
+    "SignRepSpotter",
+    # Spotting primitives (lazy)
     "DictionaryResult",
     "ContinuousResult",
     "DictionaryIndex",
@@ -36,15 +66,12 @@ __all__ = [
     "SpottingResult",
     "POOLING_METHODS",
     "SEGMENT_POOLING",
-    "get_pipeline",
-    # Backward-compatible API
-    "SignRepEmbedder",
-    "SignRepConfig",
+    # Similarity layer (lazy)
     "SimilaritySearch",
     "SimilarityMatch",
     "EmbeddingStore",
     "compute_cosine_similarity",
-    # Model architecture
+    # Model architecture (lazy)
     "SignRepModel",
     "Hiera",
     "MaskedAutoencoderHiera",
@@ -54,6 +81,12 @@ __all__ = [
 
 
 def __getattr__(name):
+    """Lazily import torch-dependent symbols so ``import sltk`` stays torch-free."""
+    if name in ("SignRepVideoEmbedder", "SignRepSpotter"):
+        from sltk.embedding.pipeline import SignRepSpotter, SignRepVideoEmbedder
+
+        return locals()[name]
+
     if name in (
         "POOLING_METHODS",
         "SEGMENT_POOLING",
@@ -61,26 +94,32 @@ def __getattr__(name):
         "DictionaryIndex",
         "DictionaryResult",
         "SegmentMatch",
-        "SignRepPipeline",
         "SpottingResult",
-        "get_pipeline",
     ):
-        from sltk.embedding.pipeline import (
+        from sltk.embedding.spotting_core import (
             POOLING_METHODS,
             SEGMENT_POOLING,
             ContinuousResult,
             DictionaryIndex,
             DictionaryResult,
             SegmentMatch,
-            SignRepPipeline,
             SpottingResult,
-            get_pipeline,
         )
 
         return locals()[name]
 
-    if name in ("SignRepConfig", "SignRepEmbedder"):
-        from sltk.embedding.signrep import SignRepConfig, SignRepEmbedder
+    if name in (
+        "EmbeddingStore",
+        "SimilarityMatch",
+        "SimilaritySearch",
+        "compute_cosine_similarity",
+    ):
+        from sltk.embedding.similarity import (
+            EmbeddingStore,
+            SimilarityMatch,
+            SimilaritySearch,
+            compute_cosine_similarity,
+        )
 
         return locals()[name]
 
@@ -97,21 +136,6 @@ def __getattr__(name):
             ProjectionModel,
             SignRepModel,
             Transformation,
-        )
-
-        return locals()[name]
-
-    if name in (
-        "EmbeddingStore",
-        "SimilarityMatch",
-        "SimilaritySearch",
-        "compute_cosine_similarity",
-    ):
-        from sltk.embedding.similarity import (
-            EmbeddingStore,
-            SimilarityMatch,
-            SimilaritySearch,
-            compute_cosine_similarity,
         )
 
         return locals()[name]

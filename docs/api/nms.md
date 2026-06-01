@@ -29,28 +29,55 @@ The full set of detector names is `sltk.nms.constants.ALL_DETECTORS`; default
 thresholds are in `sltk.nms.constants.THRESHOLD_DEFAULTS`.
 
 ```python
-from sltk.nms.runner import detect_nms
+from sltk.nms import get_nms_detector, NMSConfig
 
-blinks, nms_events, quality = detect_nms(
-    "face_teaser.h5",
+det = get_nms_detector("teaser", config=NMSConfig(
     detectors={"all"},          # or {"blink", "nod", "shake"}
     smpl_path="body_nlf.h5",    # optional: enables gaze detection
-)
+))
+result = det.detect("face_teaser.h5")
+blinks, nms_events, quality = result   # DetectionResult is tuple-unpackable
 print(f"{len(blinks)} blinks, {len(nms_events)} NMS events, "
       f"tracking {quality.detection_rate:.0%}")
+det.export(result, "face_teaser.h5", output_dir="out/", formats=["elan"])
 ```
 
 ---
 
-## Python API
+## Backends, base class & registry
 
-`detect_nms` is the main entry point; `export_results` writes ELAN/JSON/CSV.
+NMS detectors mirror the extraction pattern: a `BaseNMSDetector` ABC + an
+`NMSConfig`, registered by name and resolved through a cached
+`get_nms_detector(name, config=...)`. The default backend is `"teaser"`
+(`NonManualSignalDetector`). `detect()` returns a `DetectionResult`. (The
+per-*signal* detectors — blink/nod/mouth/… — have their own
+`@register_detector` registry in `sltk.nms.detectors.registry`; the `teaser`
+backend uses it internally.)
 
-::: sltk.nms.runner
+::: sltk.nms.base
     options:
       members:
-        - detect_nms
-        - export_results
+        - BaseNMSDetector
+        - NMSConfig
+        - DetectionResult
+
+::: sltk.nms.cache
+    options:
+      members:
+        - get_nms_detector
+
+::: sltk.nms.registry
+    options:
+      members:
+        - register_nms_detector
+        - get_nms_detector_class
+        - list_nms_detectors
+
+::: sltk.nms.teaser_detector
+    options:
+      members:
+        - NonManualSignalDetector
+        - TeaserNMSConfig
 
 ### Event and quality types
 
@@ -98,12 +125,14 @@ statistics. Disable with `no_adaptive=True`, or override individual values via
 the `thresholds=` dict (keys from `THRESHOLD_DEFAULTS`).
 
 ```python
-blinks, events, quality = detect_nms(
-    "face.h5",
+from sltk.nms import get_nms_detector, NMSConfig
+
+det = get_nms_detector("teaser", config=NMSConfig(
     detectors={"all"},
     no_adaptive=True,
     thresholds={"nod_amplitude": 0.015, "shake_amplitude": 0.025},
-)
+))
+blinks, events, quality = det.detect("face.h5")
 ```
 
 For a step-by-step walkthrough, see the [NMS & ELAN Tutorial](../tutorials/nms.md).

@@ -21,7 +21,7 @@ import re
 import shutil
 import sys
 import tempfile
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from contextlib import contextmanager
 from datetime import datetime
 from pathlib import Path
@@ -80,7 +80,7 @@ class BackupError(SafeWriteError):
 
 
 @contextmanager
-def file_lock(path: Path, exclusive: bool = True, timeout: float = 10.0):
+def file_lock(path: Path, exclusive: bool = True, timeout: float = 10.0) -> Iterator[None]:
     """
     Context manager for file locking to handle concurrent access.
 

@@ -20,31 +20,49 @@ individual signs start and end. It produces BIO frame labels — `OUT=0`, `IN=1`
 ### Quick start
 
 ```python
-from sltk.segmentation import get_runner, segment_h5
+from sltk.segmentation import get_segmenter, save_predictions, OutputFormat
 
-# One-shot: WiLoR features H5 -> predictions (optionally written to output.json)
-predictions = segment_h5("video_wilor.h5", "output.json")
-
-# Reusable runner (loads the model once)
-runner = get_runner()
-predictions = runner.run_h5("features_dir/")
+seg = get_segmenter("transformer")          # cached; loads the model once
+predictions = seg.run_h5("video_wilor.h5")  # {name: BIO tensor}
+save_predictions(predictions, "out.json", OutputFormat.JSON, fps=25.0)
 ```
+
+Add a new segmenter by subclassing `BaseSegmenter` and calling
+`register_segmenter(...)` — see [Extending SLTK](../extending.md#new-segmenter).
 
 ---
 
-## Inference
+## Backends, base class & registry
 
-The `InferenceRunner` loads the checkpoint once and runs segmentation;
-`get_runner` returns a cached singleton; `segment_h5` / `segment_features` are
-convenience one-shots.
+Segmenters mirror the extraction pattern: a `BaseSegmenter` ABC + a
+`SegmenterConfig`, registered lazily by name and resolved through a cached
+`get_segmenter(name, config=...)` accessor. The default backend is
+`"transformer"` (`TransformerSegmenter`).
 
-::: sltk.segmentation.runner
+::: sltk.segmentation.base
     options:
       members:
-        - InferenceRunner
-        - get_runner
-        - segment_h5
-        - segment_features
+        - BaseSegmenter
+        - SegmenterConfig
+        - InputSpec
+
+::: sltk.segmentation.cache
+    options:
+      members:
+        - get_segmenter
+
+::: sltk.segmentation.registry
+    options:
+      members:
+        - register_segmenter
+        - get_segmenter_class
+        - list_segmenters
+
+::: sltk.segmentation.transformer_segmenter
+    options:
+      members:
+        - TransformerSegmenter
+        - TransformerSegmenterConfig
 
 ---
 

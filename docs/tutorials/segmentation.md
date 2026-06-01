@@ -7,9 +7,9 @@ This tutorial covers automatic sign boundary detection using SLTK's Transformer-
 ```
 WiLoR H5 file
     │
-    ├─ h5_to_features() ──► (T, 192) MANO axis-angle features
+    ├─ seg.load_features() ─► (T, 192) MANO axis-angle features
     │
-    ├─ runner.predict() ──► (T,) BIO labels: 0=OUT, 1=IN_SIGN, 2=BEGIN
+    ├─ seg.predict() ──────► (T,) BIO labels: 0=OUT, 1=IN_SIGN, 2=BEGIN
     │
     └─ extract_segments() ─► [(start_frame, end_frame), ...]
 ```
@@ -32,56 +32,57 @@ with WiLoRExtractor() as ext:
 
 ### High-Level API
 
-Segment a file (or directory) directly to ELAN or JSON output:
+Run the segmenter on a file (or directory), then write the predictions to ELAN
+or JSON:
 
 ```python
-from sltk.segmentation.runner import segment_h5
-from sltk.segmentation.output import OutputFormat
+from sltk.segmentation import get_segmenter, save_predictions, OutputFormat
+
+seg = get_segmenter("transformer")          # cached; loads the checkpoint once
 
 # Single file → ELAN
-segment_h5(
-    "video_wilor.h5",
-    output_path="video_segments.eaf",
-    output_format=OutputFormat.ELAN,
-    fps=25.0,
-    media_path="video.mp4",
-)
+preds = seg.run_h5("video_wilor.h5")        # {video_name: (T,) BIO tensor}
+save_predictions(preds, "video_segments.eaf", OutputFormat.ELAN,
+                 fps=25.0, media_path="video.mp4")
 
 # Single file → JSON
-segment_h5(
-    "video_wilor.h5",
-    output_path="video_segments.json",
-    output_format=OutputFormat.JSON,
-    fps=25.0,
-)
+preds = seg.run_h5("video_wilor.h5")
+save_predictions(preds, "video_segments.json", OutputFormat.JSON, fps=25.0)
 
-# Entire directory
-segment_h5(
-    "/data/poses/",
-    output_path="/data/segments/",
-    output_format=OutputFormat.JSON,
-    fps=25.0,
-)
+# Entire directory (run_h5 accepts a directory of *.h5)
+preds = seg.run_h5("/data/poses/")
+save_predictions(preds, "/data/segments/", OutputFormat.JSON, fps=25.0)
 ```
 
-`segment_h5()` returns a `dict[str, torch.Tensor]` mapping video names to prediction tensors.
+`run_h5()` returns a `dict[str, torch.Tensor]` mapping video names to prediction
+tensors. `get_segmenter("transformer")` returns a process-wide cached instance
+keyed on `(name, checkpoint, device)`, so repeated calls reuse the loaded model.
+`"transformer"` is the default backend; `list_segmenters()` lists registered
+ones.
+
+The same flow is available from the CLI, with `--segmenter` selecting the
+backend (defaults to `transformer`):
+
+```bash
+sltk segment video_wilor.h5 -o video_segments.eaf -f elan --video video.mp4 --segmenter transformer
+```
 
 ### Low-Level API
 
-For more control, use the individual functions:
+For more control, drive the segmenter's `load_features` / `predict` directly:
 
 ```python
-from sltk.segmentation.runner import get_runner
-from sltk.segmentation.h5_loader import h5_to_features
+from sltk.segmentation import get_segmenter
 from sltk.segmentation.postprocess import extract_segments
 
+seg = get_segmenter("transformer")  # cached; loads checkpoint once
+
 # 1. Load WiLoR H5 → 192-dim features (torch.Tensor)
-features = h5_to_features("video_wilor.h5")
+features = seg.load_features("video_wilor.h5")
 print(f"Features: {features.shape}")  # (num_frames, 192)
 
 # 2. Run the Transformer model
-runner = get_runner()  # singleton, loads checkpoint once
-labels = runner.predict(features)
+labels = seg.predict(features)
 print(f"Labels: {labels.shape}")  # (num_frames,) with values 0, 1, 2
 
 # 3. Extract segment boundaries
@@ -163,12 +164,11 @@ Process a directory of WiLoR H5 files:
 
 ```python
 from pathlib import Path
-from sltk.segmentation.runner import get_runner
-from sltk.segmentation.h5_loader import h5_to_features
+from sltk.segmentation import get_segmenter
 from sltk.segmentation.postprocess import extract_segments
 from sltk.io.elan_roundtrip import ElanDocument
 
-runner = get_runner()
+seg = get_segmenter("transformer")
 h5_dir = Path("poses/")
 output_dir = Path("segments/")
 output_dir.mkdir(exist_ok=True)
@@ -176,8 +176,8 @@ output_dir.mkdir(exist_ok=True)
 for h5_file in sorted(h5_dir.glob("*_wilor.h5")):
     stem = h5_file.stem.replace("_wilor", "")
 
-    features = h5_to_features(str(h5_file))
-    labels = runner.predict(features)
+    features = seg.load_features(str(h5_file))
+    labels = seg.predict(features)
     segments = extract_segments(labels)
 
     doc = ElanDocument.new(video_path=f"videos/{stem}.mp4")
@@ -210,7 +210,7 @@ print(f"Mean IoU:           {results['mean_iou']:.3f}")
 
 ## Model Checkpoint
 
-The segmenter checkpoint (~180 MB) is downloaded from HuggingFace Hub on first use (with confirmation prompt). Override with `SLTK_SEGMENTOR_V2_CHECKPOINT` environment variable, or set `SLTK_AUTO_DOWNLOAD=1` to skip the prompt.
+The segmenter checkpoint (~180 MB) is downloaded from HuggingFace Hub on first use (with confirmation prompt). Override with the `SLTK_SEGMENTOR_CHECKPOINT` environment variable (resolved by `TransformerSegmenterConfig.__post_init__` when `checkpoint_path` is `None`), or pass `get_segmenter("transformer", config=TransformerSegmenterConfig(checkpoint_path="my.ckpt"))`. Set `SLTK_AUTO_DOWNLOAD=1` to skip the prompt.
 
 The model architecture is a 4-layer Transformer encoder with:
 - Hidden size: 512

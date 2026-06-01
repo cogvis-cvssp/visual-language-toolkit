@@ -48,7 +48,7 @@ doc.add_tier("Gloss-Rank1")
 doc.add_tier("Gloss-Rank2")
 doc.add_tier("Gloss-Score1")
 
-# spotted_result comes from SignRepPipeline.spot()
+# spotted_result comes from get_spotter("signrep").spot()
 for seg in spotted_result.segments:
     start_sec = seg.start_ms / 1000
     end_sec = seg.end_ms / 1000
@@ -64,7 +64,7 @@ nms_tiers = ["BLINK", "HEAD-NOD", "HEAD-SHAKE", "HEAD-TILT",
 for tier_name in nms_tiers:
     doc.add_tier(tier_name)
 
-# blinks and nms_events come from detect_nms()
+# blinks and nms_events come from get_nms_detector("teaser").detect()
 # BlinkEvent has start_frame/end_frame (convert to seconds)
 for b in blinks:
     doc.add_segment("BLINK", b.start_frame / fps, b.end_frame / fps, "blink")

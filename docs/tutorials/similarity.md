@@ -29,23 +29,22 @@ You need:
 ## Quick Start: Spot Glosses in a Video
 
 ```python
-from sltk.embedding.pipeline import SignRepPipeline
-from sltk.segmentation.runner import get_runner
-from sltk.segmentation.h5_loader import h5_to_features
+from sltk.embedding import get_spotter
+from sltk.segmentation import get_segmenter
 from sltk.segmentation.postprocess import extract_segments
 
 # 1. Segment the video
-features = h5_to_features("video_wilor.h5")
-runner = get_runner()
-labels = runner.predict(features)
+seg = get_segmenter("transformer")
+features = seg.load_features("video_wilor.h5")
+labels = seg.predict(features)
 segments = extract_segments(labels)
 
 # 2. Spot glosses
-pipeline = SignRepPipeline()
-continuous = pipeline.extract_continuous("video.mp4", stride=4)
-dictionary = pipeline.load_dictionary(["/data/dictionaries/bsldict/signrep/"])
+spotter = get_spotter("signrep")            # cached; loads the embedder once
+continuous = spotter.extract_continuous("video.mp4", stride=4)
+dictionary = spotter.load_dictionary(["/data/dictionaries/bsldict/signrep/"])
 
-result = pipeline.spot(
+result = spotter.spot(
     features=continuous,
     segments=[
         {"segment_id": i, "start_frame": s, "end_frame": e}
@@ -67,16 +66,16 @@ for seg in result.segments:
 Before spotting, you need a dictionary. Extract one feature per isolated sign video:
 
 ```python
-from sltk.embedding.pipeline import SignRepPipeline
+from sltk.embedding import get_spotter
 from pathlib import Path
 
-pipeline = SignRepPipeline()
+spotter = get_spotter("signrep")
 dict_dir = Path("data/dictionary/")
 dict_dir.mkdir(parents=True, exist_ok=True)
 
 for video_path in Path("data/isolated_signs/").glob("*.mp4"):
     gloss = video_path.stem.upper()
-    result = pipeline.extract_dictionary(str(video_path), method="middle")
+    result = spotter.extract_dictionary(str(video_path), method="middle")
     result.save_npz(str(dict_dir / f"{gloss}.npz"))
     print(f"{gloss}: feature shape {result.feature.shape}")
 ```
@@ -98,9 +97,9 @@ Each `.npz` file contains a `best_latent` key with a 768-dim feature vector.
 Extract dense features across an entire video using sliding windows:
 
 ```python
-pipeline = SignRepPipeline()
+spotter = get_spotter("signrep")
 
-continuous = pipeline.extract_continuous(
+continuous = spotter.extract_continuous(
     "video.mp4",
     stride=4,            # hop between windows (frames)
 )
@@ -117,7 +116,7 @@ print(f"Total frames: {continuous.total_frames}")
 Extract a single representative feature for an isolated sign:
 
 ```python
-result = pipeline.extract_dictionary(
+result = spotter.extract_dictionary(
     "isolated_sign.mp4",
     method="middle",
     stride=1,
@@ -136,7 +135,7 @@ result.save_npz("dictionary/HELLO.npz")
 Match segments to dictionary entries:
 
 ```python
-result = pipeline.spot(
+result = spotter.spot(
     features=continuous,
     segments=[
         {"segment_id": 0, "start_frame": 12, "end_frame": 45},
@@ -158,13 +157,22 @@ Each `result.segments` entry is a `SegmentMatch` with:
 Combine continuous extraction + segment loading + spotting in one call:
 
 ```python
-result = pipeline.spot_from_video(
+result = spotter.spot_from_video(
     video_path="video.mp4",
     segments_json="video_segments.json",
     dictionary_dirs=["/data/dictionaries/bsldict/signrep/"],
     top_k=20,
     stride=4,
 )
+```
+
+The same one-shot flow is available from the CLI, with `--spotter` /
+`--embedder` selecting the backends (both default to `signrep`):
+
+```bash
+sltk spot video.mp4 --segments video_segments.json \
+    --dictionary /data/dictionaries/bsldict/signrep/ -o video_spotted.eaf \
+    --spotter signrep --embedder signrep
 ```
 
 ## Saving Spotted Results as ELAN
@@ -206,17 +214,16 @@ doc.save("video_spotted_custom.eaf")
 For similarity search rather than spotting:
 
 ```python
-from sltk.embedding.signrep import SignRepEmbedder
+from sltk.embedding import get_embedder
 
-embedder = SignRepEmbedder()
+embedder = get_embedder("signrep")          # cached; loads the model once
 
 # Single video → 768-dim embedding
 embedding = embedder.embed_video("video.mp4")
 print(f"Embedding: {embedding.shape}")  # (768,)
 
 # Multiple videos
-embeddings = embedder.embed_videos(["v1.mp4", "v2.mp4"])
-# Returns dict mapping path to embedding (or None on error)
+embeddings = {p: embedder.embed_video(p) for p in ["v1.mp4", "v2.mp4"]}
 ```
 
 ## Similarity Search
@@ -237,10 +244,14 @@ for match in matches:
 
 ## SignRep Configuration
 
-```python
-from sltk.embedding.signrep import SignRepEmbedder, SignRepConfig
+`get_embedder` forwards keyword arguments to the backend's `SignRepConfig`, so
+tune the embedder by name:
 
-config = SignRepConfig(
+```python
+from sltk.embedding import get_embedder
+
+embedder = get_embedder(
+    "signrep",
     device="cuda",
     segment_length=16,    # frames per window
     stride=2,             # window overlap
@@ -248,11 +259,9 @@ config = SignRepConfig(
     num_workers=4,
     amp=True,             # mixed precision
 )
-
-embedder = SignRepEmbedder(config)
 ```
 
-The model checkpoint (~350 MB) is downloaded from HuggingFace Hub on first use (with confirmation prompt). Override with `SLTK_SIGNREP_CHECKPOINT`, or set `SLTK_AUTO_DOWNLOAD=1` to skip the prompt.
+The model checkpoint (~350 MB) is downloaded from HuggingFace Hub on first use (with confirmation prompt). Override with `SLTK_SIGNREP_CHECKPOINT` or `get_embedder("signrep", checkpoint_path="my.ckpt")`, or set `SLTK_AUTO_DOWNLOAD=1` to skip the prompt.
 
 ## Next Steps
 

@@ -57,7 +57,7 @@ def load_poses(
     path: str | Path,
     format: str,
     fps: float,
-    **kwargs,
+    **kwargs: Any,
 ) -> PoseSequence:
     """
     Load poses from file.
