@@ -406,17 +406,21 @@ See the full [CLI documentation](https://sign-language-toolkit.readthedocs.io/en
 
 ## Model Weights
 
-All weights auto-download from [HuggingFace Hub](https://huggingface.co/fiskenai/vltk) and cache at `~/.cache/sltk/weights/`.
+All weights auto-download from [HuggingFace Hub](https://huggingface.co/cogvis-cvssp/vltk) and cache at `~/.cache/sltk/weights/`.
 
-| Model | Size | Env Override |
-|-------|------|-------------|
-| WiLoR (hands) | ~2.5 GB | `SLTK_WILOR_CHECKPOINT` |
-| NLF (body) | ~540 MB | `SLTK_NLF_MODEL` |
-| TEASER (face) | ~350 MB | `SLTK_TEASER_CHECKPOINT` |
-| SignRep (embedding) | ~350 MB | `SLTK_SIGNREP_CHECKPOINT` |
-| Segmenter | ~180 MB | `SLTK_SEGMENTOR_V2_CHECKPOINT` |
+| Model | Size | Source | Env Override |
+|-------|------|--------|-------------|
+| WiLoR (hands) | ~2.5 GB | HF Hub (auto) | `SLTK_WILOR_CHECKPOINT` |
+| NLF (body) | ~540 MB | HF Hub (auto) | `SLTK_NLF_MODEL` |
+| TEASER (face) | ~350 MB | HF Hub (auto) | `SLTK_TEASER_CHECKPOINT` |
+| SignRep (embedding) | ~350 MB | HF Hub (auto) | `SLTK_SIGNREP_CHECKPOINT` |
+| Segmenter | ~180 MB | HF Hub (auto) | `SLTK_SEGMENTOR_V2_CHECKPOINT` |
+| **MANO** (hand model) | ~6 MB | [mano.is.tue.mpg.de](https://mano.is.tue.mpg.de) ⚠️ | `SLTK_MANO_DIR` |
+| **SMPL-X** (body model) | ~300 MB | [smpl-x.is.tue.mpg.de](https://smpl-x.is.tue.mpg.de) ⚠️ | `SLTK_SMPLX_MODEL` |
 
-Set `SLTK_AUTO_DOWNLOAD=1` to skip the confirmation prompt. Set `SLTK_WEIGHTS_DIR` to override the cache location.
+⚠️ MANO and SMPL-X require registration on the authors' websites and cannot be auto-downloaded. See [Installation Guide](https://sign-language-toolkit.readthedocs.io/en/latest/getting-started/installation/#mano-and-smpl-x-models-license-gated) for setup instructions.
+
+Set `SLTK_AUTO_DOWNLOAD=1` to skip the confirmation prompt for HF models. Set `SLTK_WEIGHTS_DIR` to override the cache location.
 
 #
 

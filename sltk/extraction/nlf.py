@@ -89,9 +89,9 @@ class NLFConfig(ExtractionConfig):
             if bundled:
                 self.model_path = str(bundled)
 
-        # Resolve SMPLX path
+        # Resolve SMPLX path — checks SLTK_SMPLX_MODEL and SLTK_NLF_SMPLX env vars
         if self.smplx_path is None:
-            bundled = get_weight_path("nlf_smplx")
+            bundled = get_weight_path("smplx_model") or get_weight_path("nlf_smplx")
             if bundled:
                 self.smplx_path = str(bundled)
 

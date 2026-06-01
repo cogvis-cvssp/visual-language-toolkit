@@ -233,7 +233,7 @@ print(f"VRAM: {torch.cuda.get_device_properties(0).total_mem / 1e9:.1f} GB")
 
 ## Model Weights
 
-Model weights are downloaded from [HuggingFace Hub](https://huggingface.co/fiskenai/vltk) on first use and cached at `~/.cache/sltk/weights/`. SLTK will **prompt for confirmation** before downloading, showing the model size and cache location.
+Model weights are downloaded from [HuggingFace Hub](https://huggingface.co/cogvis-cvssp/vltk) on first use and cached at `~/.cache/sltk/weights/`. SLTK will **prompt for confirmation** before downloading, showing the model size and cache location.
 
 | Model | Approx. Size | Cache Path |
 |-------|-------------|------------|
@@ -264,6 +264,49 @@ export SLTK_NLF_MODEL=/path/to/nlf_model.torchscript
 export SLTK_SIGNREP_CHECKPOINT=/path/to/signrep.pt
 export SLTK_SEGMENTOR_V2_CHECKPOINT=/path/to/segmentor.ckpt
 ```
+
+### MANO and SMPL-X Models (License-Gated)
+
+The MANO hand model and SMPL-X body model have their own license terms and **cannot be auto-downloaded**. You must register on their respective websites and download the files manually.
+
+#### MANO (required for WiLoR hand extraction)
+
+1. Register and download from **[mano.is.tue.mpg.de](https://mano.is.tue.mpg.de)**
+2. Obtain: `MANO_LEFT.pkl`, `MANO_RIGHT.pkl`, `mano_mean_params.npz`
+3. Either drop the files in the default location (no env var needed):
+
+```
+~/.cache/sltk/weights/wilor/mano_data/
+├── MANO_LEFT.pkl
+├── MANO_RIGHT.pkl
+└── mano_mean_params.npz
+```
+
+Or point to a custom directory:
+
+```bash
+export SLTK_MANO_DIR=/path/to/mano_data/
+```
+
+#### SMPL-X (required for NLF body extraction)
+
+1. Register and download from **[smpl-x.is.tue.mpg.de](https://smpl-x.is.tue.mpg.de)**
+2. Obtain: `SMPLX_NEUTRAL.npz`
+3. Either place it in the default location (no env var needed):
+
+```
+~/.cache/sltk/weights/nlf/SMPLX_NEUTRAL.npz
+```
+
+Or set the path to a custom location:
+
+```bash
+export SLTK_SMPLX_MODEL=/path/to/SMPLX_NEUTRAL.npz
+# or equivalently:
+export SLTK_NLF_SMPLX=/path/to/SMPLX_NEUTRAL.npz
+```
+
+If the files cannot be found in any of these locations, SLTK will print instructions pointing to the download pages.
 
 ## Troubleshooting
 
