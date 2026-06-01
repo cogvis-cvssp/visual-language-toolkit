@@ -36,22 +36,25 @@ with NLFExtractor() as ext:
 ## Quick Start
 
 ```python
-from sltk.nms.runner import detect_nms, export_results
+from sltk.nms import get_nms_detector, NMSConfig
 
-# Detect all NMS events
-blinks, nms_events, quality = detect_nms(
-    "video_teaser.h5",
+# Build a detector backend (cached) with its config
+det = get_nms_detector("teaser", config=NMSConfig(
     detectors={"all"},
     smpl_path="video_nlf.h5",   # enables gaze detection
-)
+))
+
+# Detect all NMS events
+result = det.detect("video_teaser.h5")
+blinks, nms_events, quality = result   # DetectionResult is tuple-unpackable
 
 print(f"Detection rate: {quality.detection_rate:.1%}")
 print(f"Blinks: {len(blinks)}")
 print(f"NMS events: {len(nms_events)}")
 
 # Export to ELAN
-export_results(
-    blinks, nms_events, "video_teaser.h5",
+det.export(
+    result, "video_teaser.h5",
     formats=["elan"],
     media_path="video.mp4",
 )
@@ -75,21 +78,21 @@ export_results(
 ### Running Specific Detectors
 
 ```python
+from sltk.nms import get_nms_detector, NMSConfig
+
 # Only blinks and head movements
-blinks, nms_events, quality = detect_nms(
-    "video_teaser.h5",
+det = get_nms_detector("teaser", config=NMSConfig(
     detectors={"blink", "nod", "shake", "tilt"},
-)
+))
+blinks, nms_events, quality = det.detect("video_teaser.h5")
 
 # Everything except gaze
-blinks, nms_events, quality = detect_nms(
-    "video_teaser.h5",
-    detectors={"all"},
-    no_gaze=True,
-)
+det = get_nms_detector("teaser", config=NMSConfig(detectors={"all"}, no_gaze=True))
+blinks, nms_events, quality = det.detect("video_teaser.h5")
 
 # Blinks only (default when detectors=None)
-blinks, nms_events, quality = detect_nms("video_teaser.h5")
+det = get_nms_detector("teaser")
+blinks, nms_events, quality = det.detect("video_teaser.h5")
 ```
 
 ## Output Types
@@ -131,8 +134,9 @@ print(f"Usable time: {quality.usable_time_sec:.1f}s")
 ### Blink Parameters
 
 ```python
-blinks, nms_events, quality = detect_nms(
-    "video_teaser.h5",
+from sltk.nms import get_nms_detector, NMSConfig
+
+det = get_nms_detector("teaser", config=NMSConfig(
     detectors={"blink"},
     sigma=1.5,           # Gaussian smoothing sigma
     min_distance=5,      # min frames between blinks
@@ -141,7 +145,8 @@ blinks, nms_events, quality = detect_nms(
     min_score=0.50,      # min detection confidence for valid frames
     min_segment=2,       # min valid segment length
     yaw_limit=0.8,       # max head yaw (radians) for valid frames
-)
+))
+blinks, nms_events, quality = det.detect("video_teaser.h5")
 ```
 
 ### NMS Thresholds
@@ -149,6 +154,7 @@ blinks, nms_events, quality = detect_nms(
 Override default thresholds for specific detectors:
 
 ```python
+from sltk.nms import get_nms_detector, NMSConfig
 from sltk.nms.constants import THRESHOLD_DEFAULTS
 
 # See defaults
@@ -158,14 +164,14 @@ print(THRESHOLD_DEFAULTS)
 #  'squint_threshold': 0.025, 'lip_threshold': 0.15}
 
 # Override specific thresholds
-blinks, nms_events, quality = detect_nms(
-    "video_teaser.h5",
+det = get_nms_detector("teaser", config=NMSConfig(
     detectors={"all"},
     thresholds={
         "nod_amplitude": 0.015,      # stricter nod detection
         "mouth_threshold": 0.04,     # more sensitive mouth detection
     },
-)
+))
+blinks, nms_events, quality = det.detect("video_teaser.h5")
 ```
 
 ### Adaptive Thresholds
@@ -173,22 +179,25 @@ blinks, nms_events, quality = detect_nms(
 By default, thresholds are adapted per-video based on signal statistics. Disable this for consistent behavior across videos:
 
 ```python
-blinks, nms_events, quality = detect_nms(
-    "video_teaser.h5",
+det = get_nms_detector("teaser", config=NMSConfig(
     detectors={"all"},
     no_adaptive=True,  # use fixed thresholds
-)
+))
+blinks, nms_events, quality = det.detect("video_teaser.h5")
 ```
 
 ## Export Formats
+
+The examples below reuse the `det` detector and its `result` from the
+[Quick Start](#quick-start) (`result = det.detect("video_teaser.h5")`).
 
 ### ELAN (.eaf)
 
 Creates an ELAN file with one tier per signal type, using controlled vocabularies following BSL corpus conventions:
 
 ```python
-paths = export_results(
-    blinks, nms_events, "video_teaser.h5",
+paths = det.export(
+    result, "video_teaser.h5",
     formats=["elan"],
     media_path="video.mp4",
     participant_id="P01",
@@ -214,7 +223,7 @@ The ELAN file includes controlled vocabularies (CV) for each tier:
 ### JSON
 
 ```python
-export_results(blinks, nms_events, "video_teaser.h5", formats=["json"])
+det.export(result, "video_teaser.h5", formats=["json"])
 ```
 
 Output structure:
@@ -232,8 +241,8 @@ Output structure:
 ### All Formats at Once
 
 ```python
-paths = export_results(
-    blinks, nms_events, "video_teaser.h5",
+paths = det.export(
+    result, "video_teaser.h5",
     formats=["elan", "json", "csv"],
     media_path="video.mp4",
     output_dir="output/",
@@ -249,12 +258,10 @@ Instead of creating a separate NMS ELAN file, add NMS tiers to an ELAN file that
 
 ```python
 from sltk.io.elan_roundtrip import ElanDocument
-from sltk.nms.runner import detect_nms
+from sltk.nms import get_nms_detector, NMSConfig
 
-blinks, nms_events, quality = detect_nms(
-    "video_teaser.h5",
-    detectors={"all"},
-)
+det = get_nms_detector("teaser", config=NMSConfig(detectors={"all"}))
+blinks, nms_events, quality = det.detect("video_teaser.h5")
 
 # Open existing ELAN file
 doc = ElanDocument.open("video_segments.eaf")
@@ -277,7 +284,7 @@ doc.save()  # preserves all original tiers and XML structure
 
 ```python
 from pathlib import Path
-from sltk.nms.runner import detect_nms, export_results
+from sltk.nms import get_nms_detector, NMSConfig
 
 teaser_dir = Path("poses/")
 output_dir = Path("nms/")
@@ -287,14 +294,15 @@ for h5_file in sorted(teaser_dir.glob("*_teaser.h5")):
     stem = h5_file.stem.replace("_teaser", "")
     nlf_file = teaser_dir / f"{stem}_nlf.h5"
 
-    blinks, nms_events, quality = detect_nms(
-        str(h5_file),
+    det = get_nms_detector("teaser", config=NMSConfig(
         detectors={"all"},
         smpl_path=str(nlf_file) if nlf_file.exists() else None,
-    )
+    ))
+    result = det.detect(str(h5_file))
+    blinks, nms_events, quality = result
 
-    export_results(
-        blinks, nms_events, str(h5_file),
+    det.export(
+        result, str(h5_file),
         formats=["elan", "json"],
         output_dir=str(output_dir),
         media_path=f"videos/{stem}.mp4",

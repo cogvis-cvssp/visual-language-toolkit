@@ -56,9 +56,10 @@ class TestModels:
 
     def test_package_exports(self):
         pytest.importorskip("hdf5plugin")
-        from sltk.nms import ALL_DETECTORS, detect_nms, export_results
+        from sltk.nms import ALL_DETECTORS, get_nms_detector, list_nms_detectors
 
-        assert callable(detect_nms)
+        assert callable(get_nms_detector)
+        assert "teaser" in list_nms_detectors()
         assert isinstance(ALL_DETECTORS, set)
 
 
@@ -242,18 +243,19 @@ class TestDetectors:
 
 class TestRunner:
     def test_detect_nms_blinks_only(self, h5_path):
-        from sltk.nms.runner import detect_nms
+        from sltk.nms import get_nms_detector
 
-        blinks, nms_events, quality = detect_nms(h5_path)
+        blinks, nms_events, quality = get_nms_detector("teaser").detect(h5_path)
         assert isinstance(blinks, list)
         assert isinstance(nms_events, list)
         assert len(nms_events) == 0  # blinks only by default
         assert quality.total_data_frames > 0
 
     def test_detect_nms_all(self, h5_path):
-        from sltk.nms.runner import detect_nms
+        from sltk.nms import NMSConfig, get_nms_detector
 
-        blinks, nms_events, quality = detect_nms(h5_path, detectors={"all"})
+        det = get_nms_detector("teaser", config=NMSConfig(detectors={"all"}))
+        blinks, nms_events, quality = det.detect(h5_path)
         assert isinstance(blinks, list)
         assert isinstance(nms_events, list)
         assert quality.total_data_frames > 0
@@ -266,9 +268,10 @@ class TestRunner:
             assert hasattr(e, "label")
 
     def test_detect_nms_specific_detectors(self, h5_path):
-        from sltk.nms.runner import detect_nms
+        from sltk.nms import NMSConfig, get_nms_detector
 
-        blinks, nms_events, quality = detect_nms(h5_path, detectors={"blink", "nod"})
+        det = get_nms_detector("teaser", config=NMSConfig(detectors={"blink", "nod"}))
+        blinks, nms_events, quality = det.detect(h5_path)
         assert isinstance(blinks, list)
         # NMS events should only be HEAD-NOD
         for e in nms_events:
@@ -276,21 +279,21 @@ class TestRunner:
 
     def test_detect_nms_file_not_found(self):
         pytest.importorskip("hdf5plugin")
-        from sltk.nms.runner import detect_nms
+        from sltk.nms import get_nms_detector
 
         with pytest.raises(FileNotFoundError):
-            detect_nms("/nonexistent/file.h5")
+            get_nms_detector("teaser").detect("/nonexistent/file.h5")
 
 
 class TestExporters:
     def test_export_json(self, h5_path, tmp_path):
-        from sltk.nms.runner import detect_nms, export_results
+        from sltk.nms import NMSConfig, get_nms_detector
 
-        blinks, nms_events, _ = detect_nms(h5_path, detectors={"all"})
+        det = get_nms_detector("teaser", config=NMSConfig(detectors={"all"}))
+        result = det.detect(h5_path)
 
-        paths = export_results(
-            blinks,
-            nms_events,
+        paths = det.export(
+            result,
             h5_path,
             output_dir=str(tmp_path),
             formats=["json"],
@@ -305,13 +308,13 @@ class TestExporters:
         assert isinstance(data["blinks"], list)
 
     def test_export_csv(self, h5_path, tmp_path):
-        from sltk.nms.runner import detect_nms, export_results
+        from sltk.nms import NMSConfig, get_nms_detector
 
-        blinks, nms_events, _ = detect_nms(h5_path, detectors={"all"})
+        det = get_nms_detector("teaser", config=NMSConfig(detectors={"all"}))
+        result = det.detect(h5_path)
 
-        paths = export_results(
-            blinks,
-            nms_events,
+        paths = det.export(
+            result,
             h5_path,
             output_dir=str(tmp_path),
             formats=["csv"],
@@ -322,13 +325,13 @@ class TestExporters:
         assert "start_frame" in content
 
     def test_export_elan(self, h5_path, tmp_path):
-        from sltk.nms.runner import detect_nms, export_results
+        from sltk.nms import NMSConfig, get_nms_detector
 
-        blinks, nms_events, _ = detect_nms(h5_path, detectors={"all"})
+        det = get_nms_detector("teaser", config=NMSConfig(detectors={"all"}))
+        result = det.detect(h5_path)
 
-        paths = export_results(
-            blinks,
-            nms_events,
+        paths = det.export(
+            result,
             h5_path,
             output_dir=str(tmp_path),
             formats=["elan"],
@@ -352,7 +355,8 @@ class TestExporters:
             assert any("M28_" in tid for tid in tier_ids)
 
     def test_export_no_formats(self, h5_path):
-        from sltk.nms.runner import export_results
+        from sltk.nms import DetectionResult, get_nms_detector
 
-        paths = export_results([], [], h5_path, formats=None)
+        det = get_nms_detector("teaser")
+        paths = det.export(DetectionResult([], [], None), h5_path, formats=None)
         assert paths == {}

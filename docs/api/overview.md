@@ -60,8 +60,8 @@ SLTK is organized into modules that can be used independently or chained togethe
 | **Pose extraction** | `extraction` → `io.h5` | Extract hand/body/face poses from video, save to H5 |
 | **ROI cropping** | `cropping` | Crop lips, hands, or other regions from video frames |
 | **Sign segmentation** | `segmentation` → `io.elan` | Detect sign boundaries from WiLoR features |
-| **Gloss spotting** | `embedding.pipeline` | Match segments to a dictionary of known signs |
-| **NMS detection** | `nms.runner` | Detect blinks, nods, shakes, mouth movements |
+| **Gloss spotting** | `embedding` | Match segments to a dictionary of known signs |
+| **NMS detection** | `nms` | Detect blinks, nods, shakes, mouth movements |
 | **ELAN generation** | `io.elan_roundtrip` | Build multi-tier annotation files |
 | **Visualization** | `visualization` | Skeleton and mesh overlay rendering |
 | **Dataset exploration** | `data.datasets` | Load WLASL, BSLCP, How2Sign, and more |
@@ -144,16 +144,14 @@ from sltk.extraction.mediapipe import MediaPipeExtractor, MediaPipeConfig
 from sltk.cropping import crop_lips_from_video, crop_roi_batched, LipCropConfig
 
 # Segmentation
-from sltk.segmentation.runner import segment_h5, get_runner
-from sltk.segmentation.h5_loader import h5_to_features
+from sltk.segmentation import get_segmenter, save_predictions, OutputFormat
 from sltk.segmentation.postprocess import extract_segments
 
 # NMS detection
-from sltk.nms.runner import detect_nms
+from sltk.nms import get_nms_detector, NMSConfig
 
 # Embedding / Spotting
-from sltk.embedding.pipeline import SignRepPipeline
-from sltk.embedding.signrep import SignRepEmbedder
+from sltk.embedding import get_embedder, get_spotter
 
 # I/O
 from sltk.io.elan import read_eaf, write_eaf

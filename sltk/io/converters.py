@@ -14,6 +14,7 @@ import re
 from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Any
 
 logger = logging.getLogger(__name__)
 
@@ -1560,7 +1561,7 @@ def convert_dataset(
     source_dir: str | Path,
     output_dir: str | Path,
     source_format: str | None = None,
-    **kwargs,
+    **kwargs: Any,
 ) -> ConversionResult:
     """
     Convert a dataset's annotations to unified format.

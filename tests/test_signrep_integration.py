@@ -75,16 +75,21 @@ pytestmark = [
 
 @pytest.fixture(scope="module")
 def pipeline():
-    """Load the real SignRep pipeline on GPU (once per module)."""
-    from sltk.embedding.pipeline import SignRepPipeline
+    """Load the real SignRep spotter on GPU (once per module)."""
+    from sltk.embedding.pipeline import SignRepSpotter, SignRepVideoEmbedder
+    from sltk.embedding.signrep import SignRepConfig
 
-    return SignRepPipeline(
-        checkpoint=str(CHECKPOINT),
-        device="cuda",
-        amp=True,
-        batch_size=4,
-        num_workers=0,  # 0 workers for test reliability
+    emb = SignRepVideoEmbedder(
+        SignRepConfig(
+            checkpoint_path=str(CHECKPOINT),
+            device="cuda",
+            amp=True,
+            batch_size=4,
+            num_workers=0,  # 0 workers for test reliability
+        )
     )
+    emb.load()
+    return SignRepSpotter(embedder=emb)
 
 
 @pytest.fixture(scope="module")
@@ -382,9 +387,9 @@ class TestInferenceForward:
     """Test the fast inference path on the model directly."""
 
     def test_inference_forward_returns_latent(self, pipeline):
-        dummy = torch.randn(1, 3, 16, 224, 224).to(pipeline.device)
+        dummy = torch.randn(1, 3, 16, 224, 224).to(pipeline.embedder.device)
         with torch.inference_mode():
-            output = pipeline.model.inference_forward(dummy, need_active=True)
+            output = pipeline.embedder.model.inference_forward(dummy, need_active=True)
 
         assert "latent" in output
         assert "cls_active" in output
@@ -398,27 +403,27 @@ class TestInferenceForward:
         ), f"Expected cls_active shape (1, 2), got {output['cls_active'].shape}"
 
     def test_inference_forward_without_active(self, pipeline):
-        dummy = torch.randn(1, 3, 16, 224, 224).to(pipeline.device)
+        dummy = torch.randn(1, 3, 16, 224, 224).to(pipeline.embedder.device)
         with torch.inference_mode():
-            output = pipeline.model.inference_forward(dummy, need_active=False)
+            output = pipeline.embedder.model.inference_forward(dummy, need_active=False)
 
         assert "latent" in output
         assert "cls_active" not in output
 
     def test_inference_forward_batch(self, pipeline):
-        dummy = torch.randn(4, 3, 16, 224, 224).to(pipeline.device)
+        dummy = torch.randn(4, 3, 16, 224, 224).to(pipeline.embedder.device)
         with torch.inference_mode():
-            output = pipeline.model.inference_forward(dummy, need_active=True)
+            output = pipeline.embedder.model.inference_forward(dummy, need_active=True)
 
         assert output["latent"].shape == (4, 768)
         assert output["cls_active"].shape == (4, 2)
 
     def test_inference_forward_deterministic(self, pipeline):
         """Inference should be deterministic (model in eval mode)."""
-        dummy = torch.randn(1, 3, 16, 224, 224).to(pipeline.device)
+        dummy = torch.randn(1, 3, 16, 224, 224).to(pipeline.embedder.device)
         with torch.inference_mode():
-            out1 = pipeline.model.inference_forward(dummy, need_active=True)
-            out2 = pipeline.model.inference_forward(dummy, need_active=True)
+            out1 = pipeline.embedder.model.inference_forward(dummy, need_active=True)
+            out2 = pipeline.embedder.model.inference_forward(dummy, need_active=True)
 
         assert torch.allclose(
             out1["latent"], out2["latent"], atol=1e-6
@@ -426,9 +431,9 @@ class TestInferenceForward:
 
     def test_inference_forward_with_amp(self, pipeline):
         """Verify AMP does not corrupt outputs."""
-        dummy = torch.randn(1, 3, 16, 224, 224).to(pipeline.device)
+        dummy = torch.randn(1, 3, 16, 224, 224).to(pipeline.embedder.device)
         with torch.inference_mode(), torch.amp.autocast("cuda"):
-            output = pipeline.model.inference_forward(dummy, need_active=True)
+            output = pipeline.embedder.model.inference_forward(dummy, need_active=True)
 
         assert torch.isfinite(output["latent"]).all(), "AMP produced non-finite latent values"
         assert torch.isfinite(
@@ -437,16 +442,17 @@ class TestInferenceForward:
 
 
 # ---------------------------------------------------------------------------
-# Backward compatibility: SignRepEmbedder with real model
+# SignRepVideoEmbedder duck-typed contract with real model
 # ---------------------------------------------------------------------------
 
 
 class TestSignRepEmbedderIntegration:
-    """Test backward-compatible embedder with real model."""
+    """Test the SignRepVideoEmbedder embed_video contract with a real model."""
 
     @pytest.fixture(scope="class")
     def embedder(self):
-        from sltk.embedding.signrep import SignRepConfig, SignRepEmbedder
+        from sltk.embedding.pipeline import SignRepVideoEmbedder
+        from sltk.embedding.signrep import SignRepConfig
 
         config = SignRepConfig(
             checkpoint_path=str(CHECKPOINT),
@@ -454,7 +460,7 @@ class TestSignRepEmbedderIntegration:
             batch_size=4,
             num_workers=0,
         )
-        return SignRepEmbedder(config=config, lazy_load=True)
+        return SignRepVideoEmbedder(config)
 
     def test_embed_video_returns_768_vector(self, embedder):
         result = embedder.embed_video(str(EXAMPLE_VIDEO), aggregation="mean")
@@ -469,7 +475,7 @@ class TestSignRepEmbedderIntegration:
 
     def test_embed_video_all_aggregations(self, embedder):
         # Only 'mean' and 'max' are supported; 'first'/'last' were removed because
-        # they silently disagreed between the embedder and the pipeline pooling.
+        # they silently disagreed between the embedder and the spotter pooling.
         for agg in ["mean", "max"]:
             result = embedder.embed_video(str(EXAMPLE_VIDEO), aggregation=agg)
             assert result.shape == (768,), f"Aggregation '{agg}' produced shape {result.shape}"
@@ -492,22 +498,11 @@ class TestSignRepEmbedderIntegration:
         assert result["segments"].shape[1] == 768
         assert result["num_segments"] > 0
 
-    def test_pipeline_property(self, embedder):
-        from sltk.embedding.pipeline import SignRepPipeline
-
-        p = embedder.pipeline
-        assert isinstance(p, SignRepPipeline)
-
-    def test_embed_videos_batch(self, embedder):
-        # Note: dict keyed by str(path) -- same path yields one entry
-        results = embedder.embed_videos(
-            [str(EXAMPLE_VIDEO)],
-            show_progress=False,
-        )
-        assert len(results) == 1
-        for path, emb in results.items():
-            assert emb is not None
-            assert emb.shape == (768,)
+    def test_duck_typed_contract(self, embedder):
+        """The members SimilaritySearch relies on."""
+        embedder.load()
+        assert embedder.is_loaded()
+        assert embedder.embedding_dim == 768
 
 
 # ---------------------------------------------------------------------------
@@ -564,7 +559,7 @@ class TestEndToEnd:
 
         rng = np.random.default_rng(42)
         feats = torch.from_numpy(rng.standard_normal((20, 768)).astype(np.float32))
-        feats = torch.nn.functional.normalize(feats, dim=1).to(pipeline.device)
+        feats = torch.nn.functional.normalize(feats, dim=1).to(pipeline.embedder.device)
         dictionary = DictionaryIndex(
             features=feats,
             glosses=[f"G{i}" for i in range(20)],

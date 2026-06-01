@@ -78,19 +78,20 @@ After this step you have three H5 files:
 The segmenter uses WiLoR hand features (192-dim MANO axis-angle representation) to predict per-frame BIO labels.
 
 ```python
-from sltk.segmentation.runner import get_runner
-from sltk.segmentation.h5_loader import h5_to_features
+from sltk.segmentation import get_segmenter
 from sltk.segmentation.postprocess import extract_segments
 
 wilor_h5 = str(OUTPUT / f"{stem}_wilor.h5")
 
+# Build the segmenter (cached; auto-downloads checkpoint on first call)
+seg = get_segmenter("transformer")
+
 # Load WiLoR H5 → 192-dim feature vectors
-features = h5_to_features(wilor_h5)
+features = seg.load_features(wilor_h5)
 print(f"Segmenter input: {features.shape}")  # (T, 192)
 
 # Run the Transformer model
-runner = get_runner()  # auto-downloads checkpoint
-labels = runner.predict(features)  # (T,) with values 0=OUT, 1=IN, 2=BEGIN
+labels = seg.predict(features)  # (T,) with values 0=OUT, 1=IN, 2=BEGIN
 
 # Extract segment boundaries as (start_frame, end_frame) tuples
 segments = extract_segments(labels)
@@ -102,23 +103,23 @@ print(f"Found {len(segments)} sign segments")
 Match each detected segment against a dictionary of known signs using SignRep visual features.
 
 ```python
-from sltk.embedding.pipeline import SignRepPipeline
+from sltk.embedding import get_spotter
 
-pipeline = SignRepPipeline()
+spotter = get_spotter("signrep")            # cached; loads the embedder once
 
 # Extract dense 768-dim features across the whole video
-continuous = pipeline.extract_continuous(VIDEO, stride=4)
+continuous = spotter.extract_continuous(VIDEO, stride=4)
 print(f"SignRep features: {continuous.features.shape}")  # (num_windows, 768)
 
 # Load dictionary (folder of .npz files, one per gloss)
-dictionary = pipeline.load_dictionary(
+dictionary = spotter.load_dictionary(
     ["/data/dictionaries/bsldict/signrep/"],
     feature_key="best_latent",
 )
 
 # Match segments to dictionary
 fps = wilor_result.fps
-spotted = pipeline.spot(
+spotted = spotter.spot(
     features=continuous,
     segments=[
         {"segment_id": i, "start_frame": s, "end_frame": e}
@@ -143,16 +144,16 @@ If you don't have a dictionary yet, see [Building a Dictionary](#building-a-dict
 Use TEASER face data to detect blinks, head movements, mouth movements, eyebrow raises, and gaze direction.
 
 ```python
-from sltk.nms.runner import detect_nms
+from sltk.nms import get_nms_detector, NMSConfig
 
 teaser_h5 = str(OUTPUT / f"{stem}_teaser.h5")
 nlf_h5 = str(OUTPUT / f"{stem}_nlf.h5")
 
-blinks, nms_events, quality = detect_nms(
-    teaser_h5,
+det = get_nms_detector("teaser", config=NMSConfig(
     detectors={"all"},        # all: blink, nod, shake, tilt, mouth, eyebrow, gaze, squint, lips
     smpl_path=nlf_h5,         # enables gaze detection using NLF eye parameters
-)
+))
+blinks, nms_events, quality = det.detect(teaser_h5)
 
 print(f"Tracking quality: {quality.detection_rate:.1%} detection rate")
 print(f"Blinks: {len(blinks)}")
@@ -228,13 +229,13 @@ output_dir.mkdir(parents=True, exist_ok=True)
 
 from sltk.extraction.wilor import WiLoRExtractor
 from sltk.extraction.teaser import TeaserExtractor
-from sltk.segmentation.runner import get_runner
-from sltk.segmentation.h5_loader import h5_to_features
+from sltk.segmentation import get_segmenter
 from sltk.segmentation.postprocess import extract_segments
-from sltk.nms.runner import detect_nms
+from sltk.nms import get_nms_detector, NMSConfig
 from sltk.io.elan_roundtrip import ElanDocument
 
-runner = get_runner()
+seg = get_segmenter("transformer")
+det = get_nms_detector("teaser", config=NMSConfig(detectors={"all"}))
 
 for video_path in sorted(video_dir.glob("*.mp4")):
     stem = video_path.stem
@@ -256,12 +257,12 @@ for video_path in sorted(video_dir.glob("*.mp4")):
     torch.cuda.empty_cache()
 
     # Segment
-    features = h5_to_features(wilor_h5)
-    labels = runner.predict(features)
+    features = seg.load_features(wilor_h5)
+    labels = seg.predict(features)
     segments = extract_segments(labels)
 
     # NMS
-    blinks, nms_events, quality = detect_nms(teaser_h5, detectors={"all"})
+    blinks, nms_events, quality = det.detect(teaser_h5)
 
     # Build ELAN
     doc = ElanDocument.new(video_path=str(video_path))
@@ -287,22 +288,22 @@ for video_path in sorted(video_dir.glob("*.mp4")):
 Before you can spot glosses (Step 3), you need a dictionary of sign features. Extract one feature per isolated sign video:
 
 ```python
-from sltk.embedding.pipeline import SignRepPipeline
+from sltk.embedding import get_spotter
 from pathlib import Path
 
-pipeline = SignRepPipeline()
+spotter = get_spotter("signrep")
 dict_dir = Path("data/dictionary/")
 dict_dir.mkdir(parents=True, exist_ok=True)
 
 # Process isolated sign videos
 for video_path in Path("data/isolated_signs/").glob("*.mp4"):
     gloss = video_path.stem.upper()  # e.g., HELLO.mp4 → HELLO
-    result = pipeline.extract_dictionary(str(video_path), method="middle")
+    result = spotter.extract_dictionary(str(video_path), method="middle")
     result.save_npz(str(dict_dir / f"{gloss}.npz"))
     print(f"  {gloss}: {result.feature.shape}")
 ```
 
-Then pass the dictionary directory to `pipeline.load_dictionary()` in Step 3.
+Then pass the dictionary directory to `spotter.load_dictionary()` in Step 3.
 
 ## Next Steps
 

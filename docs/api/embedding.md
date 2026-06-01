@@ -9,46 +9,70 @@ projection heads), a gloss-spotting pipeline, and cross-dataset cosine-similarit
 search. The classes are lazily imported, so `from sltk.embedding import ...` does
 not load torch until used.
 
+Two registry-driven backends (mirroring extraction): an **embedder** turns video
+into vectors; a **spotter** matches segments against a dictionary using an
+embedder. The reference backend is `"signrep"` for both.
+
 | Use case | Entry point |
 |----------|-------------|
-| Simple fixed-size video embedding | `SignRepEmbedder` |
-| Dictionary extraction + gloss spotting | `SignRepPipeline` / `get_pipeline` |
+| Embed a clip into one vector | `get_embedder("signrep").embed_video(...)` |
+| Dictionary extraction + gloss spotting | `get_spotter("signrep")` |
 | Similarity search / nearest neighbours | `SimilaritySearch`, `EmbeddingStore` |
 
 ```python
-from sltk.embedding import SignRepEmbedder, SimilaritySearch
+from sltk.embedding import get_embedder, get_spotter, SimilaritySearch
 
-embedder = SignRepEmbedder()
-embedding = embedder.embed_video("video.mp4")   # (512,)
+embedder = get_embedder("signrep")               # cached; loads the model once
+embedding = embedder.embed_video("video.mp4")    # (768,)
 
 search = SimilaritySearch(embedder)
 matches = search.find_similar("query.mp4", top_k=10)
+
+spotter = get_spotter("signrep")
+result = spotter.spot_from_video("video.mp4", "segments.json", ["dict/"])
 ```
+
+Add a new embedder/spotter with `register_embedder` / `register_spotter` — see
+[Extending SLTK](../extending.md#new-spotter-embedding-backend).
 
 ---
 
-## SignRep Embedder
+## Base classes, registries & cached accessors
 
-Generate fixed-size embeddings from videos or pose sequences.
+::: sltk.embedding.base
+    options:
+      members:
+        - BaseVideoEmbedder
+        - BaseSpotter
+        - SpotterConfig
+
+::: sltk.embedding.registry
+    options:
+      members:
+        - get_embedder
+        - get_spotter
+        - register_embedder
+        - register_spotter
+        - list_embedders
+        - list_spotters
+
+---
+
+## SignRep backend
+
+`SignRepConfig` configures the embedder; `SignRepVideoEmbedder` owns the model
+and extraction; `SignRepSpotter` does dictionary build + matching.
 
 ::: sltk.embedding.signrep
     options:
       members:
-        - SignRepEmbedder
         - SignRepConfig
-
----
-
-## Spotting Pipeline
-
-Extract a dictionary of reference sign embeddings and spot glosses in continuous
-video against it.
 
 ::: sltk.embedding.pipeline
     options:
       members:
-        - SignRepPipeline
-        - get_pipeline
+        - SignRepVideoEmbedder
+        - SignRepSpotter
 
 ---
 

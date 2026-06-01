@@ -368,10 +368,10 @@ class TestSignRepIntegration:
 
     @pytest.mark.skipif(not _signrep_available(), reason="SignRep not available")
     def test_signrep_lazy_load(self):
-        """Test SignRepEmbedder with lazy loading."""
-        from sltk.embedding import SignRepEmbedder
+        """Test SignRepVideoEmbedder with lazy loading (not loaded until .load())."""
+        from sltk.embedding import SignRepVideoEmbedder
 
-        embedder = SignRepEmbedder(lazy_load=True)
+        embedder = SignRepVideoEmbedder()
         assert not embedder.is_loaded()
         assert embedder.embedding_dim == 768
 

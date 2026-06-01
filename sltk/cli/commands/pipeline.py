@@ -116,14 +116,13 @@ def pipeline(video, output, device, skip_nlf, skip_teaser, skip_nms, batch_size,
     # ── Step 4: Segmentation ───────────────────────────────────
     click.echo("\n[4/5] Segmenting signs...")
     try:
-        from sltk.segmentation.h5_loader import h5_to_features
+        from sltk.segmentation import get_segmenter
         from sltk.segmentation.postprocess import extract_segments
-        from sltk.segmentation.runner import get_runner
 
-        features = h5_to_features(wilor_h5)
-        runner = get_runner()
+        seg = get_segmenter("transformer")
+        features = seg.load_features(wilor_h5)
         # predict() already applies label_fixes internally, so don't re-apply it.
-        labels = runner.predict(features)
+        labels = seg.predict(features)
         segments = extract_segments(labels)
         click.echo(f"  {len(segments)} segments")
     except Exception as e:
@@ -135,13 +134,10 @@ def pipeline(video, output, device, skip_nlf, skip_teaser, skip_nms, batch_size,
     if teaser_h5 and not skip_nms:
         click.echo("\n[5/5] Detecting NMS...")
         try:
-            from sltk.nms.runner import detect_nms
+            from sltk.nms import NMSConfig, get_nms_detector
 
-            blinks, nms_events, quality = detect_nms(
-                teaser_h5,
-                detectors={"all"},
-                smpl_path=nlf_h5,
-            )
+            det = get_nms_detector("teaser", config=NMSConfig(detectors={"all"}, smpl_path=nlf_h5))
+            blinks, nms_events, quality = det.detect(teaser_h5)
             click.echo(f"  {len(blinks)} blinks, {len(nms_events)} NMS events")
             click.echo(f"  Tracking quality: {quality.detection_rate:.1%}")
         except Exception as e:

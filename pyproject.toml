@@ -337,7 +337,7 @@ omit = [
     "sltk/embedding/signrep_models/**/*",
     # Sign segmentation neural model (torch + weights)
     "sltk/segmentation/model.py",
-    "sltk/segmentation/runner.py",
+    "sltk/segmentation/transformer_segmenter.py",
     "sltk/segmentation/h5_loader.py",
     "sltk/segmentation/output.py",
     # postprocess.py imports torch at module top level and is eagerly imported by
@@ -346,7 +346,7 @@ omit = [
     "sltk/segmentation/transformer/*",
     "sltk/segmentation/transformer/**/*",
     # Mesh / skeleton overlay rendering (torch + trimesh/opencv)
-    "sltk/visualization/frames.py",
+    "sltk/visualization/frames/*",
     "sltk/visualization/mesh.py",
     "sltk/visualization/pipeline.py",
 ]
@@ -388,7 +388,7 @@ omit = [
     "sltk/embedding/signrep_models/**/*",
     # Sign segmentation neural model (torch + weights)
     "sltk/segmentation/model.py",
-    "sltk/segmentation/runner.py",
+    "sltk/segmentation/transformer_segmenter.py",
     "sltk/segmentation/h5_loader.py",
     "sltk/segmentation/output.py",
     # postprocess.py imports torch at module top level and is eagerly imported by
@@ -397,7 +397,7 @@ omit = [
     "sltk/segmentation/transformer/*",
     "sltk/segmentation/transformer/**/*",
     # Mesh / skeleton overlay rendering (torch + trimesh/opencv)
-    "sltk/visualization/frames.py",
+    "sltk/visualization/frames/*",
     "sltk/visualization/mesh.py",
     "sltk/visualization/pipeline.py",
 ]

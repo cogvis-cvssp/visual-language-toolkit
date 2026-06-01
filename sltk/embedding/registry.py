@@ -1,0 +1,224 @@
+"""Lazy registries for embedder and spotter backends.
+
+Mirrors :mod:`sltk.extraction.registry` with two parallel registries:
+
+* **Embedders** — ``register_embedder`` / ``get_embedder_class`` / ``list_embedders``.
+* **Spotters** — ``register_spotter`` / ``get_spotter_class`` / ``list_spotters``.
+
+Registration records only strings, so ``import sltk`` and ``list_*`` never pull
+torch/cv2. The cached ``get_embedder`` / ``get_spotter`` accessors load the heavy
+model once and reuse it (replacing the former ``get_pipeline`` singleton).
+"""
+
+from __future__ import annotations
+
+import importlib
+import threading
+from dataclasses import dataclass, fields
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:  # pragma: no cover - typing only
+    from sltk.embedding.base import BaseSpotter, BaseVideoEmbedder
+
+
+# ---------------------------------------------------------------------------
+# Embedder registry
+# ---------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class EmbedderSpec:
+    module: str
+    embedder_class: str
+    config_class: str
+
+    def resolve(self) -> tuple[type, type]:
+        mod = importlib.import_module(self.module)
+        return getattr(mod, self.embedder_class), getattr(mod, self.config_class)
+
+
+EMBEDDERS: dict[str, EmbedderSpec] = {}
+
+
+def register_embedder(name: str, *, module: str, embedder_class: str, config_class: str):
+    """Register an embedder backend lazily (records strings; imports nothing)."""
+    spec = EmbedderSpec(module=module, embedder_class=embedder_class, config_class=config_class)
+    EMBEDDERS[name] = spec
+    return spec
+
+
+def get_embedder_class(name: str) -> tuple[type, type]:
+    """Resolve a name to ``(EmbedderClass, ConfigClass)`` (imports torch)."""
+    try:
+        spec = EMBEDDERS[name]
+    except KeyError:
+        available = ", ".join(sorted(EMBEDDERS))
+        raise KeyError(f"Unknown embedder backend {name!r}. Available: {available}") from None
+    return spec.resolve()
+
+
+def list_embedders() -> list[str]:
+    """List registered embedder names without importing them."""
+    return list(EMBEDDERS.keys())
+
+
+# ---------------------------------------------------------------------------
+# Spotter registry
+# ---------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class SpotterSpec:
+    module: str
+    spotter_class: str
+
+    def resolve(self) -> type:
+        mod = importlib.import_module(self.module)
+        return getattr(mod, self.spotter_class)
+
+
+SPOTTERS: dict[str, SpotterSpec] = {}
+
+
+def register_spotter(name: str, *, module: str, spotter_class: str):
+    """Register a spotter backend lazily."""
+    spec = SpotterSpec(module=module, spotter_class=spotter_class)
+    SPOTTERS[name] = spec
+    return spec
+
+
+def get_spotter_class(name: str) -> type:
+    """Resolve a name to its spotter class (imports torch)."""
+    try:
+        spec = SPOTTERS[name]
+    except KeyError:
+        available = ", ".join(sorted(SPOTTERS))
+        raise KeyError(f"Unknown spotter backend {name!r}. Available: {available}") from None
+    return spec.resolve()
+
+
+def list_spotters() -> list[str]:
+    """List registered spotter names without importing them."""
+    return list(SPOTTERS.keys())
+
+
+# ---------------------------------------------------------------------------
+# Cached accessors (replace the former get_pipeline singleton)
+# ---------------------------------------------------------------------------
+
+_embedder_cache: dict[tuple, BaseVideoEmbedder] = {}
+_spotter_cache: dict[tuple, BaseSpotter] = {}
+_embedder_lock = threading.Lock()
+_spotter_lock = threading.Lock()
+
+
+def _scalar_kwargs(cfg_cls, device: str, kwargs: dict) -> dict:
+    """Keep only kwargs the config declares; inject device."""
+    config_fields = {f.name for f in fields(cfg_cls)}
+    out = {"device": device, **kwargs}
+    return {k: v for k, v in out.items() if v is not None and k in config_fields}
+
+
+def get_embedder(
+    name: str = "signrep", *, device: str = "auto", **config_kwargs
+) -> BaseVideoEmbedder:
+    """Get or create a cached, loaded embedder for ``(name, device, config)``.
+
+    Construction failures are not cached, so a transient cause can be retried.
+    """
+    emb_cls, cfg_cls = get_embedder_class(name)
+    kwargs = _scalar_kwargs(cfg_cls, device, config_kwargs)
+    key = (name, tuple(sorted(kwargs.items())))
+
+    cached = _embedder_cache.get(key)
+    if cached is not None:
+        return cached
+    with _embedder_lock:
+        cached = _embedder_cache.get(key)
+        if cached is not None:
+            return cached
+        emb = emb_cls(cfg_cls(**kwargs))
+        emb.load()
+        _embedder_cache[key] = emb
+        return emb
+
+
+def get_spotter(
+    name: str = "signrep",
+    *,
+    embedder: str | BaseVideoEmbedder = "signrep",
+    device: str = "auto",
+    **config_kwargs,
+) -> BaseSpotter:
+    """Get or create a cached spotter, wiring in an embedder (shared cached model)."""
+    from sltk.embedding.base import BaseVideoEmbedder, SpotterConfig
+
+    spotter_cls = get_spotter_class(name)
+
+    # Partition kwargs explicitly: spotter-config fields configure the spotter,
+    # everything else is forwarded to the embedder (which filters to its own
+    # config fields). This keeps the two concerns separated rather than relying
+    # on get_embedder silently dropping spotter-only kwargs.
+    spotter_fields = {f.name for f in fields(SpotterConfig)}
+    spotter_kwargs = {k: v for k, v in config_kwargs.items() if k in spotter_fields}
+    embedder_kwargs = {k: v for k, v in config_kwargs.items() if k not in spotter_fields}
+
+    emb = (
+        embedder
+        if isinstance(embedder, BaseVideoEmbedder)
+        else get_embedder(embedder, device=device, **embedder_kwargs)
+    )
+    cfg = SpotterConfig(
+        embedder=getattr(emb, "name", "custom"),
+        device=device,
+        **spotter_kwargs,
+    )
+    key = (
+        name,
+        id(emb),
+        tuple(
+            sorted(
+                (k, v) for k, v in spotter_kwargs.items() if not isinstance(v, (dict, list, set))
+            )
+        ),
+    )
+
+    cached = _spotter_cache.get(key)
+    if cached is not None:
+        return cached
+    with _spotter_lock:
+        cached = _spotter_cache.get(key)
+        if cached is not None:
+            return cached
+        sp = spotter_cls(embedder=emb, config=cfg)
+        _spotter_cache[key] = sp
+        return sp
+
+
+def reset_embedders() -> None:
+    """Clear the embedder cache (test helper)."""
+    with _embedder_lock:
+        _embedder_cache.clear()
+
+
+def reset_spotters() -> None:
+    """Clear the spotter cache (test helper)."""
+    with _spotter_lock:
+        _spotter_cache.clear()
+
+
+# ---------------------------------------------------------------------------
+# Built-in backends (lazy string coordinates -- no torch import)
+# ---------------------------------------------------------------------------
+
+register_embedder(
+    "signrep",
+    module="sltk.embedding.pipeline",
+    embedder_class="SignRepVideoEmbedder",
+    config_class="SignRepConfig",
+)
+register_spotter(
+    "signrep",
+    module="sltk.embedding.pipeline",
+    spotter_class="SignRepSpotter",
+)

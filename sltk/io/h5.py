@@ -172,7 +172,7 @@ def get_h5_metadata(path: str | Path) -> dict[str, Any]:
 
 
 def get_frame_detections(
-    h5_file,
+    h5_file: Any,
     frame_num: int,
     frame_idx: np.ndarray,
 ) -> tuple[int, int]:
@@ -188,7 +188,7 @@ def get_frame_detections(
         Tuple of (start_idx, end_idx) for slicing detection arrays.
         Returns (-1, -1) if no detections for this frame.
 
-    Example:
+    Examples:
         >>> with h5py.File("video.h5", "r") as f:
         ...     frame_idx = f["frame_idx"][:]
         ...     start, end = get_frame_detections(f, 100, frame_idx)

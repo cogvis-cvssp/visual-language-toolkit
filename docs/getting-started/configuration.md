@@ -19,7 +19,7 @@ export SLTK_WEIGHTS_DIR="/path/to/weights"
 export SLTK_WILOR_CHECKPOINT="/path/to/wilor_final.ckpt"
 export SLTK_NLF_MODEL="/path/to/nlf_model.torchscript"
 export SLTK_SIGNREP_CHECKPOINT="/path/to/signrep.pt"
-export SLTK_SEGMENTOR_V2_CHECKPOINT="/path/to/segmentor.ckpt"
+export SLTK_SEGMENTOR_CHECKPOINT="/path/to/segmentor.ckpt"
 ```
 
 ### Dataset Paths
@@ -132,10 +132,9 @@ dataset = WLASLDataset(
 Override NMS detection thresholds:
 
 ```python
-from sltk.nms.runner import detect_nms
+from sltk.nms import get_nms_detector, NMSConfig
 
-blinks, nms_events, quality = detect_nms(
-    "video_teaser.h5",
+det = get_nms_detector("teaser", config=NMSConfig(
     detectors={"all"},
     no_adaptive=True,     # disable per-video adaptive thresholds
     thresholds={
@@ -143,7 +142,8 @@ blinks, nms_events, quality = detect_nms(
         "shake_amplitude": 0.025,
         "mouth_threshold": 0.04,
     },
-)
+))
+blinks, nms_events, quality = det.detect("video_teaser.h5")
 ```
 
 See `sltk.nms.constants.THRESHOLD_DEFAULTS` for all available threshold keys.

@@ -156,7 +156,7 @@ def save_as_elan(
     root = Element("ANNOTATION_DOCUMENT")
     root.set("xmlns:xsi", "http://www.w3.org/2001/XMLSchema-instance")
     root.set("xsi:noNamespaceSchemaLocation", "http://www.mpi.nl/tools/elan/EAFv3.0.xsd")
-    root.set("AUTHOR", "segmenter_v2")
+    root.set("AUTHOR", "sltk-segmentation")
     root.set("FORMAT", "3.0")
 
     header = SubElement(root, "HEADER")

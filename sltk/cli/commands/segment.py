@@ -26,6 +26,9 @@ from sltk.cli._helpers import _VIDEO_EXTENSIONS, _open_in_elan
 @click.option("--video", type=click.Path(), default=None, help="Video path to link in ELAN output")
 @click.option("--device", "-d", default="auto", help="Torch device")
 @click.option(
+    "--segmenter", default="transformer", help="Segmenter backend (see list_segmenters())"
+)
+@click.option(
     "--batch-size",
     "-b",
     type=int,
@@ -38,7 +41,9 @@ from sltk.cli._helpers import _VIDEO_EXTENSIONS, _open_in_elan
 @click.option(
     "--open", "open_elan", is_flag=True, default=False, help="Open the output .eaf in ELAN"
 )
-def segment(input_path, output, output_format, fps, video, device, batch_size, keep_h5, open_elan):
+def segment(
+    input_path, output, output_format, fps, video, device, segmenter, batch_size, keep_h5, open_elan
+):
     """Segment signs from WiLoR H5 features or directly from video.
 
     INPUT_PATH can be a .h5 file, a directory of .h5 files, or a video file.
@@ -52,9 +57,9 @@ def segment(input_path, output, output_format, fps, video, device, batch_size, k
       sltk segment video_wilor.h5 -o segments.eaf -f elan --video video.mp4
       sltk segment poses/ -o results.json
     """
+    from sltk.segmentation import get_segmenter, save_predictions
     from sltk.segmentation.output import OutputFormat
     from sltk.segmentation.postprocess import extract_segments
-    from sltk.segmentation.runner import segment_h5
 
     input_p = Path(input_path)
     is_video = input_p.is_file() and input_p.suffix.lower() in _VIDEO_EXTENSIONS
@@ -131,14 +136,9 @@ def segment(input_path, output, output_format, fps, video, device, batch_size, k
     click.echo("  Loading segmentation model (~180 MB)...")
 
     try:
-        predictions = segment_h5(
-            h5_input,
-            output_path=output,
-            output_format=fmt,
-            fps=fps,
-            media_path=video,
-            checkpoint_path=None,
-        )
+        seg = get_segmenter(segmenter)  # cached; loads the model once
+        predictions = seg.run_h5(h5_input)
+        save_predictions(predictions, Path(output), fmt, fps=fps, media_path=video)
 
         for name, labels in predictions.items():
             segs = extract_segments(labels)
@@ -181,18 +181,21 @@ def segment(input_path, output, output_format, fps, video, device, batch_size, k
 @click.option(
     "--pooling", type=click.Choice(["max", "mean"]), default="max", help="Segment pooling strategy"
 )
-def spot(video, segments, dictionary, output, top_k, stride, pooling):
-    """Spot glosses in video segments using SignRep.
+@click.option("--spotter", default="signrep", help="Spotter backend (see list_spotters())")
+@click.option("--embedder", default="signrep", help="Embedder backend (see list_embedders())")
+@click.option("--device", "-d", default="auto", help="Torch device")
+def spot(video, segments, dictionary, output, top_k, stride, pooling, spotter, embedder, device):
+    """Spot glosses in video segments.
 
     Matches each detected segment against a dictionary of known signs
-    by cosine similarity of 768-dim visual embeddings.
+    by cosine similarity of visual embeddings.
 
     \b
     Examples:
       sltk spot video.mp4 -s segments.json -D dict/ -o spotted.eaf
       sltk spot video.mp4 -s segments.json -D dict1/ -D dict2/ -k 5
     """
-    from sltk.embedding.pipeline import SignRepPipeline
+    from sltk.embedding import get_spotter
 
     video_path = Path(video)
     if output is None:
@@ -201,8 +204,8 @@ def spot(video, segments, dictionary, output, top_k, stride, pooling):
     click.echo(f"Spotting glosses in {video_path.name}...")
 
     try:
-        pipeline = SignRepPipeline()
-        result = pipeline.spot_from_video(
+        sp = get_spotter(spotter, embedder=embedder, device=device)
+        result = sp.spot_from_video(
             video_path=str(video),
             segments_json=segments,
             dictionary_dirs=[str(d) for d in dictionary],

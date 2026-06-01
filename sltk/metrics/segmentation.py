@@ -831,7 +831,7 @@ def confusion_matrix(
     """
     Build a confusion matrix for segment labels.
 
-    Matrix[pred_label][ref_label] = count of segments where a prediction
+    ``Matrix[pred_label][ref_label]`` = count of segments where a prediction
     with pred_label was matched to a reference with ref_label.
 
     Args:

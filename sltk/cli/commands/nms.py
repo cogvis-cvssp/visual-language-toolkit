@@ -48,33 +48,26 @@ def nms(teaser_h5, output, formats, video, nlf, detectors, no_adaptive, open_ela
       sltk nms video_teaser.h5 --nlf video_nlf.h5 --video video.mp4
       sltk nms video_teaser.h5 --detectors blink,nod,shake -f json
     """
-    from sltk.nms.constants import ALL_DETECTORS
-    from sltk.nms.runner import detect_nms, export_results
+    from sltk.nms import NMSConfig, get_nms_detector
 
     h5_path = Path(teaser_h5)
     out_dir = output if output else str(h5_path.parent)
 
     det_set = set(d.strip() for d in detectors.split(","))
 
-    # Validate detector names up front so typos are reported rather than
-    # silently dropped by detect_nms's intersection with ALL_DETECTORS.
-    valid_detectors = ALL_DETECTORS | {"blink", "all"}
-    unknown = det_set - valid_detectors
-    if unknown:
-        raise click.ClickException(
-            f"Unknown detector name(s): {', '.join(sorted(unknown))}. "
-            f"Valid names: {', '.join(sorted(valid_detectors))}"
-        )
+    # NMSConfig.__post_init__ validates detector names (typos raise rather than
+    # being silently dropped); surface that as a clean CLI error.
+    try:
+        config = NMSConfig(detectors=det_set, no_adaptive=no_adaptive, smpl_path=nlf)
+    except ValueError as e:
+        raise click.ClickException(str(e))
 
     click.echo(f"Detecting NMS in {h5_path.name}...")
 
     try:
-        blinks, nms_events, quality = detect_nms(
-            str(teaser_h5),
-            detectors=det_set,
-            no_adaptive=no_adaptive,
-            smpl_path=nlf,
-        )
+        detector = get_nms_detector("teaser", config=config)
+        result = detector.detect(str(teaser_h5))
+        blinks, nms_events, quality = result
 
         click.echo(f"  Tracking quality: {quality.detection_rate:.1%} detection rate")
         click.echo(f"  Blinks: {len(blinks)}")
@@ -91,9 +84,8 @@ def nms(teaser_h5, output, formats, video, nlf, detectors, no_adaptive, open_ela
         fmt_map = {"eaf": "elan", "json": "json", "csv": "csv"}
         export_fmts = [fmt_map[f] for f in formats]
 
-        paths = export_results(
-            blinks,
-            nms_events,
+        paths = detector.export(
+            result,
             str(teaser_h5),
             output_dir=out_dir,
             formats=export_fmts,

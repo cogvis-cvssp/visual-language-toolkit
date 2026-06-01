@@ -130,7 +130,7 @@ class EmbeddingStore:
         dataset: str,
         gloss: str | None = None,
         video_path: str | None = None,
-        **metadata,
+        **metadata: Any,
     ):
         """
         Add an embedding to the store.
@@ -361,7 +361,8 @@ class SimilaritySearch:
     High-level interface for cross-dataset similarity search.
 
     Example:
-        embedder = SignRepEmbedder()
+        from sltk.embedding import get_embedder
+        embedder = get_embedder("signrep")
         search = SimilaritySearch(embedder, store_path="embeddings.h5")
 
         # Index a dataset
@@ -373,7 +374,7 @@ class SimilaritySearch:
 
     def __init__(
         self,
-        embedder,
+        embedder: Any,
         store: EmbeddingStore | None = None,
         store_path: str | Path | None = None,
     ):
@@ -381,7 +382,7 @@ class SimilaritySearch:
         Initialize similarity search.
 
         Args:
-            embedder: Video embedder (e.g., SignRepEmbedder)
+            embedder: Video embedder (a BaseVideoEmbedder, e.g. get_embedder("signrep"))
             store: Optional pre-existing embedding store
             store_path: Optional path for embedding store persistence
         """
@@ -394,7 +395,7 @@ class SimilaritySearch:
         video_id: str | None = None,
         dataset: str = "unknown",
         gloss: str | None = None,
-        **metadata,
+        **metadata: Any,
     ) -> str:
         """
         Compute and store embedding for a video.
@@ -429,7 +430,7 @@ class SimilaritySearch:
 
     def index_dataset(
         self,
-        dataset,
+        dataset: Any,
         max_samples: int | None = None,
         show_progress: bool = True,
     ) -> int:

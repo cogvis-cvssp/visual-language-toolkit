@@ -10,9 +10,8 @@ Covers:
   frame_to_ms, load_segments
 - FrameTransform: output shape and dtype
 - VideoSegmentDataset: start index computation without real video
-- SignRepPipeline constructor: checkpoint resolution, device fallback
-- get_pipeline: thread-safe singleton behavior
-- Backward compatibility: SignRepEmbedder delegation to pipeline
+- SignRepVideoEmbedder.load(): checkpoint resolution, device fallback
+- get_embedder/get_spotter: cached, thread-safe accessors
 
 Run with:
     pytest tests/test_signrep_pipeline.py -v
@@ -343,20 +342,20 @@ class TestPoolingMethods:
         return torch.rand(10)
 
     def test_pool_middle_shape(self, features_10x768):
-        from sltk.embedding.pipeline import pool_middle
+        from sltk.embedding.spotting_core import pool_middle
 
         result = pool_middle(features_10x768)
         assert result.shape == (768,), f"Expected (768,), got {result.shape}"
 
     def test_pool_middle_selects_center(self, features_10x768):
-        from sltk.embedding.pipeline import pool_middle
+        from sltk.embedding.spotting_core import pool_middle
 
         result = pool_middle(features_10x768)
         expected = features_10x768[5]  # 10 // 2 = 5
         assert torch.equal(result, expected), "pool_middle did not select index 5"
 
     def test_pool_middle_odd_count(self):
-        from sltk.embedding.pipeline import pool_middle
+        from sltk.embedding.spotting_core import pool_middle
 
         features = torch.randn(7, 768)
         result = pool_middle(features)
@@ -364,33 +363,33 @@ class TestPoolingMethods:
         assert torch.equal(result, expected)
 
     def test_pool_middle_single_window(self):
-        from sltk.embedding.pipeline import pool_middle
+        from sltk.embedding.spotting_core import pool_middle
 
         features = torch.randn(1, 768)
         result = pool_middle(features)
         assert torch.equal(result, features[0])
 
     def test_pool_max_shape(self, features_10x768):
-        from sltk.embedding.pipeline import pool_max
+        from sltk.embedding.spotting_core import pool_max
 
         result = pool_max(features_10x768)
         assert result.shape == (768,)
 
     def test_pool_max_values(self, features_10x768):
-        from sltk.embedding.pipeline import pool_max
+        from sltk.embedding.spotting_core import pool_max
 
         result = pool_max(features_10x768)
         expected = features_10x768.max(dim=0).values
         assert torch.allclose(result, expected)
 
     def test_pool_mean_shape(self, features_10x768):
-        from sltk.embedding.pipeline import pool_mean
+        from sltk.embedding.spotting_core import pool_mean
 
         result = pool_mean(features_10x768)
         assert result.shape == (768,)
 
     def test_pool_mean_values(self, features_10x768):
-        from sltk.embedding.pipeline import pool_mean
+        from sltk.embedding.spotting_core import pool_mean
 
         result = pool_mean(features_10x768)
         expected = features_10x768.mean(dim=0)
@@ -419,39 +418,39 @@ class TestSegmentPooling:
         return torch.randn(5, 100)
 
     def test_segment_pool_max_shape(self, sims_5x100):
-        from sltk.embedding.pipeline import segment_pool_max
+        from sltk.embedding.spotting_core import segment_pool_max
 
         result = segment_pool_max(sims_5x100)
         assert result.shape == (100,)
 
     def test_segment_pool_max_values(self, sims_5x100):
-        from sltk.embedding.pipeline import segment_pool_max
+        from sltk.embedding.spotting_core import segment_pool_max
 
         result = segment_pool_max(sims_5x100)
         expected = sims_5x100.max(dim=0).values
         assert torch.allclose(result, expected)
 
     def test_segment_pool_mean_shape(self, sims_5x100):
-        from sltk.embedding.pipeline import segment_pool_mean
+        from sltk.embedding.spotting_core import segment_pool_mean
 
         result = segment_pool_mean(sims_5x100)
         assert result.shape == (100,)
 
     def test_segment_pool_mean_values(self, sims_5x100):
-        from sltk.embedding.pipeline import segment_pool_mean
+        from sltk.embedding.spotting_core import segment_pool_mean
 
         result = segment_pool_mean(sims_5x100)
         expected = sims_5x100.mean(dim=0)
         assert torch.allclose(result, expected)
 
     def test_segment_pool_softmax_shape(self, sims_5x100):
-        from sltk.embedding.pipeline import segment_pool_softmax
+        from sltk.embedding.spotting_core import segment_pool_softmax
 
         result = segment_pool_softmax(sims_5x100)
         assert result.shape == (100,)
 
     def test_segment_pool_softmax_single_window(self):
-        from sltk.embedding.pipeline import segment_pool_softmax
+        from sltk.embedding.spotting_core import segment_pool_softmax
 
         sims = torch.randn(1, 50)
         result = segment_pool_softmax(sims)
@@ -834,139 +833,121 @@ class TestVideoSegmentDatasetStartIndices:
 
 
 class TestSignRepPipelineInit:
-    """Test pipeline initialization with mocked model loading."""
+    """Test SignRepVideoEmbedder.load() with mocked model loading."""
+
+    def _emb(self, **cfg):
+        from sltk.embedding.pipeline import SignRepVideoEmbedder
+        from sltk.embedding.signrep import SignRepConfig
+
+        return SignRepVideoEmbedder(SignRepConfig(**cfg))
 
     @patch("sltk.embedding.pipeline.load_model")
     def test_cuda_fallback_to_cpu(self, mock_load_model):
         """When CUDA unavailable, should fall back to CPU."""
-        mock_model = MagicMock()
-        mock_load_model.return_value = mock_model
-
+        mock_load_model.return_value = MagicMock()
         with patch("torch.cuda.is_available", return_value=False):
-            from sltk.embedding.pipeline import SignRepPipeline
-
-            pipe = SignRepPipeline(checkpoint="/fake/ckpt.pt", device="cuda")
-
-        assert str(pipe.device) == "cpu"
-        assert pipe.amp is False  # AMP disabled on CPU
+            emb = self._emb(checkpoint_path="/fake/ckpt.pt", device="cuda")
+            emb.load()
+        assert str(emb.device) == "cpu"
+        assert emb.amp is False  # AMP disabled on CPU
 
     @patch("sltk.embedding.pipeline.load_model")
     def test_explicit_cpu(self, mock_load_model):
-        mock_model = MagicMock()
-        mock_load_model.return_value = mock_model
-
-        from sltk.embedding.pipeline import SignRepPipeline
-
-        pipe = SignRepPipeline(checkpoint="/fake/ckpt.pt", device="cpu")
-        assert str(pipe.device) == "cpu"
-        assert pipe.amp is False
+        mock_load_model.return_value = MagicMock()
+        emb = self._emb(checkpoint_path="/fake/ckpt.pt", device="cpu")
+        emb.load()
+        assert str(emb.device) == "cpu"
+        assert emb.amp is False
 
     @patch("sltk.embedding.pipeline.load_model")
     def test_default_params(self, mock_load_model):
-        mock_model = MagicMock()
-        mock_load_model.return_value = mock_model
-
-        from sltk.embedding.pipeline import SignRepPipeline
-
-        pipe = SignRepPipeline(checkpoint="/fake/ckpt.pt", device="cpu")
-        assert pipe.batch_size == 8
-        assert pipe.num_workers == 4
-        assert pipe.preload is False
-        assert pipe.active_index == 1
+        mock_load_model.return_value = MagicMock()
+        emb = self._emb(checkpoint_path="/fake/ckpt.pt", device="cpu")
+        emb.load()
+        assert emb.config.batch_size == 8
+        assert emb.config.num_workers == 4
+        assert emb.config.preload is False
+        assert emb.active_index == 1
 
     @patch("sltk.embedding.pipeline.load_model")
     def test_checkpoint_none_requires_weights(self, mock_load_model):
         """When checkpoint=None, should use get_weight_path; FileNotFoundError if missing."""
-        from sltk.embedding.pipeline import SignRepPipeline
-
+        emb = self._emb(checkpoint_path=None, device="cpu")
         with patch("sltk.extraction.weights.get_weight_path", return_value=None):
             with pytest.raises(FileNotFoundError, match="SignRep checkpoint not found"):
-                SignRepPipeline(checkpoint=None, device="cpu")
+                emb.load()
 
     @patch("sltk.embedding.pipeline.load_model")
     def test_checkpoint_none_resolves_from_weights(self, mock_load_model):
         """When checkpoint=None, should use path from get_weight_path."""
-        mock_model = MagicMock()
-        mock_load_model.return_value = mock_model
-
-        from sltk.embedding.pipeline import SignRepPipeline
-
+        mock_load_model.return_value = MagicMock()
+        emb = self._emb(checkpoint_path=None, device="cpu")
         fake_path = Path("/resolved/ckpt.pt")
         with patch("sltk.extraction.weights.get_weight_path", return_value=fake_path):
-            pipe = SignRepPipeline(checkpoint=None, device="cpu")
-
-        mock_load_model.assert_called_once_with(str(fake_path), pipe.device)
+            emb.load()
+        mock_load_model.assert_called_once_with(str(fake_path), emb._device)
 
 
 # ---------------------------------------------------------------------------
-# get_pipeline thread-safe singleton tests
+# get_embedder / get_spotter cached-accessor tests
 # ---------------------------------------------------------------------------
 
 
-class TestGetPipeline:
-    """Test the thread-safe get_pipeline singleton."""
+class TestGetSpotter:
+    """Test the cached get_embedder / get_spotter accessors."""
 
-    def _reset_singleton(self):
-        """Reset the module-level singleton state."""
-        import sltk.embedding.pipeline as mod
+    @patch("sltk.embedding.pipeline.SignRepVideoEmbedder")
+    def test_embedder_returns_same_instance(self, mock_cls):
+        from sltk.embedding import get_embedder, reset_embedders
 
-        mod._pipeline = None
-
-    @patch("sltk.embedding.pipeline.SignRepPipeline")
-    def test_returns_same_instance(self, mock_cls):
-        self._reset_singleton()
-        mock_instance = MagicMock()
-        mock_cls.return_value = mock_instance
-
-        from sltk.embedding.pipeline import get_pipeline
-
+        mock_cls.return_value = MagicMock()
+        reset_embedders()
         try:
-            p1 = get_pipeline(device="cpu")
-            p2 = get_pipeline(device="cpu")
-            assert p1 is p2, "Singleton should return same instance"
+            e1 = get_embedder("signrep", device="cpu")
+            e2 = get_embedder("signrep", device="cpu")
+            assert e1 is e2
+            assert mock_cls.call_count == 1  # heavy build happened once
         finally:
-            self._reset_singleton()
+            reset_embedders()
 
-    @patch("sltk.embedding.pipeline.SignRepPipeline")
+    @patch("sltk.embedding.pipeline.SignRepVideoEmbedder")
     def test_construction_failure_not_cached(self, mock_cls):
-        self._reset_singleton()
-        mock_cls.side_effect = RuntimeError("GPU on fire")
+        from sltk.embedding import get_embedder, reset_embedders
 
-        from sltk.embedding.pipeline import get_pipeline
-
+        failing = MagicMock()
+        failing.load.side_effect = RuntimeError("GPU on fire")
+        mock_cls.return_value = failing
+        reset_embedders()
         try:
             with pytest.raises(RuntimeError, match="GPU on fire"):
-                get_pipeline(device="cpu")
-            # The failure must NOT be cached: a later call retries construction
-            # (so a transient cause can be recovered) rather than raising a
-            # sticky error forever.
+                get_embedder("signrep", device="cpu")
+            # The failure must NOT be cached: a later call retries construction.
             with pytest.raises(RuntimeError, match="GPU on fire"):
-                get_pipeline(device="cpu")
+                get_embedder("signrep", device="cpu")
             assert mock_cls.call_count == 2
 
-            # Once the cause is resolved, the next call succeeds.
-            mock_cls.side_effect = None
-            mock_cls.return_value = MagicMock()
-            assert get_pipeline(device="cpu") is not None
+            # Once the cause is resolved, the next call succeeds and caches.
+            ok = MagicMock()
+            mock_cls.return_value = ok
+            assert get_embedder("signrep", device="cpu") is ok
         finally:
-            self._reset_singleton()
+            reset_embedders()
 
-    @patch("sltk.embedding.pipeline.SignRepPipeline")
+    @patch("sltk.embedding.pipeline.SignRepVideoEmbedder")
     def test_thread_safety(self, mock_cls):
-        """Verify only one pipeline instance is created from multiple threads."""
-        self._reset_singleton()
-        mock_instance = MagicMock()
-        mock_cls.return_value = mock_instance
+        """Verify only one embedder is created from multiple threads."""
+        from sltk.embedding import get_embedder, reset_embedders
 
-        from sltk.embedding.pipeline import get_pipeline
+        mock_cls.return_value = MagicMock()
+        reset_embedders()
 
         results = []
         errors = []
 
         def worker():
             try:
-                results.append(get_pipeline(device="cpu"))
-            except Exception as e:
+                results.append(get_embedder("signrep", device="cpu"))
+            except Exception as e:  # pragma: no cover - failure path
                 errors.append(e)
 
         try:
@@ -977,12 +958,10 @@ class TestGetPipeline:
                 t.join()
 
             assert not errors, f"Threads raised errors: {errors}"
-            assert all(r is results[0] for r in results), "All threads should get the same instance"
-            assert (
-                mock_cls.call_count == 1
-            ), f"Expected 1 construction call, got {mock_cls.call_count}"
+            assert all(r is results[0] for r in results)
+            assert mock_cls.call_count == 1
         finally:
-            self._reset_singleton()
+            reset_embedders()
 
 
 # ---------------------------------------------------------------------------
@@ -1023,16 +1002,18 @@ class TestRemapClassifierCheckpoint:
 
 
 class TestLoadDictionary:
-    """Test SignRepPipeline.load_dictionary with synthetic data."""
+    """Test SignRepSpotter.load_dictionary with synthetic data."""
 
     @patch("sltk.embedding.pipeline.load_model")
     def _make_pipeline(self, mock_load_model):
-        mock_model = MagicMock()
-        mock_load_model.return_value = mock_model
+        mock_load_model.return_value = MagicMock()
 
-        from sltk.embedding.pipeline import SignRepPipeline
+        from sltk.embedding.pipeline import SignRepSpotter, SignRepVideoEmbedder
+        from sltk.embedding.signrep import SignRepConfig
 
-        return SignRepPipeline(checkpoint="/fake/ckpt.pt", device="cpu")
+        emb = SignRepVideoEmbedder(SignRepConfig(checkpoint_path="/fake/ckpt.pt", device="cpu"))
+        emb.load()  # load_model is mocked, so no real checkpoint is read
+        return SignRepSpotter(embedder=emb)
 
     def test_load_npz_directory(self, tmp_path):
         """Load dictionary from a directory of .npz files."""
@@ -1152,12 +1133,14 @@ class TestSpotMethod:
 
     @patch("sltk.embedding.pipeline.load_model")
     def _make_pipeline(self, mock_load_model):
-        mock_model = MagicMock()
-        mock_load_model.return_value = mock_model
+        mock_load_model.return_value = MagicMock()
 
-        from sltk.embedding.pipeline import SignRepPipeline
+        from sltk.embedding.pipeline import SignRepSpotter, SignRepVideoEmbedder
+        from sltk.embedding.signrep import SignRepConfig
 
-        return SignRepPipeline(checkpoint="/fake/ckpt.pt", device="cpu")
+        emb = SignRepVideoEmbedder(SignRepConfig(checkpoint_path="/fake/ckpt.pt", device="cpu"))
+        emb.load()  # load_model is mocked, so no real checkpoint is read
+        return SignRepSpotter(embedder=emb)
 
     def _make_continuous(self, n_windows=20, fps=25.0, stride=4):
         from sltk.embedding.pipeline import ContinuousResult
@@ -1341,17 +1324,19 @@ class TestExtractDictionaryErrors:
 
     @patch("sltk.embedding.pipeline.load_model")
     def _make_pipeline(self, mock_load_model):
-        mock_model = MagicMock()
-        mock_load_model.return_value = mock_model
+        mock_load_model.return_value = MagicMock()
 
-        from sltk.embedding.pipeline import SignRepPipeline
+        from sltk.embedding.pipeline import SignRepSpotter, SignRepVideoEmbedder
+        from sltk.embedding.signrep import SignRepConfig
 
-        return SignRepPipeline(checkpoint="/fake/ckpt.pt", device="cpu")
+        emb = SignRepVideoEmbedder(SignRepConfig(checkpoint_path="/fake/ckpt.pt", device="cpu"))
+        emb.load()  # load_model is mocked, so no real checkpoint is read
+        return SignRepSpotter(embedder=emb)
 
     def test_invalid_pooling_method(self):
         pipe = self._make_pipeline()
         # Mock _extract_batched to return valid data
-        pipe._extract_batched = MagicMock(
+        pipe.embedder.embed_windows = MagicMock(
             return_value=(
                 torch.randn(5, 768),
                 torch.rand(5),
@@ -1367,7 +1352,7 @@ class TestExtractDictionaryErrors:
     def test_empty_video_raises(self):
         pipe = self._make_pipeline()
         # Mock _extract_batched to return None (no segments)
-        pipe._extract_batched = MagicMock(return_value=None)
+        pipe.embedder.embed_windows = MagicMock(return_value=None)
 
         with pytest.raises(RuntimeError, match="No valid segments"):
             pipe.extract_dictionary("/fake/video.mp4")
@@ -1377,7 +1362,7 @@ class TestExtractDictionaryErrors:
         pipe = self._make_pipeline()
 
         features = torch.randn(10, 768)
-        pipe._extract_batched = MagicMock(
+        pipe.embedder.embed_windows = MagicMock(
             return_value=(features, None, torch.arange(10), 25.0, 100)
         )
 
@@ -1394,7 +1379,7 @@ class TestBuildMetadata:
     """Test metadata builder for spotting results."""
 
     def test_metadata_structure(self):
-        from sltk.embedding.pipeline import DictionaryIndex, SignRepPipeline
+        from sltk.embedding.pipeline import DictionaryIndex, SignRepSpotter
 
         idx = DictionaryIndex(
             features=torch.randn(10, 768),
@@ -1403,296 +1388,13 @@ class TestBuildMetadata:
             source_dirs=["dir1", "dir2", "dir1"] + ["dir2"] * 7,
             file_paths=["p"] * 10,
         )
-        meta = SignRepPipeline._build_metadata(idx, top_k=5, segment_pooling="max")
+        meta = SignRepSpotter._build_metadata(idx, top_k=5, segment_pooling="max")
         assert meta["dictionary_size"] == 10
         assert meta["top_k"] == 5
         assert meta["segment_pooling"] == "max"
         assert meta["feature_dim"] == 768
         # source dirs should be deduplicated preserving order
         assert meta["dictionary_dirs"] == ["dir1", "dir2"]
-
-
-# ---------------------------------------------------------------------------
-# Backward compatibility: SignRepEmbedder (delegates to SignRepPipeline)
-# ---------------------------------------------------------------------------
-
-
-class TestSignRepEmbedderBackwardCompat:
-    """Test SignRepEmbedder which delegates to SignRepPipeline.
-
-    embed_video() maps old aggregation names to pipeline pooling methods.
-    embed_frames() runs frame-level transform + model.inference_forward.
-    """
-
-    def test_lazy_load_default(self):
-        """Pipeline should not be loaded until first use."""
-        from sltk.embedding.signrep import SignRepEmbedder
-
-        embedder = SignRepEmbedder(lazy_load=True)
-        assert not embedder.is_loaded()
-
-    def test_embedding_dim(self):
-        from sltk.embedding.signrep import SignRepEmbedder
-
-        embedder = SignRepEmbedder(lazy_load=True)
-        assert embedder.embedding_dim == 768
-
-    def test_config_defaults(self):
-        from sltk.embedding.signrep import SignRepConfig
-
-        config = SignRepConfig()
-        assert config.out_dim == 768
-        assert config.segment_length == 16
-        assert config.stride == 2
-        assert config.mask_ratio == 0.0
-        assert config.device == "auto"
-        assert config.batch_size == 8
-        assert config.num_workers == 4
-        assert config.amp is True
-        assert config.preload is False
-
-    @patch("sltk.embedding.pipeline.SignRepPipeline")
-    def test_embed_video_returns_768_array(self, mock_pipeline_cls):
-        from sltk.embedding.pipeline import DictionaryResult
-        from sltk.embedding.signrep import SignRepEmbedder
-
-        mock_pipeline = MagicMock()
-        mock_pipeline_cls.return_value = mock_pipeline
-
-        feature = np.random.default_rng(42).standard_normal(768).astype(np.float32)
-        mock_pipeline.extract_dictionary.return_value = DictionaryResult(
-            feature=feature,
-            all_features=np.random.default_rng(42).standard_normal((5, 768)).astype(np.float32),
-            active_probs=np.random.default_rng(42).random(5).astype(np.float32),
-            frame_indices=np.arange(5),
-            fps=25.0,
-            total_frames=100,
-            pooling_method="mean_pool",
-            source_path="/test.mp4",
-        )
-
-        embedder = SignRepEmbedder(lazy_load=True)
-        result = embedder.embed_video("/test.mp4", aggregation="mean")
-        assert isinstance(result, np.ndarray)
-        assert result.shape == (768,)
-        np.testing.assert_array_equal(result, feature)
-
-    @patch("sltk.embedding.pipeline.SignRepPipeline")
-    def test_aggregation_mapping(self, mock_pipeline_cls):
-        from sltk.embedding.pipeline import DictionaryResult
-        from sltk.embedding.signrep import SignRepEmbedder
-
-        mock_pipeline = MagicMock()
-        mock_pipeline_cls.return_value = mock_pipeline
-        mock_pipeline.extract_dictionary.return_value = DictionaryResult(
-            feature=np.zeros(768, dtype=np.float32),
-            all_features=np.zeros((1, 768), dtype=np.float32),
-            active_probs=np.zeros(1, dtype=np.float32),
-            frame_indices=np.array([0]),
-            fps=25.0,
-            total_frames=50,
-            pooling_method="mean_pool",
-            source_path="/test.mp4",
-        )
-
-        embedder = SignRepEmbedder(lazy_load=True)
-
-        # Only 'mean'/'max' are supported (they behave identically in both
-        # embed_video and embed_frames). The previously-inconsistent 'first'/
-        # 'last' aliases were removed and must now raise.
-        mapping = {
-            "mean": "mean_pool",
-            "max": "max_pool",
-        }
-        for old_name, expected_method in mapping.items():
-            embedder.embed_video("/test.mp4", aggregation=old_name)
-            call_args = mock_pipeline.extract_dictionary.call_args
-            actual_method = call_args.kwargs.get("method", call_args[1].get("method"))
-            assert actual_method == expected_method, (
-                f"Aggregation '{old_name}' should map to '{expected_method}', "
-                f"got '{actual_method}'"
-            )
-
-        for unsupported in ("first", "last", "bogus"):
-            with pytest.raises(ValueError, match="aggregation"):
-                embedder.embed_video("/test.mp4", aggregation=unsupported)
-
-    @patch("sltk.embedding.pipeline.SignRepPipeline")
-    def test_embed_video_return_all_segments(self, mock_pipeline_cls):
-        from sltk.embedding.pipeline import DictionaryResult
-        from sltk.embedding.signrep import SignRepEmbedder
-
-        mock_pipeline = MagicMock()
-        mock_pipeline_cls.return_value = mock_pipeline
-
-        all_feats = np.random.default_rng(42).standard_normal((5, 768)).astype(np.float32)
-        mock_pipeline.extract_dictionary.return_value = DictionaryResult(
-            feature=np.random.default_rng(42).standard_normal(768).astype(np.float32),
-            all_features=all_feats,
-            active_probs=np.random.default_rng(42).random(5).astype(np.float32),
-            frame_indices=np.arange(5),
-            fps=25.0,
-            total_frames=100,
-            pooling_method="mean_pool",
-            source_path="/test.mp4",
-        )
-
-        embedder = SignRepEmbedder(lazy_load=True)
-        result = embedder.embed_video("/test.mp4", aggregation="mean", return_all_segments=True)
-        assert isinstance(result, dict)
-        assert "embedding" in result
-        assert "segments" in result
-        assert "latents" in result
-        assert "num_segments" in result
-        assert result["num_segments"] == 5
-        np.testing.assert_array_equal(result["segments"], all_feats)
-
-    @patch("sltk.embedding.pipeline.SignRepPipeline")
-    def test_pipeline_property(self, mock_pipeline_cls):
-        from sltk.embedding.signrep import SignRepEmbedder
-
-        mock_pipeline = MagicMock()
-        mock_pipeline_cls.return_value = mock_pipeline
-
-        embedder = SignRepEmbedder(lazy_load=True)
-        assert not embedder.is_loaded()
-
-        p = embedder.pipeline
-        assert p is mock_pipeline
-        assert embedder.is_loaded()
-
-    @patch("sltk.embedding.pipeline.SignRepPipeline")
-    def test_embed_videos_batch(self, mock_pipeline_cls):
-        from sltk.embedding.pipeline import DictionaryResult
-        from sltk.embedding.signrep import SignRepEmbedder
-
-        mock_pipeline = MagicMock()
-        mock_pipeline_cls.return_value = mock_pipeline
-
-        mock_pipeline.extract_dictionary.return_value = DictionaryResult(
-            feature=np.zeros(768, dtype=np.float32),
-            all_features=np.zeros((1, 768), dtype=np.float32),
-            active_probs=np.zeros(1, dtype=np.float32),
-            frame_indices=np.array([0]),
-            fps=25.0,
-            total_frames=50,
-            pooling_method="mean_pool",
-            source_path="",
-        )
-
-        embedder = SignRepEmbedder(lazy_load=True)
-        results = embedder.embed_videos(["/a.mp4", "/b.mp4"], show_progress=False)
-        assert len(results) == 2
-        assert "/a.mp4" in results
-        assert "/b.mp4" in results
-
-    @patch("sltk.embedding.pipeline.SignRepPipeline")
-    def test_embed_videos_handles_failure(self, mock_pipeline_cls):
-        from sltk.embedding.signrep import SignRepEmbedder
-
-        mock_pipeline = MagicMock()
-        mock_pipeline_cls.return_value = mock_pipeline
-        mock_pipeline.extract_dictionary.side_effect = RuntimeError("corrupt video")
-
-        embedder = SignRepEmbedder(lazy_load=True)
-        results = embedder.embed_videos(["/bad.mp4"], show_progress=False)
-        assert results["/bad.mp4"] is None
-
-    @patch("sltk.embedding.pipeline.SignRepPipeline")
-    def test_embed_frames_with_mock_pipeline(self, mock_pipeline_cls):
-        """Test embed_frames by injecting mock pipeline and model."""
-        from sltk.embedding.signrep import SignRepEmbedder
-
-        mock_pipeline = MagicMock()
-        mock_pipeline.device = torch.device("cpu")
-        mock_pipeline.amp = False
-        mock_pipeline_cls.return_value = mock_pipeline
-
-        # Mock inference_forward to return latent vectors
-        def mock_inference_forward(segment, need_active=True):
-            batch = segment.shape[0]
-            return {"latent": torch.randn(batch, 768)}
-
-        mock_pipeline.model.inference_forward.side_effect = mock_inference_forward
-
-        embedder = SignRepEmbedder(lazy_load=True)
-        # Trigger pipeline load
-        embedder._load_pipeline()
-
-        frames = np.random.default_rng(42).integers(0, 255, (20, 480, 640, 3), dtype=np.uint8)
-        result = embedder.embed_frames(frames, aggregation="mean")
-        assert isinstance(result, np.ndarray)
-        assert result.shape == (768,)
-
-    @patch("sltk.embedding.pipeline.SignRepPipeline")
-    def test_embed_frames_too_short_raises(self, mock_pipeline_cls):
-        """Frames fewer than segment_length should raise ValueError."""
-        from sltk.embedding.signrep import SignRepEmbedder
-
-        mock_pipeline = MagicMock()
-        mock_pipeline.device = torch.device("cpu")
-        mock_pipeline.amp = False
-        mock_pipeline_cls.return_value = mock_pipeline
-
-        embedder = SignRepEmbedder(lazy_load=True)
-        embedder._load_pipeline()
-
-        # Only 5 frames -- SEGMENT_LENGTH=16, stride=2, no valid segments
-        frames = np.random.default_rng(42).integers(0, 255, (5, 100, 100, 3), dtype=np.uint8)
-        with pytest.raises(ValueError, match="Video too short"):
-            embedder.embed_frames(frames)
-
-    @patch("sltk.embedding.pipeline.SignRepPipeline")
-    def test_embed_frames_return_all_segments(self, mock_pipeline_cls):
-        """return_all_segments=True returns dict with expected keys."""
-        from sltk.embedding.signrep import SignRepEmbedder
-
-        mock_pipeline = MagicMock()
-        mock_pipeline.device = torch.device("cpu")
-        mock_pipeline.amp = False
-        mock_pipeline_cls.return_value = mock_pipeline
-
-        def mock_inference_forward(segment, need_active=True):
-            batch = segment.shape[0]
-            return {"latent": torch.randn(batch, 768)}
-
-        mock_pipeline.model.inference_forward.side_effect = mock_inference_forward
-
-        embedder = SignRepEmbedder(lazy_load=True)
-        embedder._load_pipeline()
-
-        frames = np.random.default_rng(42).integers(0, 255, (30, 100, 100, 3), dtype=np.uint8)
-        result = embedder.embed_frames(frames, aggregation="mean", return_all_segments=True)
-        assert isinstance(result, dict)
-        assert "embedding" in result
-        assert "segments" in result
-        assert "latents" in result
-        assert "num_segments" in result
-        assert result["embedding"].shape == (768,)
-        assert result["num_segments"] > 0
-
-    @patch("sltk.embedding.pipeline.SignRepPipeline")
-    def test_embed_frames_invalid_aggregation(self, mock_pipeline_cls):
-        """Invalid aggregation should raise ValueError."""
-        from sltk.embedding.signrep import SignRepEmbedder
-
-        mock_pipeline = MagicMock()
-        mock_pipeline.device = torch.device("cpu")
-        mock_pipeline.amp = False
-        mock_pipeline_cls.return_value = mock_pipeline
-
-        def mock_inference_forward(segment, need_active=True):
-            batch = segment.shape[0]
-            return {"latent": torch.randn(batch, 768)}
-
-        mock_pipeline.model.inference_forward.side_effect = mock_inference_forward
-
-        embedder = SignRepEmbedder(lazy_load=True)
-        embedder._load_pipeline()
-
-        frames = np.random.default_rng(42).integers(0, 255, (30, 100, 100, 3), dtype=np.uint8)
-        with pytest.raises(ValueError, match="Unknown aggregation"):
-            embedder.embed_frames(frames, aggregation="nonexistent")
 
 
 # ---------------------------------------------------------------------------

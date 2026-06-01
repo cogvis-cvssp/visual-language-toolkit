@@ -2,15 +2,18 @@
 SLTK Command Line Interface.
 
 Usage:
-    sltk extract <backend> <video> [-o output.h5]
-    sltk segment <wilor.h5> [-o segments.json]
-    sltk spot <video> -s segments.json -D dict/
-    sltk nms <teaser.h5> [--nlf nlf.h5] [--video video.mp4]
-    sltk pipeline <video> [-o output_dir/]
-    sltk convert <input> <output> --from <format> --to <format>
-    sltk evaluate <predictions> <references> --task <task>
-    sltk to-elan <input> --output <output.eaf>
-    sltk from-elan <input.eaf> --output <output.json>
+
+```text
+sltk extract <backend> <video> [-o output.h5]
+sltk segment <wilor.h5> [-o segments.json]
+sltk spot <video> -s segments.json -D dict/
+sltk nms <teaser.h5> [--nlf nlf.h5] [--video video.mp4]
+sltk pipeline <video> [-o output_dir/]
+sltk convert <input> <output> --from <format> --to <format>
+sltk evaluate <predictions> <references> --task <task>
+sltk to-elan <input> --output <output.eaf>
+sltk from-elan <input.eaf> --output <output.json>
+```
 
 The individual commands live in :mod:`sltk.cli.commands`; this module just
 defines the top-level ``@click.group()`` (with its logging callback) and wires

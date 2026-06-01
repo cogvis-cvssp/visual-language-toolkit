@@ -73,10 +73,9 @@ sltk nms face.h5 -o nms_output/
 ```python
 from sltk.extraction.wilor import WiLoRExtractor
 from sltk.extraction.teaser import TeaserExtractor
-from sltk.segmentation.runner import get_runner
-from sltk.segmentation.h5_loader import h5_to_features
+from sltk.segmentation import get_segmenter
 from sltk.segmentation.postprocess import extract_segments
-from sltk.nms.runner import detect_nms
+from sltk.nms import get_nms_detector, NMSConfig
 from sltk.io.elan_roundtrip import ElanDocument
 
 VIDEO, FPS = "recording.mp4", 25.0
@@ -93,12 +92,14 @@ with TeaserExtractor() as ext:
     ext.extract_from_video(VIDEO, "recording_teaser.h5")
 
 # Segment signs from hand features
-features = h5_to_features("recording_wilor.h5")   # (T, 192) MANO features
-labels = get_runner().predict(features)             # 0=OUT, 1=IN, 2=BEGIN
+seg = get_segmenter("transformer")                  # cached; loads the model once
+features = seg.load_features("recording_wilor.h5")  # (T, 192) MANO features
+labels = seg.predict(features)                      # 0=OUT, 1=IN, 2=BEGIN
 segments = extract_segments(labels)                 # [(start, end), ...]
 
 # Detect non-manual signals from face data
-blinks, nms_events, quality = detect_nms("recording_teaser.h5", detectors={"all"})
+det = get_nms_detector("teaser", config=NMSConfig(detectors={"all"}))
+blinks, nms_events, quality = det.detect("recording_teaser.h5")
 
 # Assemble multi-tier ELAN file
 doc = ElanDocument.new(video_path=VIDEO)

@@ -1009,12 +1009,14 @@ class TestSegmentCommand:
         assert result.exit_code != 0
 
     @requires_torch
-    @patch("sltk.segmentation.runner.segment_h5")
+    @patch("sltk.segmentation.get_segmenter")
     def test_segment_h5_success(self, mock_segment, runner, tmp_path):
         h5_file = tmp_path / "video_wilor.h5"
         h5_file.touch()
 
-        mock_segment.return_value = {"video_wilor": torch.tensor([0, 0, 2, 1, 1, 0, 0, 2, 1, 0])}
+        mock_segment.return_value.run_h5.return_value = {
+            "video_wilor": torch.tensor([0, 0, 2, 1, 1, 0, 0, 2, 1, 0])
+        }
 
         result = runner.invoke(main, ["segment", str(h5_file)])
 
@@ -1023,14 +1025,14 @@ class TestSegmentCommand:
         mock_segment.assert_called_once()
 
     @requires_torch
-    @patch("sltk.segmentation.runner.segment_h5")
+    @patch("sltk.segmentation.get_segmenter")
     def test_segment_h5_elan_output(self, mock_segment, runner, tmp_path):
         h5_file = tmp_path / "video_wilor.h5"
         h5_file.touch()
         video = tmp_path / "video.mp4"
         video.touch()
 
-        mock_segment.return_value = {"video_wilor": torch.tensor([0, 2, 1, 0])}
+        mock_segment.return_value.run_h5.return_value = {"video_wilor": torch.tensor([0, 2, 1, 0])}
 
         result = runner.invoke(
             main,
@@ -1052,12 +1054,12 @@ class TestSegmentCommand:
         assert call_kwargs is not None
 
     @requires_torch
-    @patch("sltk.segmentation.runner.segment_h5")
+    @patch("sltk.segmentation.get_segmenter")
     def test_segment_default_output_path(self, mock_segment, runner, tmp_path):
         h5_file = tmp_path / "clip_wilor.h5"
         h5_file.touch()
 
-        mock_segment.return_value = {"clip_wilor": torch.tensor([0, 2, 1, 0])}
+        mock_segment.return_value.run_h5.return_value = {"clip_wilor": torch.tensor([0, 2, 1, 0])}
 
         result = runner.invoke(main, ["segment", str(h5_file)])
 
@@ -1065,7 +1067,7 @@ class TestSegmentCommand:
         assert "clip_wilor_segments.json" in result.output
 
     @requires_torch
-    @patch("sltk.segmentation.runner.segment_h5")
+    @patch("sltk.segmentation.get_segmenter")
     @patch("sltk.extraction.wilor.WiLoRExtractor")
     def test_segment_video_auto_extract(self, mock_extractor_cls, mock_segment, runner, tmp_path):
         """When input is a video, WiLoR should be run first."""
@@ -1085,7 +1087,9 @@ class TestSegmentCommand:
         mock_extractor_cls.return_value = mock_ext
 
         # Mock segmentation
-        mock_segment.return_value = {"clip_wilor": torch.tensor([0, 2, 1, 1, 0, 2, 1, 0])}
+        mock_segment.return_value.run_h5.return_value = {
+            "clip_wilor": torch.tensor([0, 2, 1, 1, 0, 2, 1, 0])
+        }
 
         with patch("torch.cuda.empty_cache"):
             result = runner.invoke(main, ["segment", str(video)])
@@ -1100,10 +1104,11 @@ class TestSegmentCommand:
         mock_segment.assert_called_once()
 
     @requires_torch
-    @patch("sltk.segmentation.runner.segment_h5")
+    @patch("sltk.segmentation.save_predictions")
+    @patch("sltk.segmentation.get_segmenter")
     @patch("sltk.extraction.wilor.WiLoRExtractor")
     def test_segment_video_uses_extracted_fps(
-        self, mock_extractor_cls, mock_segment, runner, tmp_path
+        self, mock_extractor_cls, mock_segment, mock_save, runner, tmp_path
     ):
         """FPS should be auto-detected from the WiLoR extraction result."""
         video = tmp_path / "clip.mp4"
@@ -1116,18 +1121,18 @@ class TestSegmentCommand:
         mock_ext.extract_from_video.return_value = mock_result
         mock_extractor_cls.return_value = mock_ext
 
-        mock_segment.return_value = {"clip_wilor": torch.tensor([0, 2, 1, 0])}
+        mock_segment.return_value.run_h5.return_value = {"clip_wilor": torch.tensor([0, 2, 1, 0])}
 
         with patch("torch.cuda.empty_cache"):
             result = runner.invoke(main, ["segment", str(video)])
 
         assert result.exit_code == 0
-        # segment_h5 should have been called with fps=30.0
-        _, kwargs = mock_segment.call_args
+        # save_predictions should have been called with fps=30.0
+        _, kwargs = mock_save.call_args
         assert kwargs["fps"] == 30.0
 
     @requires_torch
-    @patch("sltk.segmentation.runner.segment_h5")
+    @patch("sltk.segmentation.get_segmenter")
     @patch("sltk.extraction.wilor.WiLoRExtractor")
     def test_segment_video_no_keep_h5(self, mock_extractor_cls, mock_segment, runner, tmp_path):
         """--no-keep-h5 should remove the intermediate WiLoR H5."""
@@ -1143,7 +1148,7 @@ class TestSegmentCommand:
         mock_ext.extract_from_video.return_value = mock_result
         mock_extractor_cls.return_value = mock_ext
 
-        mock_segment.return_value = {"clip_wilor": torch.tensor([0, 2, 1, 0])}
+        mock_segment.return_value.run_h5.return_value = {"clip_wilor": torch.tensor([0, 2, 1, 0])}
 
         with patch("torch.cuda.empty_cache"):
             result = runner.invoke(
@@ -1155,7 +1160,7 @@ class TestSegmentCommand:
         assert "Removed intermediate" in result.output
 
     @requires_torch
-    @patch("sltk.segmentation.runner.segment_h5")
+    @patch("sltk.segmentation.get_segmenter")
     @patch("sltk.extraction.wilor.WiLoRExtractor")
     def test_segment_video_logs_steps(self, mock_extractor_cls, mock_segment, runner, tmp_path):
         """Verify all user-facing log messages appear."""
@@ -1169,7 +1174,9 @@ class TestSegmentCommand:
         mock_ext.extract_from_video.return_value = mock_result
         mock_extractor_cls.return_value = mock_ext
 
-        mock_segment.return_value = {"clip_wilor": torch.tensor([0, 2, 1, 0, 2, 1, 1, 0])}
+        mock_segment.return_value.run_h5.return_value = {
+            "clip_wilor": torch.tensor([0, 2, 1, 0, 2, 1, 1, 0])
+        }
 
         with patch("torch.cuda.empty_cache"):
             result = runner.invoke(main, ["segment", str(video)])
@@ -1204,10 +1211,11 @@ class TestSegmentCommand:
         assert "batch-size" in result.output
 
     @requires_torch
-    @patch("sltk.segmentation.runner.segment_h5")
+    @patch("sltk.segmentation.save_predictions")
+    @patch("sltk.segmentation.get_segmenter")
     @patch("sltk.extraction.wilor.WiLoRExtractor")
     def test_segment_video_links_video_in_elan(
-        self, mock_extractor_cls, mock_segment, runner, tmp_path
+        self, mock_extractor_cls, mock_segment, mock_save, runner, tmp_path
     ):
         """When segmenting a video with elan output, video should be auto-linked."""
         video = tmp_path / "clip.mp4"
@@ -1220,7 +1228,7 @@ class TestSegmentCommand:
         mock_ext.extract_from_video.return_value = mock_result
         mock_extractor_cls.return_value = mock_ext
 
-        mock_segment.return_value = {"clip_wilor": torch.tensor([0, 2, 1, 0])}
+        mock_segment.return_value.run_h5.return_value = {"clip_wilor": torch.tensor([0, 2, 1, 0])}
 
         with patch("torch.cuda.empty_cache"):
             result = runner.invoke(
@@ -1229,17 +1237,17 @@ class TestSegmentCommand:
             )
 
         assert result.exit_code == 0
-        _, kwargs = mock_segment.call_args
+        _, kwargs = mock_save.call_args
         assert kwargs["media_path"] == str(video)
 
     @requires_torch
-    @patch("sltk.segmentation.runner.segment_h5")
+    @patch("sltk.segmentation.get_segmenter")
     def test_segment_h5_does_not_run_wilor(self, mock_segment, runner, tmp_path):
         """H5 input should NOT trigger WiLoR extraction."""
         h5_file = tmp_path / "video_wilor.h5"
         h5_file.touch()
 
-        mock_segment.return_value = {"video_wilor": torch.tensor([0, 2, 1, 0])}
+        mock_segment.return_value.run_h5.return_value = {"video_wilor": torch.tensor([0, 2, 1, 0])}
 
         result = runner.invoke(main, ["segment", str(h5_file)])
 
@@ -1287,8 +1295,8 @@ class TestSpotCommand:
         assert result.exit_code != 0
 
     @requires_torch
-    @patch("sltk.embedding.pipeline.SignRepPipeline")
-    def test_spot_success(self, mock_pipeline_cls, runner, tmp_path):
+    @patch("sltk.embedding.get_spotter")
+    def test_spot_success(self, mock_get_spotter, runner, tmp_path):
         video = tmp_path / "test.mp4"
         video.touch()
         seg_file = tmp_path / "segments.json"
@@ -1308,9 +1316,7 @@ class TestSpotCommand:
         mock_spot_result = MagicMock()
         mock_spot_result.segments = [mock_seg]
 
-        mock_pipeline = MagicMock()
-        mock_pipeline.spot_from_video.return_value = mock_spot_result
-        mock_pipeline_cls.return_value = mock_pipeline
+        mock_get_spotter.return_value.spot_from_video.return_value = mock_spot_result
 
         result = runner.invoke(
             main,
@@ -1332,8 +1338,8 @@ class TestSpotCommand:
         mock_spot_result.save_eaf.assert_called_once()
 
     @requires_torch
-    @patch("sltk.embedding.pipeline.SignRepPipeline")
-    def test_spot_default_output_path(self, mock_pipeline_cls, runner, tmp_path):
+    @patch("sltk.embedding.get_spotter")
+    def test_spot_default_output_path(self, mock_get_spotter, runner, tmp_path):
         video = tmp_path / "my_clip.mp4"
         video.touch()
         seg_file = tmp_path / "segments.json"
@@ -1343,9 +1349,7 @@ class TestSpotCommand:
 
         mock_spot_result = MagicMock()
         mock_spot_result.segments = []
-        mock_pipeline = MagicMock()
-        mock_pipeline.spot_from_video.return_value = mock_spot_result
-        mock_pipeline_cls.return_value = mock_pipeline
+        mock_get_spotter.return_value.spot_from_video.return_value = mock_spot_result
 
         result = runner.invoke(
             main,
@@ -1374,9 +1378,8 @@ class TestNMSCommand:
         result = runner.invoke(main, ["nms", "/nonexistent/teaser.h5"])
         assert result.exit_code != 0
 
-    @patch("sltk.nms.runner.export_results")
-    @patch("sltk.nms.runner.detect_nms")
-    def test_nms_success(self, mock_detect, mock_export, runner, tmp_path):
+    @patch("sltk.nms.get_nms_detector")
+    def test_nms_success(self, mock_get_nms, runner, tmp_path):
         h5_file = tmp_path / "video_teaser.h5"
         h5_file.touch()
 
@@ -1393,8 +1396,9 @@ class TestNMSCommand:
         mock_quality = MagicMock()
         mock_quality.detection_rate = 0.95
 
-        mock_detect.return_value = ([mock_blink], [mock_event], mock_quality)
-        mock_export.return_value = {"elan": str(tmp_path / "video_teaser_nms.eaf")}
+        mock_det = mock_get_nms.return_value
+        mock_det.detect.return_value = ([mock_blink], [mock_event], mock_quality)
+        mock_det.export.return_value = {"elan": str(tmp_path / "video_teaser_nms.eaf")}
 
         result = runner.invoke(main, ["nms", str(h5_file)])
 
@@ -1402,20 +1406,19 @@ class TestNMSCommand:
         assert "95" in result.output  # detection rate
         assert "1" in result.output  # blink count
         assert "HEAD-NOD" in result.output
-        mock_detect.assert_called_once()
-        mock_export.assert_called_once()
+        mock_det.detect.assert_called_once()
+        mock_det.export.assert_called_once()
 
-    @patch("sltk.nms.runner.export_results")
-    @patch("sltk.nms.runner.detect_nms")
-    def test_nms_with_nlf(self, mock_detect, mock_export, runner, tmp_path):
+    @patch("sltk.nms.get_nms_detector")
+    def test_nms_with_nlf(self, mock_get_nms, runner, tmp_path):
         teaser_h5 = tmp_path / "video_teaser.h5"
         teaser_h5.touch()
         nlf_h5 = tmp_path / "video_nlf.h5"
         nlf_h5.touch()
 
         mock_quality = MagicMock(detection_rate=0.90)
-        mock_detect.return_value = ([], [], mock_quality)
-        mock_export.return_value = {}
+        mock_get_nms.return_value.detect.return_value = ([], [], mock_quality)
+        mock_get_nms.return_value.export.return_value = {}
 
         result = runner.invoke(
             main,
@@ -1423,18 +1426,18 @@ class TestNMSCommand:
         )
 
         assert result.exit_code == 0
-        _, kwargs = mock_detect.call_args
-        assert kwargs["smpl_path"] == str(nlf_h5)
+        # --nlf flows into the NMSConfig passed to get_nms_detector.
+        _, kwargs = mock_get_nms.call_args
+        assert kwargs["config"].smpl_path == str(nlf_h5)
 
-    @patch("sltk.nms.runner.export_results")
-    @patch("sltk.nms.runner.detect_nms")
-    def test_nms_specific_detectors(self, mock_detect, mock_export, runner, tmp_path):
+    @patch("sltk.nms.get_nms_detector")
+    def test_nms_specific_detectors(self, mock_get_nms, runner, tmp_path):
         h5_file = tmp_path / "video_teaser.h5"
         h5_file.touch()
 
         mock_quality = MagicMock(detection_rate=0.85)
-        mock_detect.return_value = ([], [], mock_quality)
-        mock_export.return_value = {}
+        mock_get_nms.return_value.detect.return_value = ([], [], mock_quality)
+        mock_get_nms.return_value.export.return_value = {}
 
         result = runner.invoke(
             main,
@@ -1442,18 +1445,19 @@ class TestNMSCommand:
         )
 
         assert result.exit_code == 0
-        _, kwargs = mock_detect.call_args
-        assert kwargs["detectors"] == {"blink", "nod"}
+        _, kwargs = mock_get_nms.call_args
+        assert kwargs["config"].detectors == {"blink", "nod"}
 
-    @patch("sltk.nms.runner.export_results")
-    @patch("sltk.nms.runner.detect_nms")
-    def test_nms_json_format(self, mock_detect, mock_export, runner, tmp_path):
+    @patch("sltk.nms.get_nms_detector")
+    def test_nms_json_format(self, mock_get_nms, runner, tmp_path):
         h5_file = tmp_path / "video_teaser.h5"
         h5_file.touch()
 
         mock_quality = MagicMock(detection_rate=0.90)
-        mock_detect.return_value = ([], [], mock_quality)
-        mock_export.return_value = {"json": str(tmp_path / "video_teaser_nms.json")}
+        mock_get_nms.return_value.detect.return_value = ([], [], mock_quality)
+        mock_get_nms.return_value.export.return_value = {
+            "json": str(tmp_path / "video_teaser_nms.json")
+        }
 
         result = runner.invoke(
             main,
@@ -1461,18 +1465,17 @@ class TestNMSCommand:
         )
 
         assert result.exit_code == 0
-        _, kwargs = mock_export.call_args
+        _, kwargs = mock_get_nms.return_value.export.call_args
         assert "json" in kwargs["formats"]
 
-    @patch("sltk.nms.runner.export_results")
-    @patch("sltk.nms.runner.detect_nms")
-    def test_nms_no_adaptive(self, mock_detect, mock_export, runner, tmp_path):
+    @patch("sltk.nms.get_nms_detector")
+    def test_nms_no_adaptive(self, mock_get_nms, runner, tmp_path):
         h5_file = tmp_path / "video_teaser.h5"
         h5_file.touch()
 
         mock_quality = MagicMock(detection_rate=0.90)
-        mock_detect.return_value = ([], [], mock_quality)
-        mock_export.return_value = {}
+        mock_get_nms.return_value.detect.return_value = ([], [], mock_quality)
+        mock_get_nms.return_value.export.return_value = {}
 
         result = runner.invoke(
             main,
@@ -1480,8 +1483,8 @@ class TestNMSCommand:
         )
 
         assert result.exit_code == 0
-        _, kwargs = mock_detect.call_args
-        assert kwargs["no_adaptive"] is True
+        _, kwargs = mock_get_nms.call_args
+        assert kwargs["config"].no_adaptive is True
 
 
 # =============================================================================
@@ -1505,9 +1508,8 @@ class TestPipelineCommand:
 
     @requires_torch
     @patch("sltk.io.elan_roundtrip.ElanDocument")
-    @patch("sltk.nms.runner.detect_nms")
-    @patch("sltk.segmentation.runner.get_runner")
-    @patch("sltk.segmentation.h5_loader.h5_to_features")
+    @patch("sltk.nms.get_nms_detector")
+    @patch("sltk.segmentation.get_segmenter")
     @patch("sltk.extraction.teaser.TeaserExtractor")
     @patch("sltk.extraction.nlf.NLFExtractor")
     @patch("sltk.extraction.wilor.WiLoRExtractor")
@@ -1516,9 +1518,8 @@ class TestPipelineCommand:
         mock_wilor_cls,
         mock_nlf_cls,
         mock_teaser_cls,
-        mock_h5_to_features,
-        mock_get_runner,
-        mock_detect_nms,
+        mock_get_segmenter,
+        mock_get_nms,
         mock_elan_doc,
         runner,
         tmp_path,
@@ -1540,18 +1541,18 @@ class TestPipelineCommand:
             mock_cls.return_value = mock_ext
 
         # Mock segmentation
-        mock_h5_to_features.return_value = torch.randn(100, 192)
-        mock_seg_runner = MagicMock()
-        mock_seg_runner.predict.return_value = torch.tensor(
+        mock_seg = MagicMock()
+        mock_seg.load_features.return_value = torch.randn(100, 192)
+        mock_seg.predict.return_value = torch.tensor(
             [0] * 10 + [2, 1, 1, 1, 1] + [0] * 10 + [2, 1, 1] + [0] * 72
         )
-        mock_get_runner.return_value = mock_seg_runner
+        mock_get_segmenter.return_value = mock_seg
 
         # Mock NMS
         mock_blink = MagicMock(start_frame=5, end_frame=8)
         mock_event = MagicMock(tier="HEAD-NOD", start_frame=20, end_frame=30, label="nod")
         mock_quality = MagicMock(detection_rate=0.92)
-        mock_detect_nms.return_value = ([mock_blink], [mock_event], mock_quality)
+        mock_get_nms.return_value.detect.return_value = ([mock_blink], [mock_event], mock_quality)
 
         # Mock ELAN document — use real int values so format strings work
         mock_doc = MagicMock()
@@ -1577,14 +1578,12 @@ class TestPipelineCommand:
 
     @requires_torch
     @patch("sltk.io.elan_roundtrip.ElanDocument")
-    @patch("sltk.segmentation.runner.get_runner")
-    @patch("sltk.segmentation.h5_loader.h5_to_features")
+    @patch("sltk.segmentation.get_segmenter")
     @patch("sltk.extraction.wilor.WiLoRExtractor")
     def test_pipeline_skip_nlf_and_teaser(
         self,
         mock_wilor_cls,
-        mock_h5_to_features,
-        mock_get_runner,
+        mock_get_segmenter,
         mock_elan_doc,
         runner,
         tmp_path,
@@ -1599,10 +1598,10 @@ class TestPipelineCommand:
         mock_ext.extract_from_video.return_value = mock_result
         mock_wilor_cls.return_value = mock_ext
 
-        mock_h5_to_features.return_value = torch.randn(50, 192)
-        mock_seg_runner = MagicMock()
-        mock_seg_runner.predict.return_value = torch.tensor([0] * 50)
-        mock_get_runner.return_value = mock_seg_runner
+        mock_seg = MagicMock()
+        mock_seg.load_features.return_value = torch.randn(50, 192)
+        mock_seg.predict.return_value = torch.tensor([0] * 50)
+        mock_get_segmenter.return_value = mock_seg
 
         mock_doc = MagicMock()
         mock_tier = MagicMock()

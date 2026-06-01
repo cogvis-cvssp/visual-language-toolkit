@@ -5,7 +5,7 @@ Covers:
 - Postprocess: label_fixes, extract_segments, merge_begin_tags
 - H5 loader: matrix_to_rotation_6d
 - Output: save_as_json, save_as_elan, save_as_pt, save_predictions dispatcher
-- Runner: InferenceRunner constructor, predict with synthetic input (mocked model)
+- Segmenter: TransformerSegmenter construction + the cached get_segmenter accessor
 
 Run with:
     pytest tests/test_segmentation.py -v
@@ -343,51 +343,85 @@ class TestSavePredictions:
 # ===========================================================================
 
 
-class TestInferenceRunnerConstruction:
-    """Test InferenceRunner constructor and checkpoint resolution."""
+class TestTransformerSegmenterConstruction:
+    """Test the TransformerSegmenter checkpoint resolution (error on load_model)."""
 
     def test_raises_when_no_checkpoint(self):
-        from sltk.segmentation.runner import InferenceRunner
+        from sltk.segmentation.transformer_segmenter import TransformerSegmenter
 
+        # No bundled weight resolved -> config.checkpoint_path stays None and
+        # load_model() raises (error timing moved from construction to load_model).
         with patch("sltk.extraction.weights.get_weight_path", return_value=None):
+            seg = TransformerSegmenter()
             with pytest.raises(FileNotFoundError, match="Segmentation checkpoint"):
-                InferenceRunner()
+                seg.load_model()
 
     def test_raises_for_missing_path(self, tmp_path):
-        from sltk.segmentation.runner import InferenceRunner
+        from sltk.segmentation.transformer_segmenter import (
+            TransformerSegmenter,
+            TransformerSegmenterConfig,
+        )
 
+        seg = TransformerSegmenter(
+            TransformerSegmenterConfig(checkpoint_path=str(tmp_path / "nonexistent.ckpt"))
+        )
         with pytest.raises(FileNotFoundError, match="Checkpoint not found"):
-            InferenceRunner(checkpoint_path=tmp_path / "nonexistent.ckpt")
+            seg.load_model()
 
 
-class TestGetRunner:
-    """Test the per-(checkpoint, device) cached runner."""
+class TestGetSegmenter:
+    """Test the cached, load-once get_segmenter accessor."""
 
-    def test_cached_runner_returned_for_same_key(self):
-        import sltk.segmentation.runner as runner_mod
+    def test_loads_once_and_caches(self):
+        import sltk.segmentation.cache as cache_mod
+        from sltk.segmentation.base import SegmenterConfig
 
-        mock_runner = MagicMock()
-        original = dict(runner_mod._runners)
+        built = {"n": 0}
+
+        class FakeSeg:
+            def __init__(self, config):
+                built["n"] += 1
+                self.config = config
+
+            def load_model(self):
+                pass
+
+        cache_mod.reset_segmenters()
         try:
-            runner_mod._runners[(None, "auto")] = mock_runner
-            result = runner_mod.get_runner()
-            assert result is mock_runner
+            with patch(
+                "sltk.segmentation.registry.get_segmenter_class",
+                return_value=(FakeSeg, SegmenterConfig),
+            ):
+                a = cache_mod.get_segmenter("transformer")
+                b = cache_mod.get_segmenter("transformer")
+            assert a is b
+            assert built["n"] == 1  # heavy build happened exactly once
         finally:
-            runner_mod._runners.clear()
-            runner_mod._runners.update(original)
+            cache_mod.reset_segmenters()
 
-    def test_different_checkpoint_builds_separate_runner(self):
-        import sltk.segmentation.runner as runner_mod
+    def test_different_config_builds_separate(self):
+        import sltk.segmentation.cache as cache_mod
+        from sltk.segmentation.base import SegmenterConfig
 
-        mock_a = MagicMock()
-        mock_b = MagicMock()
-        original = dict(runner_mod._runners)
+        class FakeSeg:
+            def __init__(self, config):
+                self.config = config
+
+            def load_model(self):
+                pass
+
+        cache_mod.reset_segmenters()
         try:
-            runner_mod._runners[("ckptA", "auto")] = mock_a
-            runner_mod._runners[("ckptB", "auto")] = mock_b
-            # A later call with a different checkpoint must NOT return the first.
-            assert runner_mod.get_runner(checkpoint_path="ckptA") is mock_a
-            assert runner_mod.get_runner(checkpoint_path="ckptB") is mock_b
+            with patch(
+                "sltk.segmentation.registry.get_segmenter_class",
+                return_value=(FakeSeg, SegmenterConfig),
+            ):
+                a = cache_mod.get_segmenter(
+                    "transformer", config=SegmenterConfig(checkpoint_path="ckptA")
+                )
+                b = cache_mod.get_segmenter(
+                    "transformer", config=SegmenterConfig(checkpoint_path="ckptB")
+                )
+            assert a is not b
         finally:
-            runner_mod._runners.clear()
-            runner_mod._runners.update(original)
+            cache_mod.reset_segmenters()
