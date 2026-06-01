@@ -12,7 +12,7 @@
 
 #
 
-## What SLTK Offers..
+## What SLTK Offers
 
 - SLTK is an **open-source** Python toolkit that accelerates **sign language research** and makes SOTA computer vision tools and resources easily availble to linguists and other people working in Sign Language and AI. 
 
