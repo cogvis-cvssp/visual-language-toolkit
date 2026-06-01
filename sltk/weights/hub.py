@@ -272,7 +272,10 @@ def print_license_model_instructions(model: str) -> None:
     print("  3. Place them in the default location (no env var needed):", file=sys.stderr)
     print(f"       {default_path}", file=sys.stderr)
     print("     Or set an environment variable to a custom path:", file=sys.stderr)
-    print(f"       export {info['env_var']}=/path/to/{info['files'].split(',')[0].strip()}", file=sys.stderr)
+    print(
+        f"       export {info['env_var']}=/path/to/{info['files'].split(',')[0].strip()}",
+        file=sys.stderr,
+    )
     print(f"{'=' * 60}\n", file=sys.stderr)
 
 
