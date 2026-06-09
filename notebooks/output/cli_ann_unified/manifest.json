@@ -1,0 +1,23 @@
+{
+  "dataset": "demo_corpus",
+  "version": "1.0.0",
+  "created_at": "2026-05-31T15:41:23.531969+00:00Z",
+  "samples": [
+    {
+      "sample_id": "lesson01",
+      "num_segments": 3,
+      "duration_sec": 5.0
+    }
+  ],
+  "source_format": "vtt",
+  "statistics": {
+    "total_samples": 1,
+    "total_segments": 3,
+    "unique_glosses": 3,
+    "unique_signers": 0,
+    "total_duration_sec": 5.0,
+    "tiers": [
+      "subtitle"
+    ]
+  }
+}

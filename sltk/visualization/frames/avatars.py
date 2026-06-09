@@ -150,11 +150,18 @@ def _build_flame_at_origin(
         the same (Y-down, Z-flipped) frame as the vertices.
     """
     f = teaser_h5_file
-    if "frame_idx" not in f or "successful_frames" not in f:
+    # Locate this frame's detection row via the per-detection frame index.
+    # Canonical files (served through ``open_legacy_h5``) expose
+    # ``successful_frames`` / ``img_idx`` but NOT the older ``frame_idx`` table,
+    # so prefer those and do not require ``frame_idx`` — requiring it silently
+    # dropped every face once TEASER moved to the canonical schema.
+    if "successful_frames" in f:
+        index = f["successful_frames"][:]
+    elif "img_idx" in f:
+        index = f["img_idx"][:]
+    else:
         return None
-
-    successful = f["successful_frames"][:]
-    mask = successful == frame_num
+    mask = index == frame_num
     if not mask.any():
         return None
     idx = int(np.where(mask)[0][0])
@@ -226,9 +233,9 @@ def _assemble_avatar_meshes(
         ``(verts, faces)`` or ``None``. Returns ``None`` if there is no SMPL-X
         detection for the frame.
     """
-    import h5py
+    from sltk.io.detections import open_legacy_h5
 
-    with h5py.File(str(nlf_h5), "r") as f:
+    with open_legacy_h5(nlf_h5) as f:
         smplx_result = _build_smplx_at_origin(f, frame_num, center_at_pelvis=center_at_pelvis)
     if smplx_result is None:
         return None
@@ -252,7 +259,7 @@ def _assemble_avatar_meshes(
     # repositions / rotates / scales the whole hand).
     hands: list[tuple[np.ndarray, np.ndarray]] = []
     if wilor_h5 is not None:
-        with h5py.File(str(wilor_h5), "r") as f:
+        with open_legacy_h5(wilor_h5) as f:
             mano_hands = _build_mano_hands_local(f, frame_num)
         for verts, joints, faces, is_right in mano_hands:
             smplx_hand_idx = [21] + list(range(40, 55)) if is_right else [20] + list(range(25, 40))
@@ -266,7 +273,7 @@ def _assemble_avatar_meshes(
     # so we drop it from the correspondence.
     face_mesh: tuple[np.ndarray, np.ndarray] | None = None
     if teaser_h5 is not None:
-        with h5py.File(str(teaser_h5), "r") as f:
+        with open_legacy_h5(teaser_h5) as f:
             flame_result = _build_flame_at_origin(f, frame_num)
         if flame_result is not None:
             flame_verts, flame_faces, flame_joints = flame_result
@@ -303,19 +310,23 @@ def render_stitched_avatar(
     ------------------
     The SMPL-X body provides the global pose and is centred at its pelvis
     joint. Its hand and head triangles are masked out so the more accurate
-    WiLoR / FLAME meshes can take over.
+    WiLoR / FLAME meshes can take over. Each replacement mesh is then fitted
+    onto the body's own joints with a closed-form Umeyama similarity transform
+    (scale + rotation + translation), so it lands on the SMPL-X arm/neck
+    regardless of the per-extractor camera:
 
-    - **Hands** — MANO meshes are translated so that the MANO wrist joint
-      sits at the corresponding SMPL-X wrist (joints 20 = left, 21 = right).
-      WiLoR's own hand rotation is preserved (more accurate for fine finger
-      motion than SMPL-X's hand pose).
-    - **Face** — the FLAME mesh is translated so its canonical centre sits
-      at the SMPL-X head joint (15). TEASER's predicted head rotation
-      remains applied.
+    - **Hands** — each MANO hand is aligned by its wrist + 15 finger joints
+      onto the matching SMPL-X joints (left = 20 + 25..39, right = 21 + 40..54).
+      The rigid+scale fit repositions the whole hand without deforming
+      fingers, so WiLoR's fine finger pose is preserved.
+    - **Face** — the FLAME mesh is aligned by its head/jaw/eye joints onto
+      SMPL-X joints 15, 22, 23, 24. TEASER's predicted head rotation and
+      expression remain applied.
 
-    The hands and face are positioned by translation only — no rigid
-    alignment to the SMPL-X arm/neck orientations — so there may be a small
-    visible "seam" where each extractor's frame disagrees with the body.
+    Because every part is anchored on shared SMPL-X joints (not each
+    extractor's independent camera), the hands and face stay attached to the
+    body — see :func:`render_composite_mesh_frame` for the alternative where
+    each mesh keeps its own camera and can drift.
 
     Args:
         frame_num: Zero-based frame index.
@@ -452,10 +463,10 @@ def render_composite_aligned_frame(
         os.environ["PYOPENGL_PLATFORM"] = "egl"
 
     import cv2
-    import h5py
     import pyrender
     import trimesh
 
+    from sltk.io.detections import open_legacy_h5
     from sltk.visualization.mesh import _create_raymond_lights, has_mesh_deps
 
     if not has_mesh_deps():
@@ -486,7 +497,7 @@ def render_composite_aligned_frame(
     body_verts, _body_faces, body_faces_masked, _body_joints, hands, face_aligned = assembled
 
     # NLF's predicted body translation in image-camera space.
-    with h5py.File(str(nlf_h5), "r") as f:
+    with open_legacy_h5(nlf_h5) as f:
         img_idx = f["img_idx"][:]
         idx = int(np.where(img_idx == frame_num)[0][0])
         trans = np.asarray(f["smplx/trans"][idx], dtype=np.float32)  # (3,)
