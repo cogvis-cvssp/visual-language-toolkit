@@ -143,10 +143,10 @@ all = ["signlangtk[mediapipe,torch,metrics,metrics-neural,metrics-video,analysis
 sltk = "sltk.cli.main:main"
 
 [project.urls]
-Repository = "https://github.com/ed-fish/Sign-Language-Toolkit"
+Repository = "https://github.com/cogvis-cvssp/Sign-Language-Toolkit"
 Documentation = "https://sign-language-toolkit.readthedocs.io/"
-Issues = "https://github.com/ed-fish/Sign-Language-Toolkit/issues"
-Changelog = "https://github.com/ed-fish/Sign-Language-Toolkit/releases"
+Issues = "https://github.com/cogvis-cvssp/Sign-Language-Toolkit/issues"
+Changelog = "https://github.com/cogvis-cvssp/Sign-Language-Toolkit/releases"
 
 [build-system]
 requires = ["setuptools>=61.0", "wheel"]
