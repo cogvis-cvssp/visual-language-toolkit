@@ -153,7 +153,33 @@ class WiLoRExtractor(PoseExtractor):
 
         # Import from local wilor_deps
         try:
+            import inspect
             import sys
+
+            # inspect.getargspec was removed in Python 3.12; patch it before
+            # any chumpy import so the real package can load on modern Python.
+            if not hasattr(inspect, "getargspec"):
+                from collections import namedtuple as _nt
+                _ArgSpec = _nt("ArgSpec", ["args", "varargs", "keywords", "defaults"])
+
+                def _getargspec(func):
+                    s = inspect.getfullargspec(func)
+                    return _ArgSpec(s.args, s.varargs, s.varkw, s.defaults)
+
+                inspect.getargspec = _getargspec  # type: ignore[attr-defined]
+
+            # wilor_deps/__init__.py registers a chumpy stub so smplx can
+            # unpickle MANO model files on Python 3.12+ (where the real chumpy
+            # fails due to removed inspect.getargspec).  But load_model() adds
+            # the directory to sys.path and imports wilor_processor directly,
+            # so __init__.py is never executed.  Register the stub here before
+            # smplx tries to load the MANO pkl.
+            if "chumpy" not in sys.modules:
+                try:
+                    import chumpy  # noqa: F401
+                except (ImportError, AttributeError):
+                    from sltk.extraction.wilor_deps import chumpy_stub
+                    sys.modules["chumpy"] = chumpy_stub
 
             wilor_deps_path = Path(__file__).parent / "wilor_deps"
             if str(wilor_deps_path) not in sys.path:
@@ -285,7 +311,7 @@ class WiLoRExtractor(PoseExtractor):
             )
 
             if output_path is not None:
-                self._save_wilor_results(results, output_path, info)
+                self._save_wilor_results(results, output_path, info, video_path)
 
             return result
 
@@ -407,18 +433,23 @@ class WiLoRExtractor(PoseExtractor):
         results: dict[str, Any],
         output_path: str | Path,
         video_info: dict[str, Any],
+        video_path: str | Path | None = None,
     ) -> None:
         """Save WiLoR results in the canonical dense detection schema."""
         from sltk.io.detections import DetectionSequence
 
+        h, w = video_info["height"], video_info["width"]
         attrs = {
             "extractor": self.name,
             "fps": video_info["fps"],
             "num_frames": video_info["num_frames"],
-            "resolution": (video_info["width"], video_info["height"]),
+            "resolution": (h, w),
         }
+        extra_attrs: dict[str, Any] = {"is_horizontal": bool(w > h)}
+        if video_path is not None:
+            extra_attrs["video_path"] = Path(video_path).name
         DetectionSequence.from_extractor_results(results, attrs).save(
-            Path(output_path), compress=self.config.compress
+            Path(output_path), compress=self.config.compress, extra_attrs=extra_attrs
         )
 
     def extract_from_frames(

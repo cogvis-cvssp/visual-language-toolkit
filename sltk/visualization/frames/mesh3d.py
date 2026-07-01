@@ -7,12 +7,39 @@ from extractor H5 params, and overlays them on the source video frame
 
 from __future__ import annotations
 
+import inspect
+from collections import namedtuple
 from pathlib import Path
 
 import numpy as np
 
 from sltk.visualization.frames._common import _read_exact_frame, logger
 from sltk.visualization.frames.overlay import _draw_detections, _get_detections_for_frame
+
+# chumpy uses inspect.getargspec (removed in Python 3.12) AND deprecated NumPy type
+# aliases (removed in NumPy 1.24), so the real package cannot be imported on modern
+# environments.  Pre-register our stub in sys.modules so that when smplx triggers a
+# pickle.load of a MANO .pkl file, Python resolves 'chumpy' to the stub instead of
+# trying (and failing) to import the installed-but-broken real package.
+import sys as _sys
+
+if "chumpy" not in _sys.modules:
+    try:
+        import chumpy as _chumpy  # noqa: F401
+    except (ImportError, AttributeError):
+        from sltk.extraction.wilor_deps import chumpy_stub as _chumpy_stub
+        _sys.modules["chumpy"] = _chumpy_stub
+
+# Keep the inspect shim as a belt-and-suspenders guard for any code path where
+# chumpy is imported before this module is loaded.
+if not hasattr(inspect, "getargspec"):
+    _ArgSpec = namedtuple("ArgSpec", ["args", "varargs", "keywords", "defaults"])
+
+    def _getargspec(func):
+        s = inspect.getfullargspec(func)
+        return _ArgSpec(s.args, s.varargs, s.varkw, s.defaults)
+
+    inspect.getargspec = _getargspec  # type: ignore[attr-defined]
 
 
 def _open_legacy_h5(path):
@@ -237,7 +264,7 @@ def _reconstruct_wilor_for_frame(
 
     ext_res = f.attrs.get("resolution")
     if ext_res is not None:
-        ext_w, ext_h = float(ext_res[0]), float(ext_res[1])
+        ext_w, ext_h = float(ext_res[1]), float(ext_res[0])  # stored as (H, W)
     else:
         ext_w, ext_h = float(img_w), float(img_h)
 
@@ -390,6 +417,7 @@ def _reconstruct_teaser_for_frame(
             return None
         idx = int(start_idx)
     else:
+        print("Warning: TEASER H5 file has no 'successful_frames' or 'frame_idx'; cannot locate frame.")
         return None
 
     # Read FLAME params for this detection
@@ -419,7 +447,7 @@ def _reconstruct_teaser_for_frame(
         proc = _get_flame_processor(device="cpu")
         result = proc.reconstruct_from_params(flame_params)
     except FileNotFoundError:
-        logger.warning(
+        raise ValueError(
             "FLAME model weights not found — cannot reconstruct face mesh. "
             "Run a TEASER extraction with weights downloaded to enable face viz."
         )

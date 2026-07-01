@@ -235,7 +235,7 @@ class TeaserExtractor(PoseExtractor):
             )
 
             if output_path is not None:
-                self._save_teaser_results(merged, output_path, info)
+                self._save_teaser_results(merged, output_path, info, video_path)
 
             return result
 
@@ -417,6 +417,7 @@ class TeaserExtractor(PoseExtractor):
         results: dict[str, Any],
         output_path: str | Path,
         video_info: dict[str, Any],
+        video_path: str | Path | None = None,
     ) -> None:
         """Save TEASER results in the canonical dense detection schema."""
         from sltk.io.detections import DetectionSequence
@@ -426,10 +427,15 @@ class TeaserExtractor(PoseExtractor):
             "fps": video_info["fps"],
             "num_frames": video_info["num_frames"],
         }
+        extra_attrs: dict[str, Any] = {}
         if "width" in video_info and "height" in video_info:
-            attrs["resolution"] = (video_info["width"], video_info["height"])
+            h, w = video_info["height"], video_info["width"]
+            attrs["resolution"] = (h, w)
+            extra_attrs["is_horizontal"] = bool(w > h)
+        if video_path is not None:
+            extra_attrs["video_path"] = Path(video_path).name
         DetectionSequence.from_extractor_results(results, attrs).save(
-            Path(output_path), compress=self.config.compress
+            Path(output_path), compress=self.config.compress, extra_attrs=extra_attrs
         )
 
     # -------------------------------------------------------------------

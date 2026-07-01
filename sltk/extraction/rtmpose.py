@@ -252,7 +252,7 @@ class RTMPoseExtractor(PoseExtractor):
             )
 
             if output_path is not None:
-                self._save_rtmpose_results(results, output_path)
+                self._save_rtmpose_results(results, output_path, video_path)
 
             return result
 
@@ -500,6 +500,7 @@ class RTMPoseExtractor(PoseExtractor):
         self,
         results: dict[str, Any],
         output_path: str | Path,
+        video_path: str | Path | None = None,
     ) -> None:
         """Save results to H5 file.
 
@@ -515,14 +516,20 @@ class RTMPoseExtractor(PoseExtractor):
         output_path.parent.mkdir(parents=True, exist_ok=True)
         ckw = {"compression": "gzip", "compression_opts": 4}
 
+        resolution = results.get("resolution", (0, 0))
+        h, w = int(resolution[0]), int(resolution[1])
+
         with h5py.File(output_path, "w") as hf:
             hf.attrs["fps"] = results.get("fps", 25)
             hf.attrs["num_frames"] = results.get("num_frames", 0)
-            hf.attrs["resolution"] = results.get("resolution", (0, 0))
+            hf.attrs["resolution"] = resolution
+            hf.attrs["is_horizontal"] = bool(w > h)
             hf.attrs["kpt_thr"] = self.config.kpt_thr
             hf.attrs["bbox_thr"] = self.config.bbox_thr
             hf.attrs["filter"] = self.config.filter
             hf.attrs["extractor"] = self.name
+            if video_path is not None:
+                hf.attrs["video_path"] = Path(video_path).name
 
             if results.get("filtered"):
                 hf.create_dataset(
