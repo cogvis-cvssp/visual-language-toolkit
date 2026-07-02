@@ -30,11 +30,19 @@ from sltk.visualization.frames._common import (
     parse_viz_spec,
 )
 from sltk.visualization.frames.avatars import (
+    _EHM_MODEL_CACHE,
+    _assemble_ehm_mesh,
     _build_flame_at_origin,
     _build_mano_hands_local,
     _build_smplx_at_origin,
+    _get_ehm_model,
+    _read_nlf_frame_for_ehm,
+    _read_teaser_frame_for_ehm,
+    _read_wilor_frame_for_ehm,
     render_composite_aligned_frame,
+    render_composite_aligned_frame_ehm,
     render_stitched_avatar,
+    render_stitched_avatar_ehm,
 )
 from sltk.visualization.frames.mesh3d import (
     _FLAME_PROCESSOR_CACHE,
@@ -106,9 +114,11 @@ __all__ = [
     "logger",
     "parse_viz_spec",
     "render_composite_aligned_frame",
+    "render_composite_aligned_frame_ehm",
     "render_composite_mesh_frame",
     "render_frame",
     "render_frames",
     "render_mesh_frame",
     "render_stitched_avatar",
+    "render_stitched_avatar_ehm",
 ]

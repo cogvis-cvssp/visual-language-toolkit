@@ -732,3 +732,81 @@ def save_features(
         np.save(hamer_path, hamer_features)
 
     return angles_path, hamer_path
+
+
+def get_ehm_keypoints(
+    nlf_h5: str | Path,
+    wilor_h5: str | Path | None = None,
+    teaser_h5: str | Path | None = None,
+) -> tuple[np.ndarray, float]:
+    """Compute EHM unified whole-body joints from pre-extracted H5 files.
+
+    Reads SMPL-X body params from *nlf_h5*, optionally MANO hand params from
+    *wilor_h5* and FLAME face params from *teaser_h5*, then runs the EHM
+    forward pass in-memory and returns the resulting joint array.  No EHM H5
+    is written; no video path is needed.
+
+    The joint layout matches :class:`~sltk.extraction.ehm_deps.EHM` output::
+
+        joints[t]  →  (J, 3) float32 in NLF camera space (metres)
+        joints[:, :55]    SMPL-X body joints (same layout as NLF joints3d)
+        joints[:, 55:]    MediaPipe face landmarks + extra SMPL-X joints
+
+    Args:
+        nlf_h5: Path to NLF body H5 (SMPL-X params).  Required.
+        wilor_h5: Path to WiLoR H5 (MANO hand params).  Optional — SMPL-X
+            body hands are used when ``None``.
+        teaser_h5: Path to TEASER H5 (FLAME face params).  Optional — SMPL-X
+            head is used when ``None``.
+
+    Returns:
+        ``(joints, fps)`` where *joints* is ``(T, J, 3)`` float32 and *fps*
+        is the video frame rate read from the NLF H5 attrs.
+
+    Raises:
+        ValueError: If ``num_frames`` cannot be determined from *nlf_h5*.
+    """
+    import h5py
+
+    try:
+        import hdf5plugin  # noqa: F401 — registers LZ4 filter for compressed files
+    except ImportError:
+        pass
+
+    from sltk.extraction.ehm import EHMConfig, EHMExtractor
+
+    nlf_h5 = Path(nlf_h5)
+
+    with h5py.File(nlf_h5, "r") as f:
+        num_frames = int(f.attrs.get("num_frames", 0))
+        fps = float(f.attrs.get("fps", 25.0))
+
+    if num_frames == 0:
+        raise ValueError(
+            f"Cannot determine num_frames from {nlf_h5}. "
+            "Ensure the NLF H5 has a 'num_frames' attribute."
+        )
+
+    cfg = EHMConfig(
+        nlf_h5=str(nlf_h5),
+        wilor_h5=str(wilor_h5) if wilor_h5 is not None else None,
+        teaser_h5=str(teaser_h5) if teaser_h5 is not None else None,
+        hand_mode="mano" if wilor_h5 is not None else "smplx",
+    )
+
+    with EHMExtractor(cfg) as ext:
+        ext.load_model()
+        body_params = ext._load_nlf_params(str(nlf_h5), num_frames)
+        mano_params = (
+            ext._load_wilor_params(str(wilor_h5), num_frames)
+            if wilor_h5 is not None
+            else None
+        )
+        flame_params = (
+            ext._load_teaser_params(str(teaser_h5), num_frames)
+            if teaser_h5 is not None
+            else None
+        )
+        _, joints = ext._run_ehm_forward(body_params, flame_params, mano_params, num_frames)
+
+    return joints.astype(np.float32), fps

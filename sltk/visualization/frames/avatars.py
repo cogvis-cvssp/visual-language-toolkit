@@ -1,9 +1,19 @@
-"""Stitched 3D avatar rendering from SMPL-X + WiLoR + FLAME.
+"""Stitched and EHM-unified 3D avatar rendering from SMPL-X + WiLoR + FLAME.
 
-Reconstructs a single 3D figure (body + hands + face) by Umeyama-aligning the
-per-extractor hand and face meshes onto the SMPL-X body joints, then renders it
-either against a flat background (:func:`render_stitched_avatar`) or composited
-onto the source video frame (:func:`render_composite_aligned_frame`).
+Two assembly strategies are provided:
+
+**Umeyama-stitched** (:func:`render_stitched_avatar`,
+:func:`render_composite_aligned_frame`): SMPL-X body is kept as-is; WiLoR
+MANO hands and TEASER FLAME head are rigidly aligned onto the body joints via
+Umeyama similarity transform.  Fast and dependency-light but may show visible
+seams at the wrist/neck boundary.
+
+**EHM-unified** (:func:`render_stitched_avatar_ehm`,
+:func:`render_composite_aligned_frame_ehm`): The EHM PyTorch module is used to
+substitute MANO hand vertices and FLAME head vertices directly into the SMPL-X
+mesh template before LBS, producing a single seamless whole-body mesh.
+Requires ``SLTK_SMPLX_ASSETS_DIR`` / ``SLTK_FLAME_ASSETS_DIR`` /
+``SLTK_MANO_DIR`` to be set (same assets as the EHM extractor).
 """
 
 from __future__ import annotations
@@ -13,6 +23,7 @@ from pathlib import Path
 
 import numpy as np
 
+from sltk.io.detections import open_legacy_h5
 from sltk.visualization.frames._common import _read_exact_frame, _umeyama_align, logger
 
 # ``_get_flame_processor`` / ``_get_mano_model`` are re-imported here (and used by
@@ -24,6 +35,257 @@ from sltk.visualization.frames.mesh3d import (  # noqa: F401
     _get_smplx_masked_faces,
     _get_smplx_model,
 )
+
+# ---------------------------------------------------------------------------
+# EHM model cache
+# ---------------------------------------------------------------------------
+
+_EHM_MODEL_CACHE: dict[str, object] = {}
+
+
+def _get_ehm_model(hand_mode: str = "mano") -> object:
+    """Load and cache an EHM model.
+
+    Resolves asset directories via :func:`~sltk.extraction.weights.get_weight_path`
+    (which checks ``SLTK_SMPLX_ASSETS_DIR`` / ``SLTK_FLAME_ASSETS_DIR`` /
+    ``SLTK_MANO_DIR`` env vars and the bundled weights cache).
+
+    Args:
+        hand_mode: ``"mano"`` substitutes WiLoR MANO hand vertices into the
+            template; ``"smplx"`` keeps SMPL-X body hands.
+
+    Raises:
+        RuntimeError: If a required asset directory cannot be resolved.
+        ImportError: If ``sltk.extraction.ehm_deps`` is not available.
+    """
+    cache_key = f"ehm_{hand_mode}"
+    if cache_key in _EHM_MODEL_CACHE:
+        return _EHM_MODEL_CACHE[cache_key]
+
+    from sltk.extraction.ehm_deps.EHM import EHM
+    from sltk.extraction.weights import get_weight_path
+
+    smplx_p = get_weight_path("smplx_assets_dir")
+    smplx_dir = str(smplx_p) if smplx_p else None
+
+    flame_p = get_weight_path("flame_assets_dir")
+    flame_dir = str(flame_p) if flame_p else smplx_dir
+
+    mano_p = get_weight_path("wilor_mano_dir")
+    mano_dir = str(mano_p) if mano_p else None
+
+    missing = [
+        name
+        for name, val in [
+            ("smplx_assets_dir", smplx_dir),
+            ("flame_assets_dir", flame_dir),
+            ("mano_assets_dir", mano_dir),
+        ]
+        if not val
+    ]
+    if missing:
+        raise RuntimeError(
+            f"EHM requires asset directories: {missing}. "
+            "Set SLTK_SMPLX_ASSETS_DIR / SLTK_FLAME_ASSETS_DIR / SLTK_MANO_DIR."
+        )
+
+    ehm = EHM(
+        flame_assets_dir=flame_dir,
+        smplx_assets_dir=smplx_dir,
+        mano_assets_dir=mano_dir,
+        hand_mod=hand_mode,
+    ).eval()
+    _EHM_MODEL_CACHE[cache_key] = ehm
+    return ehm
+
+
+def _read_nlf_frame_for_ehm(
+    f,
+    frame_num: int,
+    n_shape: int = 300,
+    n_exp: int = 50,
+) -> tuple[dict, np.ndarray] | None:
+    """Read NLF SMPL-X params for one frame as an EHM ``body_param_dict``.
+
+    Returns:
+        ``(body_params, trans)`` where *trans* is the NLF camera translation
+        ``(3,)``, or ``None`` if no detection at this frame.
+    """
+    import torch
+
+    if "smplx" not in f:
+        print(f"NLF file missing 'smplx' group; cannot read frame {frame_num}.")
+        return None
+    img_idx = f["img_idx"][:]
+    mask = img_idx == frame_num
+    if not mask.any():
+        return None
+    idx = int(np.where(mask)[0][0])
+
+    def _r(key: str, fallback: tuple) -> np.ndarray:
+        if key in f:
+            return np.asarray(f[key][idx : idx + 1], dtype=np.float32)
+        return np.zeros((1, *fallback), dtype=np.float32)
+
+    global_orient = torch.from_numpy(_r("smplx/global_orient", (3,)))  # (1, 3)
+    body_pose = torch.from_numpy(_r("smplx/body_pose", (63,)))  # (1, 63)
+    left_hand_pose = torch.from_numpy(_r("smplx/left_hand_pose", (45,)))  # (1, 45)
+    right_hand_pose = torch.from_numpy(_r("smplx/right_hand_pose", (45,)))  # (1, 45)
+    jaw_pose = torch.from_numpy(_r("smplx/jaw_pose", (3,)))  # (1, 3)
+    betas_raw = torch.from_numpy(_r("smplx/betas", (n_shape,)))  # (1, k)
+
+    # Reshape flat NLF arrays to the (1, N_joints, 3) format EHM.forward expects.
+    if global_orient.ndim == 2:
+        global_orient = global_orient.unsqueeze(1)  # (1, 1, 3)
+    if body_pose.ndim == 2 and body_pose.shape[1] == 63:
+        body_pose = body_pose.reshape(1, 21, 3)
+    if left_hand_pose.ndim == 2 and left_hand_pose.shape[1] == 45:
+        left_hand_pose = left_hand_pose.reshape(1, 15, 3)
+    if right_hand_pose.ndim == 2 and right_hand_pose.shape[1] == 45:
+        right_hand_pose = right_hand_pose.reshape(1, 15, 3)
+    if jaw_pose.ndim == 2:
+        jaw_pose = jaw_pose.unsqueeze(1)  # (1, 1, 3)
+
+    n_actual = betas_raw.shape[1]
+    if n_actual < n_shape:
+        betas = torch.cat([betas_raw, torch.zeros(1, n_shape - n_actual)], dim=1)
+    else:
+        betas = betas_raw[:, :n_shape]
+
+    trans = np.asarray(f["smplx/trans"][idx], dtype=np.float32)  # (3,)
+
+    body_params = {
+        "shape": betas,  # (1, n_shape)
+        "global_pose": global_orient,  # (1, 1, 3)
+        "body_pose": body_pose,  # (1, 21, 3)
+        "jaw_pose": jaw_pose,  # (1, 1, 3)
+        "left_hand_pose": left_hand_pose,  # (1, 15, 3)
+        "right_hand_pose": right_hand_pose,  # (1, 15, 3)
+        "exp": torch.zeros(1, n_exp),  # (1, n_exp)
+    }
+    return body_params, trans
+
+
+def _read_wilor_frame_for_ehm(f, frame_num: int) -> dict | None:
+    """Read WiLoR MANO params for one frame as an EHM ``mano_param_dict``.
+
+    WiLoR stores rotation matrices (``pose2rot=False``).  Detections are split
+    into left/right via the ``right`` flag array and normalised to the shapes
+    expected by :class:`~sltk.extraction.ehm_deps.EHM`.
+
+    Returns:
+        ``{"right_hand": {...}, "left_hand": {...}}`` or ``None`` if no MANO
+        detections exist for this frame.
+    """
+    import torch
+
+    if "mano" not in f:
+        return None
+    img_idx = f["img_idx"][:]
+    mask = img_idx == frame_num
+    if not mask.any():
+        return None
+
+    global_orient_all = np.asarray(f["mano/global_orient"][:], dtype=np.float32)[mask]
+    hand_pose_all = np.asarray(f["mano/hand_pose"][:], dtype=np.float32)[mask]
+    right_flags = np.asarray(f["right"][:], dtype=bool)[mask]
+
+    rh_pose = rh_orient = lh_pose = lh_orient = None
+
+    for i, is_right in enumerate(right_flags):
+        h_orient = torch.from_numpy(global_orient_all[i : i + 1])  # (1, ...)
+        h_pose = torch.from_numpy(hand_pose_all[i : i + 1])  # (1, ...)
+
+        # WiLoR global_orient is stored as a rotation matrix — normalise to
+        # (1, 3, 3) so EHM's remapIndependentHandToBody gets shape (B, 3, 3).
+        if h_orient.ndim == 4 and h_orient.shape[1] == 1:
+            h_orient = h_orient.squeeze(1)  # (1, 1, 3, 3) → (1, 3, 3)
+
+        if is_right:
+            rh_pose, rh_orient = h_pose, h_orient
+        else:
+            lh_pose, lh_orient = h_pose, h_orient
+
+    if rh_pose is None and lh_pose is None:
+        return None
+
+    # Default for whichever hand was not detected: identity rotation + zero pose.
+    _eye = torch.eye(3).unsqueeze(0)  # (1, 3, 3)
+    _zeros = torch.zeros(1, 15, 3)  # (1, 15, 3) axis-angle zero pose
+
+    if rh_pose is None:
+        rh_pose, rh_orient = _zeros.clone(), _eye.clone()
+    if lh_pose is None:
+        lh_pose, lh_orient = _zeros.clone(), _eye.clone()
+
+    return {
+        "right_hand": {"hand_pose": rh_pose, "global_orient": rh_orient},
+        "left_hand": {"hand_pose": lh_pose, "global_orient": lh_orient},
+    }
+
+
+def _read_teaser_frame_for_ehm(
+    f,
+    frame_num: int,
+    n_shape: int = 300,
+    n_exp: int = 50,
+) -> dict | None:
+    """Read TEASER FLAME params for one frame as an EHM ``flame_param_dict``.
+
+    Returns:
+        EHM ``flame_param_dict`` or ``None`` if no detection at this frame.
+    """
+    import torch
+
+    if "successful_frames" in f:
+        successful = np.asarray(f["successful_frames"][:])
+        det_mask = successful == frame_num
+        if not det_mask.any():
+            return None
+        idx = int(np.where(det_mask)[0][0])
+    elif "frame_idx" in f:
+        frame_idx_arr = np.asarray(f["frame_idx"][:])
+        if frame_num >= len(frame_idx_arr):
+            return None
+        start_idx, count = frame_idx_arr[frame_num]
+        if start_idx < 0 or count == 0:
+            return None
+        idx = int(start_idx)
+    else:
+        return None
+
+    def _r(key: str, fallback: tuple) -> torch.Tensor:
+        for candidate in (f"flame/{key}", key):
+            if candidate in f:
+                return torch.from_numpy(np.asarray(f[candidate][idx : idx + 1], dtype=np.float32))
+        return torch.zeros(1, *fallback)
+
+    shape_params = _r("shape", (n_shape,))
+    expression_params = _r("expression", (n_exp,))
+    # jaw_params must be (1, 3) flat for FLAME's full_pose cat (not unsqueezed).
+    jaw_params = _r("jaw_pose", (3,))  # (1, 3)
+    eyelid_params = _r("eyelid_params", (2,))
+    pose_params = _r("pose_params", (3,))  # head rotation (at root level in H5)
+
+    eye_pose = (
+        torch.from_numpy(np.asarray(f["flame/eye_pose"][idx : idx + 1], dtype=np.float32))
+        if "flame/eye_pose" in f
+        else torch.zeros(1, 6)
+    )
+
+    if shape_params.shape[1] < n_shape:
+        shape_params = torch.cat(
+            [shape_params, torch.zeros(1, n_shape - shape_params.shape[1])], dim=1
+        )
+
+    return {
+        "shape_params": shape_params,  # (1, n_shape)
+        "expression_params": expression_params,  # (1, n_exp)
+        "jaw_params": jaw_params,  # (1, 3)  — flat axis-angle
+        "eye_pose_params": eye_pose,  # (1, 6)
+        "eyelid_params": eyelid_params,  # (1, 2)
+        "pose_params": pose_params,  # (1, 3)
+    }
 
 
 def _build_smplx_at_origin(
@@ -150,18 +412,11 @@ def _build_flame_at_origin(
         the same (Y-down, Z-flipped) frame as the vertices.
     """
     f = teaser_h5_file
-    # Locate this frame's detection row via the per-detection frame index.
-    # Canonical files (served through ``open_legacy_h5``) expose
-    # ``successful_frames`` / ``img_idx`` but NOT the older ``frame_idx`` table,
-    # so prefer those and do not require ``frame_idx`` — requiring it silently
-    # dropped every face once TEASER moved to the canonical schema.
-    if "successful_frames" in f:
-        index = f["successful_frames"][:]
-    elif "img_idx" in f:
-        index = f["img_idx"][:]
-    else:
+    if "successful_frames" not in f:
         return None
-    mask = index == frame_num
+
+    successful = f["successful_frames"][:]
+    mask = successful == frame_num
     if not mask.any():
         return None
     idx = int(np.where(mask)[0][0])
@@ -233,8 +488,6 @@ def _assemble_avatar_meshes(
         ``(verts, faces)`` or ``None``. Returns ``None`` if there is no SMPL-X
         detection for the frame.
     """
-    from sltk.io.detections import open_legacy_h5
-
     with open_legacy_h5(nlf_h5) as f:
         smplx_result = _build_smplx_at_origin(f, frame_num, center_at_pelvis=center_at_pelvis)
     if smplx_result is None:
@@ -284,6 +537,79 @@ def _assemble_avatar_meshes(
     return body_verts, body_faces, body_faces_masked, body_joints, hands, face_mesh
 
 
+def _assemble_ehm_mesh(
+    nlf_h5: str | Path,
+    frame_num: int,
+    wilor_h5: str | Path | None,
+    teaser_h5: str | Path | None,
+    center_at_pelvis: bool,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray] | None:
+    """Assemble a unified EHM whole-body mesh for one frame.
+
+    The EHM module fuses SMPL-X body (NLF), MANO hands (WiLoR), and FLAME
+    head (TEASER) via template vertex substitution before LBS — producing a
+    single seamless mesh with the full SMPL-X triangle topology and no
+    Umeyama stitching seams.
+
+    Compared to :func:`_assemble_avatar_meshes`, the result is a single
+    ``(verts, faces)`` pair instead of separate body / hands / face meshes,
+    and the wrist / neck boundaries are inherently continuous.
+
+    Args:
+        nlf_h5: NLF (SMPL-X) H5. Required.
+        frame_num: Zero-based frame index.
+        wilor_h5: WiLoR H5. Optional — SMPL-X body hands used when ``None``.
+        teaser_h5: TEASER H5. Optional — SMPL-X head used when ``None``.
+        center_at_pelvis: Subtract pelvis (joint 0) so the figure sits at the
+            origin (standalone avatar). ``False`` keeps NLF's native frame so
+            the predicted ``trans`` places the mesh correctly over the image.
+
+    Returns:
+        ``(vertices, faces, joints, trans)`` where *trans* is the NLF camera
+        translation ``(3,)`` for video overlay (zero vector when
+        ``center_at_pelvis=True``), or ``None`` if no SMPL-X detection.
+    """
+    import torch
+
+    with open_legacy_h5(nlf_h5) as f:
+        nlf_result = _read_nlf_frame_for_ehm(f, frame_num)
+    if nlf_result is None:
+        return None
+    body_params, trans = nlf_result
+
+    mano_params: dict | None = None
+    if wilor_h5 is not None:
+        with open_legacy_h5(wilor_h5) as f:
+            mano_params = _read_wilor_frame_for_ehm(f, frame_num)
+
+    flame_params: dict | None = None
+    if teaser_h5 is not None:
+        with open_legacy_h5(teaser_h5) as f:
+            flame_params = _read_teaser_frame_for_ehm(f, frame_num)
+
+    hand_mode = "mano" if mano_params is not None else "smplx"
+    ehm = _get_ehm_model(hand_mode=hand_mode)
+
+    with torch.no_grad():
+        pred = ehm(
+            body_param_dict=body_params,
+            flame_param_dict=flame_params,
+            mano_param_dict=mano_params,
+        )
+
+    verts = pred["vertices"][0].cpu().numpy()  # (V, 3)
+    joints = pred["joints"][0].cpu().numpy()  # (J, 3)  — SMPL-X joints + landmarks
+    faces = ehm.faces  # (F, 3) int32 — full SMPL-X topology
+
+    if center_at_pelvis:
+        pelvis = joints[0].copy()
+        verts = verts - pelvis
+        joints = joints - pelvis
+        trans = np.zeros(3, dtype=np.float32)
+
+    return verts, faces, joints, trans
+
+
 def render_stitched_avatar(
     frame_num: int,
     nlf_h5: str | Path,
@@ -310,23 +636,19 @@ def render_stitched_avatar(
     ------------------
     The SMPL-X body provides the global pose and is centred at its pelvis
     joint. Its hand and head triangles are masked out so the more accurate
-    WiLoR / FLAME meshes can take over. Each replacement mesh is then fitted
-    onto the body's own joints with a closed-form Umeyama similarity transform
-    (scale + rotation + translation), so it lands on the SMPL-X arm/neck
-    regardless of the per-extractor camera:
+    WiLoR / FLAME meshes can take over.
 
-    - **Hands** — each MANO hand is aligned by its wrist + 15 finger joints
-      onto the matching SMPL-X joints (left = 20 + 25..39, right = 21 + 40..54).
-      The rigid+scale fit repositions the whole hand without deforming
-      fingers, so WiLoR's fine finger pose is preserved.
-    - **Face** — the FLAME mesh is aligned by its head/jaw/eye joints onto
-      SMPL-X joints 15, 22, 23, 24. TEASER's predicted head rotation and
-      expression remain applied.
+    - **Hands** — MANO meshes are translated so that the MANO wrist joint
+      sits at the corresponding SMPL-X wrist (joints 20 = left, 21 = right).
+      WiLoR's own hand rotation is preserved (more accurate for fine finger
+      motion than SMPL-X's hand pose).
+    - **Face** — the FLAME mesh is translated so its canonical centre sits
+      at the SMPL-X head joint (15). TEASER's predicted head rotation
+      remains applied.
 
-    Because every part is anchored on shared SMPL-X joints (not each
-    extractor's independent camera), the hands and face stay attached to the
-    body — see :func:`render_composite_mesh_frame` for the alternative where
-    each mesh keeps its own camera and can drift.
+    The hands and face are positioned by translation only — no rigid
+    alignment to the SMPL-X arm/neck orientations — so there may be a small
+    visible "seam" where each extractor's frame disagrees with the body.
 
     Args:
         frame_num: Zero-based frame index.
@@ -435,17 +757,17 @@ def render_composite_aligned_frame(
     body_color: tuple[float, float, float] = (0.75, 0.75, 0.85),
     hand_color: tuple[float, float, float] = (0.95, 0.85, 0.75),
     face_color: tuple[float, float, float] = (0.90, 0.80, 0.70),
+    camera_distance: float = 2.2,
+    camera_elevation: float = 0.05,
+    opacity: float = 1.0,
 ) -> np.ndarray:
     """Overlay the stitched 3D figure on the source video frame.
 
-    This is the video-overlay counterpart of :func:`render_stitched_avatar`.
-    The whole composite is anchored on NLF's SMPL-X body (positioned in the
-    image via NLF's predicted ``trans``); WiLoR hands and FLAME face are
-    fitted onto the body's hand and face joints using Umeyama similarity
-    alignment. Unlike :func:`render_composite_mesh_frame`, no separate
-    per-extractor ``cam_t`` is used — so the hands and face stay attached
-    to wherever NLF placed the body, instead of drifting off whenever
-    WiLoR or TEASER's own camera calibration disagrees.
+    Uses NLF's predicted ``trans`` + ``fov`` as the single shared camera for
+    all mesh layers.  WiLoR hands and FLAME face are first Umeyama-aligned onto
+    the SMPL-X body joints so they sit at the correct body-relative position,
+    then all three layers are composited sequentially via
+    :func:`~sltk.visualization.mesh.render_smplx_body` (body → face → hands).
 
     Args:
         video_path: Source video.
@@ -453,8 +775,247 @@ def render_composite_aligned_frame(
         nlf_h5: NLF (SMPL-X) H5. Required.
         wilor_h5: WiLoR H5. Optional.
         teaser_h5: TEASER H5. Optional.
-        fov: Field of view in degrees (matches the existing composite path).
+        fov: Field of view in degrees used to compute the focal length.
+            When the NLF H5 stores a ``fov`` attribute (written by the
+            extractor), that value is used instead and this parameter is
+            ignored.
         body_color, hand_color, face_color: RGB mesh colours, 0–1 scale.
+        camera_distance: Unused (kept for API compatibility).
+        camera_elevation: Unused (kept for API compatibility).
+        opacity: Unused (kept for API compatibility; layers are fully opaque).
+
+    Returns:
+        BGR ``(H, W, 3)`` uint8 array with the composite drawn on the frame.
+    """
+    import cv2
+
+    from sltk.visualization.mesh import has_mesh_deps, render_smplx_body
+
+    if not has_mesh_deps():
+        raise ImportError(
+            "Mesh rendering requires pyrender and trimesh. "
+            "Install with: pip install 'signlangtk[mesh-viz]'"
+        )
+
+    cap = cv2.VideoCapture(str(video_path))
+    try:
+        ok, frame = _read_exact_frame(cap, frame_num)
+        if not ok:
+            raise ValueError(f"Could not read frame {frame_num} from {video_path}")
+    finally:
+        cap.release()
+    h, w = frame.shape[:2]
+
+    # Assemble Umeyama-aligned body + hands + face in NLF camera space.
+    assembled = _assemble_avatar_meshes(
+        nlf_h5, frame_num, wilor_h5, teaser_h5, center_at_pelvis=False
+    )
+    if assembled is None:
+        logger.warning("No SMPL-X detection at frame %d; returning raw frame.", frame_num)
+        return frame
+    body_verts, _body_faces, body_faces_masked, _body_joints, hands, face_aligned = assembled
+
+    # Read NLF's predicted camera translation and fov from H5.
+    with open_legacy_h5(nlf_h5) as f:
+        img_idx = f["img_idx"][:]
+        idx = int(np.where(img_idx == frame_num)[0][0])
+        nlf_cam_t = np.asarray(f["smplx/trans"][idx], dtype=np.float32)
+        nlf_fov = float(f.attrs.get("fov", fov))
+
+    focal_length = w / (2.0 * np.tan(np.radians(nlf_fov) / 2.0))
+
+    # Layer 1: body (back).
+    frame = render_smplx_body(
+        frame, body_verts, body_faces_masked, nlf_cam_t,
+        focal_length=focal_length, mesh_color=body_color,
+    )
+    # Layer 2: face (middle) — aligned FLAME verts are in NLF body convention.
+    if face_aligned is not None:
+        frame = render_smplx_body(
+            frame, face_aligned[0], face_aligned[1], nlf_cam_t,
+            focal_length=focal_length, mesh_color=face_color,
+        )
+    # Layer 3: hands (front).
+    for verts, faces in hands:
+        frame = render_smplx_body(
+            frame, verts, faces, nlf_cam_t,
+            focal_length=focal_length, mesh_color=hand_color,
+        )
+
+    return frame
+
+
+# ---------------------------------------------------------------------------
+# EHM-based render helpers
+# ---------------------------------------------------------------------------
+
+
+def _ehm_vertex_colors(
+    n_verts: int,
+    body_color: tuple[float, float, float],
+    hand_color: tuple[float, float, float],
+    face_color: tuple[float, float, float],
+) -> np.ndarray:
+    """Build a ``(n_verts, 4)`` RGBA colour array with per-region tinting.
+
+    Body vertices default to *body_color*; hand and face regions are looked
+    up from the most recently loaded EHM model in :data:`_EHM_MODEL_CACHE`.
+    Falls back to uniform *body_color* if the model is not available.
+    """
+    vc = np.tile(np.array([*body_color, 1.0], dtype=np.float32), (n_verts, 1))
+    ehm = _EHM_MODEL_CACHE.get("ehm_mano") or _EHM_MODEL_CACHE.get("ehm_smplx")
+    if ehm is None:
+        return vc
+    try:
+        smplx_mod = ehm.smplx
+        face_idx = np.asarray(smplx_mod.smplx2flame_ind)
+        vc[face_idx] = [*face_color, 1.0]
+        for side in ("left_hand", "right_hand"):
+            vc[np.asarray(smplx_mod.smplx2mano_ind[side])] = [*hand_color, 1.0]
+    except (AttributeError, KeyError):
+        pass
+    return vc
+
+
+def render_stitched_avatar_ehm(
+    frame_num: int,
+    nlf_h5: str | Path,
+    wilor_h5: str | Path | None = None,
+    teaser_h5: str | Path | None = None,
+    output_size: tuple[int, int] = (640, 720),
+    bg_color: tuple[float, float, float, float] = (0.94, 0.94, 0.96, 1.0),
+    body_color: tuple[float, float, float] = (0.75, 0.75, 0.85),
+    hand_color: tuple[float, float, float] = (0.95, 0.85, 0.75),
+    face_color: tuple[float, float, float] = (0.90, 0.80, 0.70),
+    camera_distance: float = 2.2,
+    camera_elevation: float = 0.05,
+) -> np.ndarray:
+    """Render a unified EHM whole-body mesh as a standalone 3D figure.
+
+    EHM counterpart of :func:`render_stitched_avatar`.  Rather than rigidly
+    stitching three separate meshes together, the EHM module substitutes MANO
+    hand vertices and FLAME head vertices directly into the SMPL-X template
+    before LBS — yielding a single seamless mesh with no wrist or neck seams.
+
+    Vertex colours are assigned per body region (body / hands / face) using
+    the SMPL-X ↔ MANO / FLAME vertex index mappings from the EHM model.
+
+    Args:
+        frame_num: Zero-based frame index.
+        nlf_h5: NLF (SMPL-X) H5. Required.
+        wilor_h5: WiLoR H5. Optional — SMPL-X hands used when absent.
+        teaser_h5: TEASER H5. Optional — SMPL-X head used when absent.
+        output_size: ``(width, height)`` of the rendered image.
+        bg_color: RGBA background colour, 0–1 scale.
+        body_color, hand_color, face_color: Per-region RGB vertex colours.
+        camera_distance: Virtual camera distance from the figure (metres).
+        camera_elevation: Camera Y offset (metres).
+
+    Returns:
+        BGR ``(H, W, 3)`` uint8 image.
+
+    Raises:
+        ValueError: If no SMPL-X detection exists at *frame_num*.
+        RuntimeError: If EHM asset directories are not configured.
+        ImportError: If ``pyrender`` / ``trimesh`` are not installed.
+    """
+    if "PYOPENGL_PLATFORM" not in os.environ:
+        os.environ["PYOPENGL_PLATFORM"] = "egl"
+
+    import pyrender
+    import trimesh
+
+    from sltk.visualization.mesh import _create_raymond_lights, has_mesh_deps
+
+    if not has_mesh_deps():
+        raise ImportError(
+            "Mesh rendering requires pyrender and trimesh. "
+            "Install with: pip install 'signlangtk[mesh-viz]'"
+        )
+
+    assembled = _assemble_ehm_mesh(nlf_h5, frame_num, wilor_h5, teaser_h5, center_at_pelvis=True)
+    if assembled is None:
+        raise ValueError(f"No SMPL-X detection at frame {frame_num} in {nlf_h5}")
+    verts, faces, joints, _trans = assembled
+
+    vertex_colors = _ehm_vertex_colors(verts.shape[0], body_color, hand_color, face_color)
+
+    out_w, out_h = output_size
+    scene = pyrender.Scene(bg_color=list(bg_color), ambient_light=(0.45, 0.45, 0.45))
+
+    # NLF / WiLoR / TEASER share +Y-down, +Z-forward image-camera convention.
+    # Rotate 180° around X to match pyrender's +Y-up, -Z-forward OpenGL frame.
+    figure_pose = trimesh.transformations.rotation_matrix(np.radians(180), [1, 0, 0])
+    m = trimesh.Trimesh(vertices=verts, faces=faces, vertex_colors=vertex_colors, process=False)
+    m.apply_transform(figure_pose)
+    scene.add(pyrender.Mesh.from_trimesh(m))
+
+    # After the 180° X-flip, SMPL-X joint 15 (head) sits at +Y.
+    head_y = -float(joints[15, 1]) if joints.shape[0] > 15 else 0.8
+    look_at_y = head_y * 0.5  # frame halfway between pelvis and head
+    camera_pos = np.array([0.0, look_at_y + camera_elevation, camera_distance])
+    camera_pose = np.eye(4)
+    camera_pose[:3, 3] = camera_pos
+
+    fov = np.radians(35.0)
+    fy = 0.5 * out_h / np.tan(fov / 2.0)
+    camera = pyrender.IntrinsicsCamera(fx=fy, fy=fy, cx=out_w / 2.0, cy=out_h / 2.0, zfar=1e4)
+    scene.add(camera, pose=camera_pose)
+    for node in _create_raymond_lights():
+        scene.add_node(node)
+
+    renderer = pyrender.OffscreenRenderer(
+        viewport_width=out_w, viewport_height=out_h, point_size=1.0
+    )
+    try:
+        color, _ = renderer.render(scene, flags=pyrender.RenderFlags.RGBA)
+    finally:
+        renderer.delete()
+
+    rgb = color[:, :, :3]
+    return rgb[:, :, ::-1].astype(np.uint8)
+
+
+def render_composite_aligned_frame_ehm(
+    frame_num: int,
+    nlf_h5: str | Path,
+    wilor_h5: str | Path | None = None,
+    teaser_h5: str | Path | None = None,
+    video_path: str | Path | None = None,
+    fov: float = 60.0,
+    body_color: tuple[float, float, float] = (0.75, 0.75, 0.85),
+    hand_color: tuple[float, float, float] = (0.95, 0.85, 0.75),
+    face_color: tuple[float, float, float] = (0.90, 0.80, 0.70),
+    camera_distance: float = 2.2,
+    camera_elevation: float = 0.05,
+    opacity: float = 1.0,
+    frames_path: str | Path | None = None,
+) -> np.ndarray:
+    """Overlay a unified EHM whole-body mesh on the source video frame.
+
+    EHM counterpart of :func:`render_composite_aligned_frame`.  A single
+    seamless mesh is projected onto the frame using NLF's predicted ``trans``
+    and ``fov`` (read from the NLF H5 attrs when available).  Hand and face
+    regions are coloured distinctly via per-vertex colours from
+    :func:`_ehm_vertex_colors`.  The camera is placed at the origin (identity
+    pose) so NLF's ``trans`` alone positions the mesh in image space — matching
+    the projection used by :func:`~sltk.visualization.mesh.render_smplx_body`.
+
+    Args:
+        video_path: Source video file.  Either this or *frames_path* must be
+            provided.
+        frame_num: Zero-based frame index.
+        nlf_h5: NLF (SMPL-X) H5. Required.
+        wilor_h5: WiLoR H5. Optional.
+        teaser_h5: TEASER H5. Optional.
+        fov: Field of view in degrees.  Overridden by the ``fov`` attr stored
+            in the NLF H5 when present.
+        body_color, hand_color, face_color: Per-region RGB vertex colours.
+        camera_distance: Unused (kept for API compatibility).
+        camera_elevation: Unused (kept for API compatibility).
+        opacity: Unused (kept for API compatibility; overlay is fully opaque).
+        frames_path: Directory of image frames.  Used when *video_path* is
+            ``None``; files are sorted and the entry at *frame_num* is loaded.
 
     Returns:
         BGR ``(H, W, 3)`` uint8 array with the composite drawn on the frame.
@@ -466,7 +1027,6 @@ def render_composite_aligned_frame(
     import pyrender
     import trimesh
 
-    from sltk.io.detections import open_legacy_h5
     from sltk.visualization.mesh import _create_raymond_lights, has_mesh_deps
 
     if not has_mesh_deps():
@@ -475,55 +1035,48 @@ def render_composite_aligned_frame(
             "Install with: pip install 'signlangtk[mesh-viz]'"
         )
 
-    # --- Read frame (frame-accurate; guards against codec seek snapping) ---
-    cap = cv2.VideoCapture(str(video_path))
-    try:
-        ok, frame = _read_exact_frame(cap, frame_num)
-        if not ok:
-            raise ValueError(f"Could not read frame {frame_num} from {video_path}")
-    finally:
-        cap.release()
+    if video_path is not None:
+        cap = cv2.VideoCapture(str(video_path))
+        try:
+            ok, frame = _read_exact_frame(cap, frame_num)
+            if not ok:
+                raise ValueError(f"Could not read frame {frame_num} from {video_path}")
+        finally:
+            cap.release()
+    elif frames_path is not None:
+        frame_files = sorted(os.listdir(str(frames_path)))
+        if frame_num >= len(frame_files):
+            raise ValueError(
+                f"Frame index {frame_num} out of range — {len(frame_files)} files in {frames_path}"
+            )
+        frame = cv2.imread(str(Path(frames_path) / frame_files[frame_num]))
+        if frame is None:
+            raise ValueError(f"Could not read image {frame_files[frame_num]} from {frames_path}")
+    else:
+        raise ValueError("Either video_path or frames_path must be provided.")
     h, w = frame.shape[:2]
 
-    # --- SMPL-X body (native pose-dependent frame — pelvis NOT centred so
-    # NLF's ``trans`` adds to the right place over the source image) + aligned
-    # WiLoR hands + aligned FLAME face. ---
-    assembled = _assemble_avatar_meshes(
-        nlf_h5, frame_num, wilor_h5, teaser_h5, center_at_pelvis=False
-    )
+    assembled = _assemble_ehm_mesh(nlf_h5, frame_num, wilor_h5, teaser_h5, center_at_pelvis=False)
     if assembled is None:
         logger.warning("No SMPL-X detection at frame %d; returning raw frame.", frame_num)
         return frame
-    body_verts, _body_faces, body_faces_masked, _body_joints, hands, face_aligned = assembled
+    verts, faces, _joints, trans = assembled
 
-    # NLF's predicted body translation in image-camera space.
+    vertex_colors = _ehm_vertex_colors(verts.shape[0], body_color, hand_color, face_color)
+
+    # Read fov from NLF H5 attrs when available (written by the extractor).
     with open_legacy_h5(nlf_h5) as f:
-        img_idx = f["img_idx"][:]
-        idx = int(np.where(img_idx == frame_num)[0][0])
-        trans = np.asarray(f["smplx/trans"][idx], dtype=np.float32)  # (3,)
+        nlf_fov = float(f.attrs.get("fov", fov))
+    focal_length = w / (2.0 * np.tan(np.radians(nlf_fov) / 2.0))
 
-    # --- Render with NLF camera + standard 180°X overlay rotation ---
-    focal_length = w / (2.0 * np.tan(np.radians(fov) / 2.0))
     scene = pyrender.Scene(bg_color=[0, 0, 0, 0.0], ambient_light=(0.3, 0.3, 0.3))
     figure_pose = trimesh.transformations.rotation_matrix(np.radians(180), [1, 0, 0])
 
-    def _add(verts: np.ndarray, faces: np.ndarray, color: tuple[float, float, float]) -> None:
-        if len(faces) == 0:
-            return
-        vc = np.tile(np.array([*color, 1.0]), (verts.shape[0], 1))
-        # SMPL-X verts are kept in their native (non-pelvis-centred) frame, so
-        # NLF's predicted ``trans`` lands them correctly in image-camera space.
-        # The figure_pose then flips them into pyrender's convention.
-        m = trimesh.Trimesh(vertices=verts + trans, faces=faces, vertex_colors=vc, process=False)
-        m.apply_transform(figure_pose)
-        scene.add(pyrender.Mesh.from_trimesh(m))
+    m = trimesh.Trimesh(vertices=verts + trans, faces=faces, vertex_colors=vertex_colors, process=False)
+    m.apply_transform(figure_pose)
+    scene.add(pyrender.Mesh.from_trimesh(m))
 
-    _add(body_verts, body_faces_masked, body_color)
-    for verts, faces in hands:
-        _add(verts, faces, hand_color)
-    if face_aligned is not None:
-        _add(face_aligned[0], face_aligned[1], face_color)
-
+    # Camera at origin — NLF's trans already places the mesh in image space.
     camera = pyrender.IntrinsicsCamera(
         fx=focal_length, fy=focal_length, cx=w / 2.0, cy=h / 2.0, zfar=1e12
     )
@@ -532,13 +1085,13 @@ def render_composite_aligned_frame(
         scene.add_node(node)
 
     renderer = pyrender.OffscreenRenderer(viewport_width=w, viewport_height=h, point_size=1.0)
-    # try/finally so the EGL/GL context is always released even if render() raises.
     try:
         color, _ = renderer.render(scene, flags=pyrender.RenderFlags.RGBA)
     finally:
         renderer.delete()
+
     color = color.astype(np.float32) / 255.0
     image_rgb = frame[:, :, ::-1].astype(np.float32) / 255.0
-    mask = color[:, :, 3:4]
-    out_rgb = color[:, :, :3] * mask + (1 - mask) * image_rgb
+    valid_mask = color[:, :, 3:4]
+    out_rgb = color[:, :, :3] * valid_mask + (1 - valid_mask) * image_rgb
     return (out_rgb[:, :, ::-1] * 255).clip(0, 255).astype(np.uint8)

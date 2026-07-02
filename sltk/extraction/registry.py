@@ -142,6 +142,12 @@ register_extractor(
     extractor_class="TeaserExtractor",
     config_class="TeaserConfig",
 )
+register_extractor(
+    "ehm",
+    module="sltk.extraction.ehm",
+    extractor_class="EHMExtractor",
+    config_class="EHMConfig",
+)
 # RTMPose is not supported at the moment — the wrapper (sltk/extraction/rtmpose.py)
 # and its deps remain in-tree but it is not registered, so it is absent from
 # list_extractors() / get_extractor() / the CLI. Re-add this call to re-enable.
