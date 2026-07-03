@@ -195,6 +195,7 @@ exclude = [
     "sltk/extraction/nlf_deps",
     "sltk/extraction/rtmpose_deps",
     "sltk/extraction/teaser_deps",
+    "sltk/extraction/ehm_deps",
     "sltk/embedding/signrep_models/backbones",
 ]
 
@@ -224,7 +225,7 @@ ignore = [
 "sltk/data/datasets/*.py" = ["E501"]
 
 [tool.mypy]
-python_version = "3.10"
+python_version = "3.12"
 warn_return_any = false  # Too noisy with numpy/scipy
 warn_unused_ignores = false
 ignore_missing_imports = true

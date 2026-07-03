@@ -55,9 +55,10 @@ class TestWeightRegistries:
 
         # Hub registries
         assert "teaser" in MODEL_FILES
-        assert "Teaser.pt" in MODEL_FILES["teaser"]
+        assert "teaser/Teaser.pt" in MODEL_FILES["teaser"]
+        assert any("l_eyelid.npy" in f for f in MODEL_FILES["teaser"])
         assert "teaser" in MODEL_SIZES_MB
-        assert MODEL_SIZES_MB["teaser"] == 360.0
+        assert MODEL_SIZES_MB["teaser"] == 520.0
         assert "teaser" in MODEL_ENV_VARS
         assert MODEL_ENV_VARS["teaser"] == "SLTK_TEASER_CHECKPOINT"
         assert "teaser_checkpoint" in WEIGHT_TO_MODEL
@@ -65,7 +66,7 @@ class TestWeightRegistries:
 
         # weights.py registries
         assert "teaser_checkpoint" in WEIGHT_PATHS_RELATIVE
-        assert WEIGHT_PATHS_RELATIVE["teaser_checkpoint"] == "Teaser.pt"
+        assert WEIGHT_PATHS_RELATIVE["teaser_checkpoint"] == "teaser/Teaser.pt"
         assert "teaser_checkpoint" in ENV_OVERRIDES
         assert ENV_OVERRIDES["teaser_checkpoint"] == "SLTK_TEASER_CHECKPOINT"
 
@@ -223,7 +224,7 @@ class TestEnsureWeights:
         assert result is False  # Non-interactive declines
         output = stderr.getvalue()
         assert "TEASER" in output
-        assert "360 MB" in output
+        assert "520 MB" in output
         assert "SLTK_TEASER_CHECKPOINT" in output
         assert "cogvis-cvssp/vltk" in output
 
@@ -238,11 +239,15 @@ class TestEnsureWeightByName:
         assert result is None
 
     def test_teaser_checkpoint_resolves(self, tmp_path, monkeypatch):
-        from sltk.weights.hub import ensure_weight_by_name
+        from sltk.weights.hub import MODEL_FILES, ensure_weight_by_name
 
         monkeypatch.setattr("sltk.weights.hub.get_cache_dir", lambda: tmp_path)
-        cached = tmp_path / "Teaser.pt"
-        cached.write_bytes(b"fake")
+        # Populate all teaser files so ensure_weights finds them all cached
+        # and returns immediately without triggering a download prompt.
+        for rel in MODEL_FILES["teaser"]:
+            p = tmp_path / rel
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_bytes(b"fake")
 
         result = ensure_weight_by_name("teaser_checkpoint")
-        assert result == cached
+        assert result == tmp_path / "teaser" / "Teaser.pt"
