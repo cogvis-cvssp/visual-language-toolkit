@@ -22,6 +22,7 @@ dependencies = [
     "numpy>=1.24.0",
     "scipy>=1.10.0",
     "h5py>=3.8.0",
+    "hdf5plugin>=4.0.0",
     "tqdm>=4.65.0",
     "pyyaml>=6.0",
     "click>=8.1.0",
@@ -180,6 +181,7 @@ extend-exclude = '''
   | nlf_deps
   | rtmpose_deps
   | teaser_deps
+  | ehm_deps
   | signrep_models/backbones
 )/
 '''
@@ -194,6 +196,7 @@ exclude = [
     "sltk/extraction/nlf_deps",
     "sltk/extraction/rtmpose_deps",
     "sltk/extraction/teaser_deps",
+    "sltk/extraction/ehm_deps",
     "sltk/embedding/signrep_models/backbones",
 ]
 
@@ -223,7 +226,7 @@ ignore = [
 "sltk/data/datasets/*.py" = ["E501"]
 
 [tool.mypy]
-python_version = "3.10"
+python_version = "3.12"
 warn_return_any = false  # Too noisy with numpy/scipy
 warn_unused_ignores = false
 ignore_missing_imports = true
@@ -235,6 +238,7 @@ exclude = [
     "sltk/extraction/nlf_deps",
     "sltk/extraction/rtmpose_deps",
     "sltk/extraction/teaser_deps",
+    "sltk/extraction/ehm_deps",
     "sltk/embedding/signrep_models/backbones",
     "sltk/segmentation/transformer",
 ]
@@ -248,6 +252,7 @@ module = [
     "sltk.extraction.nlf_deps.*",
     "sltk.extraction.rtmpose_deps.*",
     "sltk.extraction.teaser_deps.*",
+    "sltk.extraction.ehm_deps.*",
     "sltk.embedding.signrep_models.backbones.*",
     "sltk.segmentation.transformer.*",
 ]
@@ -321,6 +326,8 @@ omit = [
     "sltk/extraction/teaser_deps/**/*",
     "sltk/extraction/rtmpose_deps/*",
     "sltk/extraction/rtmpose_deps/**/*",
+    "sltk/extraction/ehm_deps/*",
+    "sltk/extraction/ehm_deps/**/*",
     # Pose-extraction backends (torch + model weights)
     "sltk/extraction/wilor.py",
     "sltk/extraction/nlf.py",
@@ -372,6 +379,8 @@ omit = [
     "sltk/extraction/teaser_deps/**/*",
     "sltk/extraction/rtmpose_deps/*",
     "sltk/extraction/rtmpose_deps/**/*",
+    "sltk/extraction/ehm_deps/*",
+    "sltk/extraction/ehm_deps/**/*",
     # Pose-extraction backends (torch + model weights)
     "sltk/extraction/wilor.py",
     "sltk/extraction/nlf.py",

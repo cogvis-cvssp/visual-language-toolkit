@@ -7,14 +7,24 @@ and writes a composited MP4 at the same resolution/fps.
 from __future__ import annotations
 
 import logging
+import os
 from collections.abc import Callable
 from pathlib import Path
 
 import numpy as np
 
-# Register hdf5plugin filters (LZ4 etc.) for reading extractor H5 outputs.
+# Register hdf5plugin filters (LZ4 etc.) and pin HDF5_PLUGIN_PATH to its
+# directory so HDF5 never falls back to the compiled-in default
+# /usr/local/lib/plugin (absent on most conda/venv setups).
+# hdf5plugin is a base dependency of signlangtk; this import should always
+# succeed in a correctly installed environment.
 try:
-    import hdf5plugin  # noqa: F401
+    import hdf5plugin
+
+    if "HDF5_PLUGIN_PATH" not in os.environ:
+        _plugin_path = getattr(hdf5plugin, "PLUGIN_PATH", "")
+        if _plugin_path:
+            os.environ["HDF5_PLUGIN_PATH"] = _plugin_path
 except ImportError:
     pass
 
@@ -135,6 +145,7 @@ def _render_mediapipe(
     for frame_num in range(total_frames):
         ret, frame = cap.read()
         if not ret:
+            print(f"Warning: video ended early at frame {frame_num}/{total_frames}")
             break
 
         if is_sparse:
@@ -183,6 +194,77 @@ def _render_mediapipe(
             progress_callback(frame_num + 1, total_frames)
 
 
+def _wilor_ndc_to_pixels(
+    kpts_ndc: np.ndarray,
+    bboxes: np.ndarray,
+    rescale_factor: float,
+    bbox_shape,
+    is_right: np.ndarray | None = None,
+    cam: np.ndarray | None = None,
+) -> np.ndarray:
+    """Unproject WiLoR v1.x NDC keypoints to absolute pixel coordinates.
+
+    Older WiLoR extractors stored kpts_2d as the raw perspective-projection
+    output using the non-negated camera translation (pred_cam_t_orig path).
+    For left hands the input crop was horizontally flipped, so the stored NDC
+    has a large positive x-offset equal to 2 * ndc_center = cam_tx * cam_s.
+
+    Correct formula (derived from vitdet_gpu affine-grid inversion):
+        right hand:  pixel_x = ndc_x                        * box_size + cx
+        left hand:   pixel_x = (ndc_x - cam_tx * cam_s)     * box_size + cx
+        both hands:  pixel_y = ndc_y                        * box_size + cy
+
+    The box_size / box_center computation mirrors vitdet_gpu._compute_bbox_geometry.
+    When cam is not available (older files lacking the cam dataset), falls back
+    to the naive x-flip (less accurate but still usable).
+    """
+    w = bboxes[:, 2] - bboxes[:, 0]
+    h = bboxes[:, 3] - bboxes[:, 1]
+    cx = (bboxes[:, 0] + bboxes[:, 2]) * 0.5
+    cy = (bboxes[:, 1] + bboxes[:, 3]) * 0.5
+
+    sw = rescale_factor * w
+    sh = rescale_factor * h
+
+    if bbox_shape is not None:
+        target_ratio = float(bbox_shape[0]) / float(bbox_shape[1])
+        ratio = sw / (sh + 1e-8)
+        needs_w = ratio < target_ratio
+        sw_adj = np.where(needs_w, sh * target_ratio, sw)
+        sh_adj = np.where(~needs_w, sw / target_ratio, sh)
+        box_size = np.maximum(sw_adj, sh_adj)
+    else:
+        box_size = np.maximum(sw, sh)
+
+    kpts_x = kpts_ndc[:, :, 0].copy()
+
+    if cam is not None and is_right is not None:
+        # cam[:, 0] = s (scale/depth proxy), cam[:, 1] = tx (x-translation in model space)
+        # correction = cam_tx * cam_s ≈ 2 * ndc_center_x (the x-offset baked into stored NDC)
+        correction = (cam[:, 1] * cam[:, 0]).astype(np.float32)  # (N,)
+        left_mask = ~is_right.astype(bool)
+        kpts_x[left_mask] -= correction[left_mask, None]
+    elif is_right is not None:
+        # Fallback when cam not available: simple x-flip (less accurate)
+        x_sign = np.where(is_right.astype(bool), 1.0, -1.0).astype(np.float32)
+        kpts_x *= x_sign[:, None]
+
+    kpts_px = kpts_ndc.copy()
+    kpts_px[:, :, 0] = kpts_x * box_size[:, None] + cx[:, None]
+    kpts_px[:, :, 1] = kpts_ndc[:, :, 1] * box_size[:, None] + cy[:, None]
+
+    # The model always processes hands as right hands (left-hand crops are
+    # horizontally flipped before inference).  After converting NDC → pixels
+    # the joint positions are still in mirrored-right-hand chirality relative
+    # to the crop center.  Reflect left-hand x about cx to restore the correct
+    # left-hand joint layout.
+    if is_right is not None:
+        left_mask = ~is_right.astype(bool)
+        kpts_px[left_mask, :, 0] = 2.0 * cx[left_mask, None] - kpts_px[left_mask, :, 0]
+
+    return kpts_px
+
+
 def _render_wilor(
     cap,
     writer,
@@ -193,12 +275,49 @@ def _render_wilor(
 ) -> None:
     """Render WiLoR hand overlay.
 
-    Supports two H5 storage formats:
+    Supports three H5 storage formats:
+    - Canonical (schema_version >= 2): dense ``keypoints_2d (T, D, 21, 2)``,
+      ``handedness (T, D)``, ``valid (T, D)``.
     - Sparse: ``frame_idx (T, 2)`` with ``[start_idx, count]`` per frame.
     - Flat: ``img_idx (N,)`` with per-detection absolute frame number.
     """
     from sltk.visualization.skeleton import draw_wilor_hands
 
+    # ── Canonical dense schema (schema_version >= 2) ──────────────────────
+    if float(f.attrs.get("schema_version", 0)) >= 2:
+        kpts_2d = f["keypoints_2d"][:] if "keypoints_2d" in f else None
+        handedness = f["handedness"][:] if "handedness" in f else None
+        valid = f["valid"][:] if "valid" in f else None
+
+        if kpts_2d is None:
+            logger.warning("No 'keypoints_2d' in canonical WiLoR H5 file")
+            _copy_video(cap, writer, total_frames, progress_callback)
+            return
+
+        for frame_num in range(total_frames):
+            ret, frame = cap.read()
+            if not ret:
+                break
+
+            if frame_num < len(kpts_2d):
+                frame_valid = (
+                    valid[frame_num].astype(bool)
+                    if valid is not None
+                    else np.ones(kpts_2d.shape[1], dtype=bool)
+                )
+                det_kpts = kpts_2d[frame_num][frame_valid].astype(np.float32)
+                if len(det_kpts) > 0:
+                    det_right = None
+                    if handedness is not None:
+                        det_right = handedness[frame_num][frame_valid] == 1
+                    draw_wilor_hands(frame, det_kpts, det_right)
+
+            writer.write(frame)
+            if progress_callback:
+                progress_callback(frame_num + 1, total_frames)
+        return
+
+    # ── Legacy sparse / flat schema ───────────────────────────────────────
     kpts_2d = f["kpts_2d"][:] if "kpts_2d" in f else None
     right_flags = f["right"][:] if "right" in f else None
 
@@ -207,7 +326,17 @@ def _render_wilor(
         _copy_video(cap, writer, total_frames, progress_callback)
         return
 
-    # Determine storage format
+    # Older extractors stored kpts_2d in crop-relative NDC space (values
+    # roughly in [-1, 1]) instead of absolute pixel coordinates.  Detect by
+    # range and unproject to pixels using the stored bboxes if needed.
+    bboxes_arr = f["bboxes"][:].astype(np.float32) if "bboxes" in f else None
+    kpts_are_ndc = bboxes_arr is not None and float(np.abs(kpts_2d).max()) < 5.0
+    cam_arr = None
+    if kpts_are_ndc:
+        rescale_factor = float(f.attrs.get("rescale_factor", 2.0))
+        bbox_shape = f.attrs.get("bbox_shape", None)
+        cam_arr = f["cam"][:].astype(np.float32) if "cam" in f else None
+
     use_sparse = frame_idx is not None
     img_idx = f["img_idx"][:] if (not use_sparse and "img_idx" in f) else None
 
@@ -237,6 +366,15 @@ def _render_wilor(
         if start >= 0:
             det_kpts = np.array(kpts_2d[start:end], dtype=np.float32)
             det_right = right_flags[start:end] if right_flags is not None else None
+            if kpts_are_ndc and bboxes_arr is not None:
+                det_kpts = _wilor_ndc_to_pixels(
+                    det_kpts,
+                    bboxes_arr[start:end],
+                    rescale_factor,
+                    bbox_shape,
+                    is_right=det_right,
+                    cam=cam_arr[start:end] if cam_arr is not None else None,
+                )
             draw_wilor_hands(frame, det_kpts, det_right)
 
         writer.write(frame)
@@ -255,19 +393,50 @@ def _render_nlf(
     """Render NLF/SMPL-X body overlay.
 
     Supports two H5 storage formats:
-    - Sparse: ``frame_idx (T, 2)`` with ``[start_idx, count]`` per frame.
-    - Flat: ``img_idx (N,)`` with per-detection absolute frame number.
+    - Canonical (schema_version >= 2): dense ``keypoints_2d (T, D, 55, 2)``,
+      ``valid (T, D)``.
+    - Legacy sparse/flat: ``joints2d (N, 55, 2)`` with ``frame_idx`` or ``img_idx``.
     """
     from sltk.visualization.skeleton import draw_nlf_body
 
+    # ── Canonical dense schema (schema_version >= 2) ──────────────────────
+    if float(f.attrs.get("schema_version", 0)) >= 2:
+        kpts_2d = f["keypoints_2d"][:] if "keypoints_2d" in f else None
+        valid = f["valid"][:] if "valid" in f else None
+
+        if kpts_2d is None:
+            logger.warning("No 'keypoints_2d' in canonical NLF H5 file")
+            _copy_video(cap, writer, total_frames, progress_callback)
+            return
+
+        for frame_num in range(total_frames):
+            ret, frame = cap.read()
+            if not ret:
+                break
+
+            if frame_num < len(kpts_2d):
+                frame_valid = (
+                    valid[frame_num].astype(bool)
+                    if valid is not None
+                    else np.ones(kpts_2d.shape[1], dtype=bool)
+                )
+                det_joints = kpts_2d[frame_num][frame_valid].astype(np.float32)
+                if len(det_joints) > 0:
+                    draw_nlf_body(frame, det_joints)
+
+            writer.write(frame)
+            if progress_callback:
+                progress_callback(frame_num + 1, total_frames)
+        return
+
+    # ── Legacy sparse / flat schema ───────────────────────────────────────
     joints2d = f["joints2d"][:] if "joints2d" in f else None
 
     if joints2d is None:
-        logger.warning("No 'joints2d' in H5 file for NLF")
+        logger.warning("No 'joints2d' or 'keypoints_2d' in H5 file for NLF")
         _copy_video(cap, writer, total_frames, progress_callback)
         return
 
-    # Determine storage format
     use_sparse = frame_idx is not None
     img_idx = f["img_idx"][:] if (not use_sparse and "img_idx" in f) else None
 

@@ -7,12 +7,40 @@ from extractor H5 params, and overlays them on the source video frame
 
 from __future__ import annotations
 
+import inspect
+
+# chumpy uses inspect.getargspec (removed in Python 3.12) AND deprecated NumPy type
+# aliases (removed in NumPy 1.24), so the real package cannot be imported on modern
+# environments.  Pre-register our stub in sys.modules so that when smplx triggers a
+# pickle.load of a MANO .pkl file, Python resolves 'chumpy' to the stub instead of
+# trying (and failing) to import the installed-but-broken real package.
+import sys as _sys
+from collections import namedtuple
 from pathlib import Path
 
 import numpy as np
 
 from sltk.visualization.frames._common import _read_exact_frame, logger
 from sltk.visualization.frames.overlay import _draw_detections, _get_detections_for_frame
+
+if "chumpy" not in _sys.modules:
+    try:
+        import chumpy as _chumpy  # noqa: F401
+    except (ImportError, AttributeError):
+        from sltk.extraction.wilor_deps import chumpy_stub as _chumpy_stub
+
+        _sys.modules["chumpy"] = _chumpy_stub
+
+# Keep the inspect shim as a belt-and-suspenders guard for any code path where
+# chumpy is imported before this module is loaded.
+if not hasattr(inspect, "getargspec"):
+    _ArgSpec = namedtuple("_ArgSpec", ["args", "varargs", "keywords", "defaults"])
+
+    def _getargspec(func):
+        s = inspect.getfullargspec(func)
+        return _ArgSpec(s.args, s.varargs, s.varkw, s.defaults)
+
+    inspect.getargspec = _getargspec  # type: ignore[attr-defined]
 
 
 def _open_legacy_h5(path):
@@ -110,8 +138,16 @@ def _get_smplx_model():
     smplx_path = get_weight_path("nlf_smplx")
     if smplx_path is None:
         raise FileNotFoundError(
-            "SMPLX_NEUTRAL.npz not found. Run an NLF extraction first to "
-            "download weights, or set SLTK_NLF_SMPLX=/path/to/SMPLX_NEUTRAL.npz"
+            "SMPL-X neutral model not found (SMPLX_NEUTRAL.npz).\n"
+            "\n"
+            "Download steps:\n"
+            "  1. Register at https://smpl-x.is.tue.mpg.de\n"
+            "  2. Download 'SMPL-X Models' and extract SMPLX_NEUTRAL.npz\n"
+            "  3. Place the file at:\n"
+            "       ~/.cache/sltk/weights/nlf/SMPLX_NEUTRAL.npz\n"
+            "     or point to it via:\n"
+            "       export SLTK_NLF_SMPLX=/path/to/SMPLX_NEUTRAL.npz\n"
+            "\n"
         )
 
     model = smplx_lib.create(
@@ -237,7 +273,7 @@ def _reconstruct_wilor_for_frame(
 
     ext_res = f.attrs.get("resolution")
     if ext_res is not None:
-        ext_w, ext_h = float(ext_res[0]), float(ext_res[1])
+        ext_w, ext_h = float(ext_res[1]), float(ext_res[0])  # stored as (H, W)
     else:
         ext_w, ext_h = float(img_w), float(img_h)
 
@@ -390,6 +426,9 @@ def _reconstruct_teaser_for_frame(
             return None
         idx = int(start_idx)
     else:
+        print(
+            "Warning: TEASER H5 file has no 'successful_frames' or 'frame_idx'; cannot locate frame."
+        )
         return None
 
     # Read FLAME params for this detection
@@ -419,11 +458,21 @@ def _reconstruct_teaser_for_frame(
         proc = _get_flame_processor(device="cpu")
         result = proc.reconstruct_from_params(flame_params)
     except FileNotFoundError:
-        logger.warning(
-            "FLAME model weights not found — cannot reconstruct face mesh. "
-            "Run a TEASER extraction with weights downloaded to enable face viz."
+        raise ValueError(
+            "FLAME model weights not found — cannot reconstruct face mesh.\n"
+            "\n"
+            "The FLAME generic model (generic_model.pkl) requires registration:\n"
+            "  1. Register at https://flame.is.tue.mpg.de\n"
+            "  2. Download the FLAME 2020 model archive and extract generic_model.pkl\n"
+            "  3. Download the FLAME Vertex Masks archive and extract FLAME_masks.pkl\n"
+            "  4. Place it at:\n"
+            "       ~/.cache/sltk/weights/teaser/flame_assets/generic_model.pkl\n"
+            "     or point to the containing directory via:\n"
+            "       export SLTK_FLAME_ASSETS_DIR=/path/to/flame_assets/\n"
+            "\n"
+            "The eyelid/landmark files (l_eyelid.npy etc.) auto-download with:\n"
+            "       sltk extract teaser video.mp4 -o face.h5"
         )
-        return None
     verts = result["vertices"][0].cpu().numpy()  # (5023, 3)
     flame_faces = proc._flame.faces_tensor.cpu().numpy()  # (F, 3)
 

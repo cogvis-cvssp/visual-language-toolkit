@@ -8,6 +8,7 @@ Provides consistent interfaces for different extraction backends:
 - TEASER: FLAME 3D face parameters (jaw, expression, shape, eyelid, head pose)
 - RTMPose: 133 COCO-WholeBody keypoints (body, foot, face, hands)
 - Uplift: 2D to 3D pose conversion
+- EHM: Expressive Human Mesh — fuses NLF body + WiLoR hands + TEASER face into a unified mesh
 
 Example usage:
     from sltk.extraction import MediaPipeExtractor, extract_mediapipe
@@ -103,6 +104,15 @@ def __getattr__(name):
 
         return locals()[name]
 
+    elif name in ("EHMExtractor", "EHMConfig", "assemble_ehm"):
+        from sltk.extraction.ehm import (
+            EHMConfig,
+            EHMExtractor,
+            assemble_ehm,
+        )
+
+        return locals()[name]
+
     elif name in ("DepthExtractor", "DepthExtractionConfig"):
         from sltk.extraction.depth_extraction import (
             DepthExtractionConfig,
@@ -154,6 +164,10 @@ __all__ = [
     # SMPLFX Fitting
     "SMPLFXFitter",
     "SMPLFXFittingConfig",
+    # EHM unified mesh
+    "EHMExtractor",
+    "EHMConfig",
+    "assemble_ehm",
     # Depth Extraction
     "DepthExtractor",
     "DepthExtractionConfig",

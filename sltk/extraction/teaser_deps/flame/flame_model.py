@@ -34,8 +34,22 @@ from sltk.extraction.weights import WEIGHTS_DIR
 
 logger = logging.getLogger(__name__)
 
-# Base directory for FLAME assets bundled in VLTK
+# Base directory for FLAME assets bundled in the project tree
 _FLAME_ASSETS = WEIGHTS_DIR / "teaser" / "flame_assets"
+
+
+def _resolve_flame_assets() -> Path:
+    """Return the flame_assets directory: bundled path first, then HF cache."""
+    if _FLAME_ASSETS.exists():
+        return _FLAME_ASSETS
+    try:
+        from sltk.weights.hub import get_cache_dir
+        cached = get_cache_dir() / "teaser" / "flame_assets"
+        if cached.exists():
+            return cached
+    except (ImportError, ModuleNotFoundError):
+        pass
+    return _FLAME_ASSETS  # preserves original FileNotFoundError on open()
 
 
 def _ensure_chumpy_stub() -> None:
@@ -125,17 +139,18 @@ class FLAME(nn.Module):
     ) -> None:
         super().__init__()
 
+        assets = _resolve_flame_assets()
         if flame_model_path is None:
-            flame_model_path = _FLAME_ASSETS / "generic_model.pkl"
+            flame_model_path = assets / "generic_model.pkl"
         if flame_lmk_embedding_path is None:
-            flame_lmk_embedding_path = _FLAME_ASSETS / "landmark_embedding.npy"
+            flame_lmk_embedding_path = assets / "landmark_embedding.npy"
 
         _ensure_chumpy_stub()
         with open(flame_model_path, "rb") as fp:
             ss = pickle.load(fp, encoding="latin1")
             flame_model = _Struct(**ss)
 
-        masks_path = _FLAME_ASSETS / "FLAME_masks.pkl"
+        masks_path = assets / "FLAME_masks.pkl"
         with open(masks_path, "rb") as fp:
             self.flame_masks = pickle.load(fp, encoding="latin1")
 
@@ -180,13 +195,13 @@ class FLAME(nn.Module):
         # Eyelid offsets
         self.register_buffer(
             "l_eyelid",
-            torch.from_numpy(np.load(str(_FLAME_ASSETS / "l_eyelid.npy"))).to(
+            torch.from_numpy(np.load(str(assets / "l_eyelid.npy"))).to(
                 self.dtype
             )[None],
         )
         self.register_buffer(
             "r_eyelid",
-            torch.from_numpy(np.load(str(_FLAME_ASSETS / "r_eyelid.npy"))).to(
+            torch.from_numpy(np.load(str(assets / "r_eyelid.npy"))).to(
                 self.dtype
             )[None],
         )
@@ -240,17 +255,22 @@ class FLAME(nn.Module):
             curr_idx = self.parents[curr_idx]
         self.register_buffer("neck_kin_chain", torch.stack(neck_kin_chain))
 
-        # MediaPipe landmark embeddings
-        mp_path = _FLAME_ASSETS / "mediapipe_landmark_embedding.npz"
-        lmk_embeddings_mp = np.load(str(mp_path))
-        self.register_buffer(
-            "mp_lmk_faces_idx",
-            torch.from_numpy(lmk_embeddings_mp["lmk_face_idx"].astype("int32")).long(),
-        )
-        self.register_buffer(
-            "mp_lmk_bary_coords",
-            torch.from_numpy(lmk_embeddings_mp["lmk_b_coords"]).to(self.dtype),
-        )
+        # MediaPipe landmark embeddings (optional — not required for mesh reconstruction)
+        mp_path = assets / "mediapipe_landmark_embedding.npz"
+        if mp_path.exists():
+            lmk_embeddings_mp = np.load(str(mp_path))
+            self.register_buffer(
+                "mp_lmk_faces_idx",
+                torch.from_numpy(lmk_embeddings_mp["lmk_face_idx"].astype("int32")).long(),
+            )
+            self.register_buffer(
+                "mp_lmk_bary_coords",
+                torch.from_numpy(lmk_embeddings_mp["lmk_b_coords"]).to(self.dtype),
+            )
+            self._has_mp_landmarks = True
+        else:
+            logger.debug("mediapipe_landmark_embedding.npz not found — landmarks_mp will be None")
+            self._has_mp_landmarks = False
 
     def _find_dynamic_lmk_idx_and_bcoords(
         self,
@@ -447,12 +467,14 @@ class FLAME(nn.Module):
             self.full_lmk_faces_idx.repeat(bz, 1),
             self.full_lmk_bary_coords.repeat(bz, 1, 1),
         )
-        landmarksmp = vertices2landmarks(
-            vertices,
-            self.faces_tensor,
-            self.mp_lmk_faces_idx.repeat(bz, 1),
-            self.mp_lmk_bary_coords.repeat(bz, 1, 1),
-        )
+        landmarksmp = None
+        if self._has_mp_landmarks:
+            landmarksmp = vertices2landmarks(
+                vertices,
+                self.faces_tensor,
+                self.mp_lmk_faces_idx.repeat(bz, 1),
+                self.mp_lmk_bary_coords.repeat(bz, 1, 1),
+            )
 
         return {
             "vertices": vertices,

@@ -12,6 +12,7 @@ SLTK computes several feature representations from extracted pose data:
 | Angle features | 104 | Body + hand poses | General analysis |
 | HaMeR features | 288 | WiLoR MANO params | Hand representation |
 | Body angles from SMPLX | 22 | NLF H5 | Body analysis |
+| EHM whole-body joints | (T, J, 3) | NLF + WiLoR + TEASER H5s | Unified body analysis |
 | SignRep embeddings | 768 | Raw video | Spotting, similarity |
 
 ## WiLoR Segmenter Features (192-dim)
@@ -72,6 +73,45 @@ hamer = compute_hamer_features(
 print(f"HaMeR features: {hamer.shape}")  # (T, 288)
 # = 2 x (135 hand_pose + 9 global_orient)
 ```
+
+## EHM Whole-Body Keypoints
+
+`get_ehm_keypoints` runs the EHM forward pass in-memory from pre-extracted H5
+files and returns a dense `(T, J, 3)` joint array — no separate EHM H5 file is
+needed. NLF is required; WiLoR and TEASER are optional.
+
+```python
+from sltk.processing.features import get_ehm_keypoints
+
+joints, fps = get_ehm_keypoints(
+    nlf_h5="video_nlf.h5",
+    wilor_h5="video_wilor.h5",   # optional — uses SMPL-X hands when absent
+    teaser_h5="video_teaser.h5", # optional — uses SMPL-X head when absent
+)
+print(f"Joints: {joints.shape}")  # (T, J, 3) — J determined by SMPL-X assets
+```
+
+**Joint layout** (`joints[t]` is `(J, 3)` float32 in NLF camera space, metres):
+
+| Slice | Content |
+|-------|---------|
+| `joints[:, :55]` | SMPL-X body joints — same layout as NLF `joints3d` |
+| `joints[:, 55:]` | MediaPipe face landmarks + extra SMPL-X joints |
+
+The first 55 joints always align with NLF, so they can feed
+`compute_body_angles_from_smplx` directly:
+
+```python
+from sltk.processing.features import compute_body_angles_from_smplx
+
+smplx_joints = joints[:, :55, :]               # (T, 55, 3)
+body_angles = compute_body_angles_from_smplx(smplx_joints)  # (T, 22)
+```
+
+> **Requirements** — EHM needs SMPL-X, FLAME, and MANO asset directories.
+> Set `SLTK_SMPLX_ASSETS_DIR`, `SLTK_FLAME_ASSETS_DIR`, and `SLTK_MANO_DIR`
+> (or place the assets in the default weight cache). GPU is used automatically
+> when available.
 
 ## Loading Combined Features from H5
 

@@ -55,9 +55,10 @@ class TestWeightRegistries:
 
         # Hub registries
         assert "teaser" in MODEL_FILES
-        assert "Teaser.pt" in MODEL_FILES["teaser"]
+        assert "teaser/Teaser.pt" in MODEL_FILES["teaser"]
+        assert any("l_eyelid.npy" in f for f in MODEL_FILES["teaser"])
         assert "teaser" in MODEL_SIZES_MB
-        assert MODEL_SIZES_MB["teaser"] == 360.0
+        assert MODEL_SIZES_MB["teaser"] == 520.0
         assert "teaser" in MODEL_ENV_VARS
         assert MODEL_ENV_VARS["teaser"] == "SLTK_TEASER_CHECKPOINT"
         assert "teaser_checkpoint" in WEIGHT_TO_MODEL
@@ -65,7 +66,7 @@ class TestWeightRegistries:
 
         # weights.py registries
         assert "teaser_checkpoint" in WEIGHT_PATHS_RELATIVE
-        assert WEIGHT_PATHS_RELATIVE["teaser_checkpoint"] == "Teaser.pt"
+        assert WEIGHT_PATHS_RELATIVE["teaser_checkpoint"] == "teaser/Teaser.pt"
         assert "teaser_checkpoint" in ENV_OVERRIDES
         assert ENV_OVERRIDES["teaser_checkpoint"] == "SLTK_TEASER_CHECKPOINT"
 
@@ -116,9 +117,10 @@ class TestGetWeightPath:
         """If weight exists in HF cache dir, return it without downloading."""
         from sltk.extraction.weights import get_weight_path
 
-        # Point cache dir to tmp_path and create the file
+        # Point cache dir to tmp_path and create the file at its correct subpath.
         monkeypatch.setattr("sltk.weights.hub.get_cache_dir", lambda: tmp_path)
-        cached = tmp_path / "Teaser.pt"
+        cached = tmp_path / "teaser" / "Teaser.pt"
+        cached.parent.mkdir(parents=True, exist_ok=True)
         cached.touch()
 
         # Clear env var so it doesn't interfere
@@ -139,17 +141,19 @@ class TestEnsureWeights:
             ensure_weights("nonexistent_model")
 
     def test_all_cached_returns_immediately(self, tmp_path, monkeypatch):
-        from sltk.weights.hub import ensure_weights
+        from sltk.weights.hub import MODEL_FILES, ensure_weights
 
         monkeypatch.setattr("sltk.weights.hub.get_cache_dir", lambda: tmp_path)
 
-        # Create the cached file
-        cached = tmp_path / "Teaser.pt"
-        cached.write_bytes(b"fake weights")
+        # Create all teaser files so ensure_weights finds them cached and returns immediately.
+        for rel in MODEL_FILES["teaser"]:
+            p = tmp_path / rel
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_bytes(b"fake weights")
 
         paths = ensure_weights("teaser")
-        assert "Teaser.pt" in paths
-        assert paths["Teaser.pt"] == cached
+        assert "teaser/Teaser.pt" in paths
+        assert paths["teaser/Teaser.pt"] == tmp_path / "teaser" / "Teaser.pt"
 
     @patch("sltk.weights.hub._prompt_download", return_value=False)
     def test_declined_download_raises(self, mock_prompt, tmp_path, monkeypatch):
@@ -163,49 +167,42 @@ class TestEnsureWeights:
 
     @patch("sltk.weights.hub._should_auto_download", return_value=True)
     def test_auto_download_skips_prompt(self, mock_auto, tmp_path, monkeypatch):
-        from sltk.weights.hub import ensure_weights
+        from sltk.weights.hub import MODEL_FILES, ensure_weights
 
         monkeypatch.setattr("sltk.weights.hub.get_cache_dir", lambda: tmp_path)
 
-        mock_hf_download = MagicMock(return_value=str(tmp_path / "Teaser.pt"))
+        mock_hf_download = MagicMock(return_value=str(tmp_path / "teaser" / "Teaser.pt"))
         with patch("sltk.weights.hub.hf_hub_download", mock_hf_download, create=True):
-            # Patch the import inside ensure_weights
             with patch.dict(
                 "sys.modules",
-                {
-                    "huggingface_hub": MagicMock(
-                        hf_hub_download=mock_hf_download,
-                    )
-                },
+                {"huggingface_hub": MagicMock(hf_hub_download=mock_hf_download)},
             ):
                 ensure_weights("teaser", confirm=True)
 
-        mock_hf_download.assert_called_once()
-        call_kwargs = mock_hf_download.call_args
-        assert (
-            call_kwargs.kwargs["filename"] == "Teaser.pt"
-            or call_kwargs[1].get("filename") == "Teaser.pt"
-        )
+        # One call per missing file in MODEL_FILES["teaser"]
+        assert mock_hf_download.call_count == len(MODEL_FILES["teaser"])
+        filenames = [
+            c.kwargs.get("filename") or c[1].get("filename")
+            for c in mock_hf_download.call_args_list
+        ]
+        assert "teaser/Teaser.pt" in filenames
 
     def test_confirm_false_skips_prompt(self, tmp_path, monkeypatch):
-        from sltk.weights.hub import ensure_weights
+        from sltk.weights.hub import MODEL_FILES, ensure_weights
 
         monkeypatch.setattr("sltk.weights.hub.get_cache_dir", lambda: tmp_path)
         monkeypatch.delenv("SLTK_AUTO_DOWNLOAD", raising=False)
 
-        mock_hf_download = MagicMock(return_value=str(tmp_path / "Teaser.pt"))
+        mock_hf_download = MagicMock(return_value=str(tmp_path / "teaser" / "Teaser.pt"))
 
         with patch.dict(
             "sys.modules",
-            {
-                "huggingface_hub": MagicMock(
-                    hf_hub_download=mock_hf_download,
-                )
-            },
+            {"huggingface_hub": MagicMock(hf_hub_download=mock_hf_download)},
         ):
             ensure_weights("teaser", confirm=False)
 
-        mock_hf_download.assert_called_once()
+        # One call per missing file in MODEL_FILES["teaser"] — no prompt was shown
+        assert mock_hf_download.call_count == len(MODEL_FILES["teaser"])
 
     def test_prompt_download_shows_teaser_info(self, monkeypatch):
         """Verify _prompt_download displays correct teaser info."""
@@ -223,7 +220,7 @@ class TestEnsureWeights:
         assert result is False  # Non-interactive declines
         output = stderr.getvalue()
         assert "TEASER" in output
-        assert "360 MB" in output
+        assert "520 MB" in output
         assert "SLTK_TEASER_CHECKPOINT" in output
         assert "cogvis-cvssp/vltk" in output
 
@@ -238,11 +235,15 @@ class TestEnsureWeightByName:
         assert result is None
 
     def test_teaser_checkpoint_resolves(self, tmp_path, monkeypatch):
-        from sltk.weights.hub import ensure_weight_by_name
+        from sltk.weights.hub import MODEL_FILES, ensure_weight_by_name
 
         monkeypatch.setattr("sltk.weights.hub.get_cache_dir", lambda: tmp_path)
-        cached = tmp_path / "Teaser.pt"
-        cached.write_bytes(b"fake")
+        # Populate all teaser files so ensure_weights finds them all cached
+        # and returns immediately without triggering a download prompt.
+        for rel in MODEL_FILES["teaser"]:
+            p = tmp_path / rel
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_bytes(b"fake")
 
         result = ensure_weight_by_name("teaser_checkpoint")
-        assert result == cached
+        assert result == tmp_path / "teaser" / "Teaser.pt"

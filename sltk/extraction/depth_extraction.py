@@ -351,9 +351,12 @@ class DepthExtractor:
 
         # -- Concatenate and write --
         with h5py.File(str(output_path), "w") as hf:
-            hf.attrs["video_path"] = str(video_path)
+            hf.attrs["video_path"] = Path(video_path).name
             hf.attrs["h5_keypoints"] = str(rtm_h5)
             hf.attrs["encoder"] = cfg.encoder
+            hf.attrs["fps"] = float(fps)
+            hf.attrs["resolution"] = [original_h, original_w]
+            hf.attrs["is_horizontal"] = bool(original_w > original_h)
 
             if intrinsics is not None:
                 hf.attrs["focal_x"] = intrinsics["focal_x"]

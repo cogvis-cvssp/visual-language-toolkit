@@ -60,6 +60,8 @@ ENV_OVERRIDES = {
     "smplfx_flame_corr": "SLTK_SMPLFX_FLAME_CORR",
     "depth_anything_vits": "SLTK_DEPTH_ANYTHING_VITS",
     "depth_anything_vitl": "SLTK_DEPTH_ANYTHING_VITL",
+    "smplx_assets_dir": "SLTK_SMPLX_ASSETS_DIR",
+    "flame_assets_dir": "SLTK_FLAME_ASSETS_DIR",
 }
 
 # Relative paths within any weights directory (bundled or cache)
@@ -75,7 +77,10 @@ WEIGHT_PATHS_RELATIVE = {
     "signrep_checkpoint": "signrep/ckpt.pt",
     "segmentor": "segmentor/segmentor_v2.ckpt",
     "segmentor_v2": "segmentor/segmentor_v2.ckpt",
-    "teaser_checkpoint": "Teaser.pt",
+    "teaser_checkpoint": "teaser/Teaser.pt",
+    # EHM asset directories (directories, not files — resolved from env or cache)
+    "smplx_assets_dir": "nlf",
+    "flame_assets_dir": "teaser/flame_assets",
 }
 
 # Default paths within the bundled weights directory

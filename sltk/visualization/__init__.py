@@ -38,4 +38,6 @@ __all__ = [
     "render_mano_hands",
     "render_mesh_frame",
     "render_smplx_body",
+    "render_stitched_avatar_ehm",
+    "render_composite_aligned_frame_ehm",
 ]

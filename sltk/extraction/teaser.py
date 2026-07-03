@@ -78,6 +78,22 @@ class TeaserConfig(ExtractionConfig):
             if bundled:
                 self.checkpoint_path = str(bundled)
 
+        # Ensure flame_assets (eyelid npy files, landmark embeddings) are
+        # present alongside the checkpoint.  These live in the same HF model
+        # group ("teaser") but are not checked by get_weight_path above when
+        # the checkpoint already exists in cache.
+        try:
+            from sltk.weights.hub import MODEL_FILES, ensure_weights, get_cache_dir
+
+            cache_dir = get_cache_dir()
+            missing = [
+                rel for rel in MODEL_FILES.get("teaser", []) if not (cache_dir / rel).exists()
+            ]
+            if missing:
+                ensure_weights("teaser")
+        except Exception:
+            pass  # non-fatal: extraction will raise a clearer error if files are truly absent
+
 
 # ---------------------------------------------------------------------------
 # Extractor
@@ -235,7 +251,7 @@ class TeaserExtractor(PoseExtractor):
             )
 
             if output_path is not None:
-                self._save_teaser_results(merged, output_path, info)
+                self._save_teaser_results(merged, output_path, info, video_path)
 
             return result
 
@@ -417,6 +433,7 @@ class TeaserExtractor(PoseExtractor):
         results: dict[str, Any],
         output_path: str | Path,
         video_info: dict[str, Any],
+        video_path: str | Path | None = None,
     ) -> None:
         """Save TEASER results in the canonical dense detection schema."""
         from sltk.io.detections import DetectionSequence
@@ -426,10 +443,15 @@ class TeaserExtractor(PoseExtractor):
             "fps": video_info["fps"],
             "num_frames": video_info["num_frames"],
         }
+        extra_attrs: dict[str, Any] = {}
         if "width" in video_info and "height" in video_info:
-            attrs["resolution"] = (video_info["width"], video_info["height"])
+            h, w = video_info["height"], video_info["width"]
+            attrs["resolution"] = (h, w)
+            extra_attrs["is_horizontal"] = bool(w > h)
+        if video_path is not None:
+            extra_attrs["video_path"] = Path(video_path).name
         DetectionSequence.from_extractor_results(results, attrs).save(
-            Path(output_path), compress=self.config.compress
+            Path(output_path), compress=self.config.compress, extra_attrs=extra_attrs
         )
 
     # -------------------------------------------------------------------

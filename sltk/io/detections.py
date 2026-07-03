@@ -194,7 +194,7 @@ def open_legacy_h5(path):
     without modification.
     """
     with h5py.File(str(path), "r") as hf:
-        canonical = int(hf.attrs.get("schema_version", 0)) >= 2
+        canonical = float(hf.attrs.get("schema_version", 0)) >= 2
     if not canonical:
         with h5py.File(str(path), "r") as hf:
             yield hf
@@ -307,7 +307,12 @@ class DetectionSequence:
         reusing the same densification as the legacy file reader."""
         return _load_legacy(_MappingH5(results, attrs), None)
 
-    def save(self, path: str | Path, compress: bool = True) -> Path:
+    def save(
+        self,
+        path: str | Path,
+        compress: bool = True,
+        extra_attrs: dict[str, Any] | None = None,
+    ) -> Path:
         """Write this sequence to the canonical dense schema H5."""
         return save_detections(
             path,
@@ -324,6 +329,7 @@ class DetectionSequence:
             person_id=self.person_id,
             params=self.params or None,
             resolution=self.attrs.get("resolution"),
+            extra_attrs=extra_attrs,
             compress=compress,
         )
 
