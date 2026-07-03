@@ -306,6 +306,123 @@ export SLTK_SMPLX_MODEL=/path/to/SMPLX_NEUTRAL.npz
 export SLTK_NLF_SMPLX=/path/to/SMPLX_NEUTRAL.npz
 ```
 
+#### FLAME (required for TEASER face extraction)
+
+1. Register and download from **[flame.is.tue.mpg.de](https://flame.is.tue.mpg.de)**
+2. Obtain the FLAME 2020 model archive. Extract into a directory that contains:
+
+```
+<flame_assets_dir>/
+├── FLAME2020/
+│   └── generic_model.pkl     # FLAME 2020 generic model
+├── landmark_embedding.npy    # 68-point landmark embedding
+├── mediapipe_landmark_embedding.npz
+├── l_eyelid.npy              # left eyelid blend shapes
+└── r_eyelid.npy              # right eyelid blend shapes
+```
+
+3. Either place the directory at the default cache path:
+
+```
+~/.cache/sltk/weights/teaser/flame_assets/
+```
+
+Or point to a custom location:
+
+```bash
+export SLTK_FLAME_ASSETS_DIR=/path/to/flame_assets/
+```
+
+If the FLAME files cannot be found, TEASER extraction will raise `FileNotFoundError` with the expected path.
+
+---
+
+### EHM Whole-Body Mesh (SMPL-X + MANO + FLAME asset directories)
+
+The EHM module (`EHMExtractor`, `get_ehm_keypoints`, EHM mesh rendering in NB07)
+fuses body, hand, and face models into a single seamless mesh.  It requires **all
+three** model asset directories, each containing multiple files.
+
+#### SMPL-X assets directory (`SLTK_SMPLX_ASSETS_DIR`)
+
+This is a single directory holding SMPL-X *and* FLAME model files co-located
+(required by the EHM SMPLX class):
+
+```
+<smplx_assets_dir>/
+├── SMPLX_NEUTRAL_2020.npz       # SMPL-X neutral model (2020 release)
+├── flame_generic_model.pkl      # FLAME generic model (for head substitution)
+├── SMPL-X__FLAME_vertex_ids.npy # SMPL-X → FLAME vertex correspondence
+├── MANO_SMPLX_vertex_ids.pkl    # SMPL-X → MANO vertex correspondence
+├── smplx_extra_joints.yaml      # extra joint definitions
+├── SMPLX_to_J14.pkl             # J14 joint regressor (optional)
+├── mediapipe_landmark_embedding.npz
+├── 203_landmark_embeding.npz    # optional
+├── flame_l_eyelid.npy           # optional
+├── flame_r_eyelid.npy           # optional
+└── selected_lowerhead.npy       # optional
+```
+
+These files come from the **SMPL-X** download page at
+[smpl-x.is.tue.mpg.de](https://smpl-x.is.tue.mpg.de) (the `SMPL-X Models`
+archive) and supplementary FLAME files from [flame.is.tue.mpg.de](https://flame.is.tue.mpg.de).
+
+Default cache location (no env var needed if files are present):
+
+```
+~/.cache/sltk/weights/nlf/
+```
+
+Or point to a custom directory:
+
+```bash
+export SLTK_SMPLX_ASSETS_DIR=/path/to/smplx_assets/
+```
+
+#### FLAME assets directory (`SLTK_FLAME_ASSETS_DIR`)
+
+```
+<flame_assets_dir>/
+├── FLAME2020/
+│   └── generic_model.pkl
+├── landmark_embedding.npy
+├── mediapipe_landmark_embedding.npz
+├── l_eyelid.npy
+├── r_eyelid.npy
+├── 203_landmark_embeding.npz   # optional
+└── selected_lowerhead.npy      # optional
+```
+
+Default cache location:
+
+```
+~/.cache/sltk/weights/teaser/flame_assets/
+```
+
+Or:
+
+```bash
+export SLTK_FLAME_ASSETS_DIR=/path/to/flame_assets/
+# Falls back to SLTK_SMPLX_ASSETS_DIR when unset (use if files are co-located)
+```
+
+#### MANO assets directory (`SLTK_MANO_DIR`)
+
+Same as the WiLoR MANO setup above — reused automatically by EHM.
+
+#### Verify EHM asset resolution
+
+```python
+from sltk.extraction.weights import get_weight_path
+
+print("smplx_assets_dir:", get_weight_path("smplx_assets_dir"))
+print("flame_assets_dir:", get_weight_path("flame_assets_dir"))
+print("mano_dir        :", get_weight_path("wilor_mano_dir"))
+```
+
+All three should print a path (not `None`) before using `get_ehm_keypoints` or
+any EHM visualization function.
+
 If the files cannot be found in any of these locations, SLTK will print instructions pointing to the download pages.
 
 ## Troubleshooting

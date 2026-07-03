@@ -416,9 +416,11 @@ All weights auto-download from [HuggingFace Hub](https://huggingface.co/cogvis-c
 | SignRep (embedding) | ~350 MB | HF Hub (auto) | `SLTK_SIGNREP_CHECKPOINT` |
 | Segmenter | ~180 MB | HF Hub (auto) | `SLTK_SEGMENTOR_V2_CHECKPOINT` |
 | **MANO** (hand model) | ~6 MB | [mano.is.tue.mpg.de](https://mano.is.tue.mpg.de) ⚠️ | `SLTK_MANO_DIR` |
-| **SMPL-X** (body model) | ~300 MB | [smpl-x.is.tue.mpg.de](https://smpl-x.is.tue.mpg.de) ⚠️ | `SLTK_SMPLX_MODEL` |
+| **SMPL-X** (body model, NLF) | ~300 MB | [smpl-x.is.tue.mpg.de](https://smpl-x.is.tue.mpg.de) ⚠️ | `SLTK_SMPLX_MODEL` |
+| **FLAME** (face model, TEASER) | ~150 MB | [flame.is.tue.mpg.de](https://flame.is.tue.mpg.de) ⚠️ | `SLTK_FLAME_ASSETS_DIR` |
+| **SMPL-X assets dir** (EHM / viz) | ~500 MB | [smpl-x.is.tue.mpg.de](https://smpl-x.is.tue.mpg.de) ⚠️ | `SLTK_SMPLX_ASSETS_DIR` |
 
-⚠️ MANO and SMPL-X require registration on the authors' websites and cannot be auto-downloaded. See [Installation Guide](https://sign-language-toolkit.readthedocs.io/en/latest/getting-started/installation/#mano-and-smpl-x-models-license-gated) for setup instructions.
+⚠️ MANO, SMPL-X, and FLAME require registration on the authors' websites and cannot be auto-downloaded. See the [Installation Guide](https://sign-language-toolkit.readthedocs.io/en/latest/getting-started/installation/#mano-and-smpl-x-models-license-gated) for step-by-step setup instructions.
 
 Set `SLTK_AUTO_DOWNLOAD=1` to skip the confirmation prompt for HF models. Set `SLTK_WEIGHTS_DIR` to override the cache location.
 

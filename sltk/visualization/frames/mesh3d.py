@@ -137,8 +137,16 @@ def _get_smplx_model():
     smplx_path = get_weight_path("nlf_smplx")
     if smplx_path is None:
         raise FileNotFoundError(
-            "SMPLX_NEUTRAL.npz not found. Run an NLF extraction first to "
-            "download weights, or set SLTK_NLF_SMPLX=/path/to/SMPLX_NEUTRAL.npz"
+            "SMPL-X neutral model not found (SMPLX_NEUTRAL.npz).\n"
+            "\n"
+            "Download steps:\n"
+            "  1. Register at https://smpl-x.is.tue.mpg.de\n"
+            "  2. Download 'SMPL-X Models' and extract SMPLX_NEUTRAL.npz\n"
+            "  3. Place the file at:\n"
+            "       ~/.cache/sltk/weights/nlf/SMPLX_NEUTRAL.npz\n"
+            "     or point to it via:\n"
+            "       export SLTK_NLF_SMPLX=/path/to/SMPLX_NEUTRAL.npz\n"
+            "\n"
         )
 
     model = smplx_lib.create(
@@ -448,10 +456,20 @@ def _reconstruct_teaser_for_frame(
         result = proc.reconstruct_from_params(flame_params)
     except FileNotFoundError:
         raise ValueError(
-            "FLAME model weights not found — cannot reconstruct face mesh. "
-            "Run a TEASER extraction with weights downloaded to enable face viz."
+            "FLAME model weights not found — cannot reconstruct face mesh.\n"
+            "\n"
+            "The FLAME generic model (generic_model.pkl) requires registration:\n"
+            "  1. Register at https://flame.is.tue.mpg.de\n"
+            "  2. Download the FLAME 2020 model archive and extract generic_model.pkl\n"
+            "  3. Download the FLAME Vertex Masks archive and extract FLAME_masks.pkl\n"
+            "  4. Place it at:\n"
+            "       ~/.cache/sltk/weights/teaser/flame_assets/generic_model.pkl\n"
+            "     or point to the containing directory via:\n"
+            "       export SLTK_FLAME_ASSETS_DIR=/path/to/flame_assets/\n"
+            "\n"
+            "The eyelid/landmark files (l_eyelid.npy etc.) auto-download with:\n"
+            "       sltk extract teaser video.mp4 -o face.h5"
         )
-        return None
     verts = result["vertices"][0].cpu().numpy()  # (5023, 3)
     flame_faces = proc._flame.faces_tensor.cpu().numpy()  # (F, 3)
 

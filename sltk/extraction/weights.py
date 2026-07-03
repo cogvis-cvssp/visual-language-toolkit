@@ -77,7 +77,7 @@ WEIGHT_PATHS_RELATIVE = {
     "signrep_checkpoint": "signrep/ckpt.pt",
     "segmentor": "segmentor/segmentor_v2.ckpt",
     "segmentor_v2": "segmentor/segmentor_v2.ckpt",
-    "teaser_checkpoint": "Teaser.pt",
+    "teaser_checkpoint": "teaser/Teaser.pt",
     # EHM asset directories (directories, not files — resolved from env or cache)
     "smplx_assets_dir": "nlf",
     "flame_assets_dir": "teaser/flame_assets",

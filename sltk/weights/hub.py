@@ -61,6 +61,13 @@ MODEL_FILES: dict[str, list[str]] = {
     "nlf": [
         "nlf/nlf_l_multi_0.3.2.torchscript",
         "nlf/yolov8x.pt",
+        # SMPL-X related files that can be auto-downloaded from HF Hub (not license-gated) are included here.
+        "nlf/MANO_SMPLX_vertex_ids.pkl",
+        "nlf/SMPL-X__FLAME_vertex_ids.npy",
+        "nlf/SMPLX_to_J14.pkl",
+        "nlf/flame_l_eyelid.npy",
+        "nlf/flame_r_eyelid.npy",
+        "nlf/mediapipe_landmark_embedding.npz"
     ],
     "signrep": [
         "signrep/ckpt.pt",
@@ -69,7 +76,11 @@ MODEL_FILES: dict[str, list[str]] = {
         "segmentor/segmentor_v2.ckpt",
     ],
     "teaser": [
-        "Teaser.pt",
+        "teaser/Teaser.pt",
+        "teaser/flame_assets/l_eyelid.npy",
+        "teaser/flame_assets/r_eyelid.npy",
+        "teaser/flame_assets/landmark_embedding.npy",
+        "teaser/flame_assets/mediapipe_landmark_embedding.npz",
     ],
 }
 
@@ -79,7 +90,7 @@ MODEL_SIZES_MB: dict[str, float] = {
     "nlf": 540.0,
     "signrep": 350.0,
     "segmentor": 180.0,
-    "teaser": 360.0,
+    "teaser": 520.0,
 }
 
 # Map weight registry names (from weights.py) to model groups
