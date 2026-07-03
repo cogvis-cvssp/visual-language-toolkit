@@ -117,9 +117,10 @@ class TestGetWeightPath:
         """If weight exists in HF cache dir, return it without downloading."""
         from sltk.extraction.weights import get_weight_path
 
-        # Point cache dir to tmp_path and create the file
+        # Point cache dir to tmp_path and create the file at its correct subpath.
         monkeypatch.setattr("sltk.weights.hub.get_cache_dir", lambda: tmp_path)
-        cached = tmp_path / "Teaser.pt"
+        cached = tmp_path / "teaser" / "Teaser.pt"
+        cached.parent.mkdir(parents=True, exist_ok=True)
         cached.touch()
 
         # Clear env var so it doesn't interfere
@@ -180,7 +181,10 @@ class TestEnsureWeights:
 
         # One call per missing file in MODEL_FILES["teaser"]
         assert mock_hf_download.call_count == len(MODEL_FILES["teaser"])
-        filenames = [c.kwargs.get("filename") or c[1].get("filename") for c in mock_hf_download.call_args_list]
+        filenames = [
+            c.kwargs.get("filename") or c[1].get("filename")
+            for c in mock_hf_download.call_args_list
+        ]
         assert "teaser/Teaser.pt" in filenames
 
     def test_confirm_false_skips_prompt(self, tmp_path, monkeypatch):
