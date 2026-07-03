@@ -140,17 +140,19 @@ class TestEnsureWeights:
             ensure_weights("nonexistent_model")
 
     def test_all_cached_returns_immediately(self, tmp_path, monkeypatch):
-        from sltk.weights.hub import ensure_weights
+        from sltk.weights.hub import MODEL_FILES, ensure_weights
 
         monkeypatch.setattr("sltk.weights.hub.get_cache_dir", lambda: tmp_path)
 
-        # Create the cached file
-        cached = tmp_path / "Teaser.pt"
-        cached.write_bytes(b"fake weights")
+        # Create all teaser files so ensure_weights finds them cached and returns immediately.
+        for rel in MODEL_FILES["teaser"]:
+            p = tmp_path / rel
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_bytes(b"fake weights")
 
         paths = ensure_weights("teaser")
-        assert "Teaser.pt" in paths
-        assert paths["Teaser.pt"] == cached
+        assert "teaser/Teaser.pt" in paths
+        assert paths["teaser/Teaser.pt"] == tmp_path / "teaser" / "Teaser.pt"
 
     @patch("sltk.weights.hub._prompt_download", return_value=False)
     def test_declined_download_raises(self, mock_prompt, tmp_path, monkeypatch):
@@ -164,49 +166,39 @@ class TestEnsureWeights:
 
     @patch("sltk.weights.hub._should_auto_download", return_value=True)
     def test_auto_download_skips_prompt(self, mock_auto, tmp_path, monkeypatch):
-        from sltk.weights.hub import ensure_weights
+        from sltk.weights.hub import MODEL_FILES, ensure_weights
 
         monkeypatch.setattr("sltk.weights.hub.get_cache_dir", lambda: tmp_path)
 
-        mock_hf_download = MagicMock(return_value=str(tmp_path / "Teaser.pt"))
+        mock_hf_download = MagicMock(return_value=str(tmp_path / "teaser" / "Teaser.pt"))
         with patch("sltk.weights.hub.hf_hub_download", mock_hf_download, create=True):
-            # Patch the import inside ensure_weights
             with patch.dict(
                 "sys.modules",
-                {
-                    "huggingface_hub": MagicMock(
-                        hf_hub_download=mock_hf_download,
-                    )
-                },
+                {"huggingface_hub": MagicMock(hf_hub_download=mock_hf_download)},
             ):
                 ensure_weights("teaser", confirm=True)
 
-        mock_hf_download.assert_called_once()
-        call_kwargs = mock_hf_download.call_args
-        assert (
-            call_kwargs.kwargs["filename"] == "Teaser.pt"
-            or call_kwargs[1].get("filename") == "Teaser.pt"
-        )
+        # One call per missing file in MODEL_FILES["teaser"]
+        assert mock_hf_download.call_count == len(MODEL_FILES["teaser"])
+        filenames = [c.kwargs.get("filename") or c[1].get("filename") for c in mock_hf_download.call_args_list]
+        assert "teaser/Teaser.pt" in filenames
 
     def test_confirm_false_skips_prompt(self, tmp_path, monkeypatch):
-        from sltk.weights.hub import ensure_weights
+        from sltk.weights.hub import MODEL_FILES, ensure_weights
 
         monkeypatch.setattr("sltk.weights.hub.get_cache_dir", lambda: tmp_path)
         monkeypatch.delenv("SLTK_AUTO_DOWNLOAD", raising=False)
 
-        mock_hf_download = MagicMock(return_value=str(tmp_path / "Teaser.pt"))
+        mock_hf_download = MagicMock(return_value=str(tmp_path / "teaser" / "Teaser.pt"))
 
         with patch.dict(
             "sys.modules",
-            {
-                "huggingface_hub": MagicMock(
-                    hf_hub_download=mock_hf_download,
-                )
-            },
+            {"huggingface_hub": MagicMock(hf_hub_download=mock_hf_download)},
         ):
             ensure_weights("teaser", confirm=False)
 
-        mock_hf_download.assert_called_once()
+        # One call per missing file in MODEL_FILES["teaser"] — no prompt was shown
+        assert mock_hf_download.call_count == len(MODEL_FILES["teaser"])
 
     def test_prompt_download_shows_teaser_info(self, monkeypatch):
         """Verify _prompt_download displays correct teaser info."""
