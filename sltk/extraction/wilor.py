@@ -161,7 +161,7 @@ class WiLoRExtractor(PoseExtractor):
             if not hasattr(inspect, "getargspec"):
                 from collections import namedtuple as _nt
 
-                _ArgSpec = _nt("ArgSpec", ["args", "varargs", "keywords", "defaults"])
+                _ArgSpec = _nt("_ArgSpec", ["args", "varargs", "keywords", "defaults"])
 
                 def _getargspec(func):
                     s = inspect.getfullargspec(func)

@@ -34,7 +34,7 @@ if "chumpy" not in _sys.modules:
 # Keep the inspect shim as a belt-and-suspenders guard for any code path where
 # chumpy is imported before this module is loaded.
 if not hasattr(inspect, "getargspec"):
-    _ArgSpec = namedtuple("ArgSpec", ["args", "varargs", "keywords", "defaults"])
+    _ArgSpec = namedtuple("_ArgSpec", ["args", "varargs", "keywords", "defaults"])
 
     def _getargspec(func):
         s = inspect.getfullargspec(func)

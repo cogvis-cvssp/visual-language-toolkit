@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import os
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 
@@ -40,10 +41,10 @@ from sltk.visualization.frames.mesh3d import (  # noqa: F401
 # EHM model cache
 # ---------------------------------------------------------------------------
 
-_EHM_MODEL_CACHE: dict[str, object] = {}
+_EHM_MODEL_CACHE: dict[str, Any] = {}
 
 
-def _get_ehm_model(hand_mode: str = "mano") -> object:
+def _get_ehm_model(hand_mode: str = "mano") -> Any:
     """Load and cache an EHM model.
 
     Resolves asset directories via :func:`~sltk.extraction.weights.get_weight_path`
