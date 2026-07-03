@@ -160,6 +160,7 @@ class WiLoRExtractor(PoseExtractor):
             # any chumpy import so the real package can load on modern Python.
             if not hasattr(inspect, "getargspec"):
                 from collections import namedtuple as _nt
+
                 _ArgSpec = _nt("ArgSpec", ["args", "varargs", "keywords", "defaults"])
 
                 def _getargspec(func):
@@ -179,6 +180,7 @@ class WiLoRExtractor(PoseExtractor):
                     import chumpy  # noqa: F401
                 except (ImportError, AttributeError):
                     from sltk.extraction.wilor_deps import chumpy_stub
+
                     sys.modules["chumpy"] = chumpy_stub
 
             wilor_deps_path = Path(__file__).parent / "wilor_deps"

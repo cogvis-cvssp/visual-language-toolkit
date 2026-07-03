@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 
 # Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG) is
 # holder of all proprietary rights on this computer program.
@@ -14,15 +13,13 @@
 #
 # Contact: ps-license@tuebingen.mpg.de
 
-from __future__ import absolute_import
-from __future__ import print_function
-from __future__ import division
+
+import os
 
 import numpy as np
-import os
-import yaml
 import torch
 import torch.nn.functional as F
+import yaml
 from torch import nn
 
 
@@ -400,7 +397,7 @@ class JointsFromVerticesSelector(nn.Module):
             fname = os.path.expanduser(os.path.expandvars(fname))
             # print("fname")
             # print(fname)
-            with open(fname, "r") as f:
+            with open(fname) as f:
                 data = yaml.load(f, Loader=yaml.FullLoader)
 
             # d1=yaml.load(file,Loader=yaml.FullLoader)
@@ -454,7 +451,7 @@ def to_np(array, dtype=np.float32):
     return np.array(array, dtype=dtype)
 
 
-class Struct(object):
+class Struct:
     def __init__(self, **kwargs):
         for key, val in kwargs.items():
             setattr(self, key, val)

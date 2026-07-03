@@ -1,13 +1,14 @@
-import torch
 import numpy as np
+import torch
 import torch.nn as nn
+from scipy.signal import savgol_filter
+
+from .flame import FLAME, vertices2landmarks
+from .flame.lbs import blend_shapes, find_dynamic_lmk_idx_and_bcoords, lbs, vertices2joints
 from .mano import MANO
 from .smplx import SMPLX
-from .flame import FLAME, vertices2landmarks
-from .flame.lbs import lbs, find_dynamic_lmk_idx_and_bcoords, blend_shapes, vertices2joints
 from .utils import rotation_converter as converter
 from .utils.converter import axis_angles_to_matrix, matrix_to_axis_angle, matrix_to_rotation_6d
-from scipy.signal import savgol_filter
 
 
 class EHM(nn.Module):
@@ -36,7 +37,10 @@ class EHM(nn.Module):
             with_texture=with_texture,
         )
         self.flame = FLAME(
-            flame_assets_dir=flame_assets_dir, n_shape=n_shape, n_exp=n_exp, with_texture=with_texture
+            flame_assets_dir=flame_assets_dir,
+            n_shape=n_shape,
+            n_exp=n_exp,
+            with_texture=with_texture,
         )
         self.mano = MANO(
             mano_assets_dir,

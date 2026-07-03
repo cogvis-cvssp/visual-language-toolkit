@@ -826,20 +826,32 @@ def render_composite_aligned_frame(
 
     # Layer 1: body (back).
     frame = render_smplx_body(
-        frame, body_verts, body_faces_masked, nlf_cam_t,
-        focal_length=focal_length, mesh_color=body_color,
+        frame,
+        body_verts,
+        body_faces_masked,
+        nlf_cam_t,
+        focal_length=focal_length,
+        mesh_color=body_color,
     )
     # Layer 2: face (middle) — aligned FLAME verts are in NLF body convention.
     if face_aligned is not None:
         frame = render_smplx_body(
-            frame, face_aligned[0], face_aligned[1], nlf_cam_t,
-            focal_length=focal_length, mesh_color=face_color,
+            frame,
+            face_aligned[0],
+            face_aligned[1],
+            nlf_cam_t,
+            focal_length=focal_length,
+            mesh_color=face_color,
         )
     # Layer 3: hands (front).
     for verts, faces in hands:
         frame = render_smplx_body(
-            frame, verts, faces, nlf_cam_t,
-            focal_length=focal_length, mesh_color=hand_color,
+            frame,
+            verts,
+            faces,
+            nlf_cam_t,
+            focal_length=focal_length,
+            mesh_color=hand_color,
         )
 
     return frame
@@ -1072,7 +1084,9 @@ def render_composite_aligned_frame_ehm(
     scene = pyrender.Scene(bg_color=[0, 0, 0, 0.0], ambient_light=(0.3, 0.3, 0.3))
     figure_pose = trimesh.transformations.rotation_matrix(np.radians(180), [1, 0, 0])
 
-    m = trimesh.Trimesh(vertices=verts + trans, faces=faces, vertex_colors=vertex_colors, process=False)
+    m = trimesh.Trimesh(
+        vertices=verts + trans, faces=faces, vertex_colors=vertex_colors, process=False
+    )
     m.apply_transform(figure_pose)
     scene.add(pyrender.Mesh.from_trimesh(m))
 

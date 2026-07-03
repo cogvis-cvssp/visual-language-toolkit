@@ -1,6 +1,6 @@
-import torch
+
 import numpy as np
-from typing import Optional
+import torch
 import torch.nn.functional as F
 
 """ Rotation Converter
@@ -29,7 +29,7 @@ def rad2deg(tensor):
         >>> output = tgm.rad2deg(input)
     """
     if not torch.is_tensor(tensor):
-        raise TypeError("Input type is not a torch.Tensor. Got {}".format(type(tensor)))
+        raise TypeError(f"Input type is not a torch.Tensor. Got {type(tensor)}")
 
     return 180.0 * tensor / pi.to(tensor.device).type(tensor.dtype)
 
@@ -51,7 +51,7 @@ def deg2rad(tensor):
         >>> output = tgm.deg2rad(input)
     """
     if not torch.is_tensor(tensor):
-        raise TypeError("Input type is not a torch.Tensor. Got {}".format(type(tensor)))
+        raise TypeError(f"Input type is not a torch.Tensor. Got {type(tensor)}")
 
     return tensor * pi.to(tensor.device).type(tensor.dtype) / 180.0
 
@@ -100,11 +100,11 @@ def rotation_matrix_to_quaternion(rotation_matrix, eps=1e-6):
         >>> output = tgm.rotation_matrix_to_quaternion(input)  # Nx4
     """
     if not torch.is_tensor(rotation_matrix):
-        raise TypeError("Input type is not a torch.Tensor. Got {}".format(type(rotation_matrix)))
+        raise TypeError(f"Input type is not a torch.Tensor. Got {type(rotation_matrix)}")
 
     if len(rotation_matrix.shape) > 3:
         raise ValueError(
-            "Input size must be a three dimensional tensor. Got {}".format(rotation_matrix.shape)
+            f"Input size must be a three dimensional tensor. Got {rotation_matrix.shape}"
         )
     # if not rotation_matrix.shape[-2:] == (3, 4):
     #     raise ValueError(
@@ -203,11 +203,11 @@ def angle_axis_to_quaternion(angle_axis: torch.Tensor) -> torch.Tensor:
         >>> quaternion = tgm.angle_axis_to_quaternion(angle_axis)  # Nx3
     """
     if not torch.is_tensor(angle_axis):
-        raise TypeError("Input type is not a torch.Tensor. Got {}".format(type(angle_axis)))
+        raise TypeError(f"Input type is not a torch.Tensor. Got {type(angle_axis)}")
 
     if not angle_axis.shape[-1] == 3:
         raise ValueError(
-            "Input must be a tensor of shape Nx3 or 3. Got {}".format(angle_axis.shape)
+            f"Input must be a tensor of shape Nx3 or 3. Got {angle_axis.shape}"
         )
     # unpack input and compute conversion
     a0: torch.Tensor = angle_axis[..., 0:1]
@@ -288,11 +288,11 @@ def quaternion_to_angle_axis(quaternion: torch.Tensor):
         >>> angle_axis = tgm.quaternion_to_angle_axis(quaternion)  # Nx3
     """
     if not torch.is_tensor(quaternion):
-        raise TypeError("Input type is not a torch.Tensor. Got {}".format(type(quaternion)))
+        raise TypeError(f"Input type is not a torch.Tensor. Got {type(quaternion)}")
 
     if not quaternion.shape[-1] == 4:
         raise ValueError(
-            "Input must be a tensor of shape Nx4 or 4. Got {}".format(quaternion.shape)
+            f"Input must be a tensor of shape Nx4 or 4. Got {quaternion.shape}"
         )
     # unpack input and compute conversion
     q1: torch.Tensor = quaternion[..., 1]
@@ -477,8 +477,8 @@ def perspective_projection(
     points: torch.Tensor,
     translation: torch.Tensor,
     focal_length: torch.Tensor,
-    camera_center: Optional[torch.Tensor] = None,
-    rotation: Optional[torch.Tensor] = None,
+    camera_center: torch.Tensor | None = None,
+    rotation: torch.Tensor | None = None,
 ) -> torch.Tensor:
     """
     Computes the perspective projection of a set of 3D points.

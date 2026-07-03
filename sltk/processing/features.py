@@ -798,14 +798,10 @@ def get_ehm_keypoints(
         ext.load_model()
         body_params = ext._load_nlf_params(str(nlf_h5), num_frames)
         mano_params = (
-            ext._load_wilor_params(str(wilor_h5), num_frames)
-            if wilor_h5 is not None
-            else None
+            ext._load_wilor_params(str(wilor_h5), num_frames) if wilor_h5 is not None else None
         )
         flame_params = (
-            ext._load_teaser_params(str(teaser_h5), num_frames)
-            if teaser_h5 is not None
-            else None
+            ext._load_teaser_params(str(teaser_h5), num_frames) if teaser_h5 is not None else None
         )
         _, joints = ext._run_ehm_forward(body_params, flame_params, mano_params, num_frames)
 

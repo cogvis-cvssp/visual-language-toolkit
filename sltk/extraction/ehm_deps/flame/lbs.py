@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 
 # Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG) is
 # holder of all proprietary rights on this computer program.
@@ -14,11 +13,8 @@
 #
 # Contact: ps-license@tuebingen.mpg.de
 
-from __future__ import absolute_import
-from __future__ import division
 
 import numpy as np
-
 import torch
 import torch.nn.functional as F
 

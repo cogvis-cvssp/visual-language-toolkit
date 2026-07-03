@@ -11,6 +11,7 @@ try:
     import chumpy  # noqa: F401
 except (ImportError, AttributeError):
     from sltk.extraction.wilor_deps import chumpy_stub
+
     sys.modules.setdefault("chumpy", chumpy_stub)
     sys.modules.setdefault("chumpy.ch", chumpy_stub)
 

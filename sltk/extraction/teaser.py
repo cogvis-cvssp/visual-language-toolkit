@@ -78,6 +78,22 @@ class TeaserConfig(ExtractionConfig):
             if bundled:
                 self.checkpoint_path = str(bundled)
 
+        # Ensure flame_assets (eyelid npy files, landmark embeddings) are
+        # present alongside the checkpoint.  These live in the same HF model
+        # group ("teaser") but are not checked by get_weight_path above when
+        # the checkpoint already exists in cache.
+        try:
+            from sltk.weights.hub import MODEL_FILES, ensure_weights, get_cache_dir
+
+            cache_dir = get_cache_dir()
+            missing = [
+                rel for rel in MODEL_FILES.get("teaser", []) if not (cache_dir / rel).exists()
+            ]
+            if missing:
+                ensure_weights("teaser")
+        except Exception:
+            pass  # non-fatal: extraction will raise a clearer error if files are truly absent
+
 
 # ---------------------------------------------------------------------------
 # Extractor

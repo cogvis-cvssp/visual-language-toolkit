@@ -67,7 +67,7 @@ MODEL_FILES: dict[str, list[str]] = {
         "nlf/SMPLX_to_J14.pkl",
         "nlf/flame_l_eyelid.npy",
         "nlf/flame_r_eyelid.npy",
-        "nlf/mediapipe_landmark_embedding.npz"
+        "nlf/mediapipe_landmark_embedding.npz",
     ],
     "signrep": [
         "signrep/ckpt.pt",

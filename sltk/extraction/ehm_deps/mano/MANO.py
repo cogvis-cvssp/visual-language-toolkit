@@ -1,24 +1,26 @@
 import os
-import torch
-import pickle
-import numpy as np
-import torch.nn as nn
 import os.path as osp
-from typing import NewType, Optional, Union
-from ..smplx.lbs import vertices2joints, lbs
+import pickle
+from typing import NewType
+
+import numpy as np
+import torch
+import torch.nn as nn
+
+from ..smplx.lbs import lbs, vertices2joints
 from ..utils import rotation_converter as converter
 
 Tensor = NewType("Tensor", torch.Tensor)
 Array = NewType("Array", np.ndarray)
 
 
-class Struct(object):
+class Struct:
     def __init__(self, **kwargs):
         for key, val in kwargs.items():
             setattr(self, key, val)
 
 
-def to_tensor(array: Union[Array, Tensor], dtype=torch.float32) -> Tensor:
+def to_tensor(array: Array | Tensor, dtype=torch.float32) -> Tensor:
     if torch.is_tensor(array):
         return array
     else:

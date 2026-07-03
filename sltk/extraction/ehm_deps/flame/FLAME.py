@@ -1,12 +1,11 @@
+import os.path as osp
+import pickle
+
+import numpy as np
 import torch
 import torch.nn as nn
-import numpy as np
-import pickle
-import os.path as osp
-import torch.nn.functional as F
-from collections import defaultdict
 
-from .lbs import lbs, batch_rodrigues, vertices2landmarks, rot_mat_to_euler
+from .lbs import batch_rodrigues, lbs, rot_mat_to_euler, vertices2landmarks
 
 
 def to_tensor(array, dtype=torch.float32):
@@ -20,7 +19,7 @@ def to_np(array, dtype=np.float32):
     return np.array(array, dtype=dtype)
 
 
-class Struct(object):
+class Struct:
     def __init__(self, **kwargs):
         for key, val in kwargs.items():
             setattr(self, key, val)

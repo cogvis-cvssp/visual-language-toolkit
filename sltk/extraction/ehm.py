@@ -30,7 +30,6 @@ from __future__ import annotations
 
 import gc
 import logging
-import os
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -324,9 +323,6 @@ class EHMExtractor(PoseExtractor):
             if grp is not None:
                 # Need to map detection indices back to frames via successful_frames
                 if "successful_frames" in f:
-                    frame_idx_arr = np.asarray(
-                        f.get("frame_idx", np.zeros((num_frames, 2), np.int32))
-                    )
                     sf = np.asarray(f["successful_frames"])
                     M = len(sf)
                     for field_name in grp:
@@ -466,7 +462,6 @@ class EHMExtractor(PoseExtractor):
 
         cfg = self.config
         batch_size = cfg.batch_size
-        device = torch.device(cfg.device)
 
         all_vertices: list[np.ndarray] = []
         all_joints: list[np.ndarray] = []

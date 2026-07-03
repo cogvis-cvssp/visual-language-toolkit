@@ -20,6 +20,7 @@ import numpy as np
 # succeed in a correctly installed environment.
 try:
     import hdf5plugin
+
     if "HDF5_PLUGIN_PATH" not in os.environ:
         _plugin_path = getattr(hdf5plugin, "PLUGIN_PATH", "")
         if _plugin_path:
@@ -308,7 +309,7 @@ def _render_wilor(
                 if len(det_kpts) > 0:
                     det_right = None
                     if handedness is not None:
-                        det_right = (handedness[frame_num][frame_valid] == 1)
+                        det_right = handedness[frame_num][frame_valid] == 1
                     draw_wilor_hands(frame, det_kpts, det_right)
 
             writer.write(frame)
@@ -329,10 +330,7 @@ def _render_wilor(
     # roughly in [-1, 1]) instead of absolute pixel coordinates.  Detect by
     # range and unproject to pixels using the stored bboxes if needed.
     bboxes_arr = f["bboxes"][:].astype(np.float32) if "bboxes" in f else None
-    kpts_are_ndc = (
-        bboxes_arr is not None
-        and float(np.abs(kpts_2d).max()) < 5.0
-    )
+    kpts_are_ndc = bboxes_arr is not None and float(np.abs(kpts_2d).max()) < 5.0
     cam_arr = None
     if kpts_are_ndc:
         rescale_factor = float(f.attrs.get("rescale_factor", 2.0))
@@ -370,7 +368,10 @@ def _render_wilor(
             det_right = right_flags[start:end] if right_flags is not None else None
             if kpts_are_ndc and bboxes_arr is not None:
                 det_kpts = _wilor_ndc_to_pixels(
-                    det_kpts, bboxes_arr[start:end], rescale_factor, bbox_shape,
+                    det_kpts,
+                    bboxes_arr[start:end],
+                    rescale_factor,
+                    bbox_shape,
                     is_right=det_right,
                     cam=cam_arr[start:end] if cam_arr is not None else None,
                 )

@@ -1,20 +1,16 @@
-import os
-import torch
-import pickle
-import numpy as np
-import torch.nn as nn
 import os.path as osp
+import pickle
+
+import numpy as np
+import torch
+import torch.nn as nn
+
 from .lbs import (
-    Struct,
-    to_tensor,
-    to_np,
-    lbs,
-    vertices2landmarks,
     JointsFromVerticesSelector,
-    find_dynamic_lmk_idx_and_bcoords,
+    Struct,
+    to_np,
+    to_tensor,
 )
-from ..utils.converter import matrix_to_rotation_6d, axis_angles_to_matrix
-from scipy.signal import savgol_filter
 
 ## SMPLX
 J14_NAMES = [
@@ -636,7 +632,13 @@ class SMPLX(nn.Module):
     """
 
     def __init__(
-        self, smplx_assets_dir, flame_assets_dir, n_shape=200, n_exp=50, with_texture=False, check_pose=True
+        self,
+        smplx_assets_dir,
+        flame_assets_dir,
+        n_shape=200,
+        n_exp=50,
+        with_texture=False,
+        check_pose=True,
     ):
         super(SMPLX, self).__init__()
         print("creating the SMPLX Decoder")
