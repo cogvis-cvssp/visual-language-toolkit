@@ -215,13 +215,15 @@ def _detect_face_mediapipe(
     mp_img = mp.Image(image_format=mp.ImageFormat.SRGB, data=frame_rgb)
     result = detector.detect(mp_img)
 
+    boxes = []
+    scores = []
     if result.detections:
-        bb = result.detections[0].bounding_box
-        x_min = bb.origin_x
-        y_min = bb.origin_y
-        x_max = bb.origin_x + bb.width
-        y_max = bb.origin_y + bb.height
-        return np.array([[x_min, y_min], [x_max, y_max]], dtype=np.float32)
+        for det in result.detections:
+            bb = det.bounding_box
+            boxes.append(np.array([[bb.origin_x, bb.origin_y], 
+                                   [bb.origin_x + bb.width, bb.origin_y + bb.height]], dtype=np.float32))
+            scores.append(det.categories[0].score)
+        return boxes, scores
 
     # Multi-scale fallback: 60 % centre crop ≈ 1.7× zoom
     h, w = frame_rgb.shape[:2]
@@ -238,12 +240,15 @@ def _detect_face_mediapipe(
         return None
 
     # Map crop-space coordinates back to original frame
-    bb = result.detections[0].bounding_box
-    x_min = bb.origin_x + x_off
-    y_min = bb.origin_y + y_off
-    x_max = bb.origin_x + bb.width + x_off
-    y_max = bb.origin_y + bb.height + y_off
-    return np.array([[x_min, y_min], [x_max, y_max]], dtype=np.float32)
+    for det in result.detections:
+        bb = det.bounding_box
+        x_min = bb.origin_x + x_off
+        y_min = bb.origin_y + y_off
+        x_max = bb.origin_x + bb.width + x_off
+        y_max = bb.origin_y + bb.height + y_off
+        boxes.append(np.array([[x_min, y_min], [x_max, y_max]], dtype=np.float32))
+        scores.append(det.categories[0].score)
+    return boxes, scores
 
 
 # ---------------------------------------------------------------------------
@@ -328,14 +333,32 @@ class TeaserProcessorOptimized:
 
         for i, frame_bgr in tqdm(enumerate(frames), total=total_frames, desc="Face detection"):
             frame_rgb = frame_bgr[:, :, ::-1].copy()  # BGR → RGB
-            bbox = _detect_face_mediapipe(self.detector, frame_rgb)
-
-            if bbox is None:
+            bboxes, scores = _detect_face_mediapipe(self.detector, frame_rgb)
+            if not bboxes:
                 continue
+
+            if prev_box is None:
+                # Select the box with the highest MediaPipe confidence score
+                best_idx = np.argmax(scores)
+                best_bbox = bboxes[best_idx]
+                best_score = scores[best_idx]
+            else:
+                ious = []
+                for bbox in bboxes:
+                    box_tensor = torch.tensor(
+                        [bbox[0, 0], bbox[0, 1], bbox[1, 0], bbox[1, 1]],
+                        dtype=torch.float32,
+                    )
+                    ious.append(_box_iou(prev_box, box_tensor))
+
+                # Keep tracking via IoU if a previous box exists
+                best_idx = np.argmax(ious)
+                best_bbox = bboxes[best_idx]
+                best_score = scores[best_idx]
 
             # bbox is [[x_min, y_min], [x_max, y_max]]
             box = torch.tensor(
-                [bbox[0, 0], bbox[0, 1], bbox[1, 0], bbox[1, 1]],
+                [best_bbox[0, 0], best_bbox[0, 1], best_bbox[1, 0], best_bbox[1, 1]],
                 dtype=torch.float32,
             )
 
@@ -347,7 +370,7 @@ class TeaserProcessorOptimized:
                 # since MediaPipe returns only 1 face
                 _ = iou  # kept for future multi-face support
 
-            score = torch.tensor(1.0)  # MediaPipe doesn't expose per-detection scores
+            score = torch.tensor(best_score, dtype=torch.float32)
             prev_box = box
 
             valid_indices.append(i)
