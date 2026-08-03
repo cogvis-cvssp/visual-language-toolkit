@@ -39,10 +39,18 @@ from sltk.cli._helpers import _VIDEO_EXTENSIONS, _open_in_elan
     "--keep-h5/--no-keep-h5", default=True, help="Keep intermediate WiLoR H5 when input is a video"
 )
 @click.option(
+    "--min-segment-frames",
+    type=int,
+    default=1,
+    show_default=True,
+    help="Discard segments shorter than this many frames (1 = keep all)",
+)
+@click.option(
     "--open", "open_elan", is_flag=True, default=False, help="Open the output .eaf in ELAN"
 )
 def segment(
-    input_path, output, output_format, fps, video, device, segmenter, batch_size, keep_h5, open_elan
+    input_path, output, output_format, fps, video, device, segmenter, batch_size, keep_h5,
+    min_segment_frames, open_elan,
 ):
     """Segment signs from WiLoR H5 features or directly from video.
 
@@ -138,10 +146,13 @@ def segment(
     try:
         seg = get_segmenter(segmenter)  # cached; loads the model once
         predictions = seg.run_h5(h5_input)
-        save_predictions(predictions, Path(output), fmt, fps=fps, media_path=video)
+        save_predictions(
+            predictions, Path(output), fmt, fps=fps, media_path=video,
+            min_frames=min_segment_frames,
+        )
 
         for name, labels in predictions.items():
-            segs = extract_segments(labels)
+            segs = extract_segments(labels, min_frames=min_segment_frames)
             n_frames = len(labels)
             click.echo(f"  {name}: {len(segs)} segments ({n_frames} frames)")
 

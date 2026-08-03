@@ -9,7 +9,7 @@ Usage:
 
     # Download only what you need
     paths = ensure_weights("wilor")      # downloads WiLoR weights only
-    paths = ensure_weights("segmentor")  # downloads segmentor weights only
+    paths = ensure_weights("segmenter")  # downloads segmenter weights only
 
     # Skip confirmation prompt (e.g. in scripts)
     paths = ensure_weights("wilor", confirm=False)
@@ -72,8 +72,8 @@ MODEL_FILES: dict[str, list[str]] = {
     "signrep": [
         "signrep/ckpt.pt",
     ],
-    "segmentor": [
-        "segmentor/segmentor_v2.ckpt",
+    "segmenter": [
+        "segmenter/segmentor_v2.ckpt",
     ],
     "teaser": [
         "teaser/Teaser.pt",
@@ -89,7 +89,7 @@ MODEL_SIZES_MB: dict[str, float] = {
     "wilor": 2500.0,
     "nlf": 540.0,
     "signrep": 350.0,
-    "segmentor": 180.0,
+    "segmenter": 180.0,
     "teaser": 520.0,
 }
 
@@ -101,8 +101,8 @@ WEIGHT_TO_MODEL: dict[str, str] = {
     "nlf_model": "nlf",
     "nlf_detector": "nlf",
     "signrep_checkpoint": "signrep",
-    "segmentor": "segmentor",
-    "segmentor_v2": "segmentor",
+    "segmenter": "segmenter",
+    "segmenter_v2": "segmenter",
     "teaser_checkpoint": "teaser",
     # nlf_smplx and wilor_mano_dir are NOT listed here — these are license-gated
     # models from https://smpl-x.is.tue.mpg.de and https://mano.is.tue.mpg.de
@@ -115,13 +115,13 @@ def _representative_env_var(model: str) -> str:
 
     Derived from the authoritative ``ENV_OVERRIDES`` table in
     :mod:`sltk.extraction.weights` so prompts/errors never advertise a var
-    name that wouldn't actually override the weight (e.g. the "segmentor"
-    group resolves via ``SLTK_SEGMENTOR_CHECKPOINT``, not the v2 variant).
+    name that wouldn't actually override the weight (e.g. the "segmenter"
+    group resolves via ``SLTK_SEGMENTER_CHECKPOINT``, not the v2 variant).
     """
     from sltk.extraction.weights import ENV_OVERRIDES
 
     # Prefer the weight whose registry name matches the model group exactly
-    # (e.g. "segmentor" -> SLTK_SEGMENTOR_CHECKPOINT), falling back to any
+    # (e.g. "segmenter" -> SLTK_SEGMENTER_CHECKPOINT), falling back to any
     # weight that belongs to this model group.
     if model in ENV_OVERRIDES:
         return ENV_OVERRIDES[model]
@@ -203,7 +203,7 @@ def ensure_weights(model: str, *, confirm: bool = True) -> dict[str, Path]:
     downloading unless ``confirm=False`` or ``SLTK_AUTO_DOWNLOAD=1``.
 
     Args:
-        model: Model name — one of "wilor", "nlf", "signrep", "segmentor", "teaser"
+        model: Model name — one of "wilor", "nlf", "signrep", "segmenter", "teaser"
         confirm: If True (default), prompt user before downloading.
                  Set to False to download without prompting.
 
@@ -238,11 +238,13 @@ def ensure_weights(model: str, *, confirm: bool = True) -> dict[str, Path]:
         if local_path.exists():
             paths[rel_path] = local_path
         else:
+            print(f"Missing {rel_path} for {model} model. Will download to {local_path}.")
             missing.append(rel_path)
 
     # If everything is cached, return immediately
     if not missing:
         logger.debug("All %s weights found in cache at %s", model, cache_dir)
+        print("All %s weights found in cache at %s", model, cache_dir)
         return paths
 
     # Prompt user before downloading

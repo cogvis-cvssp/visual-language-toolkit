@@ -418,10 +418,14 @@ def decode_video_frames(video_path: str | Path) -> np.ndarray:
         raise FileNotFoundError(f"Video file not found: {video_path}")
 
     try:
+        print("Using decord for video decoding.  If you encounter errors, try installing decord with `pip install decord`.")
+
         import decord
+        from tqdm import tqdm
+
 
         vr = decord.VideoReader(str(video_path), ctx=decord.cpu(0))
-        batch = vr.get_batch(range(len(vr)))
+        batch = vr.get_batch(tqdm(range(len(vr))))
         # Robust to whichever global decord bridge is active (native vs torch).
         if hasattr(batch, "asnumpy"):
             frames = batch.asnumpy()

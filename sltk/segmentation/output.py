@@ -57,6 +57,7 @@ def save_predictions(
     fmt: OutputFormat,
     fps: float = 25.0,
     media_path: Path | str | None = None,
+    min_frames: int = 1,
 ) -> Path:
     """Save predictions in the specified format.
 
@@ -66,6 +67,8 @@ def save_predictions(
         fmt: Output format (PT, JSON, or ELAN).
         fps: Frames per second for time conversion.
         media_path: Optional media file path (used for ELAN format).
+        min_frames: Discard segments shorter than this many frames. Default 1
+            keeps everything; use 2+ to suppress single-frame noise.
 
     Returns:
         Path to the saved file.
@@ -74,9 +77,9 @@ def save_predictions(
     if fmt == OutputFormat.PT:
         return save_as_pt(predictions, output_path)
     elif fmt == OutputFormat.JSON:
-        return save_as_json(predictions, output_path, fps)
+        return save_as_json(predictions, output_path, fps, min_frames=min_frames)
     elif fmt == OutputFormat.ELAN:
-        return save_as_elan(predictions, output_path, fps, media_path=media_path)
+        return save_as_elan(predictions, output_path, fps, media_path=media_path, min_frames=min_frames)
     else:
         raise FormatError(f"Unknown output format: {fmt}")
 
@@ -91,7 +94,7 @@ def save_as_pt(
     return output_path
 
 
-def _extract_segments_from_labels(labels: torch.Tensor) -> list[dict]:
+def _extract_segments_from_labels(labels: torch.Tensor, min_frames: int = 1) -> list[dict]:
     """Extract sign segments from a label tensor.
 
     Delegates to the BEGIN-aware :func:`postprocess.extract_segments` so that
@@ -101,7 +104,7 @@ def _extract_segments_from_labels(labels: torch.Tensor) -> list[dict]:
     """
     return [
         {"start_frame": int(start), "end_frame": int(end)}
-        for start, end in extract_segments(labels)
+        for start, end in extract_segments(labels, min_frames=min_frames)
     ]
 
 
@@ -109,13 +112,14 @@ def save_as_json(
     predictions: dict[str, torch.Tensor],
     output_path: Path,
     fps: float = 25.0,
+    min_frames: int = 1,
 ) -> Path:
     """Save as structured JSON with segments and timestamps."""
     output_path = Path(output_path)
     result = {}
 
     for video_name, labels in predictions.items():
-        segments = _extract_segments_from_labels(labels)
+        segments = _extract_segments_from_labels(labels, min_frames=min_frames)
 
         for seg in segments:
             # Exclusive end convention, matching save_as_elan's end_ms below:
@@ -141,6 +145,7 @@ def save_as_elan(
     output_path: Path,
     fps: float = 25.0,
     media_path: Path | str | None = None,
+    min_frames: int = 1,
 ) -> Path:
     """Save as ELAN EAF XML file.
 
@@ -150,6 +155,7 @@ def save_as_elan(
         fps: Frames per second for time conversion.
         media_path: Optional path to the media file. If provided, a
             MEDIA_DESCRIPTOR is added so ELAN can open the video.
+        min_frames: Discard segments shorter than this many frames.
     """
     output_path = Path(output_path)
 
@@ -176,7 +182,7 @@ def save_as_elan(
     ts_id = 1
 
     for video_name, labels in predictions.items():
-        segments = _extract_segments_from_labels(labels)
+        segments = _extract_segments_from_labels(labels, min_frames=min_frames)
 
         tier = SubElement(root, "TIER")
         tier.set("LINGUISTIC_TYPE_REF", "default-lt")

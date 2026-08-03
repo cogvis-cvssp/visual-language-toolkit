@@ -109,7 +109,7 @@ doc.add_tier("Segmentation")
 for s, e in segments:
     doc.add_segment("Segmentation", s / FPS, e / FPS, "SIGN")
 
-for tier in ["BLINK", "HEAD-NOD", "HEAD-SHAKE", "HEAD-TILT", "MOUTH-MOVEMENT"]:
+for tier in dict.fromkeys(["BLINK"] + [ev.tier for ev in nms_events]):
     doc.add_tier(tier)
 for b in blinks:
     doc.add_segment("BLINK", b.start_frame / FPS, b.end_frame / FPS, "blink")

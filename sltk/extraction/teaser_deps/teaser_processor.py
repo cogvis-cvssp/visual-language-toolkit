@@ -323,6 +323,7 @@ class TeaserProcessorOptimized:
         # --- MediaPipe detection per frame ---
         valid_indices: list[int] = []
         valid_frames: list[np.ndarray] = []
+        # TODO: save multiple boxes and scores for future multi-face support (currently num_faces=1)
         selected_boxes: list[torch.Tensor] = []
         selected_scores: list[torch.Tensor] = []
 

@@ -9,7 +9,7 @@ from sltk.cli._helpers import _open_in_elan
 
 @click.command("nms")
 @click.argument("teaser_h5", type=click.Path(exists=True))
-@click.option("--output", "-o", type=click.Path(), default=None, help="Output directory")
+@click.option("--output", "-o", type=click.Path(), default=None, required=False, help="Output directory (required)")
 @click.option(
     "--format",
     "-f",
@@ -51,7 +51,9 @@ def nms(teaser_h5, output, formats, video, nlf, detectors, no_adaptive, open_ela
     from sltk.nms import NMSConfig, get_nms_detector
 
     h5_path = Path(teaser_h5)
-    out_dir = output if output else str(h5_path.parent)
+    if not output:
+        raise click.UsageError("--output / -o is required")
+    out_dir = output
 
     det_set = set(d.strip() for d in detectors.split(","))
 

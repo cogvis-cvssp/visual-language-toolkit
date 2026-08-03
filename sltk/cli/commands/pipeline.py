@@ -29,9 +29,17 @@ from sltk.cli._helpers import _open_in_elan, _run_extractor, _run_viz
     help="Visualize each extraction: frame number (50), range (10:20), or 'video'",
 )
 @click.option(
+    "--min-segment-frames",
+    type=int,
+    default=1,
+    show_default=True,
+    help="Discard segments shorter than this many frames (1 = keep all)",
+)
+@click.option(
     "--open", "open_elan", is_flag=True, default=False, help="Open the output .eaf in ELAN"
 )
-def pipeline(video, output, device, skip_nlf, skip_teaser, skip_nms, batch_size, viz, open_elan):
+def pipeline(video, output, device, skip_nlf, skip_teaser, skip_nms, batch_size, viz,
+             min_segment_frames, open_elan):
     """Run the full extraction-to-ELAN pipeline on a video.
 
     Runs all extractors (WiLoR, NLF, TEASER), sign segmentation,
@@ -123,7 +131,7 @@ def pipeline(video, output, device, skip_nlf, skip_teaser, skip_nms, batch_size,
         features = seg.load_features(wilor_h5)
         # predict() already applies label_fixes internally, so don't re-apply it.
         labels = seg.predict(features)
-        segments = extract_segments(labels)
+        segments = extract_segments(labels, min_frames=min_segment_frames)
         click.echo(f"  {len(segments)} segments")
     except Exception as e:
         raise click.ClickException(f"Segmentation failed: {e}")
@@ -155,29 +163,22 @@ def pipeline(video, output, device, skip_nlf, skip_teaser, skip_nms, batch_size,
         # Segmentation tier
         doc.add_tier("Segmentation")
         for start_frame, end_frame in segments:
-            doc.add_segment("Segmentation", start_frame / fps, end_frame / fps, "SIGN")
+            # end_frame is the inclusive last frame; the segment ends at the
+            # start of the *next* frame, so add 1 before dividing by fps.
+            # Without this, single-frame segments (start==end) produce zero-
+            # duration ELAN annotations that ELAN cannot display or select.
+            doc.add_segment("Segmentation", start_frame / fps, (end_frame + 1) / fps, "SIGN")
 
         # NMS tiers
         if blinks or nms_events:
-            nms_tier_names = [
-                "BLINK",
-                "HEAD-NOD",
-                "HEAD-SHAKE",
-                "HEAD-TILT",
-                "MOUTH-MOVEMENT",
-                "EYEBROW-RAISE",
-                "EYEBROW-FURROW",
-                "EYE-GAZE",
-                "EYE-SQUINT",
-            ]
-            for tier_name in nms_tier_names:
+            for tier_name in dict.fromkeys(["BLINK"] + [ev.tier for ev in nms_events]):
                 doc.add_tier(tier_name)
 
             for b in blinks:
-                doc.add_segment("BLINK", b.start_frame / fps, b.end_frame / fps, "blink")
+                doc.add_segment("BLINK", b.start_frame / fps, (b.end_frame + 1) / fps, "blink")
 
             for ev in nms_events:
-                doc.add_segment(ev.tier, ev.start_frame / fps, ev.end_frame / fps, ev.label)
+                doc.add_segment(ev.tier, ev.start_frame / fps, (ev.end_frame + 1) / fps, ev.label)
 
         eaf_path = str(out_dir / f"{stem}.eaf")
         doc.save(eaf_path)

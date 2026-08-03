@@ -63,7 +63,10 @@ def label_fixes(
     return labels
 
 
-def extract_segments(prediction: torch.Tensor) -> list[tuple[int, int]]:
+def extract_segments(
+    prediction: torch.Tensor,
+    min_frames: int = 1,
+) -> list[tuple[int, int]]:
     """Extract (start_frame, end_frame) tuples from BIO predictions.
 
     A segment starts at BEGIN or at the first IN after OUT.
@@ -71,6 +74,8 @@ def extract_segments(prediction: torch.Tensor) -> list[tuple[int, int]]:
 
     Args:
         prediction: 1D tensor of BIO predictions (0=OUT, 1=IN, 2=BEGIN).
+        min_frames: Discard segments shorter than this many frames (inclusive).
+            Default 1 keeps all segments. Use 2+ to suppress single-frame noise.
 
     Returns:
         List of (start_frame, end_frame) tuples (inclusive).
@@ -96,6 +101,9 @@ def extract_segments(prediction: torch.Tensor) -> list[tuple[int, int]]:
 
     if start_time is not None:
         segments.append((start_time, len(pred) - 1))
+
+    if min_frames > 1:
+        segments = [(s, e) for s, e in segments if e - s + 1 >= min_frames]
 
     return segments
 

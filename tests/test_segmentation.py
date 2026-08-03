@@ -126,6 +126,23 @@ class TestExtractSegments:
         assert len(result) == 1
         assert result[0] == (0, 2)
 
+    def test_min_frames_drops_short_segments(self):
+        """min_frames=2 should remove single-frame segments."""
+        from sltk.segmentation.postprocess import extract_segments
+
+        # isolated BEGIN at frame 0, real segment frames 4-6
+        labels = torch.tensor([2, 0, 0, 0, 2, 1, 1, 0])
+        result = extract_segments(labels, min_frames=2)
+        assert len(result) == 1
+        assert result[0] == (4, 6)
+
+    def test_min_frames_default_keeps_all(self):
+        """Default min_frames=1 must not discard any segment."""
+        from sltk.segmentation.postprocess import extract_segments
+
+        labels = torch.tensor([2, 0, 0, 0, 2, 1, 1, 0])
+        assert len(extract_segments(labels, min_frames=1)) == 2
+
 
 class TestMergeBeginTags:
     """Test BEGIN -> IN merging."""
@@ -293,6 +310,33 @@ class TestSaveAsElan:
         slots = time_order.findall("TIME_SLOT")
         # 2 segments * 2 time slots each = 4
         assert len(slots) == 4
+
+    def test_single_frame_segment_nonzero_duration(self, tmp_path):
+        """Regression: single-frame segments must not produce zero-duration ELAN annotations.
+
+        An isolated BEGIN (2) or isolated IN (1) produces start_frame == end_frame.
+        The end timestamp must be (end_frame + 1) / fps, not end_frame / fps,
+        so the ELAN annotation has positive duration and is selectable in the UI.
+        """
+        from sltk.segmentation.output import save_as_elan
+
+        # Isolated BEGIN at frame 0, then nothing: single-frame segment (0, 0).
+        predictions = {"vid": torch.tensor([2, 0, 0, 0])}
+        out = save_as_elan(predictions, tmp_path / "out.eaf", fps=25.0)
+
+        tree = ET.parse(out)
+        root = tree.getroot()
+        slots = {
+            ts.get("TIME_SLOT_ID"): int(ts.get("TIME_VALUE"))
+            for ts in root.findall(".//TIME_SLOT")
+        }
+        ann = root.find(".//ALIGNABLE_ANNOTATION")
+        start_ms = slots[ann.get("TIME_SLOT_REF1")]
+        end_ms = slots[ann.get("TIME_SLOT_REF2")]
+
+        assert start_ms == 0        # frame 0 starts at 0 ms
+        assert end_ms == 40         # frame 0 ends at 40 ms (1/25 * 1000)
+        assert end_ms > start_ms    # non-zero duration
 
 
 class TestSaveAsPt:

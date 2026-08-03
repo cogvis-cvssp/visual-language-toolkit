@@ -80,9 +80,17 @@ class TransformerSegmenter(BaseSegmenter):
         from pathlib import Path
 
         if self.config.checkpoint_path is None:
+            from sltk.weights.hub import ensure_weights
+
+            paths = ensure_weights("segmenter")
+            ckpt_key = "segmenter/segmentor_v2.ckpt"
+            if ckpt_key in paths:
+                self.config.checkpoint_path = str(paths[ckpt_key])
+
+        if self.config.checkpoint_path is None:
             raise FileNotFoundError(
-                "Segmentation checkpoint not found. Set SLTK_SEGMENTOR_CHECKPOINT "
-                "or place segmentor_v2.ckpt in sltk/weights/segmentor/."
+                "Segmentation checkpoint not found. Set SLTK_SEGMENTER_CHECKPOINT "
+                "or place segmenter_v2.ckpt in sltk/weights/segmenter/."
             )
         checkpoint_path = Path(self.config.checkpoint_path)
         if not checkpoint_path.exists():

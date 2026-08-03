@@ -485,7 +485,7 @@ def load_detections(path: str | Path) -> DetectionSequence:
 
     path = Path(path)
     with h5py.File(path, "r") as f:
-        if int(f.attrs.get("schema_version", 0)) >= 2:
+        if float(f.attrs.get("schema_version", 0)) >= 2:
             return _load_v2(f)
         return _load_legacy(f, path)
 
