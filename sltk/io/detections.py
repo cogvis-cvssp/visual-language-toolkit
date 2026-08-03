@@ -47,6 +47,7 @@ from pathlib import Path
 from typing import Any
 
 import h5py
+import hdf5plugin  # registers Blosc/LZ4/ZStd/etc. filter plugins for h5py  # noqa: F401
 import numpy as np
 
 logger = logging.getLogger(__name__)

@@ -4,7 +4,7 @@ Analogous to ``wilor_deps/wilor_processor.py`` — bundles detection,
 pre-processing, and encoding into a single ``process_frames`` call.
 
 Ported from TEASER ``demo_video.py``.  Uses MediaPipe FaceLandmarker for
-face detection (matching the original TEASER implementation) instead of YOLO.
+face detection with multi-face tracking support.
 """
 
 from __future__ import annotations
@@ -34,6 +34,9 @@ class TeaserProcessorConfig:
     crop_scale: float = 1.4
     detection_confidence: float = 0.5
     use_amp: bool = True
+    max_faces: int = 10
+    iou_match_threshold: float = 0.3
+    max_missed_frames: int = 5
 
 
 # ---------------------------------------------------------------------------
@@ -167,7 +170,7 @@ def _init_mediapipe_detector(confidence: float = 0.5):
     """Create a MediaPipe tasks API ``FaceDetector``.
 
     Uses the short-range BlazeFace model.  Distant faces (> 2 m) are
-    handled at detection time by ``_detect_face_mediapipe`` which applies
+    handled at detection time by ``_detect_faces_mediapipe`` which applies
     multi-scale centre-crop detection (see that function's docstring).
     """
     from pathlib import Path
@@ -190,10 +193,10 @@ def _init_mediapipe_detector(confidence: float = 0.5):
     return mp.tasks.vision.FaceDetector.create_from_options(options)
 
 
-def _detect_face_mediapipe(
+def _detect_faces_mediapipe(
     detector,
     frame_rgb: np.ndarray,
-) -> np.ndarray | None:
+) -> tuple[list[np.ndarray], list[float]] | None:
     """Run MediaPipe face detection with multi-scale centre-crop fallback.
 
     The short-range BlazeFace model only reliably detects faces within
@@ -207,21 +210,29 @@ def _detect_face_mediapipe(
         frame_rgb: ``(H, W, 3)`` uint8 RGB.
 
     Returns:
-        ``(2, 2)`` array ``[[x_min, y_min], [x_max, y_max]]`` in pixel
-        coordinates, or ``None`` if no face found.
+        ``(boxes, scores)`` where ``boxes`` is a list of ``(2, 2)`` arrays
+        ``[[x_min, y_min], [x_max, y_max]]``, or ``None`` if no face found.
     """
     import mediapipe as mp
 
     mp_img = mp.Image(image_format=mp.ImageFormat.SRGB, data=frame_rgb)
     result = detector.detect(mp_img)
 
+    boxes: list[np.ndarray] = []
+    scores: list[float] = []
+
     if result.detections:
-        bb = result.detections[0].bounding_box
-        x_min = bb.origin_x
-        y_min = bb.origin_y
-        x_max = bb.origin_x + bb.width
-        y_max = bb.origin_y + bb.height
-        return np.array([[x_min, y_min], [x_max, y_max]], dtype=np.float32)
+        for det in result.detections:
+            bb = det.bounding_box
+            boxes.append(
+                np.array(
+                    [[bb.origin_x, bb.origin_y],
+                     [bb.origin_x + bb.width, bb.origin_y + bb.height]],
+                    dtype=np.float32,
+                )
+            )
+            scores.append(det.categories[0].score)
+        return boxes, scores
 
     # Multi-scale fallback: 60 % centre crop ≈ 1.7× zoom
     h, w = frame_rgb.shape[:2]
@@ -238,12 +249,28 @@ def _detect_face_mediapipe(
         return None
 
     # Map crop-space coordinates back to original frame
-    bb = result.detections[0].bounding_box
-    x_min = bb.origin_x + x_off
-    y_min = bb.origin_y + y_off
-    x_max = bb.origin_x + bb.width + x_off
-    y_max = bb.origin_y + bb.height + y_off
-    return np.array([[x_min, y_min], [x_max, y_max]], dtype=np.float32)
+    for det in result.detections:
+        bb = det.bounding_box
+        boxes.append(
+            np.array(
+                [[bb.origin_x + x_off, bb.origin_y + y_off],
+                 [bb.origin_x + bb.width + x_off, bb.origin_y + bb.height + y_off]],
+                dtype=np.float32,
+            )
+        )
+        scores.append(det.categories[0].score)
+    return boxes, scores
+
+
+# ---------------------------------------------------------------------------
+# Multi-face tracker state
+# ---------------------------------------------------------------------------
+
+
+@dataclass
+class _Track:
+    prev_box: torch.Tensor
+    missed: int = 0
 
 
 # ---------------------------------------------------------------------------
@@ -253,6 +280,10 @@ def _detect_face_mediapipe(
 
 class TeaserProcessorOptimized:
     """Bundles MediaPipe face detection and TeaserEncoder inference.
+
+    Supports multiple faces per frame via greedy IoU tracking.
+    ``frame_idx[fid] = [start, count]`` maps each absolute frame index
+    to its slice in the flat detection arrays.
 
     Usage::
 
@@ -265,15 +296,12 @@ class TeaserProcessorOptimized:
         self.config = config
         self.device = device
 
-        # --- Load MediaPipe face detector ---
         self.detector = _init_mediapipe_detector(config.detection_confidence)
 
-        # --- Load TeaserEncoder ---
         from sltk.extraction.teaser_deps.teaser_encoder import TeaserEncoder
 
         self.model = TeaserEncoder().to(device)
         checkpoint = torch.load(config.checkpoint_path, map_location=device, weights_only=False)
-        # Checkpoint contains both encoder and generator; strip prefix
         encoder_state = {
             k.replace("teaser_encoder.", ""): v
             for k, v in checkpoint.items()
@@ -294,74 +322,102 @@ class TeaserProcessorOptimized:
         frames: list[np.ndarray],
         frame_indices: list[int],
     ) -> dict[str, Any]:
-        """Run detection + encoding on a list of BGR uint8 frames.
+        """Run detection + tracking + encoding on a list of BGR uint8 frames.
+
+        Supports multiple faces per frame.  Detections are stored flat across
+        all frames; ``frame_idx[fid] = [start, count]`` gives the slice for
+        frame ``fid``.
 
         Args:
             frames: List of ``(H, W, 3)`` BGR uint8 numpy arrays.
-            frame_indices: Corresponding absolute frame indices.
+            frame_indices: Corresponding absolute frame indices (non-decreasing).
 
         Returns:
-            Results dict ready for H5 serialisation (see plan for schema).
+            Results dict ready for H5 serialisation.
         """
         total_frames = len(frames)
 
-        # Accumulators
-        all_jaw: list[torch.Tensor] = []
-        all_expr: list[torch.Tensor] = []
-        all_eyelid: list[torch.Tensor] = []
-        all_shape: list[torch.Tensor] = []
-        all_pose: list[torch.Tensor] = []
-        all_cam: list[torch.Tensor] = []
-        all_boxes: list[torch.Tensor] = []
-        all_scores: list[torch.Tensor] = []
-        successful_frames: list[int] = []
-
-        prev_box: torch.Tensor | None = None
-
         from tqdm import tqdm
 
-        # --- MediaPipe detection per frame ---
-        valid_indices: list[int] = []
-        valid_frames: list[np.ndarray] = []
-        # TODO: save multiple boxes and scores for future multi-face support (currently num_faces=1)
-        selected_boxes: list[torch.Tensor] = []
-        selected_scores: list[torch.Tensor] = []
+        tracks: list[_Track] = []
+
+        # flat accumulators — one entry per accepted detection
+        enc_img_idx: list[int] = []         # index into `frames`
+        enc_boxes: list[torch.Tensor] = []
+        enc_scores: list[torch.Tensor] = []
+        enc_fid: list[int] = []             # absolute frame index
 
         for i, frame_bgr in tqdm(enumerate(frames), total=total_frames, desc="Face detection"):
             frame_rgb = frame_bgr[:, :, ::-1].copy()  # BGR → RGB
-            bbox = _detect_face_mediapipe(self.detector, frame_rgb)
+            detection = _detect_faces_mediapipe(self.detector, frame_rgb)
 
-            if bbox is None:
+            if detection is None:
+                for t in tracks:
+                    t.missed += 1
+                tracks = [t for t in tracks if t.missed < self.config.max_missed_frames]
                 continue
 
-            # bbox is [[x_min, y_min], [x_max, y_max]]
-            box = torch.tensor(
-                [bbox[0, 0], bbox[0, 1], bbox[1, 0], bbox[1, 1]],
-                dtype=torch.float32,
-            )
+            bboxes, scores = detection
+            det_boxes = [
+                torch.tensor(
+                    [b[0, 0], b[0, 1], b[1, 0], b[1, 1]], dtype=torch.float32
+                )
+                for b in bboxes
+            ]
+            n_d = len(det_boxes)
 
-            # IoU tracking for multi-face consistency (shouldn't happen with
-            # num_faces=1, but kept for robustness)
-            if prev_box is not None:
-                iou = _box_iou(prev_box, box)
-                # If IoU is very low, face might have jumped — still accept
-                # since MediaPipe returns only 1 face
-                _ = iou  # kept for future multi-face support
+            if not tracks:
+                for box in det_boxes[: self.config.max_faces]:
+                    tracks.append(_Track(prev_box=box))
+                accepted_dets: list[int] = list(range(min(n_d, self.config.max_faces)))
+            else:
+                n_t = len(tracks)
+                iou_mat = np.zeros((n_t, n_d))
+                for ti, track in enumerate(tracks):
+                    for di, det_box in enumerate(det_boxes):
+                        iou_mat[ti, di] = _box_iou(track.prev_box, det_box)
 
-            score = torch.tensor(1.0)  # MediaPipe doesn't expose per-detection scores
-            prev_box = box
+                matched_t2d: dict[int, int] = {}
+                accepted_set: set[int] = set()
+                working = iou_mat.copy()
+                for _ in range(min(n_t, n_d)):
+                    if working.max() < self.config.iou_match_threshold:
+                        break
+                    flat = int(np.argmax(working))
+                    ti, di = divmod(flat, n_d)
+                    matched_t2d[ti] = di
+                    accepted_set.add(di)
+                    working[ti, :] = -1.0
+                    working[:, di] = -1.0
 
-            valid_indices.append(i)
-            valid_frames.append(frame_bgr)
-            selected_boxes.append(box)
-            selected_scores.append(score)
-            successful_frames.append(frame_indices[i])
+                for ti, track in enumerate(tracks):
+                    if ti in matched_t2d:
+                        track.prev_box = det_boxes[matched_t2d[ti]]
+                        track.missed = 0
+                    else:
+                        track.missed += 1
 
-        if len(valid_indices) == 0:
+                # Spawn new tracks for unmatched detections within capacity
+                for di in range(n_d):
+                    if di not in accepted_set and len(tracks) < self.config.max_faces:
+                        tracks.append(_Track(prev_box=det_boxes[di]))
+                        accepted_set.add(di)
+
+                tracks = [t for t in tracks if t.missed < self.config.max_missed_frames]
+                accepted_dets = sorted(accepted_set)
+
+            fid = frame_indices[i]
+            for di in accepted_dets:
+                enc_img_idx.append(i)
+                enc_boxes.append(det_boxes[di])
+                enc_scores.append(torch.tensor(scores[di], dtype=torch.float32))
+                enc_fid.append(fid)
+
+        if not enc_boxes:
             return self._empty_results(total_frames)
 
-        # --- Crop & warp using landmark bounding boxes ---
-        boxes_tensor = torch.stack(selected_boxes).reshape(-1, 2, 2).to(self.device)
+        # --- Crop & warp using bounding boxes ---
+        boxes_tensor = torch.stack(enc_boxes).reshape(-1, 2, 2).to(self.device)
         tforms = crop_face_batched(
             boxes_tensor,
             scale=self.config.crop_scale,
@@ -369,7 +425,7 @@ class TeaserProcessorOptimized:
         )
 
         images_tensor = (
-            torch.from_numpy(np.stack(valid_frames))
+            torch.from_numpy(np.stack([frames[idx] for idx in enc_img_idx]))
             .permute(0, 3, 1, 2)
             .to(torch.float32)
             .to(self.device)[:, [2, 1, 0]]  # BGR → RGB
@@ -378,7 +434,7 @@ class TeaserProcessorOptimized:
         size = self.config.input_image_size
         cropped = warp_batched(images_tensor, tforms, output_size=(size, size))
 
-        # --- Encode (no tokens saved) ---
+        # --- Encode ---
         with torch.no_grad():
             if self.config.use_amp and self.device.type != "mps":
                 with torch.autocast(device_type=self.device.type):
@@ -386,26 +442,16 @@ class TeaserProcessorOptimized:
             else:
                 outputs = self.model(cropped)
 
-        all_jaw.append(outputs["jaw_params"].cpu())
-        all_expr.append(outputs["expression_params"].cpu())
-        all_eyelid.append(outputs["eyelid_params"].cpu())
-        all_shape.append(outputs["shape_params"].cpu())
-        all_pose.append(outputs["pose_params"].cpu())
-        all_cam.append(outputs["cam"].cpu())
-        all_boxes.extend(selected_boxes)
-        all_scores.extend(selected_scores)
-
-        # --- Assemble results ---
         return self._assemble_results(
-            all_jaw,
-            all_expr,
-            all_eyelid,
-            all_shape,
-            all_pose,
-            all_cam,
-            all_boxes,
-            all_scores,
-            successful_frames,
+            outputs["jaw_params"].cpu(),
+            outputs["expression_params"].cpu(),
+            outputs["eyelid_params"].cpu(),
+            outputs["shape_params"].cpu(),
+            outputs["pose_params"].cpu(),
+            outputs["cam"].cpu(),
+            enc_boxes,
+            enc_scores,
+            enc_fid,
             total_frames,
         )
 
@@ -433,47 +479,44 @@ class TeaserProcessorOptimized:
 
     @staticmethod
     def _assemble_results(
-        all_jaw: list[torch.Tensor],
-        all_expr: list[torch.Tensor],
-        all_eyelid: list[torch.Tensor],
-        all_shape: list[torch.Tensor],
-        all_pose: list[torch.Tensor],
-        all_cam: list[torch.Tensor],
+        jaw: torch.Tensor,
+        expr: torch.Tensor,
+        eyelid: torch.Tensor,
+        shape: torch.Tensor,
+        pose: torch.Tensor,
+        cam: torch.Tensor,
         all_boxes: list[torch.Tensor],
         all_scores: list[torch.Tensor],
-        successful_frames: list[int],
+        enc_fid: list[int],
         total_frames: int,
     ) -> dict[str, Any]:
-        jaw = torch.cat(all_jaw).numpy().astype(np.float32)
-        expr = torch.cat(all_expr).numpy().astype(np.float32)
-        eyelid = torch.cat(all_eyelid).numpy().astype(np.float32)
-        shape = torch.cat(all_shape).numpy().astype(np.float32)
-        pose = torch.cat(all_pose).numpy().astype(np.float16)
-        cam = torch.cat(all_cam).numpy().astype(np.float16)
         boxes = torch.stack(all_boxes).numpy().astype(np.float16)
-        scores = torch.tensor(all_scores).numpy().astype(np.float16)
-        sf = np.array(successful_frames, dtype=np.int32)
+        scores = torch.stack(all_scores).numpy().astype(np.float16)
+        sf = np.array(enc_fid, dtype=np.int32)
 
-        M = len(sf)
-
-        # Build sparse frame_idx (T, 2) — [start, count] per frame
+        # enc_fid is in non-decreasing frame order (frames processed sequentially)
         frame_idx = np.zeros((total_frames, 2), dtype=np.int32)
-        for det_idx, fid in enumerate(successful_frames):
+        i = 0
+        while i < len(sf):
+            fid = int(sf[i])
+            start = i
+            while i < len(sf) and sf[i] == fid:
+                i += 1
             if 0 <= fid < total_frames:
-                frame_idx[fid] = [det_idx, 1]
+                frame_idx[fid] = [start, i - start]
 
         return {
             "flame": {
-                "jaw_pose": jaw,
-                "expression": expr,
-                "eyelid_params": eyelid,
-                "shape": shape,
+                "jaw_pose": jaw.numpy().astype(np.float32),
+                "expression": expr.numpy().astype(np.float32),
+                "eyelid_params": eyelid.numpy().astype(np.float32),
+                "shape": shape.numpy().astype(np.float32),
             },
-            "pose_params": pose,
-            "cam": cam,
+            "pose_params": pose.numpy().astype(np.float16),
+            "cam": cam.numpy().astype(np.float16),
             "boxes": boxes,
             "boxes_scores": scores,
             "successful_frames": sf,
             "frame_idx": frame_idx,
-            "num_detections": M,
+            "num_detections": len(sf),
         }

@@ -4,9 +4,12 @@ Supports saving predictions as:
 - PT: PyTorch dict {video_name: tensor}
 - JSON: Structured segments with timestamps
 - ELAN: EAF XML file compatible with ELAN annotation software
-- Spotted ELAN: EAF with per-dictionary gloss rank/score tiers
 
-Adapted from segmenterv2/segmenter/inference/output.py.
+Multi-person predictions use keys of the form ``{stem}__person_{N}`` (produced
+by :func:`~sltk.segmentation.base.BaseSegmenter.run_h5` when an NLF companion
+file is provided).  The formatters detect this pattern and produce grouped
+output: JSON nests persons under a ``persons`` key; ELAN creates one tier per
+person named ``{stem}_person_{N}_segmentation``.
 """
 
 from __future__ import annotations
@@ -21,6 +24,9 @@ import torch
 from sltk.exceptions import FormatError
 from sltk.segmentation.postprocess import extract_segments
 
+# Separator written by h5_to_features_multi_person for multi-person keys
+_PERSON_SEP = "__person_"
+
 
 class OutputFormat(Enum):
     PT = "pt"
@@ -28,8 +34,47 @@ class OutputFormat(Enum):
     ELAN = "elan"
 
 
+# ---------------------------------------------------------------------------
+# Key parsing helpers
+# ---------------------------------------------------------------------------
+
+
+def _parse_key(key: str) -> tuple[str, int | None]:
+    """Split a prediction key into ``(stem, person_idx)``.
+
+    Returns ``(key, None)`` for single-person keys.
+    """
+    if _PERSON_SEP in key:
+        stem, idx_str = key.rsplit(_PERSON_SEP, 1)
+        try:
+            return stem, int(idx_str)
+        except ValueError:
+            pass
+    return key, None
+
+
+def _group_predictions(
+    predictions: dict[str, torch.Tensor],
+) -> dict[str, dict[int | None, torch.Tensor]]:
+    """Group a flat predictions dict by video stem.
+
+    Single-person entry ``"video_foo"`` becomes ``{"video_foo": {None: tensor}}``.
+    Multi-person entries ``"video_foo__person_0"`` / ``"video_foo__person_1"``
+    become ``{"video_foo": {0: tensor, 1: tensor}}``.
+    """
+    grouped: dict[str, dict[int | None, torch.Tensor]] = {}
+    for key, labels in predictions.items():
+        stem, person = _parse_key(key)
+        grouped.setdefault(stem, {})[person] = labels
+    return grouped
+
+
+# ---------------------------------------------------------------------------
+# ELAN / media helpers
+# ---------------------------------------------------------------------------
+
+
 def _guess_mime(path: Path) -> str:
-    """Return MIME type for common video formats."""
     ext = path.suffix.lower()
     return {
         ".mp4": "video/mp4",
@@ -44,11 +89,15 @@ def _guess_mime(path: Path) -> str:
 
 
 def _relative_media_path(media: Path, eaf: Path) -> str | None:
-    """Try to compute a relative path from the EAF to the media file."""
     try:
         return str(media.resolve().relative_to(eaf.resolve().parent))
     except ValueError:
         return None
+
+
+# ---------------------------------------------------------------------------
+# Public API
+# ---------------------------------------------------------------------------
 
 
 def save_predictions(
@@ -63,12 +112,12 @@ def save_predictions(
 
     Args:
         predictions: Dict mapping video name to label tensor (0=OUT, 1=IN, 2=BEGIN).
+            Multi-person keys use the form ``{stem}__person_{N}``.
         output_path: Path to save the output file.
         fmt: Output format (PT, JSON, or ELAN).
         fps: Frames per second for time conversion.
         media_path: Optional media file path (used for ELAN format).
-        min_frames: Discard segments shorter than this many frames. Default 1
-            keeps everything; use 2+ to suppress single-frame noise.
+        min_frames: Discard segments shorter than this many frames.
 
     Returns:
         Path to the saved file.
@@ -88,24 +137,32 @@ def save_as_pt(
     predictions: dict[str, torch.Tensor],
     output_path: Path,
 ) -> Path:
-    """Save as PyTorch dict {video_name: tensor}."""
     output_path = Path(output_path)
     torch.save(predictions, output_path)
     return output_path
 
 
-def _extract_segments_from_labels(labels: torch.Tensor, min_frames: int = 1) -> list[dict]:
-    """Extract sign segments from a label tensor.
+# ---------------------------------------------------------------------------
+# Internal segment extraction
+# ---------------------------------------------------------------------------
 
-    Delegates to the BEGIN-aware :func:`postprocess.extract_segments` so that
-    two adjacent signs separated only by a BEGIN(2) tag (with no OUT frame
-    between them) are split into separate segments instead of being merged.
-    Frame ranges are inclusive of both endpoints.
-    """
+
+def _extract_segments_from_labels(labels: torch.Tensor, min_frames: int = 1) -> list[dict]:
     return [
         {"start_frame": int(start), "end_frame": int(end)}
         for start, end in extract_segments(labels, min_frames=min_frames)
     ]
+
+
+def _add_timestamps(segments: list[dict], fps: float) -> None:
+    for seg in segments:
+        seg["start_sec"] = round(seg["start_frame"] / fps, 4)
+        seg["end_sec"] = round((seg["end_frame"] + 1) / fps, 4)
+
+
+# ---------------------------------------------------------------------------
+# JSON
+# ---------------------------------------------------------------------------
 
 
 def save_as_json(
@@ -114,30 +171,50 @@ def save_as_json(
     fps: float = 25.0,
     min_frames: int = 1,
 ) -> Path:
-    """Save as structured JSON with segments and timestamps."""
+    """Save as structured JSON with segments and timestamps.
+
+    Single-person videos:
+        ``{"video_foo": {"fps": …, "num_frames": …, "segments": […]}}``
+
+    Multi-person videos:
+        ``{"video_foo": {"fps": …, "num_frames": …, "persons": {"0": {"segments": […]}, …}}}``
+    """
     output_path = Path(output_path)
-    result = {}
+    result: dict = {}
 
-    for video_name, labels in predictions.items():
-        segments = _extract_segments_from_labels(labels, min_frames=min_frames)
+    for stem, person_map in _group_predictions(predictions).items():
+        is_multi = not (len(person_map) == 1 and None in person_map)
+        any_labels = next(iter(person_map.values()))
 
-        for seg in segments:
-            # Exclusive end convention, matching save_as_elan's end_ms below:
-            # end_frame is the inclusive last frame, so the segment ends at
-            # (end_frame + 1) / fps.
-            seg["start_sec"] = round(seg["start_frame"] / fps, 4)
-            seg["end_sec"] = round((seg["end_frame"] + 1) / fps, 4)
-
-        result[video_name] = {
-            "fps": fps,
-            "num_frames": len(labels),
-            "segments": segments,
-        }
+        if is_multi:
+            persons_out: dict[str, dict] = {}
+            for person_idx, labels in sorted(person_map.items(), key=lambda x: x[0] or 0):
+                segs = _extract_segments_from_labels(labels, min_frames=min_frames)
+                _add_timestamps(segs, fps)
+                persons_out[str(person_idx)] = {"segments": segs}
+            result[stem] = {
+                "fps": fps,
+                "num_frames": len(any_labels),
+                "persons": persons_out,
+            }
+        else:
+            labels = any_labels
+            segs = _extract_segments_from_labels(labels, min_frames=min_frames)
+            _add_timestamps(segs, fps)
+            result[stem] = {
+                "fps": fps,
+                "num_frames": len(labels),
+                "segments": segs,
+            }
 
     with open(output_path, "w") as f:
         json.dump(result, f, indent=2)
-
     return output_path
+
+
+# ---------------------------------------------------------------------------
+# ELAN
+# ---------------------------------------------------------------------------
 
 
 def save_as_elan(
@@ -149,12 +226,15 @@ def save_as_elan(
 ) -> Path:
     """Save as ELAN EAF XML file.
 
+    Single-person videos produce one tier named ``{stem}_segmentation``.
+    Multi-person videos produce one tier per person named
+    ``{stem}_person_{N}_segmentation``.
+
     Args:
-        predictions: Dict mapping video name to label tensor.
+        predictions: Dict mapping video name (or ``{stem}__person_{N}``) to label tensor.
         output_path: Path to save the EAF file.
         fps: Frames per second for time conversion.
-        media_path: Optional path to the media file. If provided, a
-            MEDIA_DESCRIPTOR is added so ELAN can open the video.
+        media_path: Optional path to the media file.
         min_frames: Discard segments shorter than this many frames.
     """
     output_path = Path(output_path)
@@ -181,36 +261,48 @@ def save_as_elan(
     time_order = SubElement(root, "TIME_ORDER")
     ts_id = 1
 
-    for video_name, labels in predictions.items():
-        segments = _extract_segments_from_labels(labels, min_frames=min_frames)
+    for stem, person_map in _group_predictions(predictions).items():
+        is_multi = not (len(person_map) == 1 and None in person_map)
 
-        tier = SubElement(root, "TIER")
-        tier.set("LINGUISTIC_TYPE_REF", "default-lt")
-        tier.set("TIER_ID", f"{video_name}_segmentation")
+        for person_idx, labels in sorted(
+            person_map.items(), key=lambda x: (x[0] is not None, x[0] or 0)
+        ):
+            segments = _extract_segments_from_labels(labels, min_frames=min_frames)
 
-        for seg_idx, seg in enumerate(segments):
-            start_ms = int(seg["start_frame"] / fps * 1000)
-            end_ms = int((seg["end_frame"] + 1) / fps * 1000)
+            tier_id = (
+                f"{stem}_person_{person_idx}_segmentation"
+                if is_multi
+                else f"{stem}_segmentation"
+            )
 
-            ts_start = SubElement(time_order, "TIME_SLOT")
-            ts_start.set("TIME_SLOT_ID", f"ts{ts_id}")
-            ts_start.set("TIME_VALUE", str(start_ms))
-            ts_start_id = f"ts{ts_id}"
-            ts_id += 1
+            tier = SubElement(root, "TIER")
+            tier.set("LINGUISTIC_TYPE_REF", "default-lt")
+            tier.set("TIER_ID", tier_id)
 
-            ts_end = SubElement(time_order, "TIME_SLOT")
-            ts_end.set("TIME_SLOT_ID", f"ts{ts_id}")
-            ts_end.set("TIME_VALUE", str(end_ms))
-            ts_end_id = f"ts{ts_id}"
-            ts_id += 1
+            for seg_idx, seg in enumerate(segments):
+                start_ms = int(seg["start_frame"] / fps * 1000)
+                end_ms = int((seg["end_frame"] + 1) / fps * 1000)
 
-            annotation = SubElement(tier, "ANNOTATION")
-            alignable = SubElement(annotation, "ALIGNABLE_ANNOTATION")
-            alignable.set("ANNOTATION_ID", f"a{video_name}_{seg_idx}")
-            alignable.set("TIME_SLOT_REF1", ts_start_id)
-            alignable.set("TIME_SLOT_REF2", ts_end_id)
-            value = SubElement(alignable, "ANNOTATION_VALUE")
-            value.text = "SIGN"
+                ts_start = SubElement(time_order, "TIME_SLOT")
+                ts_start.set("TIME_SLOT_ID", f"ts{ts_id}")
+                ts_start.set("TIME_VALUE", str(start_ms))
+                ts_start_id = f"ts{ts_id}"
+                ts_id += 1
+
+                ts_end = SubElement(time_order, "TIME_SLOT")
+                ts_end.set("TIME_SLOT_ID", f"ts{ts_id}")
+                ts_end.set("TIME_VALUE", str(end_ms))
+                ts_end_id = f"ts{ts_id}"
+                ts_id += 1
+
+                annotation = SubElement(tier, "ANNOTATION")
+                alignable = SubElement(annotation, "ALIGNABLE_ANNOTATION")
+                alignable.set("ANNOTATION_ID", f"a{stem}_{seg_idx}" if not is_multi
+                               else f"a{stem}_p{person_idx}_{seg_idx}")
+                alignable.set("TIME_SLOT_REF1", ts_start_id)
+                alignable.set("TIME_SLOT_REF2", ts_end_id)
+                value = SubElement(alignable, "ANNOTATION_VALUE")
+                value.text = "SIGN"
 
     lt = SubElement(root, "LINGUISTIC_TYPE")
     lt.set("LINGUISTIC_TYPE_ID", "default-lt")
@@ -220,5 +312,4 @@ def save_as_elan(
     indent(root)
     tree = ElementTree(root)
     tree.write(output_path, encoding="unicode", xml_declaration=True)
-
     return output_path
