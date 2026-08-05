@@ -327,16 +327,15 @@ class TestSaveAsElan:
         tree = ET.parse(out)
         root = tree.getroot()
         slots = {
-            ts.get("TIME_SLOT_ID"): int(ts.get("TIME_VALUE"))
-            for ts in root.findall(".//TIME_SLOT")
+            ts.get("TIME_SLOT_ID"): int(ts.get("TIME_VALUE")) for ts in root.findall(".//TIME_SLOT")
         }
         ann = root.find(".//ALIGNABLE_ANNOTATION")
         start_ms = slots[ann.get("TIME_SLOT_REF1")]
         end_ms = slots[ann.get("TIME_SLOT_REF2")]
 
-        assert start_ms == 0        # frame 0 starts at 0 ms
-        assert end_ms == 40         # frame 0 ends at 40 ms (1/25 * 1000)
-        assert end_ms > start_ms    # non-zero duration
+        assert start_ms == 0  # frame 0 starts at 0 ms
+        assert end_ms == 40  # frame 0 ends at 40 ms (1/25 * 1000)
+        assert end_ms > start_ms  # non-zero duration
 
 
 class TestSaveAsPt:
