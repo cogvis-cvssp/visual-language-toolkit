@@ -107,6 +107,7 @@ def save_predictions(
     fps: float = 25.0,
     media_path: Path | str | None = None,
     min_frames: int = 1,
+    start_frame_offset: int = 0,
 ) -> Path:
     """Save predictions in the specified format.
 
@@ -118,6 +119,10 @@ def save_predictions(
         fps: Frames per second for time conversion.
         media_path: Optional media file path (used for ELAN format).
         min_frames: Discard segments shorter than this many frames.
+        start_frame_offset: Frame index of the first extracted frame in the
+            original video.  Added to all segment frame indices before
+            converting to timestamps, so output times reference the full video
+            rather than the extracted subset.
 
     Returns:
         Path to the saved file.
@@ -126,9 +131,15 @@ def save_predictions(
     if fmt == OutputFormat.PT:
         return save_as_pt(predictions, output_path)
     elif fmt == OutputFormat.JSON:
-        return save_as_json(predictions, output_path, fps, min_frames=min_frames)
+        return save_as_json(
+            predictions, output_path, fps, min_frames=min_frames,
+            start_frame_offset=start_frame_offset,
+        )
     elif fmt == OutputFormat.ELAN:
-        return save_as_elan(predictions, output_path, fps, media_path=media_path, min_frames=min_frames)
+        return save_as_elan(
+            predictions, output_path, fps, media_path=media_path, min_frames=min_frames,
+            start_frame_offset=start_frame_offset,
+        )
     else:
         raise FormatError(f"Unknown output format: {fmt}")
 
@@ -154,10 +165,12 @@ def _extract_segments_from_labels(labels: torch.Tensor, min_frames: int = 1) -> 
     ]
 
 
-def _add_timestamps(segments: list[dict], fps: float) -> None:
+def _add_timestamps(
+    segments: list[dict], fps: float, start_frame_offset: int = 0
+) -> None:
     for seg in segments:
-        seg["start_sec"] = round(seg["start_frame"] / fps, 4)
-        seg["end_sec"] = round((seg["end_frame"] + 1) / fps, 4)
+        seg["start_sec"] = round((seg["start_frame"] + start_frame_offset) / fps, 4)
+        seg["end_sec"] = round((seg["end_frame"] + 1 + start_frame_offset) / fps, 4)
 
 
 # ---------------------------------------------------------------------------
@@ -170,6 +183,7 @@ def save_as_json(
     output_path: Path,
     fps: float = 25.0,
     min_frames: int = 1,
+    start_frame_offset: int = 0,
 ) -> Path:
     """Save as structured JSON with segments and timestamps.
 
@@ -190,7 +204,7 @@ def save_as_json(
             persons_out: dict[str, dict] = {}
             for person_idx, labels in sorted(person_map.items(), key=lambda x: x[0] or 0):
                 segs = _extract_segments_from_labels(labels, min_frames=min_frames)
-                _add_timestamps(segs, fps)
+                _add_timestamps(segs, fps, start_frame_offset=start_frame_offset)
                 persons_out[str(person_idx)] = {"segments": segs}
             result[stem] = {
                 "fps": fps,
@@ -200,7 +214,7 @@ def save_as_json(
         else:
             labels = any_labels
             segs = _extract_segments_from_labels(labels, min_frames=min_frames)
-            _add_timestamps(segs, fps)
+            _add_timestamps(segs, fps, start_frame_offset=start_frame_offset)
             result[stem] = {
                 "fps": fps,
                 "num_frames": len(labels),
@@ -223,6 +237,7 @@ def save_as_elan(
     fps: float = 25.0,
     media_path: Path | str | None = None,
     min_frames: int = 1,
+    start_frame_offset: int = 0,
 ) -> Path:
     """Save as ELAN EAF XML file.
 
@@ -236,6 +251,9 @@ def save_as_elan(
         fps: Frames per second for time conversion.
         media_path: Optional path to the media file.
         min_frames: Discard segments shorter than this many frames.
+        start_frame_offset: Frame index of the first extracted frame in the
+            original video, added to all timestamps so they reference the full
+            video when a subset was extracted with ``--start``/``--end``.
     """
     output_path = Path(output_path)
 
@@ -280,8 +298,8 @@ def save_as_elan(
             tier.set("TIER_ID", tier_id)
 
             for seg_idx, seg in enumerate(segments):
-                start_ms = int(seg["start_frame"] / fps * 1000)
-                end_ms = int((seg["end_frame"] + 1) / fps * 1000)
+                start_ms = int((seg["start_frame"] + start_frame_offset) / fps * 1000)
+                end_ms = int((seg["end_frame"] + 1 + start_frame_offset) / fps * 1000)
 
                 ts_start = SubElement(time_order, "TIME_SLOT")
                 ts_start.set("TIME_SLOT_ID", f"ts{ts_id}")

@@ -218,6 +218,8 @@ class WiLoRExtractor(PoseExtractor):
         self,
         video_path: str | Path,
         output_path: str | Path | None = None,
+        start_frame: int = 0,
+        end_frame: int | None = None,
     ) -> ExtractionResult:
         """Extract hand poses from video using GPU pipeline.
 
@@ -228,6 +230,8 @@ class WiLoRExtractor(PoseExtractor):
             video_path: Path to the input video file.
             output_path: If provided, saves raw WiLoR results to this H5 file.
                 No file is written when this is None (the default).
+            start_frame: First frame to process (inclusive, 0-based).
+            end_frame: Last frame to process (exclusive).  ``None`` = end of video.
 
         Returns:
             ExtractionResult containing hand poses and metadata.
@@ -243,10 +247,12 @@ class WiLoRExtractor(PoseExtractor):
 
             from sltk.extraction.base import decode_video_frames
 
-            # Read all frames on CPU (numpy, ~2 GB for a typical video).
-            # Decode with decord (same backend as NLF/RTMPose) so frame indices
-            # stay aligned across modalities for the per-frame SMPLFX fusion.
-            all_frames_np = decode_video_frames(video_path)
+            # Read frames on CPU (numpy).  Decode with decord (same backend as
+            # NLF/RTMPose) so frame indices stay aligned across modalities for
+            # the per-frame SMPLFX fusion.
+            all_frames_np = decode_video_frames(
+                video_path, start_frame=start_frame, end_frame=end_frame
+            )
             from tqdm import tqdm
 
             total = len(all_frames_np)
@@ -298,6 +304,8 @@ class WiLoRExtractor(PoseExtractor):
                 )
                 logger.warning(msg)
                 errors.append(msg)
+
+            info["start_frame"] = start_frame
 
             result = ExtractionResult(
                 poses=poses,
@@ -450,6 +458,8 @@ class WiLoRExtractor(PoseExtractor):
         extra_attrs: dict[str, Any] = {"is_horizontal": bool(w > h)}
         if video_path is not None:
             extra_attrs["video_path"] = Path(video_path).name
+        if video_info.get("start_frame", 0) > 0:
+            extra_attrs["video_start_frame"] = int(video_info["start_frame"])
         DetectionSequence.from_extractor_results(results, attrs).save(
             Path(output_path), compress=self.config.compress, extra_attrs=extra_attrs
         )

@@ -144,6 +144,8 @@ class PoseExtractor(ABC):
         self,
         video_path: str | Path,
         output_path: str | Path | None = None,
+        start_frame: int = 0,
+        end_frame: int | None = None,
     ) -> ExtractionResult:
         """Extract poses from a video file.
 
@@ -153,10 +155,15 @@ class PoseExtractor(ABC):
             output_path: If provided, saves extraction results to this H5 file
                 path.  Parent directories are created automatically.  If
                 ``None`` (the default), no file is written.
+            start_frame: First frame to process (inclusive, 0-based).
+            end_frame: Last frame to process (exclusive).  ``None`` means the
+                end of the video.
 
         Returns:
             :class:`ExtractionResult` with ``poses``, ``num_frames``,
             ``num_detections``, ``fps``, ``metadata``, and ``errors``.
+            ``num_frames`` reflects the size of the extracted subset, not the
+            full video.
 
         Note:
             Extraction failures are *not* raised — they are captured in
@@ -397,8 +404,12 @@ def read_video_frames(
     return np.array(frames)
 
 
-def decode_video_frames(video_path: str | Path) -> np.ndarray:
-    """Decode all frames of a video as ``(T, H, W, 3)`` uint8 RGB.
+def decode_video_frames(
+    video_path: str | Path,
+    start_frame: int = 0,
+    end_frame: int | None = None,
+) -> np.ndarray:
+    """Decode video frames as ``(T, H, W, 3)`` uint8 RGB.
 
     Prefers decord (CPU) so the frame count and ordering match the rest of the
     extraction pipeline — RTMPose and NLF also decode with decord, whereas a
@@ -408,10 +419,12 @@ def decode_video_frames(video_path: str | Path) -> np.ndarray:
 
     Args:
         video_path: Path to the input video file.
+        start_frame: First frame to decode (inclusive, 0-based).
+        end_frame: Last frame to decode (exclusive).  ``None`` decodes to end.
 
     Returns:
-        ``(T, H, W, 3)`` uint8 RGB array where ``T`` is the actual number of
-        decoded frames.
+        ``(T, H, W, 3)`` uint8 RGB array where ``T`` is the number of decoded
+        frames in the requested range.
     """
     video_path = Path(video_path)
     if not video_path.exists():
@@ -423,9 +436,11 @@ def decode_video_frames(video_path: str | Path) -> np.ndarray:
         import decord
         from tqdm import tqdm
 
-
         vr = decord.VideoReader(str(video_path), ctx=decord.cpu(0))
-        batch = vr.get_batch(tqdm(range(len(vr))))
+        total = len(vr)
+        frame_end = total if end_frame is None else min(end_frame, total)
+        frame_indices = list(range(start_frame, frame_end))
+        batch = vr.get_batch(tqdm(frame_indices))
         # Robust to whichever global decord bridge is active (native vs torch).
         if hasattr(batch, "asnumpy"):
             frames = batch.asnumpy()
@@ -438,4 +453,4 @@ def decode_video_frames(video_path: str | Path) -> np.ndarray:
             video_path.name,
             e,
         )
-        return read_video_frames(video_path)
+        return read_video_frames(video_path, start_frame=start_frame, end_frame=end_frame)

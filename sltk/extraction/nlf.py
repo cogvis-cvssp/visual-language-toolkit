@@ -174,6 +174,8 @@ class NLFExtractor(PoseExtractor):
         self,
         video_path: str | Path,
         output_path: str | Path | None = None,
+        start_frame: int = 0,
+        end_frame: int | None = None,
     ) -> ExtractionResult:
         """Extract full-body SMPLX poses from video.
 
@@ -181,6 +183,8 @@ class NLFExtractor(PoseExtractor):
             video_path: Path to input video file.
             output_path: If provided, saves results to this H5 file.
                 No file is written when ``None`` (the default).
+            start_frame: First frame to process (inclusive, 0-based).
+            end_frame: Last frame to process (exclusive).  ``None`` = end of video.
 
         Returns:
             ExtractionResult containing a PoseSequence with 55 SMPLX
@@ -197,11 +201,15 @@ class NLFExtractor(PoseExtractor):
 
             # Use GPU video decoding if available
             if self.config.use_gpu_decode:
-                frames = self._decode_video_gpu(video_path)
+                frames = self._decode_video_gpu(
+                    video_path, start_frame=start_frame, end_frame=end_frame
+                )
             else:
                 from sltk.extraction.base import read_video_frames
 
-                raw_frames = read_video_frames(video_path)
+                raw_frames = read_video_frames(
+                    video_path, start_frame=start_frame, end_frame=end_frame
+                )
                 frames = torch.from_numpy(raw_frames).to(self.config.device)
 
             # The decoded length is authoritative for per-frame alignment;
@@ -217,6 +225,8 @@ class NLFExtractor(PoseExtractor):
 
             # Convert to PoseSequence
             poses = self._results_to_poses(results, info["fps"], info["num_frames"])
+
+            info["start_frame"] = start_frame
 
             result = ExtractionResult(
                 poses=poses,
@@ -242,17 +252,23 @@ class NLFExtractor(PoseExtractor):
                 fps=info.get("fps", 25.0),
             )
 
-    def _decode_video_gpu(self, video_path: Path) -> torch.Tensor:
+    def _decode_video_gpu(
+        self,
+        video_path: Path,
+        start_frame: int = 0,
+        end_frame: int | None = None,
+    ) -> torch.Tensor:
         """Decode video using GPU acceleration (falls back to CPU on non-CUDA)."""
         from sltk.utils.device import is_cuda_device
 
         if not is_cuda_device(self.config.device):
-            # Skip GPU decode entirely on non-CUDA devices
             import torch
 
             from sltk.extraction.base import read_video_frames
 
-            frames = read_video_frames(video_path)
+            frames = read_video_frames(
+                video_path, start_frame=start_frame, end_frame=end_frame
+            )
             return torch.from_numpy(frames).to(self.config.device)
 
         try:
@@ -271,21 +287,25 @@ class NLFExtractor(PoseExtractor):
                 str(video_path),
                 ctx=decord.gpu(device_id),
             )
-            frames = vr.get_batch(range(len(vr)))
+            total = len(vr)
+            frame_end = total if end_frame is None else min(end_frame, total)
+            frames = vr.get_batch(range(start_frame, frame_end))
             return frames
 
         except Exception as e:
-            # Fallback to CPU decoding
             import logging
 
             import torch
 
-            logger = logging.getLogger(__name__)
-            logger.warning(f"GPU video decode failed, using CPU fallback: {e}")
+            logging.getLogger(__name__).warning(
+                "GPU video decode failed, using CPU fallback: %s", e
+            )
 
             from sltk.extraction.base import read_video_frames
 
-            frames = read_video_frames(video_path)
+            frames = read_video_frames(
+                video_path, start_frame=start_frame, end_frame=end_frame
+            )
             return torch.from_numpy(frames).to(self.config.device)
 
     def _results_to_poses(
@@ -376,6 +396,8 @@ class NLFExtractor(PoseExtractor):
             extra_attrs["is_horizontal"] = bool(w > h)
         if video_path is not None:
             extra_attrs["video_path"] = Path(video_path).name
+        if video_info.get("start_frame", 0) > 0:
+            extra_attrs["video_start_frame"] = int(video_info["start_frame"])
         DetectionSequence.from_extractor_results(results, attrs).save(
             Path(output_path), compress=self.config.compress, extra_attrs=extra_attrs
         )

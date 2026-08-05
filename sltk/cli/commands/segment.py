@@ -48,14 +48,46 @@ from sltk.cli._helpers import _VIDEO_EXTENSIONS, _open_in_elan
 @click.option(
     "--open", "open_elan", is_flag=True, default=False, help="Open the output .eaf in ELAN"
 )
+@click.option(
+    "--start",
+    default=None,
+    help="Start of video subset (only when input is a video): frame number or time code",
+)
+@click.option(
+    "--end",
+    default=None,
+    help="End of video subset (exclusive, only when input is a video): frame number or time code",
+)
+@click.option(
+    "--nlf", "nlf_path", type=click.Path(exists=True), default=None,
+    help=(
+        "NLF body H5 file (or directory) for multi-person tracking.  "
+        "When provided, WiLoR hands are assigned to tracked persons.  "
+        "Auto-detected in the same directory as the input when not given."
+    ),
+)
+@click.option(
+    "--select-primary/--no-select-primary",
+    default=True,
+    show_default=True,
+    help=(
+        "When multiple persons are detected, segment only the signer closest to "
+        "the frame centre.  Disable to produce one output per person."
+    ),
+)
 def segment(
     input_path, output, output_format, fps, video, device, segmenter, batch_size, keep_h5,
-    min_segment_frames, open_elan,
+    min_segment_frames, open_elan, start, end, nlf_path, select_primary,
 ):
     """Segment signs from WiLoR H5 features or directly from video.
 
     INPUT_PATH can be a .h5 file, a directory of .h5 files, or a video file.
     When a video is given, WiLoR hand extraction runs automatically first.
+
+    When an NLF body H5 companion is found (via --nlf or auto-detected in the
+    same directory), persons are tracked with consistent left-to-right IDs and
+    WiLoR hands are matched to the correct signer.  With --select-primary
+    (default), only the most central signer is segmented.
 
     \b
     Examples:
@@ -63,7 +95,10 @@ def segment(
       sltk segment video.mp4                          # auto-extracts WiLoR first
       sltk segment video.mp4 -f elan -o segments.eaf
       sltk segment video_wilor.h5 -o segments.eaf -f elan --video video.mp4
+      sltk segment video_wilor.h5 --nlf video_nlf.h5 -f elan
       sltk segment poses/ -o results.json
+      sltk segment video.mp4 --start 0:00:30 --end 0:01:00 -f elan
+      sltk segment video.mp4 --no-select-primary -f elan  # multi-person output
     """
     from sltk.segmentation import get_segmenter, save_predictions
     from sltk.segmentation.output import OutputFormat
@@ -73,6 +108,7 @@ def segment(
     is_video = input_p.is_file() and input_p.suffix.lower() in _VIDEO_EXTENSIONS
     h5_input = input_path
     extracted_fps = None
+    video_start_frame = 0  # absolute frame offset for ELAN timestamp correction
 
     # ── If input is a video, run WiLoR extraction first ────────
     if is_video:
@@ -82,6 +118,26 @@ def segment(
 
         click.echo(f"[1/2] Extracting WiLoR hands from {input_p.name}...")
         click.echo("  This requires a CUDA GPU and ~2.5 GB of model weights.")
+
+        # Resolve --start/--end to frame indices.
+        extraction_start_frame, extraction_end_frame = 0, None
+        if start is not None or end is not None:
+            try:
+                from sltk.extraction.base import get_video_info
+                from sltk.utils.time_spec import resolve_frame_range
+
+                video_info = get_video_info(input_p)
+                extraction_start_frame, extraction_end_frame = resolve_frame_range(
+                    start, end, video_info["fps"], video_info["num_frames"]
+                )
+                video_start_frame = extraction_start_frame
+                subset_dur = (extraction_end_frame - extraction_start_frame) / video_info["fps"]
+                click.echo(
+                    f"  Subset: frames {extraction_start_frame}–{extraction_end_frame - 1} "
+                    f"({subset_dur:.2f}s)"
+                )
+            except ValueError as e:
+                raise click.ClickException(str(e))
 
         try:
             from sltk.extraction.wilor import WiLoRConfig, WiLoRExtractor
@@ -94,7 +150,11 @@ def segment(
                 click.echo("  Loading WiLoR model...")
                 ext.load_model()
                 click.echo("  Running hand detection + pose estimation...")
-                wilor_result = ext.extract_from_video(str(input_p), wilor_h5)
+                wilor_result = ext.extract_from_video(
+                    str(input_p), wilor_h5,
+                    start_frame=extraction_start_frame,
+                    end_frame=extraction_end_frame,
+                )
 
             extracted_fps = wilor_result.fps
             if torch.cuda.is_available():
@@ -139,16 +199,38 @@ def segment(
         stem = input_p.stem if is_video else Path(h5_input).stem
         output = str(input_p.with_name(f"{stem}_segments{suffix}"))
 
+    # ── Resolve NLF companion for multi-person tracking ────────
+    resolved_nlf = None
+    if not is_video:
+        # For H5 inputs, try to find an NLF companion automatically.
+        h5_p = Path(h5_input)
+        if nlf_path is not None:
+            resolved_nlf = nlf_path
+        else:
+            # Auto-detect: look for <stem>_nlf.h5 / <base>_nlf.h5 next to the input.
+            from sltk.segmentation.base import _resolve_nlf_path
+            candidate = _resolve_nlf_path(h5_p, h5_p.parent)
+            if candidate is not None:
+                resolved_nlf = str(candidate)
+                click.echo(f"  Auto-detected NLF companion: {Path(resolved_nlf).name}")
+    elif nlf_path is not None:
+        resolved_nlf = nlf_path
+
     # ── Run segmentation ───────────────────────────────────────
     click.echo(f"{step_label}Segmenting{' ' + Path(h5_input).name if not is_video else ''}...")
     click.echo("  Loading segmentation model (~180 MB)...")
 
     try:
         seg = get_segmenter(segmenter)  # cached; loads the model once
-        predictions = seg.run_h5(h5_input)
+        predictions = seg.run_h5(
+            h5_input,
+            nlf_dir=resolved_nlf,
+            select_primary=select_primary,
+        )
         save_predictions(
             predictions, Path(output), fmt, fps=fps, media_path=video,
             min_frames=min_segment_frames,
+            start_frame_offset=video_start_frame,
         )
 
         for name, labels in predictions.items():

@@ -246,8 +246,13 @@ def _reconstruct_wilor_for_frame(
     img_h: int,
     focal_length: float = 5000.0,
     model_img_size: int = 256,
+    person_id: int | None = None,
 ) -> tuple | None:
     """Reconstruct WiLoR MANO meshes for a single frame from an open H5 file.
+
+    When ``person_id`` is given (or ``primary_person_id`` is stored in H5
+    attrs), only hands assigned to that person are rendered.  If no tracking
+    data is present all hands for the frame are rendered (original behaviour).
 
     Returns:
         ``(vertices_list, faces, cam_t_list, fl_render, is_right_list)``
@@ -264,6 +269,14 @@ def _reconstruct_wilor_for_frame(
     if not mask.any():
         return None
 
+    # When a specific person_id is requested, filter to only their hands.
+    # person_id=None means show all hands (default for single-extractor viz).
+    if person_id is not None and "person_id" in f:
+        pid_arr = np.asarray(f["person_id"][:])
+        mask = mask & (pid_arr == person_id)
+        if not mask.any():
+            return None  # requested person has no hands this frame
+
     global_orient = np.array(f["mano/global_orient"][:], dtype=np.float32)[mask]
     hand_pose = np.array(f["mano/hand_pose"][:], dtype=np.float32)[mask]
     betas = np.array(f["mano/betas"][:], dtype=np.float32)[mask]
@@ -271,13 +284,28 @@ def _reconstruct_wilor_for_frame(
     bboxes = np.array(f["bboxes"][:], dtype=np.float32)[mask]
     right_flags = f["right"][:][mask]
 
+    # Extraction resolution — used to map stored pixel coordinates into render
+    # space.  Two conventions exist in H5 files:
+    #   - New canonical files (schema_version=2): stored as (H, W)
+    #   - Old legacy files (schema_version<2): stored as (W, H)
+    # We resolve the ambiguity by matching the orientation of the render frame:
+    # the larger stored value is assigned to whichever render axis is larger.
     ext_res = f.attrs.get("resolution")
     if ext_res is not None:
-        ext_w, ext_h = float(ext_res[1]), float(ext_res[0])  # stored as (H, W)
+        r0, r1 = float(ext_res[0]), float(ext_res[1])
+        if img_w >= img_h:
+            ext_w, ext_h = max(r0, r1), min(r0, r1)   # landscape render
+        else:
+            ext_w, ext_h = min(r0, r1), max(r0, r1)   # portrait render
     else:
         ext_w, ext_h = float(img_w), float(img_h)
 
-    fl_ext = focal_length / model_img_size * max(ext_w, ext_h)
+    # Scale factors for mapping extraction-space pixel coords to render space.
+    scale_x = img_w / ext_w if ext_w > 0 else 1.0
+    scale_y = img_h / ext_h if ext_h > 0 else 1.0
+
+    # Use a single focal length computed from the render frame size; the camera
+    # model is expressed relative to the render image, not the extraction image.
     fl_render = focal_length / model_img_size * max(img_w, img_h)
 
     vertices_list = []
@@ -305,15 +333,16 @@ def _reconstruct_wilor_for_frame(
             verts[:, 0] *= -1
 
         x1, y1, x2, y2 = bboxes[i]
-        cx = (x1 + x2) / 2.0
-        cy = (y1 + y2) / 2.0
-        box_size = _compute_box_size(x2 - x1, y2 - y1)
+        # Map bbox from extraction pixel space to render pixel space.
+        cx = (x1 + x2) / 2.0 * scale_x
+        cy = (y1 + y2) / 2.0 * scale_y
+        box_size = _compute_box_size((x2 - x1) * scale_x, (y2 - y1) * scale_y)
 
         cam_s, cam_tx, cam_ty = cam[i]
         bs = box_size * cam_s + 1e-9
-        cam_tz = 2 * fl_ext / bs
-        cam_tx_full = (2 * (cx - ext_w / 2.0) / bs) + cam_tx
-        cam_ty_full = (2 * (cy - ext_h / 2.0) / bs) + cam_ty
+        cam_tz = 2 * fl_render / bs
+        cam_tx_full = (2 * (cx - img_w / 2.0) / bs) + cam_tx
+        cam_ty_full = (2 * (cy - img_h / 2.0) / bs) + cam_ty
         cam_t = np.array([cam_tx_full, cam_ty_full, cam_tz], dtype=np.float32)
 
         vertices_list.append(verts)
@@ -329,8 +358,15 @@ def _reconstruct_smplx_for_frame(
     img_w: int,
     img_h: int,
     fov: float = 60.0,
+    person_id: int | None = None,
 ) -> tuple | None:
     """Reconstruct SMPL-X body mesh for a single frame from an open NLF H5 file.
+
+    When ``person_id`` is given, selects the detection whose ``person_id``
+    matches — useful after person tracking has been run.  Falls back to the
+    first detection when no match is found or ``person_id`` is not provided.
+    If the H5 has a ``primary_person_id`` attribute and ``person_id`` is None,
+    the primary person is selected automatically.
 
     Returns:
         ``(vertices, faces, cam_t, focal_length)`` or ``None`` if no detection.
@@ -346,8 +382,19 @@ def _reconstruct_smplx_for_frame(
     if not mask.any():
         return None
 
-    # Take the first detection for this frame
-    idx = np.where(mask)[0][0]
+    # When a specific person_id is requested, select that person's detection.
+    # person_id=None means take the first detection (default for single-extractor viz).
+    if person_id is not None and "person_id" in f:
+        pid_arr = np.asarray(f["person_id"][:])
+        frame_pids = pid_arr[mask]
+        matches = np.where(frame_pids == person_id)[0]
+        if len(matches) > 0:
+            idx = int(np.where(mask)[0][matches[0]])
+        else:
+            return None  # requested person not visible this frame
+    else:
+        # Fallback: first detection for this frame.
+        idx = np.where(mask)[0][0]
 
     global_orient = np.array(f["smplx/global_orient"][idx : idx + 1], dtype=np.float32)
     body_pose = np.array(f["smplx/body_pose"][idx : idx + 1], dtype=np.float32)
@@ -450,7 +497,15 @@ def _reconstruct_teaser_for_frame(
     if "pose_params" in f:
         flame_params["pose_params"] = np.array(f["pose_params"][idx : idx + 1], dtype=np.float32)
 
-    cam = np.array(f["cam"][idx], dtype=np.float32)  # (3,) [scale, tx, ty]
+    if "cam" not in f or "boxes" not in f:
+        raise KeyError(
+            "TEASER H5 is missing 'cam' or 'boxes'.  This happens when the file was extracted "
+            "with an older version of SLTK that had a frame_idx count=1 bug for multi-face frames, "
+            "causing these arrays to be dropped from the canonical schema.  "
+            "Re-extract the video with the current version of SLTK to fix this."
+        )
+
+    cam = np.array(f["cam"][idx], dtype=np.float32)    # (3,) [scale, tx, ty]
     boxes = np.array(f["boxes"][idx], dtype=np.float32)  # (4,) [x1, y1, x2, y2]
 
     # Reconstruct vertices via FLAMEProcessor
@@ -519,11 +574,17 @@ def render_composite_mesh_frame(
     fov: float = 60.0,
     wilor_focal_length: float = 5000.0,
     wilor_model_img_size: int = 256,
+    person_id: int | None = None,
 ) -> np.ndarray:
     """Render composite 3D mesh overlays on a video frame.
 
     Supports rendering SMPL-X body, FLAME face, and MANO hands individually
     or in combination with proper body-part masking.
+
+    When person tracking has been run (``write_person_ids`` was called after
+    extraction), the H5 files carry a ``primary_person_id`` attribute that is
+    used automatically to select which person to render.  Pass ``person_id``
+    explicitly to override this, or to select a specific non-primary person.
 
     Args:
         video_path: Path to source video.
@@ -536,6 +597,9 @@ def render_composite_mesh_frame(
         fov: Field of view in degrees for NLF camera (default 60).
         wilor_focal_length: Base focal length for WiLoR (default 5000).
         wilor_model_img_size: WiLoR crop size (default 256).
+        person_id: Explicit person ID to render.  If ``None``, reads
+            ``primary_person_id`` from H5 attrs (set by person tracking).
+            If neither is available, renders all persons / first detection.
 
     Returns:
         BGR ``(H, W, 3)`` uint8 array with mesh overlay.
@@ -580,10 +644,23 @@ def render_composite_mesh_frame(
 
     h, w = frame.shape[:2]
 
+    # Resolve effective person_id: explicit arg > primary_person_id from H5 attrs.
+    # We read attrs from the NLF H5 (most reliable source after tracking).
+    effective_pid = person_id
+    if effective_pid is None and nlf_h5 is not None:
+        try:
+            import h5py as _h5py
+
+            with _h5py.File(str(nlf_h5), "r") as _hf:
+                if "primary_person_id" in _hf.attrs:
+                    effective_pid = int(_hf.attrs["primary_person_id"])
+        except Exception:
+            pass
+
     # Layer 1: SMPL-X body (back)
     if need_smplx:
         with _open_legacy_h5(nlf_h5) as f:
-            smplx_result = _reconstruct_smplx_for_frame(f, frame_num, w, h, fov)
+            smplx_result = _reconstruct_smplx_for_frame(f, frame_num, w, h, fov, person_id=effective_pid)
         if smplx_result is not None:
             verts, faces, cam_t, fl = smplx_result
             # Determine which parts to mask
@@ -608,7 +685,8 @@ def render_composite_mesh_frame(
     if need_wilor:
         with _open_legacy_h5(wilor_h5) as f:
             wilor_result = _reconstruct_wilor_for_frame(
-                f, frame_num, w, h, wilor_focal_length, wilor_model_img_size
+                f, frame_num, w, h, wilor_focal_length, wilor_model_img_size,
+                person_id=effective_pid,
             )
         if wilor_result is not None:
             verts_list, faces, cam_t_list, fl, is_right_list = wilor_result

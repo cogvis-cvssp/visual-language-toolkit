@@ -205,6 +205,7 @@ class BaseSegmenter(ABC):
         input_path: str | Path,
         include_begin: bool | None = None,
         nlf_dir: str | Path | None = None,
+        select_primary: bool = True,
     ) -> dict[str, torch.Tensor]:
         """Run inference on a single ``.h5`` file or a directory of them.
 
@@ -222,9 +223,15 @@ class BaseSegmenter(ABC):
                   from the WiLoR stem and common NLF suffixes (``_nlf``, ``_body``,
                   ``_smpl``, …) are appended until a match is found.
 
-                When a match is found, per-person hand assignment is performed:
-                single-person videos keep the bare stem key; multi-person videos
-                produce ``{stem}__person_0``, ``{stem}__person_1``, etc.
+                When a match is found, per-person hand assignment is performed.
+                Single-person videos (or ``select_primary=True``) keep the bare
+                stem key; multi-person videos produce
+                ``{stem}__person_0``, ``{stem}__person_1``, … with IDs assigned
+                left-to-right.
+            select_primary: When multiple persons are detected, return only the
+                signer closest to the frame centre as a single-person result
+                (default ``True``).  Pass ``False`` to get one output tensor
+                per person.
 
         Returns:
             ``{video_name: (num_frames,) BIO tensor}``.
@@ -245,7 +252,9 @@ class BaseSegmenter(ABC):
             if nlf_path is not None:
                 from sltk.segmentation.h5_loader import h5_to_features_multi_person
 
-                per_person = h5_to_features_multi_person(f, nlf_path)
+                per_person = h5_to_features_multi_person(
+                    f, nlf_path, select_primary=select_primary
+                )
                 for suffix, features in per_person.items():
                     key = f.stem + suffix
                     if self.config.verbose:

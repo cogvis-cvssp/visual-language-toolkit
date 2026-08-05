@@ -27,7 +27,17 @@ from sltk.cli._helpers import EXTRACTOR_BACKENDS, _run_extractor, _run_viz
     default=None,
     help="Visualize: frame number (50), range (10:20), or 'video' for full overlay",
 )
-def extract(backend, video, output, device, batch_size, compile, viz):
+@click.option(
+    "--start",
+    default=None,
+    help="Start of video subset: frame number (450) or time code (0:00:30 or 30.5)",
+)
+@click.option(
+    "--end",
+    default=None,
+    help="End of video subset (exclusive): frame number or time code",
+)
+def extract(backend, video, output, device, batch_size, compile, viz, start, end):
     """Extract poses from video.
 
     \b
@@ -44,6 +54,8 @@ def extract(backend, video, output, device, batch_size, compile, viz):
       sltk extract wilor video.mp4 --viz 50
       sltk extract wilor video.mp4 --viz 10:20
       sltk extract wilor video.mp4 --viz video
+      sltk extract wilor video.mp4 --start 0:00:30 --end 0:01:00
+      sltk extract wilor video.mp4 --start 450 --end 900
     """
     # --compile is only wired into the wilor backend (NLF/Teaser configs have
     # no use_compile field), so reject it elsewhere instead of silently ignoring.
@@ -53,6 +65,24 @@ def extract(backend, video, output, device, batch_size, compile, viz):
     video_path = Path(video)
     if output is None:
         output = str(video_path.with_name(f"{video_path.stem}_{backend}.h5"))
+
+    # Resolve --start/--end to frame indices before extraction.
+    start_frame, end_frame = 0, None
+    if start is not None or end is not None:
+        try:
+            from sltk.extraction.base import get_video_info
+            from sltk.utils.time_spec import resolve_frame_range
+
+            info = get_video_info(video_path)
+            start_frame, end_frame = resolve_frame_range(
+                start, end, info["fps"], info["num_frames"]
+            )
+            click.echo(
+                f"Subset: frames {start_frame}–{end_frame - 1} "
+                f"({(end_frame - start_frame) / info['fps']:.2f}s @ {info['fps']:.2f} fps)"
+            )
+        except ValueError as e:
+            raise click.ClickException(str(e))
 
     click.echo(f"Extracting {backend} from {video_path.name}...")
 
@@ -66,6 +96,8 @@ def extract(backend, video, output, device, batch_size, compile, viz):
             device=device,
             batch_size=batch_size,
             use_compile=compile,
+            start_frame=start_frame,
+            end_frame=end_frame,
         )
 
         click.echo(f"  Frames:     {result.num_frames}")

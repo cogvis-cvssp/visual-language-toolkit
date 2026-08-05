@@ -173,12 +173,16 @@ class TeaserExtractor(PoseExtractor):
         self,
         video_path: str | Path,
         output_path: str | Path | None = None,
+        start_frame: int = 0,
+        end_frame: int | None = None,
     ) -> ExtractionResult:
         """Extract FLAME face parameters from video.
 
         Args:
             video_path: Path to input video.
             output_path: Optional H5 output path.
+            start_frame: First frame to process (inclusive, 0-based).
+            end_frame: Last frame to process (exclusive).  ``None`` = end of video.
 
         Returns:
             ExtractionResult with FLAME parameters.
@@ -201,7 +205,12 @@ class TeaserExtractor(PoseExtractor):
 
             from tqdm import tqdm
 
-            total_frames = info["num_frames"]
+            frame_end = info["num_frames"] if end_frame is None else min(end_frame, info["num_frames"])
+            total_frames = frame_end - start_frame
+
+            if start_frame > 0:
+                cap.set(cv2.CAP_PROP_POS_FRAMES, start_frame)
+
             batch_size = self.config.img_batch_size
 
             # Accumulate results across batches
@@ -223,7 +232,7 @@ class TeaserExtractor(PoseExtractor):
                         if not ret:
                             break
                         batch_frames.append(frame)  # BGR uint8
-                        batch_indices.append(idx)
+                        batch_indices.append(idx)  # 0-based within subset
 
                     if not batch_frames:
                         break
@@ -237,6 +246,9 @@ class TeaserExtractor(PoseExtractor):
             # Merge batches
             merged = self._merge_batch_results(all_results, total_frames)
             poses = self._results_to_poses(merged, info["fps"], total_frames)
+
+            info["num_frames"] = total_frames
+            info["start_frame"] = start_frame
 
             result = ExtractionResult(
                 poses=poses,
@@ -341,11 +353,19 @@ class TeaserExtractor(PoseExtractor):
         for k in flat_keys:
             merged[k] = np.concatenate([r[k] for r in batch_results], axis=0)
 
-        # Rebuild frame_idx from scratch using merged successful_frames
+        # Rebuild frame_idx from successful_frames, preserving multi-face counts.
+        # successful_frames is sorted and may repeat the same fid for multi-face
+        # frames (e.g. [5, 5, 10, 15] → frame 5 has 2 detections starting at 0).
         frame_idx = np.zeros((total_frames, 2), dtype=np.int32)
-        for det_idx, fid in enumerate(merged["successful_frames"]):
+        sf = merged["successful_frames"]
+        i = 0
+        while i < len(sf):
+            fid = int(sf[i])
+            start = i
+            while i < len(sf) and sf[i] == fid:
+                i += 1
             if 0 <= fid < total_frames:
-                frame_idx[fid] = [det_idx, 1]
+                frame_idx[fid] = [start, i - start]
         merged["frame_idx"] = frame_idx
         merged["num_detections"] = len(merged["successful_frames"])
 
@@ -450,6 +470,8 @@ class TeaserExtractor(PoseExtractor):
             extra_attrs["is_horizontal"] = bool(w > h)
         if video_path is not None:
             extra_attrs["video_path"] = Path(video_path).name
+        if video_info.get("start_frame", 0) > 0:
+            extra_attrs["video_start_frame"] = int(video_info["start_frame"])
         DetectionSequence.from_extractor_results(results, attrs).save(
             Path(output_path), compress=self.config.compress, extra_attrs=extra_attrs
         )
