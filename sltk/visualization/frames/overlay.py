@@ -19,7 +19,12 @@ def render_frame(
     frame_num: int,
     viz_type: str,
 ) -> np.ndarray:
-    """Render a single video frame with skeleton overlay.
+    """Render a single video frame with pose overlay.
+
+    For WiLoR H5 files, renders the 3D MANO hand mesh (requires the
+    ``mesh-viz`` extras: ``pip install 'signlangtk[mesh-viz]'``).  When mesh
+    deps are unavailable, falls back to bounding-box outlines.  All other
+    backends draw their 2D skeleton overlays.
 
     Args:
         video_path: Path to source video.
@@ -30,6 +35,12 @@ def render_frame(
     Returns:
         BGR numpy array ``(H, W, 3)`` with overlay drawn.
     """
+    # WiLoR: use the 3D MANO mesh renderer — the extractor stores MANO params
+    # and 3-D keypoints but NOT 2-D keypoints, so the 2-D skeleton path would
+    # produce a blank frame.
+    if viz_type == "wilor":
+        return _render_wilor_frame(video_path, h5_path, frame_num)
+
     import cv2
     import h5py
 
@@ -50,6 +61,57 @@ def render_frame(
     return frame
 
 
+def _render_wilor_frame(
+    video_path: str | Path,
+    h5_path: str | Path,
+    frame_num: int,
+) -> np.ndarray:
+    """Render a WiLoR frame: 3-D mesh when deps available, bbox fallback otherwise."""
+    from sltk.visualization.frames.mesh3d import render_mesh_frame
+    from sltk.visualization.mesh import has_mesh_deps
+
+    if has_mesh_deps():
+        return render_mesh_frame(video_path, h5_path, frame_num)
+
+    # Mesh deps missing: draw bounding boxes as a lightweight fallback.
+    import cv2
+
+    from sltk.visualization.frames._common import _read_exact_frame
+
+    cap = cv2.VideoCapture(str(video_path))
+    try:
+        ret, frame = _read_exact_frame(cap, frame_num)
+        if not ret:
+            raise ValueError(f"Could not read frame {frame_num} from {video_path}")
+    finally:
+        cap.release()
+
+    try:
+        from sltk.io.detections import open_legacy_h5
+
+        with open_legacy_h5(h5_path) as f:
+            if "bboxes" in f or "boxes" in f:
+                key = "bboxes" if "bboxes" in f else "boxes"
+                if "img_idx" in f:
+                    img_idx = np.asarray(f["img_idx"][:])
+                    mask = img_idx == frame_num
+                    boxes = np.asarray(f[key][:])[mask]
+                else:
+                    boxes = np.asarray(f[key][:])
+                h, w = frame.shape[:2]
+                for box in boxes:
+                    if box.shape == (2, 2):
+                        x1, y1 = int(box[0][0]), int(box[0][1])
+                        x2, y2 = int(box[1][0]), int(box[1][1])
+                    else:
+                        x1, y1, x2, y2 = int(box[0]), int(box[1]), int(box[2]), int(box[3])
+                    cv2.rectangle(frame, (x1, y1), (x2, y2), (0, 255, 0), 2)
+    except Exception:
+        pass
+
+    return frame
+
+
 def render_frames(
     video_path: str | Path,
     h5_path: str | Path,
@@ -57,7 +119,10 @@ def render_frames(
     viz_type: str,
     output_dir: str | Path,
 ) -> list[Path]:
-    """Render multiple frames with skeleton overlay and save as PNGs.
+    """Render multiple frames with pose overlay and save as PNGs.
+
+    For WiLoR H5 files, renders 3-D MANO hand meshes (see :func:`render_frame`).
+    All other backends draw their 2-D skeleton overlays.
 
     Args:
         video_path: Path to source video.
@@ -70,12 +135,26 @@ def render_frames(
         List of paths to saved PNG files.
     """
     import cv2
-    import h5py
 
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
-
     saved: list[Path] = []
+
+    # WiLoR: per-frame 3-D mesh rendering (no fast sequential path — each frame
+    # needs the full mesh reconstruction pipeline).
+    if viz_type == "wilor":
+        for frame_num in frame_range:
+            try:
+                annotated = _render_wilor_frame(video_path, h5_path, frame_num)
+            except Exception as exc:
+                logger.warning("Could not render wilor frame %d: %s", frame_num, exc)
+                continue
+            out_path = output_dir / f"frame_{frame_num:06d}.png"
+            cv2.imwrite(str(out_path), annotated)
+            saved.append(out_path)
+        return saved
+
+    import h5py
 
     # For a contiguous (step==1) range, seek once to the start and read forward
     # sequentially: sequential decode is both reliable and faster than re-seeking
@@ -132,7 +211,7 @@ def _get_detections_for_frame(
     Handles the canonical dense schema as well as the legacy sparse
     (``frame_idx``) and flat (``img_idx``) storage.
     """
-    if int(f.attrs.get("schema_version", 0)) >= 2:
+    if float(f.attrs.get("schema_version", 0)) >= 2:
         return _get_canonical_frame(_canonical_detseq(f), frame_num, viz_type)
 
     frame_idx = f["frame_idx"][:] if "frame_idx" in f else None

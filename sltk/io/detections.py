@@ -47,6 +47,7 @@ from pathlib import Path
 from typing import Any
 
 import h5py
+import hdf5plugin  # registers Blosc/LZ4/ZStd/etc. filter plugins for h5py  # noqa: F401
 import numpy as np
 
 logger = logging.getLogger(__name__)
@@ -170,6 +171,8 @@ def detection_to_legacy_flat(det) -> tuple[dict, dict]:
         out["boxes_scores"] = flat(det.box_scores)
     if det.handedness is not None and order:
         out["right"] = np.array([det.handedness[t, d] == 1 for (t, d) in order], dtype=bool)
+    if det.person_id is not None and order:
+        out["person_id"] = np.array([det.person_id[t, d] for (t, d) in order], dtype=np.int32)
     if det.keypoint_scores is not None:
         ks = np.clip(det.keypoint_scores, 1e-6, 1.0)
         out["joint_uncertainties"] = flat(1.0 / ks - 1.0)  # NLF: recover u from 1/(1+u)
@@ -485,7 +488,7 @@ def load_detections(path: str | Path) -> DetectionSequence:
 
     path = Path(path)
     with h5py.File(path, "r") as f:
-        if int(f.attrs.get("schema_version", 0)) >= 2:
+        if float(f.attrs.get("schema_version", 0)) >= 2:
             return _load_v2(f)
         return _load_legacy(f, path)
 

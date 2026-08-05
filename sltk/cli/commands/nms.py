@@ -9,7 +9,14 @@ from sltk.cli._helpers import _open_in_elan
 
 @click.command("nms")
 @click.argument("teaser_h5", type=click.Path(exists=True))
-@click.option("--output", "-o", type=click.Path(), default=None, help="Output directory")
+@click.option(
+    "--output",
+    "-o",
+    type=click.Path(),
+    default=None,
+    required=False,
+    help="Output directory (required)",
+)
 @click.option(
     "--format",
     "-f",

@@ -466,6 +466,8 @@ class MediaPipeExtractor(PoseExtractor):
         self,
         video_path: str | Path,
         output_path: str | Path | None = None,
+        start_frame: int = 0,
+        end_frame: int | None = None,
     ) -> ExtractionResult:
         """Extract poses from video.
 
@@ -473,6 +475,8 @@ class MediaPipeExtractor(PoseExtractor):
             video_path: Path to input video file.
             output_path: If provided, saves results to this H5 file.
                 No file is written when ``None`` (the default).
+            start_frame: First frame to process (inclusive, 0-based).
+            end_frame: Last frame to process (exclusive). ``None`` means end of video.
 
         Returns:
             ExtractionResult containing a PoseSequence with up to 75
@@ -488,6 +492,8 @@ class MediaPipeExtractor(PoseExtractor):
 
         # Read and process frames
         frames = read_video_frames(video_path)
+        if start_frame > 0 or end_frame is not None:
+            frames = frames[start_frame:end_frame]
         result = self.extract_from_frames(frames, fps=fps)
         result.metadata["source_video"] = str(video_path)
         result.metadata["video_info"] = info

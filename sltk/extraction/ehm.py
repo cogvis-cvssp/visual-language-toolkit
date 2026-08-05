@@ -208,6 +208,8 @@ class EHMExtractor(PoseExtractor):
         self,
         video_path: str | Path,
         output_path: str | Path | None = None,
+        start_frame: int = 0,
+        end_frame: int | None = None,
     ) -> ExtractionResult:
         """Assemble a unified EHM mesh from pre-extracted H5 sources.
 
@@ -219,6 +221,8 @@ class EHMExtractor(PoseExtractor):
         Args:
             video_path: Source video — used only to obtain frame count / fps.
             output_path: Optional path for the output mesh H5.
+            start_frame: First frame to process (inclusive, 0-based).
+            end_frame: Last frame to process (exclusive). ``None`` means end of video.
 
         Returns:
             :class:`ExtractionResult` with assembled joint positions.

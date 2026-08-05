@@ -3,6 +3,7 @@
 from pathlib import Path
 
 import click
+import numpy as np
 
 from sltk.cli._helpers import _open_in_elan, _run_extractor, _run_viz
 
@@ -29,13 +30,59 @@ from sltk.cli._helpers import _open_in_elan, _run_extractor, _run_viz
     help="Visualize each extraction: frame number (50), range (10:20), or 'video'",
 )
 @click.option(
+    "--min-segment-frames",
+    type=int,
+    default=1,
+    show_default=True,
+    help="Discard segments shorter than this many frames (1 = keep all)",
+)
+@click.option(
     "--open", "open_elan", is_flag=True, default=False, help="Open the output .eaf in ELAN"
 )
-def pipeline(video, output, device, skip_nlf, skip_teaser, skip_nms, batch_size, viz, open_elan):
+@click.option(
+    "--start",
+    default=None,
+    help="Start of video subset: frame number (450) or time code (0:00:30 or 30.5)",
+)
+@click.option(
+    "--end",
+    default=None,
+    help="End of video subset (exclusive): frame number or time code",
+)
+@click.option(
+    "--select-primary/--no-select-primary",
+    default=True,
+    show_default=True,
+    help=(
+        "When multiple persons are detected, segment only the signer closest to "
+        "the frame centre (primary signer).  Disable to get one output per person."
+    ),
+)
+def pipeline(
+    video,
+    output,
+    device,
+    skip_nlf,
+    skip_teaser,
+    skip_nms,
+    batch_size,
+    viz,
+    min_segment_frames,
+    open_elan,
+    start,
+    end,
+    select_primary,
+):
     """Run the full extraction-to-ELAN pipeline on a video.
 
-    Runs all extractors (WiLoR, NLF, TEASER), sign segmentation,
-    NMS detection, and assembles a multi-tier ELAN file.
+    Runs all extractors (WiLoR, NLF, TEASER), person tracking, sign
+    segmentation, NMS detection, and assembles a multi-tier ELAN file.
+
+    When NLF body extraction is not skipped, persons are tracked across frames:
+    consistent left-to-right IDs are assigned and written back to the H5 files.
+    With --select-primary (default), only the signer closest to the frame centre
+    is segmented.  With --no-select-primary, each detected person gets its own
+    segmentation tier.
 
     \b
     Examples:
@@ -43,6 +90,8 @@ def pipeline(video, output, device, skip_nlf, skip_teaser, skip_nms, batch_size,
       sltk pipeline video.mp4 -o results/
       sltk pipeline video.mp4 --skip-nlf --device cuda:1
       sltk pipeline video.mp4 -b 32  # smaller batches for low VRAM
+      sltk pipeline video.mp4 --start 0:00:30 --end 0:01:00
+      sltk pipeline video.mp4 --no-select-primary  # multi-person ELAN output
     """
     video_path = Path(video)
     out_dir = Path(output) if output else Path("output")
@@ -56,12 +105,38 @@ def pipeline(video, output, device, skip_nlf, skip_teaser, skip_nms, batch_size,
     click.echo(f"Pipeline: {video_path.name}")
     click.echo(f"Output:   {out_dir}/")
 
+    # ── Resolve --start/--end to frame indices ─────────────────
+    video_start_frame = 0
+    extraction_end_frame = None
+    if start is not None or end is not None:
+        try:
+            from sltk.extraction.base import get_video_info
+            from sltk.utils.time_spec import resolve_frame_range
+
+            video_info = get_video_info(video_path)
+            video_start_frame, extraction_end_frame = resolve_frame_range(
+                start, end, video_info["fps"], video_info["num_frames"]
+            )
+            subset_dur = (extraction_end_frame - video_start_frame) / video_info["fps"]
+            click.echo(
+                f"Subset:   frames {video_start_frame}–{extraction_end_frame - 1} "
+                f"({subset_dur:.2f}s)"
+            )
+        except ValueError as e:
+            raise click.ClickException(str(e))
+
     # ── Step 1: WiLoR extraction ───────────────────────────────
     wilor_h5 = str(out_dir / f"{stem}_wilor.h5")
     click.echo("\n[1/5] Extracting WiLoR hands...")
     try:
         wilor_result = _run_extractor(
-            "wilor", video, wilor_h5, device=device, batch_size=batch_size
+            "wilor",
+            video,
+            wilor_h5,
+            device=device,
+            batch_size=batch_size,
+            start_frame=video_start_frame,
+            end_frame=extraction_end_frame,
         )
         fps = wilor_result.fps
         click.echo(f"  {wilor_result.num_frames} frames, {wilor_result.num_detections} detections")
@@ -84,7 +159,15 @@ def pipeline(video, output, device, skip_nlf, skip_teaser, skip_nms, batch_size,
     if not skip_nlf:
         click.echo("\n[2/5] Extracting NLF body...")
         try:
-            nlf_result = _run_extractor("nlf", video, nlf_h5, device=device, batch_size=batch_size)
+            nlf_result = _run_extractor(
+                "nlf",
+                video,
+                nlf_h5,
+                device=device,
+                batch_size=batch_size,
+                start_frame=video_start_frame,
+                end_frame=extraction_end_frame,
+            )
             click.echo(f"  {nlf_result.num_frames} frames, {nlf_result.num_detections} detections")
             if viz is not None:
                 _run_viz(viz, video_path, Path(nlf_h5), "nlf")
@@ -100,7 +183,13 @@ def pipeline(video, output, device, skip_nlf, skip_teaser, skip_nms, batch_size,
         click.echo("\n[3/5] Extracting TEASER face...")
         try:
             teaser_result = _run_extractor(
-                "teaser", video, teaser_h5, device=device, batch_size=batch_size
+                "teaser",
+                video,
+                teaser_h5,
+                device=device,
+                batch_size=batch_size,
+                start_frame=video_start_frame,
+                end_frame=extraction_end_frame,
             )
             click.echo(
                 f"  {teaser_result.num_frames} frames, {teaser_result.num_detections} detections"
@@ -113,6 +202,58 @@ def pipeline(video, output, device, skip_nlf, skip_teaser, skip_nms, batch_size,
         teaser_h5 = None
         click.echo("\n[3/5] Skipping TEASER")
 
+    # ── Step 3.5: Person tracking (when NLF was extracted) ────
+    video_info = None
+    if nlf_h5 is not None:
+        click.echo("\n[3.5/5] Tracking persons (left-to-right ID assignment)...")
+        try:
+            from sltk.extraction.base import get_video_info
+            from sltk.io.detections import load_detections
+            from sltk.tracking import match_wilor_hands, track_persons, write_person_ids
+
+            video_info = get_video_info(video_path)
+            nlf_det = load_detections(nlf_h5)
+            tracking = track_persons(
+                nlf_det,
+                frame_width=video_info["width"],
+                frame_height=video_info["height"],
+                select_primary=select_primary,
+            )
+
+            click.echo(
+                f"  {tracking.num_persons} person(s) detected, "
+                f"primary={tracking.primary_person_id} "
+                f"({'left-to-right IDs' if tracking.num_persons > 1 else 'single signer'})"
+            )
+
+            # Build NLF person_id array: (T, D_nlf) with left-to-right IDs.
+            T_nlf, D_nlf = nlf_det.valid.shape
+            nlf_pid = np.full((T_nlf, D_nlf), -1, dtype=np.int32)
+            for t in tracking.tracks:
+                nlf_pid[:, t.slot_idx] = np.where(nlf_det.valid[:, t.slot_idx], t.person_id, -1)
+            write_person_ids(
+                Path(nlf_h5),
+                nlf_pid,
+                primary_person_id=tracking.primary_person_id,
+            )
+
+            # Match WiLoR hands to tracked persons; write back to WiLoR H5.
+            wilor_det = load_detections(wilor_h5)
+            wilor_pid = match_wilor_hands(wilor_det, nlf_det, tracking)
+            write_person_ids(
+                Path(wilor_h5),
+                wilor_pid,
+                primary_person_id=tracking.primary_person_id,
+            )
+            click.echo(f"  Person IDs written to {Path(wilor_h5).name} and {Path(nlf_h5).name}")
+        except Exception as e:
+            click.secho(
+                f"  Warning: person tracking failed ({e}); continuing.", fg="yellow", err=True
+            )
+            tracking = None
+    else:
+        tracking = None
+
     # ── Step 4: Segmentation ───────────────────────────────────
     click.echo("\n[4/5] Segmenting signs...")
     try:
@@ -120,11 +261,45 @@ def pipeline(video, output, device, skip_nlf, skip_teaser, skip_nms, batch_size,
         from sltk.segmentation.postprocess import extract_segments
 
         seg = get_segmenter("transformer")
-        features = seg.load_features(wilor_h5)
-        # predict() already applies label_fixes internally, so don't re-apply it.
-        labels = seg.predict(features)
-        segments = extract_segments(labels)
-        click.echo(f"  {len(segments)} segments")
+
+        nlf_for_seg = nlf_h5 if (nlf_h5 is not None and Path(nlf_h5).exists()) else None
+        if nlf_for_seg is not None:
+            # Multi-person path: use NLF-guided hand assignment.
+            from sltk.segmentation.h5_loader import h5_to_features_multi_person
+
+            try:
+                per_person = h5_to_features_multi_person(
+                    Path(wilor_h5),
+                    Path(nlf_for_seg),
+                    select_primary=select_primary,
+                )
+            except Exception as e:
+                click.secho(
+                    f"  Warning: multi-person feature extraction failed ({e}); "
+                    "falling back to single-person path.",
+                    fg="yellow",
+                    err=True,
+                )
+                features = seg.load_features(wilor_h5)
+                per_person = {"": features}
+        else:
+            features = seg.load_features(wilor_h5)
+            per_person = {"": features}
+
+        # predict() already applies label_fixes internally.
+        all_predictions: dict[str, object] = {}
+        for suffix, features in per_person.items():
+            all_predictions[suffix] = seg.predict(features)
+
+        # For ELAN building, collect segments per person suffix.
+        all_segments: dict[str, list] = {}
+        for suffix, labels in all_predictions.items():
+            segs = extract_segments(labels, min_frames=min_segment_frames)
+            all_segments[suffix] = segs
+
+        # Summary: report total segments across all persons.
+        total_segs = sum(len(s) for s in all_segments.values())
+        click.echo(f"  {total_segs} segments ({len(all_segments)} person(s))")
     except Exception as e:
         raise click.ClickException(f"Segmentation failed: {e}")
 
@@ -152,32 +327,50 @@ def pipeline(video, output, device, skip_nlf, skip_teaser, skip_nms, batch_size,
 
         doc = ElanDocument.new(video_path=video)
 
-        # Segmentation tier
-        doc.add_tier("Segmentation")
-        for start_frame, end_frame in segments:
-            doc.add_segment("Segmentation", start_frame / fps, end_frame / fps, "SIGN")
+        # Time offset so that ELAN timestamps reference the original video
+        # even when --start/--end is used to extract a subset.
+        time_offset = video_start_frame / fps
+
+        # Segmentation tiers — one per person suffix.
+        # Bare suffix "" → single tier named "Segmentation".
+        # Person suffixes "__person_0", … → "Segmentation_person_0", …
+        for suffix, segs in all_segments.items():
+            if suffix == "":
+                tier_name = "Segmentation"
+            else:
+                # "__person_0" → "Segmentation_person_0"
+                tier_name = "Segmentation" + suffix.replace("__person_", "_person_")
+            doc.add_tier(tier_name)
+            for seg_start, seg_end in segs:
+                # seg_end is inclusive; add 1 so single-frame segments get
+                # non-zero duration ELAN annotations.
+                doc.add_segment(
+                    tier_name,
+                    time_offset + seg_start / fps,
+                    time_offset + (seg_end + 1) / fps,
+                    "SIGN",
+                )
 
         # NMS tiers
         if blinks or nms_events:
-            nms_tier_names = [
-                "BLINK",
-                "HEAD-NOD",
-                "HEAD-SHAKE",
-                "HEAD-TILT",
-                "MOUTH-MOVEMENT",
-                "EYEBROW-RAISE",
-                "EYEBROW-FURROW",
-                "EYE-GAZE",
-                "EYE-SQUINT",
-            ]
-            for tier_name in nms_tier_names:
+            for tier_name in dict.fromkeys(["BLINK"] + [ev.tier for ev in nms_events]):
                 doc.add_tier(tier_name)
 
             for b in blinks:
-                doc.add_segment("BLINK", b.start_frame / fps, b.end_frame / fps, "blink")
+                doc.add_segment(
+                    "BLINK",
+                    time_offset + b.start_frame / fps,
+                    time_offset + (b.end_frame + 1) / fps,
+                    "blink",
+                )
 
             for ev in nms_events:
-                doc.add_segment(ev.tier, ev.start_frame / fps, ev.end_frame / fps, ev.label)
+                doc.add_segment(
+                    ev.tier,
+                    time_offset + ev.start_frame / fps,
+                    time_offset + (ev.end_frame + 1) / fps,
+                    ev.label,
+                )
 
         eaf_path = str(out_dir / f"{stem}.eaf")
         doc.save(eaf_path)

@@ -150,12 +150,16 @@ class RTMPoseExtractor(PoseExtractor):
         self,
         video_path: str | Path,
         output_path: str | Path | None = None,
+        start_frame: int = 0,
+        end_frame: int | None = None,
     ) -> ExtractionResult:
         """Extract whole-body keypoints from video.
 
         Args:
             video_path: Path to input video.
             output_path: Optional H5 output path.
+            start_frame: First frame to process (inclusive, 0-based).
+            end_frame: Last frame to process (exclusive). ``None`` means end of video.
 
         Returns:
             ExtractionResult with keypoints.
@@ -189,8 +193,9 @@ class RTMPoseExtractor(PoseExtractor):
         total_detections = 0
 
         try:
-            frame_ids = list(range(total_frames))
-            for batch_start in range(0, total_frames, batch_size):
+            _end = end_frame if end_frame is not None else total_frames
+            frame_ids = list(range(start_frame, min(_end, total_frames)))
+            for batch_start in range(0, len(frame_ids), batch_size):
                 batch_indices = frame_ids[batch_start : batch_start + batch_size]
                 batch = vr.get_batch(batch_indices)
                 frames_np = list(_to_numpy_batch(batch))

@@ -1,6 +1,6 @@
 [project]
 name = "signlangtk"
-version = "0.2.2"
+version = "0.2.3"
 description = "Sign Language Toolkit for sign language research"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -334,6 +334,7 @@ omit = [
     "sltk/extraction/teaser.py",
     "sltk/extraction/mediapipe.py",
     "sltk/extraction/rtmpose.py",
+    "sltk/extraction/ehm.py",
     "sltk/extraction/depth_extraction.py",
     "sltk/extraction/uplift.py",
     "sltk/extraction/smplfx_fitting.py",
@@ -387,6 +388,7 @@ omit = [
     "sltk/extraction/teaser.py",
     "sltk/extraction/mediapipe.py",
     "sltk/extraction/rtmpose.py",
+    "sltk/extraction/ehm.py",
     "sltk/extraction/depth_extraction.py",
     "sltk/extraction/uplift.py",
     "sltk/extraction/smplfx_fitting.py",

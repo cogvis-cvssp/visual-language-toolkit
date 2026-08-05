@@ -26,18 +26,304 @@ except ImportError:
 
 logger = logging.getLogger(__name__)
 
+# Slot must be active in at least this fraction of frames to count as a real person.
+_PERSON_PRESENCE_THRESHOLD = 0.05
+
+
+# SMPLX-55 joint indices for each hand (kept for h5_loader internal use).
+_SMPLX_LEFT_HAND_IDXS: list[int] = [20] + list(range(22, 37))
+_SMPLX_RIGHT_HAND_IDXS: list[int] = [21] + list(range(37, 52))
+
+
+# ---------------------------------------------------------------------------
+# Rotation helpers
+# ---------------------------------------------------------------------------
+
 
 def matrix_to_rotation_6d(matrix: np.ndarray) -> np.ndarray:
-    """Convert 3x3 rotation matrices to 6D representation.
+    """Convert 3x3 rotation matrices to 6D representation (Zhou et al. 2019).
 
     Args:
-        matrix: Array of shape (..., 3, 3).
+        matrix: ``(..., 3, 3)`` array.
 
     Returns:
-        Array of shape (..., 6).
+        ``(..., 6)`` array — first two columns of the rotation matrix, flattened.
     """
     batch_dim = matrix.shape[:-2]
     return matrix[..., :2, :].copy().reshape(*batch_dim, 6)
+
+
+# ---------------------------------------------------------------------------
+# Spatial helpers
+# ---------------------------------------------------------------------------
+
+
+def _box_center(box_xyxy: np.ndarray) -> tuple[float, float]:
+    return (float(box_xyxy[0]) + float(box_xyxy[2])) / 2, (
+        float(box_xyxy[1]) + float(box_xyxy[3])
+    ) / 2
+
+
+def _center_in_box(cx: float, cy: float, box: np.ndarray, padding: float = 0.0) -> bool:
+    x1, y1, x2, y2 = float(box[0]), float(box[1]), float(box[2]), float(box[3])
+    bw, bh = x2 - x1, y2 - y1
+    return (
+        x1 - padding * bw <= cx <= x2 + padding * bw
+        and y1 - padding * bh <= cy <= y2 + padding * bh
+    )
+
+
+def _find_person_for_hand(
+    hand_box: np.ndarray,
+    hand_side: int,
+    kp2d_frame: np.ndarray,
+    active_in_frame: list[int],
+    kpt_bbox_padding: float = 0.35,
+) -> int | None:
+    """Find which person owns this WiLoR hand detection using NLF 2D keypoints.
+
+    Builds a padded bounding box from the person's projected wrist + finger
+    keypoints (same side as *hand_side*) and checks whether the WiLoR hand
+    centre falls inside it.  Side-aware: a WiLoR left hand is tested against
+    the NLF left-hand keypoints of each person, never the right — this prevents
+    cross-assignment when two persons' hands are close together.
+
+    Args:
+        hand_box: WiLoR hand bounding box ``(4,)`` xyxy.
+        hand_side: 0 = left, 1 = right.
+        kp2d_frame: NLF 2D keypoints for this frame, ``(D_body, 55, 2)``.
+        active_in_frame: Person slots that are persistent **and** detected in
+            this frame.
+        kpt_bbox_padding: Fractional padding added around the keypoint envelope
+            before the containment test.  0.35 gives ~35% extra space on each
+            side to absorb NLF projection error and extended arm poses.
+
+    Returns:
+        Person slot index, or ``None`` if the hand centre lies outside every
+        person's hand region (hand is discarded by the caller).
+    """
+    cx, cy = _box_center(hand_box)
+    idxs = _SMPLX_LEFT_HAND_IDXS if hand_side == 0 else _SMPLX_RIGHT_HAND_IDXS
+    for p in active_in_frame:
+        kpts = kp2d_frame[p, idxs]  # (16, 2)  — wrist + 15 finger joints
+        x1, y1 = float(kpts[:, 0].min()), float(kpts[:, 1].min())
+        x2, y2 = float(kpts[:, 0].max()), float(kpts[:, 1].max())
+        bw, bh = max(x2 - x1, 1.0), max(y2 - y1, 1.0)  # guard against degenerate kpts
+        if (
+            x1 - kpt_bbox_padding * bw <= cx <= x2 + kpt_bbox_padding * bw
+            and y1 - kpt_bbox_padding * bh <= cy <= y2 + kpt_bbox_padding * bh
+        ):
+            return p
+    return None
+
+
+def _find_containing_person(
+    hand_box: np.ndarray,
+    body_boxes: np.ndarray,
+    active_in_frame: list[int],
+    padding: float = 0.15,
+) -> int | None:
+    """Fallback: find person whose body bbox contains the hand centre.
+
+    Used when NLF 2D keypoints are unavailable.  Returns ``None`` if the hand
+    centre falls outside every active body box.
+    """
+    cx, cy = _box_center(hand_box)
+    for p in active_in_frame:
+        if _center_in_box(cx, cy, body_boxes[p], padding):
+            return p
+    return None
+
+
+# ---------------------------------------------------------------------------
+# Multi-person feature extraction
+# ---------------------------------------------------------------------------
+
+
+def h5_to_features_multi_person(
+    wilor_path: Path,
+    nlf_path: Path,
+    select_primary: bool = True,
+) -> dict[str, torch.Tensor]:
+    """Build per-person 192-dim feature tensors, assigning WiLoR hands via NLF keypoints.
+
+    Strategy
+    --------
+    Person identity is established by :func:`~sltk.tracking.track_persons`:
+    slots active in ≥5 % of frames are kept, then sorted left-to-right so
+    person_id 0 is always the leftmost signer.
+
+    For each WiLoR hand, side-aware 2D keypoint containment (or body bbox
+    fallback) assigns it to the correct person.
+
+    When ``select_primary=True`` and multiple persons are present, only the
+    person closest to the frame centre is returned — as a bare ``{"": tensor}``
+    single-person result.  This is the default because most sign-language
+    recordings have one signer of interest.  Pass ``select_primary=False`` to
+    get separate ``{"__person_0": …, "__person_1": …}`` tensors.
+
+    Args:
+        wilor_path: WiLoR hand-pose H5 file.
+        nlf_path: NLF body H5 file for the same video.
+        select_primary: Return only the most-central signer when multiple
+            persons are detected.  Default ``True``.
+
+    Returns:
+        ``{"": tensor}`` for single-person (or primary-selected) videos.
+        ``{"__person_0": t0, "__person_1": t1, ...}`` for multi-person videos
+        when ``select_primary=False``, person_ids are left-to-right.
+    """
+    from sltk.io.detections import load_detections
+    from sltk.tracking.person_tracker import _find_person_for_hand, track_persons
+
+    wilor_det = load_detections(wilor_path)
+    nlf_det = load_detections(nlf_path)
+
+    T = wilor_det.num_frames
+    T_nlf = nlf_det.num_frames
+    T_eff = min(T, T_nlf)
+
+    if T != T_nlf:
+        logger.warning(
+            "%s vs %s: frame count mismatch (%d vs %d); processing %d frames.",
+            wilor_path.name,
+            nlf_path.name,
+            T,
+            T_nlf,
+            T_eff,
+        )
+
+    # ---- Consistent left-to-right person tracking ---------------------------
+    tracking = track_persons(nlf_det, select_primary=select_primary)
+
+    avg_persons = float(nlf_det.valid[:T_eff].sum(axis=1).mean())
+    logger.info(
+        "%s: avg %.2f persons/frame, %d persistent person(s), primary=%s",
+        wilor_path.name,
+        avg_persons,
+        tracking.num_persons,
+        tracking.primary_person_id,
+    )
+
+    if tracking.num_persons <= 1:
+        return {"": h5_to_features(wilor_path)}
+
+    # ---- Resolve effective primary person -----------------------------------
+    # When select_primary=True we always want a single output regardless of
+    # whether frame dimensions are available for centre-distance ranking.
+    # Fall back to person_id=0 (leftmost) when no centre can be computed.
+    if select_primary:
+        effective_pid = (
+            tracking.primary_person_id
+            if tracking.primary_person_id is not None
+            else tracking.tracks[0].person_id  # leftmost as default
+        )
+    else:
+        effective_pid = None  # build all persons
+
+    persons_to_build: list[int] = (
+        [effective_pid] if effective_pid is not None else [t.person_id for t in tracking.tracks]
+    )
+
+    # ---- MANO params --------------------------------------------------------
+    if wilor_det.boxes is None:
+        logger.warning(
+            "%s: WiLoR H5 has no bounding boxes — cannot spatially assign hands.",
+            wilor_path.name,
+        )
+        feat = h5_to_features(wilor_path)
+        if effective_pid is not None:
+            return {"": feat}
+        return {f"__person_{t.person_id}": feat for t in tracking.tracks}
+
+    go_all = wilor_det.params.get("mano/global_orient")  # (T, D_w, 1, 3, 3)
+    hp_all = wilor_det.params.get("mano/hand_pose")  # (T, D_w, 15, 3, 3)
+
+    if go_all is None or hp_all is None or wilor_det.handedness is None:
+        logger.warning(
+            "%s: WiLoR H5 has no MANO params; returning zero features.",
+            wilor_path.name,
+        )
+        zero = torch.zeros((T, 192), dtype=torch.float32)
+        if effective_pid is not None:
+            return {"": zero}
+        return {f"__person_{t.person_id}": zero for t in tracking.tracks}
+
+    kp2d = nlf_det.keypoints_2d  # (T, D_body, 55, 2) or None
+    if kp2d is None:
+        logger.warning(
+            "%s: NLF file has no 2D keypoints; falling back to body bbox "
+            "containment for hand assignment.",
+            nlf_path.name,
+        )
+
+    # Map person_id → slot_idx for quick lookup.
+    pid_to_slot = {t.person_id: t.slot_idx for t in tracking.tracks}
+
+    feat_arrays: dict[int, np.ndarray] = {
+        pid: np.zeros((T, 2, 96), dtype=np.float32) for pid in persons_to_build
+    }
+
+    # ---- Per-frame assignment -----------------------------------------------
+    for t in range(T_eff):
+        valid_p = nlf_det.valid[t]
+
+        if effective_pid is not None:
+            # Single-person path: only assign hands to the selected person's slot.
+            p_slot = pid_to_slot[effective_pid]
+            if not valid_p[p_slot]:
+                continue
+            active_in_frame = [p_slot]
+        else:
+            active_in_frame = [
+                pid_to_slot[pid] for pid in persons_to_build if valid_p[pid_to_slot[pid]]
+            ]
+
+        if not active_in_frame:
+            continue
+
+        filled: dict[int, set[int]] = {s: set() for s in active_in_frame}
+
+        for d in range(wilor_det.num_detections):
+            if not wilor_det.valid[t, d]:
+                continue
+            hand_slot = int(wilor_det.handedness[t, d])
+            if hand_slot not in (0, 1):
+                continue
+
+            person_slot = _find_person_for_hand(
+                wilor_det.boxes[t, d],
+                hand_slot,
+                kp2d[t] if kp2d is not None else None,
+                nlf_det.boxes[t] if nlf_det.boxes is not None else None,
+                active_in_frame,
+            )
+
+            if person_slot is None or hand_slot in filled[person_slot]:
+                continue
+
+            filled[person_slot].add(hand_slot)
+            pid = int(tracking.slot_to_id[person_slot])
+            if pid not in feat_arrays:
+                continue
+
+            go_6d = matrix_to_rotation_6d(go_all[t, d].squeeze(0))
+            hp_6d = matrix_to_rotation_6d(hp_all[t, d].reshape(15, 3, 3)).reshape(15, 6)
+            feat_arrays[pid][t, hand_slot] = np.concatenate([hp_6d.reshape(-1), go_6d])
+
+    # ---- Return -------------------------------------------------------------
+    if effective_pid is not None:
+        return {"": torch.tensor(feat_arrays[effective_pid], dtype=torch.float32).reshape(T, -1)}
+
+    return {
+        f"__person_{pid}": torch.tensor(arr, dtype=torch.float32).reshape(T, -1)
+        for pid, arr in sorted(feat_arrays.items())
+    }
+
+
+# ---------------------------------------------------------------------------
+# Single-person feature extraction
+# ---------------------------------------------------------------------------
 
 
 def h5_to_features(file_path: Path) -> torch.Tensor:
@@ -53,7 +339,7 @@ def h5_to_features(file_path: Path) -> torch.Tensor:
         file_path: Path to the .h5 file.
 
     Returns:
-        Tensor of shape (num_frames, 192).
+        Tensor of shape ``(num_frames, 192)``.
     """
     from sltk.io.detections import load_detections
 
@@ -76,13 +362,13 @@ def h5_to_features(file_path: Path) -> torch.Tensor:
         for d in range(det.num_detections):
             if not det.valid[t, d]:
                 continue
-            slot = int(det.handedness[t, d])  # 1=right -> slot 1, 0=left -> slot 0
+            slot = int(det.handedness[t, d])
             if slot not in (0, 1) or slot in filled:
                 continue
             filled.add(slot)
-            go_6d = matrix_to_rotation_6d(go_all[t, d].squeeze(0))  # (6,)
+            go_6d = matrix_to_rotation_6d(go_all[t, d].squeeze(0))
             hp_6d = matrix_to_rotation_6d(hp_all[t, d].reshape(15, 3, 3)).reshape(15, 6)
-            features[t, slot] = np.concatenate([hp_6d.reshape(-1), go_6d])  # 90 + 6 = 96
+            features[t, slot] = np.concatenate([hp_6d.reshape(-1), go_6d])
 
     return torch.tensor(features, dtype=torch.float32).reshape(num_frames, -1)
 
@@ -95,7 +381,7 @@ def load_h5_directory(dir_path: Path, recursive: bool = True) -> dict[str, torch
         recursive: Whether to search subdirectories.
 
     Returns:
-        Dict mapping video name (stem) to feature tensor (N, 192).
+        Dict mapping video name (stem) to feature tensor ``(N, 192)``.
     """
     dir_path = Path(dir_path)
     pattern = "**/*.h5" if recursive else "*.h5"

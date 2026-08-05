@@ -270,14 +270,13 @@ for video_path in sorted(video_dir.glob("*.mp4")):
     for s, e in segments:
         doc.add_segment("Segmentation", s / fps, e / fps, "SIGN")
 
-    for tier in ["BLINK", "HEAD-NOD", "HEAD-SHAKE", "HEAD-TILT", "MOUTH-MOVEMENT"]:
+    for tier in dict.fromkeys(["BLINK"] + [ev.tier for ev in nms_events]):
         doc.add_tier(tier)
 
     for b in blinks:
         doc.add_segment("BLINK", b.start_frame / fps, b.end_frame / fps, "blink")
     for ev in nms_events:
-        if ev.tier in ["HEAD-NOD", "HEAD-SHAKE", "HEAD-TILT", "MOUTH-MOVEMENT"]:
-            doc.add_segment(ev.tier, ev.start_frame / fps, ev.end_frame / fps, ev.label)
+        doc.add_segment(ev.tier, ev.start_frame / fps, ev.end_frame / fps, ev.label)
 
     doc.save(str(output_dir / f"{stem}.eaf"))
     print(f"  {len(segments)} segments, {len(blinks)} blinks, {len(nms_events)} NMS events")

@@ -99,6 +99,8 @@ def _run_extractor(
     output: str | Path | None,
     device: str,
     batch_size: int | None,
+    start_frame: int = 0,
+    end_frame: int | None = None,
     **backend_opts,
 ):
     """Run a single extraction backend end-to-end.
@@ -114,6 +116,8 @@ def _run_extractor(
         output: H5 output path, or ``None`` to skip writing.
         device: Torch device string passed to the config.
         batch_size: If given, overrides the config's ``img_batch_size``.
+        start_frame: First frame to process (inclusive, 0-based).
+        end_frame: Last frame to process (exclusive).  ``None`` = end of video.
         **backend_opts: Extra config fields (e.g. ``use_compile`` for wilor).
             Only keys the config dataclass actually declares are applied.
 
@@ -140,7 +144,7 @@ def _run_extractor(
 
     with extractor_cls(config) as ext:
         ext.load_model()
-        result = ext.extract_from_video(video, output)
+        result = ext.extract_from_video(video, output, start_frame=start_frame, end_frame=end_frame)
 
     if torch.cuda.is_available():
         torch.cuda.empty_cache()

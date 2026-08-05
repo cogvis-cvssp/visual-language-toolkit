@@ -73,6 +73,48 @@ class SegmenterConfig:
         self.device = resolve_device(self.device)
 
 
+# Extractor suffixes that may appear at the end of a WiLoR file stem, and the
+# NLF suffixes to try after stripping them.
+_WILOR_SUFFIXES = ("_wilor", "_hands", "_hand_pose", "_hand")
+_NLF_SUFFIXES = ("_nlf", "_body", "_smpl", "_smplx", "_nlf_body", "")
+
+
+def _resolve_nlf_path(wilor_file: Path, nlf_hint: Path) -> Path | None:
+    """Return the NLF H5 file to pair with *wilor_file*, or ``None``.
+
+    *nlf_hint* may be:
+    - An existing file → returned directly.
+    - A directory → searched with two strategies:
+        1. Exact filename match (``nlf_hint / wilor_file.name``).
+        2. Strip a known WiLoR suffix from the stem, then try NLF suffixes.
+    """
+    if nlf_hint.is_file():
+        return nlf_hint
+
+    if not nlf_hint.is_dir():
+        logger.warning("nlf_dir %s is neither a file nor a directory — skipping NLF.", nlf_hint)
+        return None
+
+    # Strategy 1: exact filename
+    candidate = nlf_hint / wilor_file.name
+    if candidate.exists():
+        return candidate
+
+    # Strategy 2: strip WiLoR suffix, try NLF suffix variants
+    stem = wilor_file.stem
+    for wsuf in _WILOR_SUFFIXES:
+        if stem.endswith(wsuf):
+            base = stem[: -len(wsuf)]
+            for nsuf in _NLF_SUFFIXES:
+                candidate = nlf_hint / f"{base}{nsuf}.h5"
+                if candidate.exists():
+                    return candidate
+            break  # found the WiLoR suffix; no need to try others
+
+    logger.debug("No NLF companion found for %s in %s.", wilor_file.name, nlf_hint)
+    return None
+
+
 class BaseSegmenter(ABC):
     """Abstract base class for sign-boundary segmenters.
 
@@ -162,13 +204,41 @@ class BaseSegmenter(ABC):
         self,
         input_path: str | Path,
         include_begin: bool | None = None,
+        nlf_dir: str | Path | None = None,
+        select_primary: bool = True,
     ) -> dict[str, torch.Tensor]:
         """Run inference on a single ``.h5`` file or a directory of them.
+
+        Args:
+            input_path: Path to a ``.h5`` file or a directory of them.
+            include_begin: Override ``config.include_begin``.
+            nlf_dir: NLF body H5 companion — either:
+
+                * **A file** (e.g. ``/data/BL5_nlf.h5``): used directly, regardless
+                  of what the WiLoR file is named.  Most convenient for single-file
+                  calls.
+                * **A directory**: each WiLoR file is matched against an NLF file
+                  in that directory.  Exact filename is tried first; if not found,
+                  known extractor suffixes (``_wilor``, ``_hands``, …) are stripped
+                  from the WiLoR stem and common NLF suffixes (``_nlf``, ``_body``,
+                  ``_smpl``, …) are appended until a match is found.
+
+                When a match is found, per-person hand assignment is performed.
+                Single-person videos (or ``select_primary=True``) keep the bare
+                stem key; multi-person videos produce
+                ``{stem}__person_0``, ``{stem}__person_1``, … with IDs assigned
+                left-to-right.
+            select_primary: When multiple persons are detected, return only the
+                signer closest to the frame centre as a single-person result
+                (default ``True``).  Pass ``False`` to get one output tensor
+                per person.
 
         Returns:
             ``{video_name: (num_frames,) BIO tensor}``.
         """
         input_path = Path(input_path)
+        nlf_hint = Path(nlf_dir) if nlf_dir is not None else None
+
         if input_path.is_file():
             files = [input_path]
         elif input_path.is_dir():
@@ -178,8 +248,20 @@ class BaseSegmenter(ABC):
 
         predictions: dict[str, torch.Tensor] = {}
         for f in files:
-            features = self.load_features(f)
-            if self.config.verbose:
-                logger.info("Segmenting %s (%d frames)", f.stem, features.shape[0])
-            predictions[f.stem] = self.predict(features, include_begin=include_begin)
+            nlf_path = _resolve_nlf_path(f, nlf_hint) if nlf_hint is not None else None
+            if nlf_path is not None:
+                from sltk.segmentation.h5_loader import h5_to_features_multi_person
+
+                per_person = h5_to_features_multi_person(f, nlf_path, select_primary=select_primary)
+                for suffix, features in per_person.items():
+                    key = f.stem + suffix
+                    if self.config.verbose:
+                        label = suffix or " (single person)"
+                        logger.info("Segmenting %s%s (%d frames)", f.stem, label, features.shape[0])
+                    predictions[key] = self.predict(features, include_begin=include_begin)
+            else:
+                features = self.load_features(f)
+                if self.config.verbose:
+                    logger.info("Segmenting %s (%d frames)", f.stem, features.shape[0])
+                predictions[f.stem] = self.predict(features, include_begin=include_begin)
         return predictions

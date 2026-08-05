@@ -223,6 +223,7 @@ class NonManualSignalDetector(BaseNMSDetector):
         h5_path: str | Path,
         *,
         output_dir: str | None = None,
+        eaf_path: str | None = None,
         formats: list[str] | None = None,
         participant_id: str | None = None,
         media_path: str = "",
@@ -232,8 +233,6 @@ class NonManualSignalDetector(BaseNMSDetector):
             return {}
 
         stem = Path(h5_path).stem
-        base_dir = Path(output_dir) if output_dir else Path(h5_path).parent
-        base_dir.mkdir(parents=True, exist_ok=True)
 
         # Read the true frame rate from the TEASER H5 so ELAN timestamps are
         # correct for any video.
@@ -246,7 +245,13 @@ class NonManualSignalDetector(BaseNMSDetector):
         for fmt in formats:
             fmt = fmt.lower().strip()
             if fmt == "elan":
-                path = str(base_dir / f"{stem}_nms.eaf")
+                if eaf_path:
+                    path = eaf_path
+                elif output_dir:
+                    path = str(Path(output_dir) / f"{stem}_nms.eaf")
+                else:
+                    raise ValueError("Provide output_dir or eaf_path to export ELAN")
+                Path(path).parent.mkdir(parents=True, exist_ok=True)
                 export_elan(
                     blinks,
                     path,
@@ -258,11 +263,17 @@ class NonManualSignalDetector(BaseNMSDetector):
                 )
                 export_paths["elan"] = path
             elif fmt == "csv":
-                path = str(base_dir / f"{stem}_nms.csv")
+                if not output_dir:
+                    raise ValueError("Provide output_dir to export CSV")
+                Path(output_dir).mkdir(parents=True, exist_ok=True)
+                path = str(Path(output_dir) / f"{stem}_nms.csv")
                 export_csv(blinks, path, nms_events=nms_events if nms_events else None)
                 export_paths["csv"] = path
             elif fmt == "json":
-                path = str(base_dir / f"{stem}_nms.json")
+                if not output_dir:
+                    raise ValueError("Provide output_dir to export JSON")
+                Path(output_dir).mkdir(parents=True, exist_ok=True)
+                path = str(Path(output_dir) / f"{stem}_nms.json")
                 export_json(blinks, path, nms_events=nms_events if nms_events else None)
                 export_paths["json"] = path
 
