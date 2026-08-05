@@ -431,7 +431,9 @@ def decode_video_frames(
         raise FileNotFoundError(f"Video file not found: {video_path}")
 
     try:
-        print("Using decord for video decoding.  If you encounter errors, try installing decord with `pip install decord`.")
+        print(
+            "Using decord for video decoding.  If you encounter errors, try installing decord with `pip install decord`."
+        )
 
         import decord
         from tqdm import tqdm

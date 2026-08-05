@@ -59,14 +59,18 @@ def matrix_to_rotation_6d(matrix: np.ndarray) -> np.ndarray:
 
 
 def _box_center(box_xyxy: np.ndarray) -> tuple[float, float]:
-    return (float(box_xyxy[0]) + float(box_xyxy[2])) / 2, (float(box_xyxy[1]) + float(box_xyxy[3])) / 2
+    return (float(box_xyxy[0]) + float(box_xyxy[2])) / 2, (
+        float(box_xyxy[1]) + float(box_xyxy[3])
+    ) / 2
 
 
 def _center_in_box(cx: float, cy: float, box: np.ndarray, padding: float = 0.0) -> bool:
     x1, y1, x2, y2 = float(box[0]), float(box[1]), float(box[2]), float(box[3])
     bw, bh = x2 - x1, y2 - y1
-    return (x1 - padding * bw <= cx <= x2 + padding * bw and
-            y1 - padding * bh <= cy <= y2 + padding * bh)
+    return (
+        x1 - padding * bw <= cx <= x2 + padding * bw
+        and y1 - padding * bh <= cy <= y2 + padding * bh
+    )
 
 
 def _find_person_for_hand(
@@ -101,12 +105,14 @@ def _find_person_for_hand(
     cx, cy = _box_center(hand_box)
     idxs = _SMPLX_LEFT_HAND_IDXS if hand_side == 0 else _SMPLX_RIGHT_HAND_IDXS
     for p in active_in_frame:
-        kpts = kp2d_frame[p, idxs]          # (16, 2)  — wrist + 15 finger joints
+        kpts = kp2d_frame[p, idxs]  # (16, 2)  — wrist + 15 finger joints
         x1, y1 = float(kpts[:, 0].min()), float(kpts[:, 1].min())
         x2, y2 = float(kpts[:, 0].max()), float(kpts[:, 1].max())
         bw, bh = max(x2 - x1, 1.0), max(y2 - y1, 1.0)  # guard against degenerate kpts
-        if (x1 - kpt_bbox_padding * bw <= cx <= x2 + kpt_bbox_padding * bw and
-                y1 - kpt_bbox_padding * bh <= cy <= y2 + kpt_bbox_padding * bh):
+        if (
+            x1 - kpt_bbox_padding * bw <= cx <= x2 + kpt_bbox_padding * bw
+            and y1 - kpt_bbox_padding * bh <= cy <= y2 + kpt_bbox_padding * bh
+        ):
             return p
     return None
 
@@ -180,7 +186,11 @@ def h5_to_features_multi_person(
     if T != T_nlf:
         logger.warning(
             "%s vs %s: frame count mismatch (%d vs %d); processing %d frames.",
-            wilor_path.name, nlf_path.name, T, T_nlf, T_eff,
+            wilor_path.name,
+            nlf_path.name,
+            T,
+            T_nlf,
+            T_eff,
         )
 
     # ---- Consistent left-to-right person tracking ---------------------------
@@ -189,7 +199,10 @@ def h5_to_features_multi_person(
     avg_persons = float(nlf_det.valid[:T_eff].sum(axis=1).mean())
     logger.info(
         "%s: avg %.2f persons/frame, %d persistent person(s), primary=%s",
-        wilor_path.name, avg_persons, tracking.num_persons, tracking.primary_person_id,
+        wilor_path.name,
+        avg_persons,
+        tracking.num_persons,
+        tracking.primary_person_id,
     )
 
     if tracking.num_persons <= 1:
@@ -209,8 +222,7 @@ def h5_to_features_multi_person(
         effective_pid = None  # build all persons
 
     persons_to_build: list[int] = (
-        [effective_pid] if effective_pid is not None
-        else [t.person_id for t in tracking.tracks]
+        [effective_pid] if effective_pid is not None else [t.person_id for t in tracking.tracks]
     )
 
     # ---- MANO params --------------------------------------------------------
@@ -225,7 +237,7 @@ def h5_to_features_multi_person(
         return {f"__person_{t.person_id}": feat for t in tracking.tracks}
 
     go_all = wilor_det.params.get("mano/global_orient")  # (T, D_w, 1, 3, 3)
-    hp_all = wilor_det.params.get("mano/hand_pose")      # (T, D_w, 15, 3, 3)
+    hp_all = wilor_det.params.get("mano/hand_pose")  # (T, D_w, 15, 3, 3)
 
     if go_all is None or hp_all is None or wilor_det.handedness is None:
         logger.warning(
@@ -264,9 +276,7 @@ def h5_to_features_multi_person(
             active_in_frame = [p_slot]
         else:
             active_in_frame = [
-                pid_to_slot[pid]
-                for pid in persons_to_build
-                if valid_p[pid_to_slot[pid]]
+                pid_to_slot[pid] for pid in persons_to_build if valid_p[pid_to_slot[pid]]
             ]
 
         if not active_in_frame:
@@ -338,7 +348,7 @@ def h5_to_features(file_path: Path) -> torch.Tensor:
     features = np.zeros((num_frames, 2, 96), dtype=np.float32)
 
     go_all = det.params.get("mano/global_orient")  # (T, D, 1, 3, 3)
-    hp_all = det.params.get("mano/hand_pose")       # (T, D, 15, 3, 3)
+    hp_all = det.params.get("mano/hand_pose")  # (T, D, 15, 3, 3)
     if go_all is None or hp_all is None or det.handedness is None:
         logger.warning(
             "%s has no MANO/handedness data (likely zero hand detections); "

@@ -144,9 +144,7 @@ def _run_extractor(
 
     with extractor_cls(config) as ext:
         ext.load_model()
-        result = ext.extract_from_video(
-            video, output, start_frame=start_frame, end_frame=end_frame
-        )
+        result = ext.extract_from_video(video, output, start_frame=start_frame, end_frame=end_frame)
 
     if torch.cuda.is_available():
         torch.cuda.empty_cache()

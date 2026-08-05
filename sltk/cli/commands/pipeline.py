@@ -58,8 +58,21 @@ from sltk.cli._helpers import _open_in_elan, _run_extractor, _run_viz
         "the frame centre (primary signer).  Disable to get one output per person."
     ),
 )
-def pipeline(video, output, device, skip_nlf, skip_teaser, skip_nms, batch_size, viz,
-             min_segment_frames, open_elan, start, end, select_primary):
+def pipeline(
+    video,
+    output,
+    device,
+    skip_nlf,
+    skip_teaser,
+    skip_nms,
+    batch_size,
+    viz,
+    min_segment_frames,
+    open_elan,
+    start,
+    end,
+    select_primary,
+):
     """Run the full extraction-to-ELAN pipeline on a video.
 
     Runs all extractors (WiLoR, NLF, TEASER), person tracking, sign
@@ -117,8 +130,13 @@ def pipeline(video, output, device, skip_nlf, skip_teaser, skip_nms, batch_size,
     click.echo("\n[1/5] Extracting WiLoR hands...")
     try:
         wilor_result = _run_extractor(
-            "wilor", video, wilor_h5, device=device, batch_size=batch_size,
-            start_frame=video_start_frame, end_frame=extraction_end_frame,
+            "wilor",
+            video,
+            wilor_h5,
+            device=device,
+            batch_size=batch_size,
+            start_frame=video_start_frame,
+            end_frame=extraction_end_frame,
         )
         fps = wilor_result.fps
         click.echo(f"  {wilor_result.num_frames} frames, {wilor_result.num_detections} detections")
@@ -142,9 +160,14 @@ def pipeline(video, output, device, skip_nlf, skip_teaser, skip_nms, batch_size,
         click.echo("\n[2/5] Extracting NLF body...")
         try:
             nlf_result = _run_extractor(
-            "nlf", video, nlf_h5, device=device, batch_size=batch_size,
-            start_frame=video_start_frame, end_frame=extraction_end_frame,
-        )
+                "nlf",
+                video,
+                nlf_h5,
+                device=device,
+                batch_size=batch_size,
+                start_frame=video_start_frame,
+                end_frame=extraction_end_frame,
+            )
             click.echo(f"  {nlf_result.num_frames} frames, {nlf_result.num_detections} detections")
             if viz is not None:
                 _run_viz(viz, video_path, Path(nlf_h5), "nlf")
@@ -160,8 +183,13 @@ def pipeline(video, output, device, skip_nlf, skip_teaser, skip_nms, batch_size,
         click.echo("\n[3/5] Extracting TEASER face...")
         try:
             teaser_result = _run_extractor(
-                "teaser", video, teaser_h5, device=device, batch_size=batch_size,
-                start_frame=video_start_frame, end_frame=extraction_end_frame,
+                "teaser",
+                video,
+                teaser_h5,
+                device=device,
+                batch_size=batch_size,
+                start_frame=video_start_frame,
+                end_frame=extraction_end_frame,
             )
             click.echo(
                 f"  {teaser_result.num_frames} frames, {teaser_result.num_detections} detections"
@@ -202,11 +230,10 @@ def pipeline(video, output, device, skip_nlf, skip_teaser, skip_nms, batch_size,
             T_nlf, D_nlf = nlf_det.valid.shape
             nlf_pid = np.full((T_nlf, D_nlf), -1, dtype=np.int32)
             for t in tracking.tracks:
-                nlf_pid[:, t.slot_idx] = np.where(
-                    nlf_det.valid[:, t.slot_idx], t.person_id, -1
-                )
+                nlf_pid[:, t.slot_idx] = np.where(nlf_det.valid[:, t.slot_idx], t.person_id, -1)
             write_person_ids(
-                Path(nlf_h5), nlf_pid,
+                Path(nlf_h5),
+                nlf_pid,
                 primary_person_id=tracking.primary_person_id,
             )
 
@@ -214,12 +241,15 @@ def pipeline(video, output, device, skip_nlf, skip_teaser, skip_nms, batch_size,
             wilor_det = load_detections(wilor_h5)
             wilor_pid = match_wilor_hands(wilor_det, nlf_det, tracking)
             write_person_ids(
-                Path(wilor_h5), wilor_pid,
+                Path(wilor_h5),
+                wilor_pid,
                 primary_person_id=tracking.primary_person_id,
             )
             click.echo(f"  Person IDs written to {Path(wilor_h5).name} and {Path(nlf_h5).name}")
         except Exception as e:
-            click.secho(f"  Warning: person tracking failed ({e}); continuing.", fg="yellow", err=True)
+            click.secho(
+                f"  Warning: person tracking failed ({e}); continuing.", fg="yellow", err=True
+            )
             tracking = None
     else:
         tracking = None
@@ -239,14 +269,16 @@ def pipeline(video, output, device, skip_nlf, skip_teaser, skip_nms, batch_size,
 
             try:
                 per_person = h5_to_features_multi_person(
-                    Path(wilor_h5), Path(nlf_for_seg),
+                    Path(wilor_h5),
+                    Path(nlf_for_seg),
                     select_primary=select_primary,
                 )
             except Exception as e:
                 click.secho(
                     f"  Warning: multi-person feature extraction failed ({e}); "
                     "falling back to single-person path.",
-                    fg="yellow", err=True,
+                    fg="yellow",
+                    err=True,
                 )
                 features = seg.load_features(wilor_h5)
                 per_person = {"": features}

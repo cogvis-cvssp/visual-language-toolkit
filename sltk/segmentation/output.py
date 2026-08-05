@@ -132,12 +132,19 @@ def save_predictions(
         return save_as_pt(predictions, output_path)
     elif fmt == OutputFormat.JSON:
         return save_as_json(
-            predictions, output_path, fps, min_frames=min_frames,
+            predictions,
+            output_path,
+            fps,
+            min_frames=min_frames,
             start_frame_offset=start_frame_offset,
         )
     elif fmt == OutputFormat.ELAN:
         return save_as_elan(
-            predictions, output_path, fps, media_path=media_path, min_frames=min_frames,
+            predictions,
+            output_path,
+            fps,
+            media_path=media_path,
+            min_frames=min_frames,
             start_frame_offset=start_frame_offset,
         )
     else:
@@ -165,9 +172,7 @@ def _extract_segments_from_labels(labels: torch.Tensor, min_frames: int = 1) -> 
     ]
 
 
-def _add_timestamps(
-    segments: list[dict], fps: float, start_frame_offset: int = 0
-) -> None:
+def _add_timestamps(segments: list[dict], fps: float, start_frame_offset: int = 0) -> None:
     for seg in segments:
         seg["start_sec"] = round((seg["start_frame"] + start_frame_offset) / fps, 4)
         seg["end_sec"] = round((seg["end_frame"] + 1 + start_frame_offset) / fps, 4)
@@ -288,9 +293,7 @@ def save_as_elan(
             segments = _extract_segments_from_labels(labels, min_frames=min_frames)
 
             tier_id = (
-                f"{stem}_person_{person_idx}_segmentation"
-                if is_multi
-                else f"{stem}_segmentation"
+                f"{stem}_person_{person_idx}_segmentation" if is_multi else f"{stem}_segmentation"
             )
 
             tier = SubElement(root, "TIER")
@@ -315,8 +318,10 @@ def save_as_elan(
 
                 annotation = SubElement(tier, "ANNOTATION")
                 alignable = SubElement(annotation, "ALIGNABLE_ANNOTATION")
-                alignable.set("ANNOTATION_ID", f"a{stem}_{seg_idx}" if not is_multi
-                               else f"a{stem}_p{person_idx}_{seg_idx}")
+                alignable.set(
+                    "ANNOTATION_ID",
+                    f"a{stem}_{seg_idx}" if not is_multi else f"a{stem}_p{person_idx}_{seg_idx}",
+                )
                 alignable.set("TIME_SLOT_REF1", ts_start_id)
                 alignable.set("TIME_SLOT_REF2", ts_end_id)
                 value = SubElement(alignable, "ANNOTATION_VALUE")

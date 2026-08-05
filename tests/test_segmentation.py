@@ -396,9 +396,10 @@ class TestTransformerSegmenterConstruction:
         # No bundled weight resolved -> config.checkpoint_path stays None and
         # load_model() raises (error timing moved from construction to load_model).
         with patch("sltk.extraction.weights.get_weight_path", return_value=None):
-            seg = TransformerSegmenter()
-            with pytest.raises(FileNotFoundError, match="Segmentation checkpoint"):
-                seg.load_model()
+            with patch("sltk.weights.hub.ensure_weights", return_value={}):
+                seg = TransformerSegmenter()
+                with pytest.raises(FileNotFoundError, match="Segmentation checkpoint"):
+                    seg.load_model()
 
     def test_raises_for_missing_path(self, tmp_path):
         from sltk.segmentation.transformer_segmenter import (

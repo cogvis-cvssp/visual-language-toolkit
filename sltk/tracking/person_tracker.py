@@ -17,7 +17,7 @@ Three capabilities are provided:
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from pathlib import Path
 from typing import TYPE_CHECKING
 
@@ -45,12 +45,12 @@ _SMPLX_RIGHT_HAND_IDXS: list[int] = [21] + list(range(37, 52))
 class PersonTrack:
     """One tracked person, with a stable left-to-right person ID."""
 
-    person_id: int           # 0 = leftmost signer, 1 = next, …
-    slot_idx: int            # index into the NLF DetectionSequence D axis
-    avg_x_center: float      # mean x centroid (pixels) over valid frames
-    avg_y_center: float      # mean y centroid (pixels)
-    presence_rate: float     # fraction of frames with a valid detection
-    is_primary: bool = False # True if closest to the frame centre
+    person_id: int  # 0 = leftmost signer, 1 = next, …
+    slot_idx: int  # index into the NLF DetectionSequence D axis
+    avg_x_center: float  # mean x centroid (pixels) over valid frames
+    avg_y_center: float  # mean y centroid (pixels)
+    presence_rate: float  # fraction of frames with a valid detection
+    is_primary: bool = False  # True if closest to the frame centre
 
 
 @dataclass
@@ -64,7 +64,7 @@ class PersonTrackingResult:
 
     tracks: list[PersonTrack]
     primary_person_id: int | None  # person_id of the most central signer
-    slot_to_id: np.ndarray         # (D_nlf,) int32
+    slot_to_id: np.ndarray  # (D_nlf,) int32
 
     @property
     def num_persons(self) -> int:
@@ -177,23 +177,22 @@ def track_persons(
     for new_id, idx in enumerate(sort_order):
         slot = int(persistent[idx])
         slot_to_id[slot] = new_id
-        tracks.append(PersonTrack(
-            person_id=new_id,
-            slot_idx=slot,
-            avg_x_center=slot_cx[idx],
-            avg_y_center=slot_cy[idx],
-            presence_rate=float(presence_rates[slot]),
-        ))
+        tracks.append(
+            PersonTrack(
+                person_id=new_id,
+                slot_idx=slot,
+                avg_x_center=slot_cx[idx],
+                avg_y_center=slot_cy[idx],
+                presence_rate=float(presence_rates[slot]),
+            )
+        )
 
     # Identify the primary signer (closest to frame centre).
     primary_id: int | None = None
     if select_primary and frame_width is not None and frame_height is not None and tracks:
         fc_x = frame_width / 2.0
         fc_y = frame_height / 2.0
-        dists = [
-            (t.avg_x_center - fc_x) ** 2 + (t.avg_y_center - fc_y) ** 2
-            for t in tracks
-        ]
+        dists = [(t.avg_x_center - fc_x) ** 2 + (t.avg_y_center - fc_y) ** 2 for t in tracks]
         best = int(np.argmin(dists))
         tracks[best].is_primary = True
         primary_id = tracks[best].person_id
@@ -235,13 +234,15 @@ def _find_person_for_hand(
     if kp2d_frame is not None:
         idxs = _SMPLX_LEFT_HAND_IDXS if hand_side == 0 else _SMPLX_RIGHT_HAND_IDXS
         for p in active_slots:
-            kpts = kp2d_frame[p, idxs]          # (16, 2)
+            kpts = kp2d_frame[p, idxs]  # (16, 2)
             x1, y1 = float(kpts[:, 0].min()), float(kpts[:, 1].min())
             x2, y2 = float(kpts[:, 0].max()), float(kpts[:, 1].max())
             bw = max(x2 - x1, 1.0)
             bh = max(y2 - y1, 1.0)
-            if (x1 - kpt_bbox_padding * bw <= cx <= x2 + kpt_bbox_padding * bw and
-                    y1 - kpt_bbox_padding * bh <= cy <= y2 + kpt_bbox_padding * bh):
+            if (
+                x1 - kpt_bbox_padding * bw <= cx <= x2 + kpt_bbox_padding * bw
+                and y1 - kpt_bbox_padding * bh <= cy <= y2 + kpt_bbox_padding * bh
+            ):
                 return p
         return None
 
@@ -251,8 +252,10 @@ def _find_person_for_hand(
             x1, y1, x2, y2 = float(box[0]), float(box[1]), float(box[2]), float(box[3])
             bw = x2 - x1
             bh = y2 - y1
-            if (x1 - body_bbox_padding * bw <= cx <= x2 + body_bbox_padding * bw and
-                    y1 - body_bbox_padding * bh <= cy <= y2 + body_bbox_padding * bh):
+            if (
+                x1 - body_bbox_padding * bw <= cx <= x2 + body_bbox_padding * bw
+                and y1 - body_bbox_padding * bh <= cy <= y2 + body_bbox_padding * bh
+            ):
                 return p
 
     return None
@@ -350,6 +353,7 @@ def write_person_ids(
 
     try:
         from sltk.io.detections import _compression_kwargs
+
         ck = _compression_kwargs(compress)
     except ImportError:
         ck = {"compression": "gzip", "compression_opts": 4}

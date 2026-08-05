@@ -205,7 +205,9 @@ class TeaserExtractor(PoseExtractor):
 
             from tqdm import tqdm
 
-            frame_end = info["num_frames"] if end_frame is None else min(end_frame, info["num_frames"])
+            frame_end = (
+                info["num_frames"] if end_frame is None else min(end_frame, info["num_frames"])
+            )
             total_frames = frame_end - start_frame
 
             if start_frame > 0:

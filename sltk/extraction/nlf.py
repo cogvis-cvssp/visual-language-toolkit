@@ -266,9 +266,7 @@ class NLFExtractor(PoseExtractor):
 
             from sltk.extraction.base import read_video_frames
 
-            frames = read_video_frames(
-                video_path, start_frame=start_frame, end_frame=end_frame
-            )
+            frames = read_video_frames(video_path, start_frame=start_frame, end_frame=end_frame)
             return torch.from_numpy(frames).to(self.config.device)
 
         try:
@@ -303,9 +301,7 @@ class NLFExtractor(PoseExtractor):
 
             from sltk.extraction.base import read_video_frames
 
-            frames = read_video_frames(
-                video_path, start_frame=start_frame, end_frame=end_frame
-            )
+            frames = read_video_frames(video_path, start_frame=start_frame, end_frame=end_frame)
             return torch.from_numpy(frames).to(self.config.device)
 
     def _results_to_poses(

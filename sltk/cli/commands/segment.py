@@ -59,7 +59,10 @@ from sltk.cli._helpers import _VIDEO_EXTENSIONS, _open_in_elan
     help="End of video subset (exclusive, only when input is a video): frame number or time code",
 )
 @click.option(
-    "--nlf", "nlf_path", type=click.Path(exists=True), default=None,
+    "--nlf",
+    "nlf_path",
+    type=click.Path(exists=True),
+    default=None,
     help=(
         "NLF body H5 file (or directory) for multi-person tracking.  "
         "When provided, WiLoR hands are assigned to tracked persons.  "
@@ -76,8 +79,21 @@ from sltk.cli._helpers import _VIDEO_EXTENSIONS, _open_in_elan
     ),
 )
 def segment(
-    input_path, output, output_format, fps, video, device, segmenter, batch_size, keep_h5,
-    min_segment_frames, open_elan, start, end, nlf_path, select_primary,
+    input_path,
+    output,
+    output_format,
+    fps,
+    video,
+    device,
+    segmenter,
+    batch_size,
+    keep_h5,
+    min_segment_frames,
+    open_elan,
+    start,
+    end,
+    nlf_path,
+    select_primary,
 ):
     """Segment signs from WiLoR H5 features or directly from video.
 
@@ -151,7 +167,8 @@ def segment(
                 ext.load_model()
                 click.echo("  Running hand detection + pose estimation...")
                 wilor_result = ext.extract_from_video(
-                    str(input_p), wilor_h5,
+                    str(input_p),
+                    wilor_h5,
                     start_frame=extraction_start_frame,
                     end_frame=extraction_end_frame,
                 )
@@ -209,6 +226,7 @@ def segment(
         else:
             # Auto-detect: look for <stem>_nlf.h5 / <base>_nlf.h5 next to the input.
             from sltk.segmentation.base import _resolve_nlf_path
+
             candidate = _resolve_nlf_path(h5_p, h5_p.parent)
             if candidate is not None:
                 resolved_nlf = str(candidate)
@@ -228,7 +246,11 @@ def segment(
             select_primary=select_primary,
         )
         save_predictions(
-            predictions, Path(output), fmt, fps=fps, media_path=video,
+            predictions,
+            Path(output),
+            fmt,
+            fps=fps,
+            media_path=video,
             min_frames=min_segment_frames,
             start_frame_offset=video_start_frame,
         )

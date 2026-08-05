@@ -294,9 +294,9 @@ def _reconstruct_wilor_for_frame(
     if ext_res is not None:
         r0, r1 = float(ext_res[0]), float(ext_res[1])
         if img_w >= img_h:
-            ext_w, ext_h = max(r0, r1), min(r0, r1)   # landscape render
+            ext_w, ext_h = max(r0, r1), min(r0, r1)  # landscape render
         else:
-            ext_w, ext_h = min(r0, r1), max(r0, r1)   # portrait render
+            ext_w, ext_h = min(r0, r1), max(r0, r1)  # portrait render
     else:
         ext_w, ext_h = float(img_w), float(img_h)
 
@@ -505,7 +505,7 @@ def _reconstruct_teaser_for_frame(
             "Re-extract the video with the current version of SLTK to fix this."
         )
 
-    cam = np.array(f["cam"][idx], dtype=np.float32)    # (3,) [scale, tx, ty]
+    cam = np.array(f["cam"][idx], dtype=np.float32)  # (3,) [scale, tx, ty]
     boxes = np.array(f["boxes"][idx], dtype=np.float32)  # (4,) [x1, y1, x2, y2]
 
     # Reconstruct vertices via FLAMEProcessor
@@ -660,7 +660,9 @@ def render_composite_mesh_frame(
     # Layer 1: SMPL-X body (back)
     if need_smplx:
         with _open_legacy_h5(nlf_h5) as f:
-            smplx_result = _reconstruct_smplx_for_frame(f, frame_num, w, h, fov, person_id=effective_pid)
+            smplx_result = _reconstruct_smplx_for_frame(
+                f, frame_num, w, h, fov, person_id=effective_pid
+            )
         if smplx_result is not None:
             verts, faces, cam_t, fl = smplx_result
             # Determine which parts to mask
@@ -685,7 +687,12 @@ def render_composite_mesh_frame(
     if need_wilor:
         with _open_legacy_h5(wilor_h5) as f:
             wilor_result = _reconstruct_wilor_for_frame(
-                f, frame_num, w, h, wilor_focal_length, wilor_model_img_size,
+                f,
+                frame_num,
+                w,
+                h,
+                wilor_focal_length,
+                wilor_model_img_size,
                 person_id=effective_pid,
             )
         if wilor_result is not None:

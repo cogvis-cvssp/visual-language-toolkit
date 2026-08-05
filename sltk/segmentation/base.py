@@ -252,16 +252,12 @@ class BaseSegmenter(ABC):
             if nlf_path is not None:
                 from sltk.segmentation.h5_loader import h5_to_features_multi_person
 
-                per_person = h5_to_features_multi_person(
-                    f, nlf_path, select_primary=select_primary
-                )
+                per_person = h5_to_features_multi_person(f, nlf_path, select_primary=select_primary)
                 for suffix, features in per_person.items():
                     key = f.stem + suffix
                     if self.config.verbose:
                         label = suffix or " (single person)"
-                        logger.info(
-                            "Segmenting %s%s (%d frames)", f.stem, label, features.shape[0]
-                        )
+                        logger.info("Segmenting %s%s (%d frames)", f.stem, label, features.shape[0])
                     predictions[key] = self.predict(features, include_begin=include_begin)
             else:
                 features = self.load_features(f)
