@@ -27,7 +27,10 @@ from sltk.extraction.base import (
     ExtractionResult,
     PoseExtractor,
     decode_video_frames,
+    get_frame_count,
     get_video_info,
+    merge_detection_results,
+    read_video_array,
     read_video_frames,
 )
 
@@ -130,8 +133,11 @@ __all__ = [
     "ExtractionConfig",
     "ExtractionResult",
     "get_video_info",
+    "get_frame_count",
     "read_video_frames",
+    "read_video_array",
     "decode_video_frames",
+    "merge_detection_results",
     # Registry
     "register_extractor",
     "get_extractor",

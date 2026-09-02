@@ -357,7 +357,7 @@ def _render_wilor(
             assert frame_idx is not None
             start, end = get_frame_detections(f, frame_num, frame_idx)
         else:
-            mask = np.where(img_idx == frame_num)[0]
+            mask = np.nonzero(np.asarray(img_idx == frame_num))[0]
             if len(mask) > 0:
                 start, end = int(mask[0]), int(mask[-1]) + 1
             else:
@@ -457,7 +457,7 @@ def _render_nlf(
             assert frame_idx is not None
             start, end = get_frame_detections(f, frame_num, frame_idx)
         else:
-            mask = np.where(img_idx == frame_num)[0]
+            mask = np.nonzero(np.asarray(img_idx == frame_num))[0]
             if len(mask) > 0:
                 start, end = int(mask[0]), int(mask[-1]) + 1
             else:

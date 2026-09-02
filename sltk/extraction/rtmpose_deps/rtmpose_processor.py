@@ -1,9 +1,8 @@
 """RTMPose whole-body keypoint processor.
 
-Wraps MMPose's ``MMPoseInferencer`` with the ``rtmw-x`` model to extract
-133 COCO-WholeBody keypoints per person per frame.
-
-Ported from ``rtm_keypoints_detector/extract_keypoints_core.py``.
+Wraps rtmlib's YOLOX + RTMPose ONNX pipeline to extract 133 COCO-WholeBody
+keypoints per person per frame.  Requires only onnxruntime (or opencv-dnn),
+no mmpose/mmcv/mmengine needed.
 """
 
 from __future__ import annotations
@@ -14,21 +13,39 @@ from typing import Any
 
 import numpy as np
 
+from sltk.extraction.rtmpose_deps.rtmlib.tools.object_detection import YOLOX
+from sltk.extraction.rtmpose_deps.rtmlib.tools.pose_estimation import RTMPose
+from sltk.extraction.rtmpose_deps.rtmlib.tools.solution.wholebody import Wholebody
+
 logger = logging.getLogger(__name__)
+
+_WHOLEBODY_MODES = Wholebody.MODE
+
+
+def _torch_device_to_rtmlib(device: str) -> str:
+    """Convert a torch-style device string to a rtmlib device string."""
+    if device.startswith("cuda"):
+        return "cuda"
+    return "cpu"
 
 
 @dataclass
 class RTMPoseProcessorConfig:
     """Configuration for :class:`RTMPoseProcessor`."""
 
-    model_name: str = "rtmw-x_8xb320-270e_cocktail14-384x288"
+    mode: str = "balanced"
+    backend: str = "onnxruntime"
     kpt_thr: float = 0.5
-    bbox_thr: float = 0.5
+    bbox_thr: float = 0.7
     kp_dtype: type = np.float16
+    pose_batch_size: int = 0  # 0 = batch all crops in one call; >0 = sub-batch size
 
 
 class RTMPoseProcessor:
-    """Bundles MMPose inference for whole-body keypoint extraction.
+    """rtmlib-based whole-body keypoint extraction.
+
+    Uses YOLOX for person detection and RTMPose (rtmw-x ONNX) for pose
+    estimation.  No mmpose/mmcv dependency.
 
     Usage::
 
@@ -38,20 +55,34 @@ class RTMPoseProcessor:
 
     Args:
         config: Processor configuration.
-        device: Torch device string (e.g. ``"cuda:0"``).
+        device: Torch-style device string (``"cuda:0"``, ``"cpu"``).
     """
 
     def __init__(self, config: RTMPoseProcessorConfig, device: str = "cuda:0") -> None:
         self.config = config
         self.device = device
 
-        from mmpose.apis import MMPoseInferencer
+        rtmlib_device = _torch_device_to_rtmlib(device)
+        mode_cfg = _WHOLEBODY_MODES[config.mode]
 
-        self._inferencer = MMPoseInferencer(config.model_name, device=device)
+        self._det_model = YOLOX(
+            mode_cfg["det"],
+            model_input_size=mode_cfg["det_input_size"],
+            score_thr=config.bbox_thr,
+            backend=config.backend,
+            device=rtmlib_device,
+        )
+        self._pose_model = RTMPose(
+            mode_cfg["pose"],
+            model_input_size=mode_cfg["pose_input_size"],
+            backend=config.backend,
+            device=rtmlib_device,
+        )
         logger.info(
-            "RTMPose inferencer loaded: model=%s, device=%s",
-            config.model_name,
-            device,
+            "RTMPose (rtmlib) loaded: mode=%s, backend=%s, device=%s",
+            config.mode,
+            config.backend,
+            rtmlib_device,
         )
 
     def process_frames(
@@ -59,11 +90,14 @@ class RTMPoseProcessor:
         frames: list[np.ndarray],
         frame_indices: list[int],
     ) -> dict[str, Any]:
-        """Run MMPose inference on a batch of frames.
+        """Run rtmlib inference on a list of frames.
+
+        Detection runs per-frame; pose estimation is batched — all person crops
+        across the batch are stacked and sent to the ONNX session in a single
+        call (onnxruntime only; other backends fall back to per-crop inference).
 
         Args:
-            frames: List of ``(H, W, 3)`` uint8 numpy arrays (RGB or BGR —
-                MMPose handles conversion internally).
+            frames: List of ``(H, W, 3)`` uint8 BGR numpy arrays.
             frame_indices: Corresponding absolute frame indices.
 
         Returns:
@@ -83,61 +117,49 @@ class RTMPoseProcessor:
         successful_frames_per_person: dict[int, list[int]] = {}
         num_total_detections = 0
 
-        result_generator = self._inferencer(
-            frames,
-            show=False,
-            kpt_thr=cfg.kpt_thr,
-            bbox_thr=cfg.bbox_thr,
-            return_vis=False,
-        )
+        # Phase 1: per-frame person detection
+        all_bboxes_xyxy = [self._det_model(frame) for frame in frames]
 
-        for sample_i in range(len(frames)):
-            try:
-                sample_result = next(result_generator)
-            except StopIteration:
+        # Phase 2: batch pose inference across all detected crops
+        if cfg.backend == "onnxruntime":
+            pose_per_frame = self._run_pose_batch(frames, all_bboxes_xyxy)
+        else:
+            pose_per_frame = self._run_pose_sequential(frames, all_bboxes_xyxy)
+
+        # Phase 3: package per-frame results
+        for abs_idx, bboxes_xyxy, pose in zip(frame_indices, all_bboxes_xyxy, pose_per_frame):
+            if len(bboxes_xyxy) == 0 or pose is None:
                 all_kp.append([])
                 all_bboxes.append([])
                 all_bboxes_scores.append([])
                 continue
 
-            people_preds = sample_result["predictions"][0]
-            n_det = len(people_preds)
+            keypoints, kp_scores = pose  # (N, 133, 2), (N, 133)
+
+            if cfg.kpt_thr > 0:
+                low_conf = kp_scores < cfg.kpt_thr
+                keypoints[low_conf] = 0.0
+                kp_scores[low_conf] = 0.0
+
+            n_det = len(keypoints)
             num_total_detections += n_det
 
-            if n_det > 0:
-                frame_kp = np.zeros((n_det, 133, 3), dtype=kp_dtype)
-                frame_bbox = np.zeros((n_det, 2, 3), dtype=kp_dtype)
-                scores: list[float] = []
+            frame_kp = np.zeros((n_det, 133, 3), dtype=kp_dtype)
+            frame_kp[:, :, :2] = keypoints.astype(kp_dtype)
+            frame_kp[:, :, 2] = kp_scores.astype(kp_dtype)
 
-                for person_i, pred in enumerate(people_preds):
-                    frame_kp[person_i, :, :2] = np.array(
-                        pred["keypoints"], dtype=kp_dtype,
-                    )
-                    frame_kp[person_i, :, 2] = np.array(
-                        pred["keypoint_scores"], dtype=kp_dtype,
-                    )
+            frame_bbox = np.zeros((n_det, 2, 3), dtype=kp_dtype)
+            bbox_scores: list[float] = []
+            for person_i, bbox in enumerate(bboxes_xyxy):
+                frame_bbox[person_i, 0, :2] = bbox[:2].astype(kp_dtype)  # TL xy
+                frame_bbox[person_i, 1, :2] = bbox[2:4].astype(kp_dtype)  # BR xy
+                frame_bbox[person_i, :, 2] = 1.0  # rtmlib YOLOX drops scores
+                bbox_scores.append(1.0)
+                successful_frames_per_person.setdefault(person_i, []).append(abs_idx)
 
-                    frame_bbox[person_i, :, :2] = np.array(
-                        pred["bbox"][0], dtype=kp_dtype,
-                    ).reshape(2, 2)
-                    frame_bbox[person_i, :, 2] = np.expand_dims(
-                        np.array(pred["bbox_score"], dtype=kp_dtype), axis=0,
-                    ).repeat(2, axis=0)
-
-                    if person_i not in successful_frames_per_person:
-                        successful_frames_per_person[person_i] = []
-                    successful_frames_per_person[person_i].append(
-                        frame_indices[sample_i],
-                    )
-                    scores.append(pred["bbox_score"])
-
-                all_kp.append(frame_kp)
-                all_bboxes.append(frame_bbox)
-                all_bboxes_scores.append(scores)
-            else:
-                all_kp.append([])
-                all_bboxes.append([])
-                all_bboxes_scores.append([])
+            all_kp.append(frame_kp)
+            all_bboxes.append(frame_bbox)
+            all_bboxes_scores.append(bbox_scores)
 
         return {
             "all_kp": all_kp,
@@ -146,3 +168,97 @@ class RTMPoseProcessor:
             "successful_frames_per_person": successful_frames_per_person,
             "num_total_detections": num_total_detections,
         }
+
+    def _run_pose_batch(
+        self,
+        frames: list[np.ndarray],
+        all_bboxes_xyxy: list[np.ndarray],
+    ) -> list[tuple[np.ndarray, np.ndarray] | None]:
+        """Batch RTMPose ONNX inference over all person crops.
+
+        Preprocesses every crop, stacks them into a single ``(N, 3, H, W)``
+        tensor, runs the ONNX session once (or in sub-batches when
+        ``pose_batch_size > 0``), then scatters results back per frame.
+
+        Returns:
+            One ``(keypoints (N,133,2), scores (N,133))`` pair per frame, or
+            ``None`` for frames with no detections.
+        """
+        from sltk.extraction.rtmpose_deps.rtmlib.tools.pose_estimation.post_processings import (
+            get_simcc_maximum,
+        )
+
+        # Preprocess every crop and record its frame index + affine params
+        crops: list[np.ndarray] = []
+        meta: list[tuple[int, np.ndarray, np.ndarray]] = []  # (frame_i, center, scale)
+
+        for frame_i, (frame, bboxes) in enumerate(zip(frames, all_bboxes_xyxy)):
+            for bbox in bboxes:
+                crop_img, center, scale = self._pose_model.preprocess(frame, bbox)
+                crops.append(crop_img)
+                meta.append((frame_i, center, scale))
+
+        if not crops:
+            return [None] * len(frames)
+
+        session = self._pose_model.session
+        input_name = session.get_inputs()[0].name
+        output_names = [out.name for out in session.get_outputs()]
+        model_input_size = np.array(self._pose_model.model_input_size, dtype=np.float32)
+        simcc_split_ratio = 2.0
+        sub_batch = self.config.pose_batch_size or len(crops)
+
+        all_locs: list[np.ndarray] = []
+        all_vals: list[np.ndarray] = []
+
+        for b in range(0, len(crops), sub_batch):
+            batch_crops = crops[b : b + sub_batch]
+            # (N, H, W, 3) → (N, 3, H, W), float32
+            batch_arr = np.ascontiguousarray(
+                np.stack([c.transpose(2, 0, 1) for c in batch_crops]),
+                dtype=np.float32,
+            )
+            outputs = session.run(output_names, {input_name: batch_arr})
+            simcc_x, simcc_y = outputs  # (N, K, Wx), (N, K, Wy)
+            locs, vals = get_simcc_maximum(simcc_x, simcc_y)  # (N, K, 2), (N, K)
+            all_locs.append(locs)
+            all_vals.append(vals)
+
+        all_locs_arr = np.concatenate(all_locs, axis=0)  # (total_crops, K, 2)
+        all_vals_arr = np.concatenate(all_vals, axis=0)   # (total_crops, K)
+
+        # Postprocess each crop with its own affine params
+        per_frame_kp: list[list[np.ndarray]] = [[] for _ in frames]
+        per_frame_sc: list[list[np.ndarray]] = [[] for _ in frames]
+
+        for crop_i, (frame_i, center, scale) in enumerate(meta):
+            kpts = all_locs_arr[crop_i] / simcc_split_ratio  # (K, 2)
+            kpts = kpts / model_input_size * scale
+            kpts = kpts + center - scale / 2
+            per_frame_kp[frame_i].append(kpts)
+            per_frame_sc[frame_i].append(all_vals_arr[crop_i])
+
+        results: list[tuple[np.ndarray, np.ndarray] | None] = []
+        for frame_i in range(len(frames)):
+            kp_list = per_frame_kp[frame_i]
+            if kp_list:
+                results.append((np.stack(kp_list), np.stack(per_frame_sc[frame_i])))
+            else:
+                results.append(None)
+
+        return results
+
+    def _run_pose_sequential(
+        self,
+        frames: list[np.ndarray],
+        all_bboxes_xyxy: list[np.ndarray],
+    ) -> list[tuple[np.ndarray, np.ndarray] | None]:
+        """Per-crop RTMPose inference fallback for non-onnxruntime backends."""
+        results: list[tuple[np.ndarray, np.ndarray] | None] = []
+        for frame, bboxes in zip(frames, all_bboxes_xyxy):
+            if len(bboxes) == 0:
+                results.append(None)
+                continue
+            keypoints, kp_scores = self._pose_model(frame, bboxes=bboxes)
+            results.append((keypoints, kp_scores))
+        return results

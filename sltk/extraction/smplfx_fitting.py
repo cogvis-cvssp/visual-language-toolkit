@@ -21,6 +21,22 @@ from sltk.exceptions import ValidationError
 logger = logging.getLogger(__name__)
 
 
+def _append_h5_datasets(path: Path, datasets: dict[str, np.ndarray]) -> None:
+    """Open an existing H5 file and append datasets (creates nested groups as needed)."""
+    import h5py
+
+    ck = {"compression": "gzip", "compression_opts": 4}
+    with h5py.File(path, "a") as f:
+        for name, arr in datasets.items():
+            if name in f:
+                del f[name]
+            parts = name.split("/")
+            grp = f
+            for part in parts[:-1]:
+                grp = grp.require_group(part)
+            grp.create_dataset(parts[-1], data=arr.astype(np.float32), **ck)
+
+
 def _align_smpl_translation(
     transl: torch.Tensor,
     K_old: torch.Tensor,
@@ -63,7 +79,7 @@ class SMPLFXFittingConfig:
     device: str = "auto"
     max_iters: int = 350
     depth_weight_loss: float = 20.0
-    mesh_intersection_weight: float = 200.0
+    mesh_intersection_weight: float = 100.0
     model_path: str | None = None
     segmentation_path: str | None = None
     flame_masks_path: str | None = None
@@ -92,10 +108,8 @@ class SMPLFXFittingConfig:
 class FittingResult(NamedTuple):
     """Result from SMPLFX fitting."""
 
-    optimised_pt: Path
     smplfx_h5: Path
     num_frames: int
-    location_features_pt: Path | None = None
 
 
 class SMPLFXFitter:
@@ -186,7 +200,7 @@ class SMPLFXFitter:
             if resolved is not None:
                 cfg.segmentation_path = str(resolved)
             else:
-                logger.warning(
+                print(
                     "smplx_vert_segmentation.json not found – mesh intersection "
                     "loss will be disabled."
                 )
@@ -212,7 +226,7 @@ class SMPLFXFitter:
         nlf_h5: str | Path,
         wilor_h5: str | Path,
         depth_h5: str | Path | None = None,
-        output_dir: str | Path = ".",
+        output_path: str | Path = ".",
     ) -> FittingResult:
         """Run SMPLFX optimisation.
 
@@ -222,16 +236,14 @@ class SMPLFXFitter:
             nlf_h5: Path to NLF body H5.
             wilor_h5: Path to WiLoR hands H5.
             depth_h5: Path to per-keypoint depth H5 (optional).
-            output_dir: Directory for output files.
+            output_path: Path to output directory.
 
         Returns:
             ``FittingResult`` with paths and frame count.
         """
         cfg = self.config
-        output_dir = Path(output_dir)
+        output_dir = Path(output_path).parent
         output_dir.mkdir(parents=True, exist_ok=True)
-        pt_path = output_dir / "smplfx_optimised.pt"
-        h5_path = output_dir / "body_smplfx.h5"
 
         # -- 1. Load data through adapters --
         from .smplfx_deps.extraction_utils import (
@@ -372,6 +384,8 @@ class SMPLFXFitter:
             smplx_init[key] = smplx_init[key].median(0).values[None]
 
         # -- 4. Keypoint weights --
+        # RTMPose confidence scores are in [0, 1] — use quantile-based normalization
+        # for all regions (normalize_min_body/hand are pixel-distance-based and wrong here).
         poses_2d_weights_bin = convertMMPoseScores2WeightsOpenPose133(
             kpts_2d[:, None][..., 2].clone(),
             mapper.face_idxs,
@@ -379,12 +393,10 @@ class SMPLFXFitter:
             mapper.body_idxs,
             low_q_face=0.05,
             high_q_face=0.95,
-            low_q_body=None,
+            low_q_body=0.05,
             high_q_body=0.95,
-            low_q_hand=None,
+            low_q_hand=0.05,
             high_q_hand=0.95,
-            normalize_min_body=4.0,
-            normalize_min_hand=4.5,
         )[..., None]
 
         # -- 5. SMPLX kwargs --
@@ -412,6 +424,7 @@ class SMPLFXFitter:
         # -- 6. Camera intrinsics --
         nlf_attrs = data_nlf.data.get("_attrs", data_nlf.meta)
         fov = nlf_attrs.get("fov", 55.0)
+        fps = float(nlf_attrs.get("fps", 25.0))
         # Use RTMPose/native frame resolution in (H, W) order when available.
         # This matches intrinsic_matrix_from_field_of_view() expectation.
         resolution_hw = data_kpts.get(
@@ -527,38 +540,29 @@ class SMPLFXFitter:
         fitter = SMPLXOptimizer(**fitting_kwargs)
         optimized_smplx, optimized_others = fitter.optimize()
 
-        # -- 10. Save optimised params --
-        torch.save(
-            {"smplx": optimized_smplx, "others": optimized_others},
-            pt_path,
+        # -- 10. Save everything into one H5 --
+        self._save_keypoints_h5(
+            smplx_kwargs, optimized_smplx, optimized_others, Path(output_path), cfg.device, fps=fps
         )
-        logger.info("Saved optimised params to %s", pt_path)
-
-        # -- 11. Extract 3D keypoints and save as H5 --
-        location_features_pt = self._save_keypoints_h5(
-            smplx_kwargs, optimized_smplx, h5_path, cfg.device
-        )
-        logger.info("Saved 3D keypoints to %s", h5_path)
-        if location_features_pt is not None:
-            logger.info("Saved location features to %s", location_features_pt)
+        logger.info("Saved SMPLFX results to %s", output_path)
 
         return FittingResult(
-            optimised_pt=pt_path,
-            smplfx_h5=h5_path,
+            smplfx_h5=Path(output_path),
             num_frames=num_frames,
-            location_features_pt=location_features_pt,
         )
 
     def export_from_optimised(
         self,
         optimised_pt: str | Path,
         output_h5: str | Path,
+        fps: float = 25.0,
     ) -> FittingResult:
         """Export SMPLFX keypoints/features from an existing optimised .pt file.
 
         Args:
             optimised_pt: Path to ``smplfx_optimised.pt``.
             output_h5: Output path for ``body_smplfx.h5``.
+            fps: Frame rate to embed in the output H5 attrs.
 
         Returns:
             ``FittingResult`` with regenerated H5 and optional location features.
@@ -585,18 +589,19 @@ class SMPLFXFitter:
             raise TypeError("Expected dict for smplx params, got " f"{type(smplx_params)}")
 
         smplx_kwargs = self._build_smplx_kwargs_from_params(smplx_params)
-        location_features_pt = self._save_keypoints_h5(
+        others = payload.get("others", {}) if isinstance(payload, dict) else {}
+        self._save_keypoints_h5(
             smplx_kwargs=smplx_kwargs,
             smplx_params=smplx_params,
+            others=others,
             output_path=output_h5_path,
             device=self.config.device,
+            fps=fps,
         )
         num_frames = self._infer_num_frames(smplx_params)
         return FittingResult(
-            optimised_pt=optimised_path,
             smplfx_h5=output_h5_path,
             num_frames=num_frames,
-            location_features_pt=location_features_pt,
         )
 
     # ------------------------------------------------------------------
@@ -607,26 +612,33 @@ class SMPLFXFitter:
     def _save_keypoints_h5(
         smplx_kwargs: dict,
         smplx_params: dict,
+        others: dict,
         output_path: Path,
         device: str = "auto",
-    ) -> Path | None:
-        """Run SMPLFX forward passes and save 3D joints/features.
+        fps: float = 25.0,
+    ) -> None:
+        """Run SMPLFX forward passes and save everything into one H5.
+
+        Writes a canonical schema-2 detection H5 (readable via
+        ``load_detections``) containing:
+        - ``keypoints_3d`` ``(T, 1, J, 3)`` — camera-space SMPL-X joints
+        - ``params/smplx/*`` — optimised SMPL-X parameters ``(T, 1, ...)``
+        - ``location_features`` ``(T, 1268, 3)`` — 127 joints + 1141 sampled
+          vertices for the location classifier (if vertex forward succeeds)
+        - ``camera/RTs`` ``(T, 3, 4)`` — optimised camera extrinsics (if present)
 
         Args:
             smplx_kwargs: Model constructor arguments.
             smplx_params: Optimised parameter dict.
+            others: Extra optimiser outputs (``RTs``, etc.).
             output_path: Where to write the H5 file.
             device: Torch device for the forward pass.
-
-        Returns:
-            Path to ``location_features.pt`` if vertex-based features were
-            extracted successfully, otherwise ``None``.
+            fps: Frame rate to embed in the H5 attrs.
         """
-        import h5py
+        from sltk.io import save_detections
 
         from .smplfx_deps.utils_smplx import getSMPLXOut
 
-        loc_pt_path: Path | None = None
         with torch.no_grad():
             out_camera, _model = getSMPLXOut(
                 smplx_kwargs,
@@ -637,50 +649,53 @@ class SMPLFXFitter:
             )
 
         joints_3d = out_camera["joints"].cpu().numpy()  # (T, J, 3)
+        T, J = joints_3d.shape[:2]
 
-        with h5py.File(str(output_path), "w") as hf:
-            hf.create_dataset(
-                "joints3d",
-                data=joints_3d.astype(np.float32),
-                compression="gzip",
-                compression_opts=4,
+        # Reshape each optimised SMPL-X param to (T, 1, ...) for save_detections.
+        # Constant params (shape[0]==1, e.g. betas / global_orient / transl after
+        # median) are broadcast to T before adding the detection axis.
+        params_2d: dict[str, np.ndarray] = {}
+        for key, val in smplx_params.items():
+            arr = (
+                val.detach().cpu().numpy()
+                if torch.is_tensor(val)
+                else np.asarray(val, dtype=np.float32)
             )
-            hf.attrs["num_frames"] = joints_3d.shape[0]
-            hf.attrs["num_joints"] = joints_3d.shape[1]
-            hf.attrs["source"] = "smplfx_fitting"
+            if arr.ndim == 0:
+                continue
+            if arr.shape[0] == 1:
+                arr = np.broadcast_to(arr, (T, *arr.shape[1:])).copy()
+            if arr.shape[0] == T:
+                params_2d[f"smplx/{key}"] = arr[:, np.newaxis]  # (T, 1, ...)
 
-        body_centred_params = {
-            key: value
-            for key, value in smplx_params.items()
-            if key not in {"transl", "global_orient"}
-        }
+        save_detections(
+            output_path,
+            valid=np.ones((T, 1), dtype=bool),
+            fps=fps,
+            extractor="smplfx_fitting",
+            keypoint_format=f"smplx_{J}",
+            keypoints_3d=joints_3d[:, np.newaxis],  # (T, 1, J, 3)
+            params=params_2d or None,
+            extra_attrs={"num_joints": J},
+        )
+
+        # location_features: 127 joints + 1141 sampled vertices → (T, 1268, 3)
         try:
+            body_centred_params = {
+                k: v for k, v in smplx_params.items() if k not in {"transl", "global_orient"}
+            }
             with torch.no_grad():
-                out_body_centred, _model = getSMPLXOut(
+                out_body_centred, _ = getSMPLXOut(
                     smplx_kwargs,
                     device,
                     body_centred_params,
                     BS=512,
                     run_with_verts=True,
                 )
-        except Exception as exc:
-            logger.warning(
-                "SMPLFX body-centred forward with vertices failed (%s). "
-                "location_features.pt not generated.",
-                exc,
-            )
-            return None
-
-        # Extract location-classifier features when vertices are available:
-        # 127 SMPL-X joints + 1141 sampled vertices = (T, 1268, 3)
-        try:
             verts = out_body_centred.get("vertices")
             joints = out_body_centred.get("joints")
             if verts is None or joints is None:
-                logger.warning(
-                    "SMPLFX output missing vertices/joints; " "location_features.pt not generated."
-                )
-                return None
+                raise ValueError("SMPLFX body-centred output missing vertices/joints.")
 
             vertex_idx_path = (
                 Path(__file__).parent
@@ -689,29 +704,19 @@ class SMPLFXFitter:
                 / "sampled_vertex_indices_seed42.json"
             )
             if not vertex_idx_path.exists():
-                logger.warning(
-                    "Sampled vertex index file not found at %s; "
-                    "location_features.pt not generated.",
-                    vertex_idx_path,
-                )
-                return None
+                raise FileNotFoundError(f"Vertex index file not found: {vertex_idx_path}")
 
             sampled_payload = json.loads(vertex_idx_path.read_text())
-            sampled_indices = sampled_payload.get("vertex_indices")
-            if sampled_indices is None:
-                sampled_indices = sampled_payload.get("sampled_vertex_indices")
+            sampled_indices = sampled_payload.get("vertex_indices") or sampled_payload.get(
+                "sampled_vertex_indices"
+            )
             if not isinstance(sampled_indices, list):
-                logger.warning(
-                    "Invalid sampled vertex index payload at %s; "
-                    "location_features.pt not generated.",
-                    vertex_idx_path,
-                )
-                return None
+                raise ValueError("Invalid sampled vertex index payload.")
 
-            num_frames = int(joints.shape[0])
+            n_frames = int(joints.shape[0])
             if int(joints.shape[1]) < 127:
                 pad = torch.zeros(
-                    num_frames,
+                    n_frames,
                     127 - int(joints.shape[1]),
                     3,
                     device=joints.device,
@@ -724,22 +729,48 @@ class SMPLFXFitter:
             max_vert = int(verts.shape[1])
             sampled_indices = [int(i) for i in sampled_indices if 0 <= int(i) < max_vert]
             if not sampled_indices:
-                logger.warning(
-                    "No valid sampled vertex indices found; " "location_features.pt not generated."
-                )
-                return None
+                raise ValueError("No valid sampled vertex indices.")
 
-            sampled_verts = verts[:, sampled_indices, :]
-            location_features = torch.cat([joints_127, sampled_verts], dim=1)
-            loc_pt_path = output_path.parent / "location_features.pt"
-            torch.save(location_features.float().cpu(), str(loc_pt_path))
-            return loc_pt_path
-        except Exception as exc:
-            logger.warning(
-                "Failed to export location_features.pt (%s). Continuing without it.",
-                exc,
+            location_features = torch.cat([joints_127, verts[:, sampled_indices, :]], dim=1)
+            _append_h5_datasets(
+                output_path,
+                {
+                    "location_features": location_features.float().cpu().numpy(),
+                },
             )
-            return None
+            logger.info(
+                "Saved location_features %s into %s", tuple(location_features.shape), output_path
+            )
+        except Exception as exc:
+            logger.warning("location_features not saved (%s).", exc)
+
+        # Camera params from the optimiser (if present)
+        cam_datasets = {}
+        rts = others.get("RTs")
+        if rts is not None:
+            try:
+                cam_datasets["camera/RTs"] = (
+                    rts.detach().float().cpu().numpy()
+                    if torch.is_tensor(rts)
+                    else np.asarray(rts, dtype=np.float32)
+                )
+            except Exception as exc:
+                logger.warning("camera/RTs not saved (%s).", exc)
+        input_kwargs = others.get("input_kwargs", {})
+        K = input_kwargs.get("K")
+        if K is not None:
+            try:
+                K_np = (
+                    K.detach().float().cpu().numpy()
+                    if torch.is_tensor(K)
+                    else np.asarray(K, dtype=np.float32)
+                )
+                # K may be (1, 3, 3) — store as (3, 3)
+                cam_datasets["camera/K"] = K_np.squeeze(0) if K_np.ndim == 3 else K_np
+            except Exception as exc:
+                logger.warning("camera/K not saved (%s).", exc)
+        if cam_datasets:
+            _append_h5_datasets(output_path, cam_datasets)
 
     # ------------------------------------------------------------------
     # Cleanup
@@ -749,3 +780,9 @@ class SMPLFXFitter:
         """Release GPU resources."""
         if torch.cuda.is_available():
             torch.cuda.empty_cache()
+
+    def __enter__(self) -> SMPLFXFitter:
+        return self
+
+    def __exit__(self, *_) -> None:
+        self.close()

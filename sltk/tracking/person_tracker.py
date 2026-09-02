@@ -175,15 +175,15 @@ def track_persons(
     slot_to_id = np.full(D, -1, dtype=np.int32)
     tracks: list[PersonTrack] = []
     for new_id, idx in enumerate(sort_order):
-        slot = int(persistent[idx])
-        slot_to_id[slot] = new_id
+        slot_id: int = int(persistent[idx])
+        slot_to_id[slot_id] = new_id
         tracks.append(
             PersonTrack(
                 person_id=new_id,
-                slot_idx=slot,
+                slot_idx=slot_id,
                 avg_x_center=slot_cx[idx],
                 avg_y_center=slot_cy[idx],
-                presence_rate=float(presence_rates[slot]),
+                presence_rate=float(presence_rates[slot_id]),
             )
         )
 

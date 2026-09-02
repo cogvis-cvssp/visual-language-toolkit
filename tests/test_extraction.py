@@ -217,6 +217,7 @@ class TestWiLoRExtractor:
 
         with (
             patch("sltk.extraction.base.decode_video_frames", return_value=fake_frames),
+            patch("sltk.extraction.base.get_frame_count", return_value=len(fake_frames)),
             patch("sltk.extraction.wilor.get_video_info", return_value=fake_info),
             patch.object(ext, "_save_wilor_results"),
             caplog.at_level(logging.WARNING, logger="sltk.extraction.wilor"),

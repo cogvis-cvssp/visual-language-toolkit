@@ -1,6 +1,6 @@
 # Pose Extraction
 
-This tutorial covers extracting pose data from sign language videos using SLTK's extraction backends: **WiLoR** (3D hands), **NLF** (full-body SMPL-X), **TEASER** (FLAME face), and **MediaPipe** (lightweight holistic). A fifth backend, **RTMPose** (multi-person whole-body), ships in-tree but is [not currently registered](#rtmpose-experimental-multi-person-whole-body).
+This tutorial covers extracting pose data from sign language videos using SLTK's extraction backends: **WiLoR** (3D hands), **NLF** (full-body SMPL-X), **TEASER** (FLAME face), **MediaPipe** (lightweight holistic), **RTMPose** (multi-person whole-body keypoints), and **SMPLFX** (multi-modal SMPL-X optimisation).
 
 ## Overview
 
@@ -29,6 +29,8 @@ Weights are downloaded from HuggingFace Hub on first use (with confirmation prom
 | Just hands | WiLoR | Best 3D hand accuracy |
 | Just face | TEASER | FLAME parametric model |
 | Just body | NLF | 55-joint SMPL-X |
+| Whole-body 2D + tracking | RTMPose | 133 keypoints, multi-person |
+| High-quality 3D body | SMPLFX | Fuses WiLoR + NLF + TEASER + RTMPose |
 
 ### GPU Memory Requirements
 
@@ -196,37 +198,212 @@ with MediaPipeExtractor(config) as ext:
     result = ext.extract_from_video("video.mp4", "video_mediapipe.h5")
 ```
 
-## RTMPose (experimental) — Multi-Person Whole-Body
+## RTMPose — Multi-Person Whole-Body
 
 !!! warning "Not currently registered"
-    The RTMPose wrapper ships in-tree but is **not registered** with
-    `sltk.extraction.registry`, so it does not appear in `list_extractors()`,
-    `get_extractor()`, or the `sltk extract` CLI. The example below still works
-    if you import the classes directly and have installed `signlangtk[rtmpose]`
-    (`mmpose`, `mmdet`, `mmcv`); to make it CLI-selectable, add a
-    `register_extractor("rtmpose", ...)` call as described in
-    [Extending SLTK](../extending.md#new-extractor-backend).
+    `RTMPoseExtractor` ships in-tree but is **not registered** with
+    `sltk.extraction.registry`. Import directly as shown below. Install with
+    `pip install "signlangtk[rtmpose]"` which pulls in `onnxruntime` (CPU) or
+    use `onnxruntime-gpu` for CUDA. No `mmpose`/`mmdet` required — inference
+    runs through `rtmlib` (vendored) via ONNX.
 
-RTMPose provides 133 COCO-WholeBody keypoints (17 body + 6 foot + 68 face + 42 hand) per person, with multi-person tracking.
+RTMPose provides 133 COCO-WholeBody keypoints (17 body + 6 foot + 68 face +
+42 hand) per person, with optional multi-person tracking and filtering.
 
 ```python
 from sltk.extraction.rtmpose import RTMPoseExtractor, RTMPoseConfig
 
 config = RTMPoseConfig(
-    device="cuda:0",
-    kpt_thr=0.5,                 # keypoint confidence threshold
-    bbox_thr=0.5,                # person detection confidence
-    filter=True,                 # enable person tracking
-    max_tracking_distance=150,   # pixels
-    kp_dtype_bits=16,            # float16 for smaller output
+    mode="balanced",             # "performance" / "balanced" / "lightweight"
+    backend="onnxruntime",       # "onnxruntime" (default) or "opencv"
+    kpt_thr=0.5,                 # per-keypoint confidence threshold
+    bbox_thr=0.7,                # person detection score threshold
+    filter=True,                 # enable tracking / bad-detection removal
+    max_tracking_distance=150,   # max pixel distance for person correspondence
+    img_batch_size=32,           # frames per decord read batch
+    pose_batch_size=0,           # RTMPose crops per ONNX call (0=whole batch)
+    kp_dtype_bits=16,            # 16 for float16, 32 for float32 storage
 )
 
 with RTMPoseExtractor(config) as ext:
     ext.load_model()
     result = ext.extract_from_video("video.mp4", "video_rtmpose.h5")
+
+print(f"Frames: {result.num_frames}, detections: {result.num_detections}")
 ```
 
-RTMPose requires `mmpose`, `mmdet`, `mmengine`, and `mmcv`. Install via: `pip install "signlangtk[rtmpose]"` then `mim install mmcv mmdet`.
+### H5 Output and Reading Back
+
+```
+video_rtmpose.h5
+├── attrs
+│   ├── extractor   "rtmpose"
+│   ├── fps         float
+│   ├── num_frames  T
+│   ├── filter      bool
+│   ├── kpt_thr     float
+│   └── bbox_thr    float
+├── keypoints       (T, N, 133, 3)   # x, y, conf per keypoint
+└── bboxes          (T, N, 2, 3)     # TL / BR corners + score
+```
+
+`load_detections` returns a `DetectionSequence` where `keypoints_3d` is
+`(T, N, 133, 3)` and channel 2 is the per-keypoint confidence score:
+
+```python
+from sltk.io import load_detections
+import numpy as np
+
+det = load_detections("video_rtmpose.h5")
+print(det.keypoints_3d.shape)   # (T, N, 133, 3)
+
+# Per-frame access
+for person in det[50]:          # frame 50
+    xy   = person.keypoints_3d[:, :2]   # (133, 2) pixel coords
+    conf = person.keypoints_3d[:, 2]    # (133,)   per-keypoint confidence
+
+# Keypoint layout: body(0–16) foot(17–22) face(23–90) lhand(91–111) rhand(112–132)
+body  = det.keypoints_3d[:, :, :17,    :2]   # (T, N, 17, 2)
+lhand = det.keypoints_3d[:, :, 91:112, :2]   # (T, N, 21, 2)
+rhand = det.keypoints_3d[:, :, 112:,   :2]   # (T, N, 21, 2)
+```
+
+### Batch Inference
+
+All detected person crops within each `img_batch_size` frame window are
+stacked into a single `(N_crops, 3, H, W)` tensor and sent to the ONNX session
+in one call. Use `pose_batch_size` to cap the sub-batch size if you hit GPU
+memory limits:
+
+```python
+# Process 8 crops at a time through the pose ONNX model
+config = RTMPoseConfig(img_batch_size=32, pose_batch_size=8)
+```
+
+## SMPLFX — Multi-Modal SMPL-X Optimisation
+
+`SMPLFXFitter` is a **post-processing step**, not a standalone extractor. It
+takes the H5 outputs of WiLoR, NLF, TEASER, and RTMPose and jointly optimises
+SMPL-X body parameters across all frames using a differentiable multi-loss
+fitting pipeline. The result is a temporally-smooth 3D body reconstruction that
+is more accurate than any single extractor alone.
+
+Install: `pip install "signlangtk[smplfx]"`
+
+!!! warning "SMPL-X model files required"
+    `SMPLFXFitter` needs `SMPLX_FEMALE.npz` from
+    [smpl-x.is.tue.mpg.de](https://smpl-x.is.tue.mpg.de) (license-gated, not
+    auto-downloaded). Place it at
+    `~/.cache/sltk/weights/smplfx/smplx/SMPLX_FEMALE.npz` or point to it via
+    `SLTK_SMPLFX_MODEL`. The vertex segmentation JSON needed for mesh
+    intersection loss is downloaded automatically.
+
+### Basic Usage
+
+```python
+from sltk.extraction.smplfx_fitting import SMPLFXFitter, SMPLFXFittingConfig
+
+config = SMPLFXFittingConfig(
+    device="cuda:0",
+    max_iters=350,               # optimisation iterations per chunk
+    chunk_size=700,              # frames per optimisation chunk
+    lr=5e-3,                     # initial learning rate
+    depth_weight_loss=20.0,      # set >0 to use depth supervision
+    mesh_intersection_weight=100.0,  # body-part collision penalty
+    optimize_hands=False,        # include hand pose in optimisation
+    optimize_shape=False,        # include body shape (betas) in optimisation
+    optimize_faces=True,         # include FLAME face parameters
+    optimize_body_pose=True,
+    nlf_person="largest",        # which NLF person to fit: "largest", "confidence", or int
+    verbose=True,
+)
+
+fitter = SMPLFXFitter(config)
+result = fitter.fit(
+    teaser_h5="video_teaser.h5",
+    rtm_h5="video_rtmpose.h5",
+    nlf_h5="video_nlf.h5",
+    wilor_h5="video_wilor.h5",
+    output_path="video_smplfx.h5",   # writes body_smplfx.h5 here
+)
+
+print(f"Saved to: {result.smplfx_h5}")
+print(f"Frames fitted: {result.num_frames}")
+```
+
+### H5 Output
+
+```
+video_smplfx.h5
+├── attrs
+│   ├── schema_version   2
+│   ├── extractor        "smplfx_fitting"
+│   ├── keypoint_format  "smplx_127"
+│   └── fps              float
+├── valid                (T, 1)           bool
+├── keypoints_3d         (T, 1, J, 3)     # camera-space SMPL-X joints
+├── location_features    (T, 1268, 3)     # 127 joints + 1141 vertices (body-centred)
+├── camera/
+│   └── RTs              (T, 3, 4)        # optimised camera extrinsics
+└── params/
+    └── smplx/
+        ├── body_pose    (T, 1, 21, 3, 3)
+        ├── transl       (T, 1, 3)
+        ├── global_orient (T, 1, 1, 3, 3)
+        ├── betas        (T, 1, 10)
+        └── expression   (T, 1, 50)
+```
+
+`location_features` is `(T, 1268, 3)` — 127 SMPL-X joints concatenated with
+1141 sampled surface vertices, both in **body-centred** coordinates (translation
+and global orientation removed). This is the input expected by downstream
+location classifiers.
+
+```python
+from sltk.io import load_detections
+import numpy as np
+
+det = load_detections("video_smplfx.h5")
+print(det.keypoints_3d.shape)       # (T, 1, 127, 3)  camera-space joints
+
+# Per-frame body joints
+frame50 = det[50][0]
+joints = frame50.keypoints_3d       # (127, 3)
+
+# SMPL-X parameters
+body_pose = det.params["smplx/body_pose"]   # (T, 1, 21, 3, 3)
+```
+
+### Re-Exporting from a Saved Checkpoint
+
+If you already have an `smplfx_optimised.pt` checkpoint (written by the CLI or
+a previous `fit()` call), skip re-optimisation and regenerate the H5 directly:
+
+```python
+result = fitter.export_from_optimised(
+    optimised_pt="video_smplfx_optimised.pt",
+    output_h5="video_smplfx_new.h5",
+    fps=25.0,
+)
+```
+
+### Depth Supervision
+
+If you have a Video Depth Anything H5 (from `sltk extract depth`), pass it to
+enable an additional per-vertex depth loss:
+
+```python
+result = fitter.fit(
+    teaser_h5="video_teaser.h5",
+    rtm_h5="video_rtmpose.h5",
+    nlf_h5="video_nlf.h5",
+    wilor_h5="video_wilor.h5",
+    depth_h5="video_depth.h5",      # adds depth supervision
+    output_path="video_smplfx.h5",
+)
+```
+
+---
 
 ## Batch Processing
 

@@ -46,8 +46,7 @@ from .body_masks import Mask, FlameMask
 from .utils_3d import rigid_alignment_npy, rigid_alignment, rotation_6d_to_matrix
 from .teeth import add_teeth_to
 
-import pytorch3d
-import pytorch3d.transforms
+from ..utils import euler_angles_to_matrix
 
 TensorOutput = namedtuple('TensorOutput',
                           ['vertices', 'joints', 'betas', 'expression', 'global_orient', 'body_pose', 'left_hand_pose',
@@ -1611,8 +1610,9 @@ class SMPLFX(SMPLX):
             self.FLAME_expr_dirs = addMouthPlanes(self.FLAME_expr_dirs[None], self.mouth_interior_idxs, self.uu_mouth, self.vv_mouth)[0]
             self.shapedirs = addMouthPlanes(self.shapedirs[None], self.mouth_interior_idxs, self.uu_mouth, self.vv_mouth)[0]
 
-            self.r_eyelid_smplx = addMouthPlanes(self.r_eyelid_smplx, self.mouth_interior_idxs, self.uu_mouth, self.vv_mouth)
-            self.l_eyelid_smplx = addMouthPlanes(self.l_eyelid_smplx, self.mouth_interior_idxs, self.uu_mouth, self.vv_mouth)
+            if self.FLAME.use_eyelids:
+                self.r_eyelid_smplx = addMouthPlanes(self.r_eyelid_smplx, self.mouth_interior_idxs, self.uu_mouth, self.vv_mouth)
+                self.l_eyelid_smplx = addMouthPlanes(self.l_eyelid_smplx, self.mouth_interior_idxs, self.uu_mouth, self.vv_mouth)
             #############
         
         vertices_no_flame_constant = self.v_template + blend_shapes(torch.zeros_like(torch.cat([self.betas], dim=-1)), torch.cat([self.shapedirs_no_face], dim=-1))
@@ -1819,7 +1819,7 @@ class SMPLFX(SMPLX):
                 jaw_pose = rotation_6d_to_matrix(jaw_pose)
             elif jaw_pose.shape[-1] == 3 and jaw_pose.ndim == 2:
                 if self.use_euler_angles:
-                    jaw_pose = pytorch3d.transforms.euler_angles_to_matrix(jaw_pose, convention=self.euler_angles_convention)
+                    jaw_pose = euler_angles_to_matrix(jaw_pose, self.euler_angles_convention)
                 else:
                     assert False
             else:
@@ -1829,7 +1829,7 @@ class SMPLFX(SMPLX):
                 leye_pose = rotation_6d_to_matrix(leye_pose)
             elif leye_pose.shape[-1] == 3 and leye_pose.ndim == 2:
                 if self.use_euler_angles:
-                    leye_pose = pytorch3d.transforms.euler_angles_to_matrix(leye_pose, convention=self.euler_angles_convention)
+                    leye_pose = euler_angles_to_matrix(leye_pose, self.euler_angles_convention)
                 else:
                     assert False
             else:
@@ -1839,7 +1839,7 @@ class SMPLFX(SMPLX):
                 reye_pose = rotation_6d_to_matrix(reye_pose)
             elif reye_pose.shape[-1] == 3 and reye_pose.ndim == 2:
                 if self.use_euler_angles:
-                    reye_pose = pytorch3d.transforms.euler_angles_to_matrix(reye_pose, convention=self.euler_angles_convention)
+                    reye_pose = euler_angles_to_matrix(reye_pose, self.euler_angles_convention)
                 else:
                     assert False
             else:
@@ -1849,7 +1849,7 @@ class SMPLFX(SMPLX):
                 right_hand_pose = rotation_6d_to_matrix(right_hand_pose)
             elif right_hand_pose.shape[-1] == 45 and right_hand_pose.ndim == 2:
                 if self.use_euler_angles:
-                    right_hand_pose = pytorch3d.transforms.euler_angles_to_matrix(right_hand_pose.reshape(-1,3), convention=self.euler_angles_convention).reshape(-1, 15, 3, 3)
+                    right_hand_pose = euler_angles_to_matrix(right_hand_pose.reshape(-1,3), self.euler_angles_convention).reshape(-1, 15, 3, 3)
                 else:
                     assert False
             else:
@@ -1859,7 +1859,7 @@ class SMPLFX(SMPLX):
                 left_hand_pose = rotation_6d_to_matrix(left_hand_pose)
             elif left_hand_pose.shape[-1] == 45 and left_hand_pose.ndim == 2:
                 if self.use_euler_angles:
-                    left_hand_pose = pytorch3d.transforms.euler_angles_to_matrix(left_hand_pose.reshape(-1,3), convention=self.euler_angles_convention).reshape(-1, 15, 3, 3)
+                    left_hand_pose = euler_angles_to_matrix(left_hand_pose.reshape(-1,3), self.euler_angles_convention).reshape(-1, 15, 3, 3)
                 else:
                     assert False
             else:
@@ -1869,7 +1869,7 @@ class SMPLFX(SMPLX):
                 global_orient = rotation_6d_to_matrix(global_orient)
             elif global_orient.shape[-1] == 3 and global_orient.ndim == 2:
                 if self.use_euler_angles:
-                    global_orient = pytorch3d.transforms.euler_angles_to_matrix(global_orient, convention=self.euler_angles_convention)
+                    global_orient = euler_angles_to_matrix(global_orient, self.euler_angles_convention)
                 else:
                     assert False
             else:

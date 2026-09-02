@@ -60,6 +60,10 @@ class WiLoRConfig(ExtractionConfig):
         img_batch_size: Cropped hand images per WiLoR inference batch.
             128 uses ~8 GB VRAM on a 24 GB GPU.  Reduce for smaller GPUs.
         det_batch_size: Frames per YOLO hand detection batch.
+        max_truncation: Maximum number of video frames decoded into CPU memory
+            at once.  The video is processed in chunks of this size so peak host
+            memory stays bounded regardless of clip length; each chunk is then
+            fed to the GPU in ``img_batch_size`` sub-batches.
         use_compile: Use ``torch.compile()`` with ``mode="max-autotune"``.
             ~20% throughput improvement after ~60 s compilation on first call.
         use_amp: Use automatic mixed precision (float16).
@@ -73,6 +77,7 @@ class WiLoRConfig(ExtractionConfig):
     detection_confidence: float = 0.3
     img_batch_size: int = 128
     det_batch_size: int = 256
+    max_truncation: int = 1000
 
     use_compile: bool = False
     use_amp: bool = True
@@ -244,48 +249,77 @@ class WiLoRExtractor(PoseExtractor):
 
         try:
             import torch
-
-            from sltk.extraction.base import decode_video_frames
-
-            # Read frames on CPU (numpy).  Decode with decord (same backend as
-            # NLF/RTMPose) so frame indices stay aligned across modalities for
-            # the per-frame SMPLFX fusion.
-            all_frames_np = decode_video_frames(
-                video_path, start_frame=start_frame, end_frame=end_frame
-            )
             from tqdm import tqdm
 
-            total = len(all_frames_np)
+            from sltk.extraction.base import decode_video_frames, get_frame_count
+
+            # Decode with decord (same backend as NLF/RTMPose) so frame indices
+            # stay aligned across modalities for the per-frame SMPLFX fusion.
+            # Rather than reading the whole clip into host memory, decode it in
+            # chunks of ``max_truncation`` frames so peak CPU memory is bounded
+            # regardless of clip length.
+            total_frames = get_frame_count(video_path)
+            if end_frame is not None:
+                total_frames = min(total_frames, end_frame)
+            n_to_process = max(0, total_frames - start_frame)
+
+            chunk_size = self.config.max_truncation
+            img_batch = self.config.img_batch_size
+
+            # Accumulate results across chunks
+            all_results: list[dict] = []
+            # ``processed`` is the running 0-based offset within the decoded
+            # subset; process_frames adds it as base_frame_idx so merged img_idx
+            # span [0, processed) and align with the dense (T, ...) layout.
+            processed = 0
+
+            pbar = tqdm(total=n_to_process, desc="WiLoR inference")
+            for chunk_start in range(start_frame, start_frame + n_to_process, chunk_size):
+                chunk_end = min(chunk_start + chunk_size, start_frame + n_to_process)
+                # Silence the per-chunk decode bar; the outer pbar below is the
+                # single source of progress for the whole clip.
+                chunk_np = decode_video_frames(
+                    video_path,
+                    start_frame=chunk_start,
+                    end_frame=chunk_end,
+                    show_progress=False,
+                )
+                n_chunk = len(chunk_np)
+                if n_chunk == 0:
+                    break
+
+                # Feed the chunk to the GPU in img_batch_size sub-batches to keep
+                # the number of decoded frames resident on the GPU bounded.
+                for b in range(0, n_chunk, img_batch):
+                    e = min(b + img_batch, n_chunk)
+                    chunk_gpu = torch.from_numpy(chunk_np[b:e]).to(self.config.device)
+
+                    batch_result = self._processor.process_frames(
+                        chunk_gpu,
+                        base_frame_idx=processed + b,
+                    )
+
+                    # Free GPU memory immediately
+                    del chunk_gpu
+                    if torch.cuda.is_available():
+                        torch.cuda.empty_cache()
+
+                    if batch_result is not None:
+                        all_results.append(batch_result)
+
+                    # Advance per GPU sub-batch so the bar moves smoothly rather
+                    # than jumping once per decoded chunk.
+                    pbar.update(e - b)
+
+                processed += n_chunk
+                del chunk_np
+            pbar.close()
+
             # The decoded length is authoritative; CAP_PROP_FRAME_COUNT (in
             # info["num_frames"]) can disagree for re-encoded clips.
-            info["num_frames"] = total
-            batch_size = self.config.img_batch_size
+            info["num_frames"] = processed
 
-            # Accumulate results across batches
-            all_results: list[dict] = []
-            n_batches = (total + batch_size - 1) // batch_size
-
-            pbar = tqdm(range(0, total, batch_size), total=n_batches, desc="WiLoR inference")
-            for start in pbar:
-                end = min(start + batch_size, total)
-                pbar.set_postfix(frames=f"{end}/{total}")
-                chunk_np = all_frames_np[start:end]
-                chunk_gpu = torch.from_numpy(chunk_np).to(self.config.device)
-
-                batch_result = self._processor.process_frames(
-                    chunk_gpu,
-                    base_frame_idx=start,
-                )
-
-                # Free GPU memory immediately
-                del chunk_gpu
-                if torch.cuda.is_available():
-                    torch.cuda.empty_cache()
-
-                if batch_result is not None:
-                    all_results.append(batch_result)
-
-            # Merge batch results
+            # Merge chunk results
             results = self._merge_batch_results(all_results)
 
             # Convert to PoseSequence
@@ -355,24 +389,9 @@ class WiLoRExtractor(PoseExtractor):
                 "confidence": np.empty((0,), dtype=np.float32),
             }
 
-        merged: dict = {}
-        for key in batch_results[0]:
-            vals = [r[key] for r in batch_results if key in r]
-            if isinstance(vals[0], np.ndarray):
-                merged[key] = np.concatenate(vals, axis=0)
-            elif isinstance(vals[0], (int, float)):
-                merged[key] = sum(vals)
-            elif isinstance(vals[0], dict):
-                sub_merged: dict = {}
-                for sub_key in vals[0]:
-                    sub_vals = [v[sub_key] for v in vals if sub_key in v]
-                    if isinstance(sub_vals[0], np.ndarray):
-                        sub_merged[sub_key] = np.concatenate(sub_vals, axis=0)
-                    else:
-                        sub_merged[sub_key] = sub_vals[-1]
-                merged[key] = sub_merged
-            else:
-                merged[key] = vals[-1]
+        from sltk.extraction.base import merge_detection_results
+
+        merged = merge_detection_results(batch_results)
 
         # Compute num_detections from merged arrays
         if "img_idx" in merged:

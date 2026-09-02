@@ -73,33 +73,39 @@ def test_save_keypoints_uses_body_centred_features(
     _install_fake_utils_module(monkeypatch, fake_get_smplx_out)
 
     h5_path = tmp_path / "body_smplfx.h5"
-    loc_path = SMPLFXFitter._save_keypoints_h5(
+    SMPLFXFitter._save_keypoints_h5(
         smplx_kwargs={"dummy": 1},
         smplx_params=_mock_params(),
+        others={},
         output_path=h5_path,
         device="cpu",
     )
 
+    # Two getSMPLXOut calls: first camera-space (no verts), then body-centred (with verts)
     assert len(calls) == 2
     assert calls[0]["run_with_verts"] is False
     assert calls[1]["run_with_verts"] is True
+    # Camera-space call uses full params (including transl / global_orient)
     assert {"transl", "global_orient"}.issubset(calls[0]["keys"])
+    # Body-centred call strips transl and global_orient
     assert "transl" not in calls[1]["keys"]
     assert "global_orient" not in calls[1]["keys"]
 
     assert h5_path.exists()
     with h5py.File(str(h5_path), "r") as hf:
-        np.testing.assert_allclose(hf["joints3d"][:], 7.0)
+        # v2 schema: keypoints_3d shape is (T, D, J, 3) = (2, 1, 127, 3)
+        kp3d = hf["keypoints_3d"][:]
+        assert kp3d.shape == (2, 1, 127, 3)
+        np.testing.assert_allclose(kp3d, 7.0)
 
-    assert loc_path is not None
-    assert loc_path.exists()
-    try:
-        features = torch.load(str(loc_path), map_location="cpu", weights_only=True)
-    except TypeError:
-        features = torch.load(str(loc_path), map_location="cpu")
-    assert isinstance(features, torch.Tensor)
-    assert tuple(features.shape) == (2, 1268, 3)
-    torch.testing.assert_close(features[:, :127, :], torch.full((2, 127, 3), 3.0))
+        # location_features saved inline: (T, 1268, 3) = 127 joints + 1141 vertices
+        assert "location_features" in hf
+        loc = hf["location_features"][:]
+        assert loc.shape == (2, 1268, 3)
+        # Joints part (first 127 rows) should be body-centred joints = 3.0
+        np.testing.assert_allclose(loc[:, :127, :], 3.0)
+        # Vertices part (sampled from zeros) should be 0.0
+        np.testing.assert_allclose(loc[:, 127:, :], 0.0)
 
 
 def test_save_keypoints_still_writes_h5_when_body_centred_export_fails(
@@ -125,15 +131,20 @@ def test_save_keypoints_still_writes_h5_when_body_centred_export_fails(
     _install_fake_utils_module(monkeypatch, fake_get_smplx_out)
 
     h5_path = tmp_path / "body_smplfx.h5"
-    loc_path = SMPLFXFitter._save_keypoints_h5(
+    SMPLFXFitter._save_keypoints_h5(
         smplx_kwargs={"dummy": 1},
         smplx_params=_mock_params(),
+        others={},
         output_path=h5_path,
         device="cpu",
     )
 
     assert calls == [False, True]
-    assert loc_path is None
     assert h5_path.exists()
     with h5py.File(str(h5_path), "r") as hf:
-        np.testing.assert_allclose(hf["joints3d"][:], 11.0)
+        # Camera-space joints still written despite vertex pass failing
+        kp3d = hf["keypoints_3d"][:]
+        assert kp3d.shape == (2, 1, 127, 3)
+        np.testing.assert_allclose(kp3d, 11.0)
+        # location_features absent when vertex pass raises
+        assert "location_features" not in hf

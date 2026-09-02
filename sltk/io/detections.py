@@ -530,11 +530,14 @@ def _load_v2(f: h5py.File) -> DetectionSequence:
 def _frame_groups(f: h5py.File, num_frames: int) -> tuple[list[np.ndarray], int]:
     """Return, for each frame, the row indices of its detections, + max count (D).
 
-    Works for both legacy index schemes: ``img_idx (M,)`` (frame number per row)
-    and ``frame_idx (T,2)`` (``[start, count]`` per frame).
+    Works for the legacy index schemes: ``img_idx (M,)`` / ``successful_frames (M,)``
+    (frame number per row) and ``frame_idx (T,2)`` (``[start, count]`` per frame).
     """
-    if "img_idx" in f:
-        img_idx = f["img_idx"][:]
+    idx_key = (
+        "img_idx" if "img_idx" in f else ("successful_frames" if "successful_frames" in f else None)
+    )
+    if idx_key is not None:
+        img_idx = f[idx_key][:]
         groups = [np.where(img_idx == t)[0] for t in range(num_frames)]
     elif "frame_idx" in f:
         fi = f["frame_idx"][:]
@@ -571,6 +574,41 @@ def _load_legacy(f: h5py.File, path: Path | None = None) -> DetectionSequence:
         extractor=extractor,
         attrs={"legacy": True, "resolution": res.tolist() if hasattr(res, "tolist") else res},
     )
+
+    # ---- RTMPose: filtered dense (T, N, 133, 3) "keypoints" ---------------
+    if extractor == "rtmpose" and "keypoints" in f and f["keypoints"].ndim == 4:
+        kp_raw = f["keypoints"][:].astype(np.float32)  # (T, N, 133, 3)
+        T, N, K, C = kp_raw.shape
+        kp2d = kp_raw[:, :, :, :2]  # (T, N, 133, 2)
+        kp_scores = kp_raw[:, :, :, 2] if C >= 3 else None  # (T, N, 133)
+        # valid = any keypoint in the person slot is non-NaN
+        valid_rtm = ~np.all(np.isnan(kp2d), axis=(2, 3))  # (T, N)
+        boxes_rtm = None
+        if "bboxes" in f:
+            bx = f["bboxes"][:].astype(np.float32)  # (T, N, 2, 3) TL/BR xy+score
+            boxes_rtm = np.concatenate(
+                [bx[:, :, 0, :2], bx[:, :, 1, :2]], axis=-1  # (T, N, 4) xyxy
+            )
+        # keypoints_3d mirrors the raw (x, y, conf) layout so callers that read
+        # keypoints_3d[:, :, 2] as confidence (the documented convention) work correctly.
+        kp3d = (
+            kp_raw
+            if C >= 3
+            else np.concatenate([kp2d, np.zeros((*kp2d.shape[:3], 1), dtype=np.float32)], axis=-1)
+        )
+        return DetectionSequence(
+            num_frames=T,
+            num_detections=N,
+            valid=valid_rtm,
+            fps=float(f.attrs.get("fps", 25.0)),
+            extractor="rtmpose",
+            keypoint_format="coco_wholebody_133",
+            keypoints_2d=np.nan_to_num(kp2d, nan=0.0),
+            keypoints_3d=np.nan_to_num(kp3d, nan=0.0),
+            keypoint_scores=np.nan_to_num(kp_scores, nan=0.0) if kp_scores is not None else None,
+            boxes=boxes_rtm,
+            attrs={"legacy": True, "resolution": res.tolist() if hasattr(res, "tolist") else res},
+        )
 
     # ---- MediaPipe: dense (T, 75, 3) "poses" + confidence -----------------
     if "poses" in f and "mano" not in f and "smplx" not in f:
@@ -694,6 +732,9 @@ def _infer_num_frames(f: h5py.File) -> int:
         return f["frame_idx"].shape[0]
     if "img_idx" in f:
         return int(f["img_idx"][:].max()) + 1
+    if "successful_frames" in f:  # legacy TEASER: frame index per detection
+        sf = f["successful_frames"][:]
+        return int(sf.max()) + 1 if len(sf) else 0
     if "poses" in f:
         return f["poses"].shape[0]
     raise ValueError("cannot infer num_frames from H5")

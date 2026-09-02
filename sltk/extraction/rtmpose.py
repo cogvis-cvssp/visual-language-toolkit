@@ -1,7 +1,7 @@
 """RTMPose whole-body keypoint extraction wrapper.
 
 Extracts 133 COCO-WholeBody keypoints (17 body + 6 foot + 68 face + 42 hand)
-from video using MMPose's ``rtmw-x_8xb320-270e_cocktail14-384x288`` model.
+from video using rtmlib's YOLOX + RTMPose ONNX pipeline.
 Supports multi-person detection with optional person tracking and filtering.
 
 Usage::
@@ -55,23 +55,28 @@ class RTMPoseConfig(ExtractionConfig):
     """RTMPose-specific configuration.
 
     Attributes:
-        model_name: MMPose model alias.  Weights are auto-downloaded by
-            ``openmim`` on first use — no local bundling needed.
-        kpt_thr: Keypoint confidence threshold for MMPose inference.
-        bbox_thr: Bounding-box confidence threshold.
+        mode: rtmlib quality preset — ``"performance"``, ``"balanced"``, or
+            ``"lightweight"``.  Controls ONNX model URLs and input sizes.
+        backend: ONNX inference backend — ``"onnxruntime"`` (default) or
+            ``"opencv"``.
+        kpt_thr: Per-keypoint confidence threshold; low-confidence keypoints
+            are zeroed out.
+        bbox_thr: Person-detection score threshold for YOLOX.
         filter: Enable person tracking / bad-detection removal.
         img_batch_size: Frames per decord read batch.
         max_tracking_distance: Max pixel distance for person correspondence.
         kp_dtype_bits: 16 for float16, 32 for float32 storage.
     """
 
-    model_name: str = "rtmw-x_8xb320-270e_cocktail14-384x288"
+    mode: str = "balanced"
+    backend: str = "onnxruntime"
     kpt_thr: float = 0.5
-    bbox_thr: float = 0.5
+    bbox_thr: float = 0.7
     filter: bool = True
     img_batch_size: int = 32
     max_tracking_distance: float = 150
     kp_dtype_bits: int = 16
+    pose_batch_size: int = 0  # crops per RTMPose ONNX call; 0 = whole img_batch at once
 
     @property
     def kp_dtype(self) -> type:
@@ -110,9 +115,10 @@ class RTMPoseExtractor(PoseExtractor):
     # -------------------------------------------------------------------
 
     def load_model(self, **kwargs: Any) -> None:
-        """Lazy-load the MMPose inferencer.
+        """Lazy-load the rtmlib ONNX inferencer.
 
-        MMPose auto-downloads ``rtmw-x`` weights on first use via openmim.
+        ONNX weights are auto-downloaded from openmmlab on first use.
+        Requires ``onnxruntime`` (or ``onnxruntime-gpu`` for CUDA).
         """
         try:
             from sltk.extraction.rtmpose_deps import (
@@ -121,9 +127,9 @@ class RTMPoseExtractor(PoseExtractor):
             )
         except ImportError as e:
             raise ImportError(
-                f"RTMPose dependencies not found.  Ensure mmpose, mmdet, and "
-                f"mmengine are installed (pip install mmpose mmdet mmengine "
-                f"openmim).  Error: {e}"
+                f"RTMPose dependencies not found.  Install with:\n"
+                f"  pip install onnxruntime-gpu  # or onnxruntime for CPU\n"
+                f"Error: {e}"
             ) from e
 
         # CUDA init before decord import to avoid segfault
@@ -134,10 +140,12 @@ class RTMPoseExtractor(PoseExtractor):
             torch.tensor([0], device=self.config.device)
 
         proc_config = RTMPoseProcessorConfig(
-            model_name=kwargs.get("model_name", self.config.model_name),
+            mode=kwargs.get("mode", self.config.mode),
+            backend=kwargs.get("backend", self.config.backend),
             kpt_thr=self.config.kpt_thr,
             bbox_thr=self.config.bbox_thr,
             kp_dtype=self.config.kp_dtype,
+            pose_batch_size=self.config.pose_batch_size,
         )
         self._processor = RTMPoseProcessor(proc_config, device=self.config.device)
         self._initialized = True
@@ -193,8 +201,11 @@ class RTMPoseExtractor(PoseExtractor):
         total_detections = 0
 
         try:
+            from tqdm import tqdm
+
             _end = end_frame if end_frame is not None else total_frames
             frame_ids = list(range(start_frame, min(_end, total_frames)))
+            pbar = tqdm(total=len(frame_ids), desc="RTMPose inference", unit="frames")
             for batch_start in range(0, len(frame_ids), batch_size):
                 batch_indices = frame_ids[batch_start : batch_start + batch_size]
                 batch = vr.get_batch(batch_indices)
@@ -210,16 +221,17 @@ class RTMPoseExtractor(PoseExtractor):
                 acc_bboxes_scores.extend(batch_result["all_bboxes_scores"])
                 total_detections += batch_result["num_total_detections"]
 
-                # Merge successful_frames_per_person
                 for pid, fids in batch_result["successful_frames_per_person"].items():
                     acc_sf.setdefault(pid, []).extend(fids)
 
+                pbar.update(len(batch_indices))
                 logger.debug(
                     "Batch %d-%d: %d detections",
                     batch_start,
                     batch_start + len(batch_indices),
                     batch_result["num_total_detections"],
                 )
+            pbar.close()
 
             # Post-process
             if self.config.filter:

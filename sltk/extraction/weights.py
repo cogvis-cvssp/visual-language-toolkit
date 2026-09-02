@@ -81,6 +81,13 @@ WEIGHT_PATHS_RELATIVE = {
     # EHM asset directories (directories, not files — resolved from env or cache)
     "smplx_assets_dir": "nlf",
     "flame_assets_dir": "teaser/flame_assets",
+    # SMPLFX — resolved from cache structure created under smplfx/
+    # _resolve_weight_paths takes resolved.parent.parent as model_path, so
+    # SMPLX loads from  smplfx/smplx/  and FLAME from  smplfx/flame/
+    "smplfx_model": "smplfx/smplx/SMPLX_FEMALE.npz",
+    "smplfx_flame_masks": "teaser/flame_assets/FLAME_masks.pkl",
+    "smplfx_flame_corr": "nlf/SMPL-X__FLAME_vertex_ids.npy",
+    "smplfx_segmentation": "nlf/smplx_vert_segmentation.json",
 }
 
 # Default paths within the bundled weights directory

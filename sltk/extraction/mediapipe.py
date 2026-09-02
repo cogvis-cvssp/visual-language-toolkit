@@ -149,7 +149,7 @@ from sltk.extraction.base import (
     ExtractionResult,
     PoseExtractor,
     get_video_info,
-    read_video_frames,
+    read_video_array,
 )
 
 
@@ -491,7 +491,7 @@ class MediaPipeExtractor(PoseExtractor):
         fps = info["fps"]
 
         # Read and process frames
-        frames = read_video_frames(video_path)
+        frames = read_video_array(video_path)
         if start_frame > 0 or end_frame is not None:
             frames = frames[start_frame:end_frame]
         result = self.extract_from_frames(frames, fps=fps)

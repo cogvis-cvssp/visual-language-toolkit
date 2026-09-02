@@ -341,23 +341,83 @@ def get_video_info(video_path: str | Path) -> dict[str, Any]:
         cap.release()
 
 
+def get_frame_count(video_path: str | Path) -> int:
+    """Return the number of decodable frames in a video.
+
+    Uses decord (the same backend as :func:`decode_video_frames`) so the count
+    matches the frames the extractors actually iterate over, falling back to
+    OpenCV's ``CAP_PROP_FRAME_COUNT`` when decord is unavailable.  Used to bound
+    the chunked-decode loop without reading every frame into memory first.
+    """
+    video_path = Path(video_path)
+    if not video_path.exists():
+        raise FileNotFoundError(f"Video file not found: {video_path}")
+    try:
+        import decord
+
+        vr = decord.VideoReader(str(video_path), ctx=decord.cpu(0))
+        return len(vr)
+    except Exception:  # pragma: no cover - decord backend specific
+        return int(get_video_info(video_path)["num_frames"])
+
+
+def merge_detection_results(batch_results: list[dict]) -> dict:
+    """Concatenate per-detection extractor results across decoded chunks.
+
+    Each chunk result is a dict of flat per-detection arrays (concatenated along
+    axis 0), scalar counters (summed), and nested model-parameter groups such as
+    ``"mano"`` / ``"smplx"`` (recursed one level).  Callers are responsible for
+    handling the empty case (``batch_results == []``) before calling this.
+    """
+    merged: dict = {}
+    for key in batch_results[0]:
+        vals = [r[key] for r in batch_results if key in r]
+        if isinstance(vals[0], np.ndarray):
+            merged[key] = np.concatenate(vals, axis=0)
+        elif isinstance(vals[0], (int, float)):
+            merged[key] = sum(vals)
+        elif isinstance(vals[0], dict):
+            sub_merged: dict = {}
+            for sub_key in vals[0]:
+                sub_vals = [v[sub_key] for v in vals if sub_key in v]
+                if isinstance(sub_vals[0], np.ndarray):
+                    sub_merged[sub_key] = np.concatenate(sub_vals, axis=0)
+                else:
+                    sub_merged[sub_key] = sub_vals[-1]
+            merged[key] = sub_merged
+        else:
+            merged[key] = vals[-1]
+    return merged
+
+
 def read_video_frames(
     video_path: str | Path,
     start_frame: int = 0,
     end_frame: int | None = None,
     step: int = 1,
-) -> np.ndarray:
-    """
-    Read video frames as numpy array.
+    batch_size: int = 256,
+    show_progress: bool = True,
+):
+    """Stream video frames as ``(T, H, W, 3)`` uint8 RGB batches.
+
+    This is a generator so the whole clip is never held in memory at once: it
+    reads sequentially from the OpenCV capture and yields at most ``batch_size``
+    frames per batch, keeping peak host memory bounded regardless of clip
+    length.  Use :func:`read_video_array` when a caller genuinely needs the
+    full requested range as a single array.
 
     Args:
-        video_path: Path to video file
-        start_frame: Starting frame index
-        end_frame: Ending frame index (exclusive)
-        step: Frame step
+        video_path: Path to video file.
+        start_frame: Starting frame index (inclusive, 0-based).
+        end_frame: Ending frame index (exclusive).  ``None`` = end of video.
+        step: Frame step.
+        batch_size: Maximum frames per yielded batch.
+        show_progress: Display a "Reading video" tqdm bar.  Disable when the
+            caller drives its own progress bar (e.g. a chunked extract loop)
+            so the decode bar does not spam the terminal once per chunk.
 
-    Returns:
-        (T, H, W, 3) uint8 RGB array
+    Yields:
+        ``(T, H, W, 3)`` uint8 RGB arrays with ``1 <= T <= batch_size``.
     """
     try:
         import cv2
@@ -368,24 +428,37 @@ def read_video_frames(
     # Wrap the decode path in try/finally so the capture handle is always
     # released even if cap.set/cap.read/cvtColor/np.array raises (corrupt
     # frame, MemoryError), matching get_video_info() above.
+    truncated_at = None
+    decoded = 0
     try:
         if end_frame is None:
             end_frame = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
 
         from tqdm import tqdm
 
-        frames = []
+        batch: list[np.ndarray] = []
         cap.set(cv2.CAP_PROP_POS_FRAMES, start_frame)
         total = (end_frame - start_frame + step - 1) // step
 
-        truncated_at = None
-        for i in tqdm(range(start_frame, end_frame, step), total=total, desc="Reading video"):
+        for i in tqdm(
+            range(start_frame, end_frame, step),
+            total=total,
+            desc="Reading video",
+            disable=not show_progress,
+        ):
             ret, frame = cap.read()
             if not ret:
                 truncated_at = i
                 break
             # Convert BGR to RGB
-            frames.append(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
+            batch.append(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
+            decoded += 1
+            # Flush a full batch so no more than ``batch_size`` frames are held.
+            if len(batch) >= batch_size:
+                yield np.array(batch)
+                batch = []
+        if batch:
+            yield np.array(batch)
     finally:
         cap.release()
 
@@ -399,15 +472,42 @@ def read_video_frames(
             Path(video_path).name,
             truncated_at,
             end_frame,
-            len(frames),
+            decoded,
         )
-    return np.array(frames)
+
+
+def read_video_array(
+    video_path: str | Path,
+    start_frame: int = 0,
+    end_frame: int | None = None,
+    step: int = 1,
+    show_progress: bool = True,
+) -> np.ndarray:
+    """Collect :func:`read_video_frames` into a single ``(T, H, W, 3)`` array.
+
+    Convenience for callers (e.g. a bounded per-chunk decode) that need the full
+    requested range materialized.  Prefer iterating :func:`read_video_frames`
+    directly when the range spans a whole clip and can be processed in batches.
+
+    ``show_progress`` is forwarded to :func:`read_video_frames`; disable it when
+    the caller drives its own progress bar.
+    """
+    batches = [
+        b
+        for b in read_video_frames(
+            video_path, start_frame, end_frame, step, show_progress=show_progress
+        )
+    ]
+    if not batches:
+        return np.empty((0,), dtype=np.uint8)
+    return np.concatenate(batches, axis=0)
 
 
 def decode_video_frames(
     video_path: str | Path,
     start_frame: int = 0,
     end_frame: int | None = None,
+    show_progress: bool = True,
 ) -> np.ndarray:
     """Decode video frames as ``(T, H, W, 3)`` uint8 RGB.
 
@@ -421,6 +521,9 @@ def decode_video_frames(
         video_path: Path to the input video file.
         start_frame: First frame to decode (inclusive, 0-based).
         end_frame: Last frame to decode (exclusive).  ``None`` decodes to end.
+        show_progress: Display a decode tqdm bar (and the decord notice).
+            Disable when the caller drives its own progress bar (e.g. a chunked
+            extract loop) so the decode bar does not spam the terminal per chunk.
 
     Returns:
         ``(T, H, W, 3)`` uint8 RGB array where ``T`` is the number of decoded
@@ -431,9 +534,10 @@ def decode_video_frames(
         raise FileNotFoundError(f"Video file not found: {video_path}")
 
     try:
-        print(
-            "Using decord for video decoding.  If you encounter errors, try installing decord with `pip install decord`."
-        )
+        if show_progress:
+            print(
+                "Using decord for video decoding.  If you encounter errors, try installing decord with `pip install decord`."
+            )
 
         import decord
         from tqdm import tqdm
@@ -442,7 +546,7 @@ def decode_video_frames(
         total = len(vr)
         frame_end = total if end_frame is None else min(end_frame, total)
         frame_indices = list(range(start_frame, frame_end))
-        batch = vr.get_batch(tqdm(frame_indices))
+        batch = vr.get_batch(tqdm(frame_indices, disable=not show_progress))
         # Robust to whichever global decord bridge is active (native vs torch).
         if hasattr(batch, "asnumpy"):
             frames = batch.asnumpy()
@@ -455,4 +559,6 @@ def decode_video_frames(
             video_path.name,
             e,
         )
-        return read_video_frames(video_path, start_frame=start_frame, end_frame=end_frame)
+        return read_video_array(
+            video_path, start_frame=start_frame, end_frame=end_frame, show_progress=show_progress
+        )

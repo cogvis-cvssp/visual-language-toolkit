@@ -543,9 +543,9 @@ def load_nlf_for_fitting(
 
             smplx_data[akey] = axis_to_euler_pytorch3d(raw, conv).reshape(len(raw), -1)
         elif angle_format == "mat":
-            import pytorch3d
+            from .utils import axis_angle_to_matrix
 
-            smplx_data[akey] = pytorch3d.transforms.axis_angle_to_matrix(
+            smplx_data[akey] = axis_angle_to_matrix(
                 raw.reshape(len(raw), -1, 3)
             ).flatten(1, -1)
         else:

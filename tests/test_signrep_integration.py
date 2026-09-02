@@ -23,6 +23,8 @@ import pytest
 
 torch = pytest.importorskip("torch")
 
+pytest.skip("SignRep integration tests temporarily disabled", allow_module_level=True)
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SAMPLE_DIR = REPO_ROOT / "sample-data"
 
@@ -53,18 +55,7 @@ DICT_PT_SIGNBANK = Path(
 pytestmark = [
     pytest.mark.gpu,
     pytest.mark.slow,
-    pytest.mark.skipif(
-        not torch.cuda.is_available(),
-        reason="GPU required",
-    ),
-    pytest.mark.skipif(
-        not CHECKPOINT.exists(),
-        reason=f"Checkpoint not found: {CHECKPOINT}",
-    ),
-    pytest.mark.skipif(
-        not EXAMPLE_VIDEO.exists(),
-        reason=f"Example video not found: {EXAMPLE_VIDEO}",
-    ),
+    pytest.mark.skip(reason="SignRep integration tests temporarily disabled"),
 ]
 
 

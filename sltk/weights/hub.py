@@ -68,6 +68,7 @@ MODEL_FILES: dict[str, list[str]] = {
         "nlf/flame_l_eyelid.npy",
         "nlf/flame_r_eyelid.npy",
         "nlf/mediapipe_landmark_embedding.npz",
+        "nlf/smplx_vert_segmentation.json",
     ],
     "signrep": [
         "signrep/ckpt.pt",
@@ -81,6 +82,7 @@ MODEL_FILES: dict[str, list[str]] = {
         "teaser/flame_assets/r_eyelid.npy",
         "teaser/flame_assets/landmark_embedding.npy",
         "teaser/flame_assets/mediapipe_landmark_embedding.npz",
+        "teaser/flame_assets/flame_static_embedding.pkl",
     ],
 }
 
@@ -100,6 +102,7 @@ WEIGHT_TO_MODEL: dict[str, str] = {
     "wilor_config": "wilor",
     "nlf_model": "nlf",
     "nlf_detector": "nlf",
+    "smplfx_segmentation": "nlf",
     "signrep_checkpoint": "signrep",
     "segmenter": "segmenter",
     "segmenter_v2": "segmenter",

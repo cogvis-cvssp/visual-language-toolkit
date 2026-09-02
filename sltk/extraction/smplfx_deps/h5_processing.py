@@ -3,8 +3,7 @@ import hdf5plugin  # This library is needed to read compressed HDF5 files
 import os
 import torch
 import numpy as np
-import pytorch3d
-
+from .utils import axis_angle_to_matrix
 from .maths_utils import axis_to_euler_pytorch3d, axis_to_6d_pytorch3d
 from dataclasses import dataclass
 from typing import Dict, Any, Union
@@ -114,7 +113,7 @@ def h5_load_smpl(path: str, angle_format='axis', conv='ZYX', to_torch=True) -> H
             elif angle_format == 'euler':
                 data['smplx'][angular_key] = axis_to_euler_pytorch3d(torch.from_numpy(data['smplx'][angular_key]).float(), conv).reshape(len(data['smplx'][angular_key]), -1)
             elif angle_format == 'mat':
-                data['smplx'][angular_key] = pytorch3d.transforms.axis_angle_to_matrix(torch.from_numpy(data['smplx'][angular_key]).float().reshape(len(data['smplx'][angular_key]), -1, 3)).flatten(1, -1)
+                data['smplx'][angular_key] = axis_angle_to_matrix(torch.from_numpy(data['smplx'][angular_key]).float().reshape(len(data['smplx'][angular_key]), -1, 3)).flatten(1, -1)
             else:
                 raise NotImplementedError(f"Unsupported angle_format: {angle_format}")
 

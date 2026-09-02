@@ -11,7 +11,7 @@ from .bspline_kernel import NeuralSplineFilterDecoder
 from .smpl_fx.body_models import SMPLFX
 from .maths_utils import avgL2distance, euler_to_6d_pytorch3d
 from .utils import PrintColors, createChunkedTemporalIndices, getTemporalIndicesBasedKeys, matrix_to_euler_angles, euler_angles_to_matrix, calculateInitialLogits
-from .utils_smplx import getContactWeights
+from .utils_smplx import getContactWeights, Contacts, getModelOut
 
 def is_shape(x):
     return x == 'shape' or x == 'betas'
@@ -79,6 +79,13 @@ class SMPLXWrapper():
         self.is_single = lambda x : is_shape(x) or (x == 'transl' and is_single_smplx_rt) or (x == 'global_orient' and is_single_smplx_rt)
         get_poses = lambda x : 1 if self.is_single(x) else NUM_POSES
         
+        if LRs.get('expression', 1.0) == 0.0 and OPTIMIZE_FACES:
+            print(PrintColors.WARNING + "Expression may change under Control Points configuration despite 0.0 learning rate! " + PrintColors.ENDC)
+        if LRs.get('jaw_pose', 1.0) == 0.0 and OPTIMIZE_FACES:
+            print(PrintColors.WARNING + "Jaw pose may change under Control Points configuration despite 0.0 learning rate! " + PrintColors.ENDC)
+        if LRs.get('eyelid_params', 1.0) == 0.0 and OPTIMIZE_FACES:
+            print(PrintColors.WARNING + "Eyelid params may change under Control Points configuration despite 0.0 learning rate! " + PrintColors.ENDC)
+
         if is_smplfx:
             params_dim['shape'] = self.model.FLAME.betas.shape[-1]
             params_optim['shape'] = OPTIMIZE_FLAME_SHAPE
@@ -103,7 +110,10 @@ class SMPLXWrapper():
             params_dim['body_pose'] = 21*6
             assert body_constraints is None
             self.constraints.pop('body_pose', None)
-            self.smplx_params['body_pose'] = euler_to_6d_pytorch3d(self.smplx_params['body_pose'])
+            if self.smplx_params['body_pose'].shape[1] == 21*3:
+                self.smplx_params['body_pose'] = euler_to_6d_pytorch3d(self.smplx_params['body_pose'])
+            else:
+                print('Body pose is already in 6D representation.')
             assert self.smplx_params['body_pose'].isnan().any() == False, f'SMPLX param body_pose has NaNs after 6D conversion!'
             assert self.smplx_params['body_pose'].isinf().any() == False, f'SMPLX param body_pose has Infs after 6D conversion!'
         else:
@@ -166,11 +176,7 @@ class SMPLXWrapper():
         
         for key in self.smplx_params.keys():
             if not self.is_single(key):
-                # split into chunks:
-                if are_control_points:
-                    raise NotImplementedError("Chunking not implemented for control points optimization yet!")
-                else:
-                    self.smplx_params[key] = torch.chunk(self.smplx_params[key], self.num_chunks, dim=0)
+                self.smplx_params[key] = chunkTensor(self.smplx_params[key], are_control_points, self.num_chunks, self.knots_per_chunk if are_control_points else None, spacing)
 
     def constraints_activation(self, x, param_key):
         if (param_key not in self.constraints) or (not self.USE_SIGMOID_ACTIVATION) or (not self.params_optim[param_key]):
@@ -208,21 +214,21 @@ class SMPLXWrapper():
                             self.optimized_params[key].chunks[chunk_idx].clamp_(min=self.constraints[key][:,0][None,:,None], max=self.constraints[key][:,1][None,:,None])
                             if chunk_idx-1 >= 0:
                                 self.optimized_params[key].chunks[chunk_idx-1].clamp_(min=self.constraints[key][:,0][None,:,None], max=self.constraints[key][:,1][None,:,None])
-                            elif chunk_idx+1 < self.num_chunks:
+                            if chunk_idx+1 < self.num_chunks:
                                 self.optimized_params[key].chunks[chunk_idx+1].clamp_(min=self.constraints[key][:,0][None,:,None], max=self.constraints[key][:,1][None,:,None])
                         else:
                             self.optimized_params[key][chunk_idx].clamp_(min=self.constraints[key][:,0][None], max=self.constraints[key][:,1][None])
                     else:
                         if key in self.smplx_params.keys() and self.params_optim[key]:
                             self.smplx_params[key].clamp_(min=self.constraints[key][:,0][None], max=self.constraints[key][:,1][None])
-                if self.IS_BODY_POSE_6D and self.body_zero_angles_idxs is not None:
+                if self.IS_BODY_POSE_6D and self.body_zero_angles_idxs is not None and self.params_optim['body_pose']:
                     if self.are_control_points:
                         reshaped = self.optimized_params['body_pose'].chunks[chunk_idx].reshape(1, 21, 6, -1)
                         reshaped[:, self.body_zero_angles_idxs] = torch.tensor([1.0, 0.0, 0.0, 0.0, 1.0, 0.0], device=self.device)[None,None,:,None]
                         if chunk_idx-1 >= 0:
                             reshaped1 = self.optimized_params['body_pose'].chunks[chunk_idx-1].reshape(1, 21, 6, -1)
                             reshaped1[:, self.body_zero_angles_idxs] = torch.tensor([1.0, 0.0, 0.0, 0.0, 1.0, 0.0], device=self.device)[None,None,:,None]
-                        elif chunk_idx+1 < self.num_chunks:
+                        if chunk_idx+1 < self.num_chunks:
                             reshaped2 = self.optimized_params['body_pose'].chunks[chunk_idx+1].reshape(1, 21, 6, -1)
                             reshaped2[:, self.body_zero_angles_idxs] = torch.tensor([1.0, 0.0, 0.0, 0.0, 1.0, 0.0], device=self.device)[None,None,:,None]
                     else:
@@ -297,7 +303,7 @@ def chunkTensor(tensor, are_control_points, num_chunks, knots_per_chunk, spacing
     return tensor_list
 
 class SMPLXOptimizer():
-    def __init__(self, smplx_kwargs, smplx_params_init, right_hand_constraints, left_hand_constraints, K, RT, mapper, poses_2d=None, poses_2d_weights=None, device='cuda', MAX_ITERS=10000, min_lr=5e-6, chunk_size=100000, loss_fn='huber', optimize_shape=True, optimize_hands=True, optimize_smplx_rt=True, OPTIMIZE_RT=True, OPTIMIZE_RT_FIX_CAM_0=True, MESH_INTERSECTION_LOSS_WEIGHT=0., other_params_init={}, lr=1e-3, SMOOTHNESS_TERMS=[], is_smplfx=True, keys=None, PRINT_EVERY=10, SCHEDULER_PATIENCE=20, GLOBAL_ORIENT_ZERO_X=False, GLOBAL_ORIENT_FIX_Z=True, body_zero_angles_idxs=None, LRs={}, are_control_points=False, REG_NORM_EXPRESSION_W=0.0, BETA_REG_W=1e-3, USE_SIGMOID_ACTIVATION=False, spacing=3, APPLY_SMOOTHNESS_ON_CP=True, apply_constraints_before_decode=False, ANGLES_REG_W=0.0, ANGLES_REG_IDXS=[2, 5, 8, 11, 14, 12, 13], OPTIMIZE_FLAME_SHAPE=True, body_constraints=None, is_single_smplx_rt=False, poses_3d=None, OPTIMIZE_FACES=True, IS_BODY_POSE_6D=False, OPTIMIZE_BODY_POSE=True, depths=None, depths_mask=None, DEPTH_LOSS_WEIGHT=0.0, z_3d=None, Z_3D_LOSS_WEIGHT=0.0, max_dist_contacts=0.075, segmentation_path=None, smplx_model_path=None):
+    def __init__(self, smplx_kwargs, smplx_params_init, right_hand_constraints, left_hand_constraints, K, RT, mapper, poses_2d=None, poses_2d_weights=None, device='cuda', MAX_ITERS=10000, min_lr=5e-6, chunk_size=100000, loss_fn='huber', optimize_shape=True, optimize_hands=True, optimize_smplx_rt=True, OPTIMIZE_RT=True, OPTIMIZE_RT_FIX_CAM_0=True, MESH_INTERSECTION_LOSS_WEIGHT=0., other_params_init={}, lr=1e-3, SMOOTHNESS_TERMS=[], is_smplfx=True, keys=None, PRINT_EVERY=10, SCHEDULER_PATIENCE=20, GLOBAL_ORIENT_ZERO_X=False, GLOBAL_ORIENT_FIX_Z=True, body_zero_angles_idxs=None, LRs={}, are_control_points=False, REG_NORM_EXPRESSION_W=0.0, BETA_REG_W=1e-3, USE_SIGMOID_ACTIVATION=False, spacing=3, APPLY_SMOOTHNESS_ON_CP=True, apply_constraints_before_decode=False, ANGLES_REG_W=0.0, ANGLES_REG_IDXS=[2, 5, 8, 11, 14, 12, 13], OPTIMIZE_FLAME_SHAPE=True, body_constraints=None, is_single_smplx_rt=False, poses_3d=None, OPTIMIZE_FACES=True, IS_BODY_POSE_6D=False, OPTIMIZE_BODY_POSE=True, depths=None, depths_mask=None, DEPTH_LOSS_WEIGHT=0.0, z_3d=None, Z_3D_LOSS_WEIGHT=0.0, max_dist_contacts=0.075, segmentation_path=None, smplx_model_path=None, loss_3d_weight=1.0, poses_3d_original_contacts=None, loss_original_contacts=0.0, body_angles_reg=None, body_angles_reg_weight=0.0, body_angles_reg_weight_first_order=0.0, body_angles_reg_weight_second_order=0.0, body_angles_reg_weight_third_order=0.0, poses_3d_weights=None, MAX_TIME_MINUTES=-1, keypoint_weights=None):
         """
         K : (C, 3, 3) camera intrinsics
         RT : (C, 3, 4) camera extrinsics
@@ -305,12 +311,19 @@ class SMPLXOptimizer():
         poses_2d_weights: (N, C, J, 1) weights for 2D keypoints
         poses_3d: (N, J, 3) 3D keypoints for optional 3D supervision
         depths: (N, C, J) relative depths for 2D keypoints
+        keypoint_weights: (J,) per-keypoint importance weights applied on top of pose_2d_weights
         """
+        self.keypoint_weights = keypoint_weights
+        if self.keypoint_weights is not None:
+            self.keypoint_weights = self.keypoint_weights.to(device)
         if poses_2d is not None:
             NUM_POSES = poses_2d.shape[0]
-        else:
-            assert poses_3d is not None, "Either 2D or 3D poses must be provided!"
+        elif poses_3d is not None:
             NUM_POSES = poses_3d.shape[0]
+        elif body_angles_reg is not None:
+            NUM_POSES = body_angles_reg.shape[0]
+        else:
+            raise ValueError("Input poses must be provided!")
 
         self.mapper = mapper
         for triplet in SMOOTHNESS_TERMS:
@@ -333,7 +346,7 @@ class SMPLXOptimizer():
         if OPTIMIZE_RT:
             self.r_extrinsics, self.t_extrinsics = matrix_to_euler_angles(RT[...,:3,:3].detach().clone(), self.conv).requires_grad_(True), RT[...,-1].detach().clone().requires_grad_(True)
 
-        self.input_kwargs = {'right_hand_constraints': right_hand_constraints, 'left_hand_constraints': left_hand_constraints, 'device': device, 'MAX_ITERS': MAX_ITERS, 'min_lr': min_lr, 'chunk_size': chunk_size, 'loss_fn': loss_fn, 'optimize_shape': optimize_shape, 'optimize_hands': optimize_hands, 'K': K, 'RT': RT, 'OPTIMIZE_RT': OPTIMIZE_RT, 'MESH_INTERSECTION_LOSS_WEIGHT': MESH_INTERSECTION_LOSS_WEIGHT, 'lr': lr, 'OPTIMIZE_RT_FIX_CAM_0': OPTIMIZE_RT_FIX_CAM_0, 'SMOOTHNESS_TERMS': SMOOTHNESS_TERMS, 'PRINT_EVERY': PRINT_EVERY, 'SCHEDULER_PATIENCE': SCHEDULER_PATIENCE, 'are_control_points': are_control_points, 'NUM_POSES': NUM_POSES, 'is_smplfx': is_smplfx, 'GLOBAL_ORIENT_ZERO_X': GLOBAL_ORIENT_ZERO_X, 'GLOBAL_ORIENT_FIX_Z': GLOBAL_ORIENT_FIX_Z, 'body_zero_angles_idxs': body_zero_angles_idxs, 'REG_NORM_EXPRESSION_W': REG_NORM_EXPRESSION_W, 'BETA_REG_W': BETA_REG_W, 'USE_SIGMOID_ACTIVATION': USE_SIGMOID_ACTIVATION, 'spacing': spacing, 'APPLY_SMOOTHNESS_ON_CP': APPLY_SMOOTHNESS_ON_CP, 'apply_constraints_before_decode': apply_constraints_before_decode, 'ANGLES_REG_W': ANGLES_REG_W, 'ANGLES_REG_IDXS': ANGLES_REG_IDXS, 'smplx_kwargs': smplx_kwargs, 'OPTIMIZE_FLAME_SHAPE': OPTIMIZE_FLAME_SHAPE, 'body_constraints': body_constraints, 'is_single_smplx_rt': is_single_smplx_rt, 'OPTIMIZE_FACES': OPTIMIZE_FACES, 'optimize_smplx_rt': optimize_smplx_rt, 'IS_BODY_POSE_6D': IS_BODY_POSE_6D, 'OPTIMIZE_BODY_POSE': OPTIMIZE_BODY_POSE, 'DEPTH_LOSS_WEIGHT': DEPTH_LOSS_WEIGHT, 'Z_3D_LOSS_WEIGHT': Z_3D_LOSS_WEIGHT, 'max_dist_contacts': max_dist_contacts}
+        self.input_kwargs = {'right_hand_constraints': right_hand_constraints, 'left_hand_constraints': left_hand_constraints, 'device': device, 'MAX_ITERS': MAX_ITERS, 'min_lr': min_lr, 'chunk_size': chunk_size, 'loss_fn': loss_fn, 'optimize_shape': optimize_shape, 'optimize_hands': optimize_hands, 'K': K, 'RT': RT, 'OPTIMIZE_RT': OPTIMIZE_RT, 'MESH_INTERSECTION_LOSS_WEIGHT': MESH_INTERSECTION_LOSS_WEIGHT, 'lr': lr, 'OPTIMIZE_RT_FIX_CAM_0': OPTIMIZE_RT_FIX_CAM_0, 'SMOOTHNESS_TERMS': SMOOTHNESS_TERMS, 'PRINT_EVERY': PRINT_EVERY, 'SCHEDULER_PATIENCE': SCHEDULER_PATIENCE, 'are_control_points': are_control_points, 'NUM_POSES': NUM_POSES, 'is_smplfx': is_smplfx, 'GLOBAL_ORIENT_ZERO_X': GLOBAL_ORIENT_ZERO_X, 'GLOBAL_ORIENT_FIX_Z': GLOBAL_ORIENT_FIX_Z, 'body_zero_angles_idxs': body_zero_angles_idxs, 'REG_NORM_EXPRESSION_W': REG_NORM_EXPRESSION_W, 'BETA_REG_W': BETA_REG_W, 'USE_SIGMOID_ACTIVATION': USE_SIGMOID_ACTIVATION, 'spacing': spacing, 'APPLY_SMOOTHNESS_ON_CP': APPLY_SMOOTHNESS_ON_CP, 'apply_constraints_before_decode': apply_constraints_before_decode, 'ANGLES_REG_W': ANGLES_REG_W, 'ANGLES_REG_IDXS': ANGLES_REG_IDXS, 'smplx_kwargs': smplx_kwargs, 'OPTIMIZE_FLAME_SHAPE': OPTIMIZE_FLAME_SHAPE, 'body_constraints': body_constraints, 'is_single_smplx_rt': is_single_smplx_rt, 'OPTIMIZE_FACES': OPTIMIZE_FACES, 'optimize_smplx_rt': optimize_smplx_rt, 'IS_BODY_POSE_6D': IS_BODY_POSE_6D, 'OPTIMIZE_BODY_POSE': OPTIMIZE_BODY_POSE, 'DEPTH_LOSS_WEIGHT': DEPTH_LOSS_WEIGHT, 'Z_3D_LOSS_WEIGHT': Z_3D_LOSS_WEIGHT, 'max_dist_contacts': max_dist_contacts, 'loss_3d_weight': loss_3d_weight, 'loss_original_contacts': loss_original_contacts, 'body_angles_reg_weight': body_angles_reg_weight, 'body_angles_reg_weight_first_order': body_angles_reg_weight_first_order, 'body_angles_reg_weight_second_order': body_angles_reg_weight_second_order, 'body_angles_reg_weight_third_order': body_angles_reg_weight_third_order, 'MAX_TIME_MINUTES': MAX_TIME_MINUTES}
     
         self.smplx_kwargs = smplx_kwargs
 
@@ -357,12 +370,14 @@ class SMPLXOptimizer():
             self.poses_2d_chunks = None
 
         if poses_3d is not None:
+            if poses_3d_weights is not None:
+                assert poses_3d_weights.ndim == 3 and poses_3d_weights.shape == poses_3d.shape[:-1] + (1,)
+                self.poses_3d_weights_chunks = chunkTensor(poses_3d_weights, are_control_points, self.num_chunks, self.model.knots_per_chunk if are_control_points else None, spacing)
             assert poses_3d.ndim == 3 and poses_3d.shape[-1] == 3 # (N, J, 3)
             self.poses_3d_chunks = chunkTensor(poses_3d, are_control_points, self.num_chunks, self.model.knots_per_chunk if are_control_points else None, spacing)
         else:
-            self.poses_3d_chunks = None
+            self.poses_3d_chunks, self.poses_3d_weights_chunks = None, None
 
-        from .utils_smplx import Contacts
         self.contacts = Contacts()
         if z_3d is not None:
             assert z_3d.ndim == 3 and z_3d.shape[-1] == 3 # (N, J, 3)
@@ -403,15 +418,28 @@ class SMPLXOptimizer():
                 self.keys_chunked_acc = createChunkedTemporalIndices(keys, NUM_POSES, self.num_chunks, diff=3)
                 self.keys_chunked_jerk = createChunkedTemporalIndices(keys, NUM_POSES, self.num_chunks, diff=4)
 
+        if loss_original_contacts > 0.0:
+            assert poses_3d_original_contacts is not None, "Original 3D contact points must be provided!"
+            original_contacts = self.contacts.get_relative_contacts_joints(poses_3d_original_contacts)
+            original_contacts_weights = getContactWeights(original_contacts, max_dist_contact=max_dist_contacts)
+            self.original_contacts = chunkTensor(original_contacts, are_control_points, self.num_chunks, self.model.knots_per_chunk if are_control_points else None, spacing)
+            self.original_contacts_weights = chunkTensor(original_contacts_weights, are_control_points, self.num_chunks, self.model.knots_per_chunk if are_control_points else None, spacing)
+
+        if body_angles_reg_weight > 0.0:
+            assert body_angles_reg is not None, "Body angles regressor must be provided!"
+            self.body_angles_reg_chunks = chunkTensor(body_angles_reg, are_control_points, self.num_chunks, self.model.knots_per_chunk if are_control_points else None, spacing)
+
         self.angles_reg_idxs = []
-        for idx in ANGLES_REG_IDXS:
-            self.angles_reg_idxs += [idx*3, idx*3+1, idx*3+2]
+        if ANGLES_REG_IDXS is not None:
+            for idx in ANGLES_REG_IDXS:
+                self.angles_reg_idxs += [idx*3, idx*3+1, idx*3+2]
 
     def get_optimizer(self):
         params_list = self.model.getOptimizableParamsList()
         if self.input_kwargs['OPTIMIZE_RT']:
             params_list.append({'params': [self.r_extrinsics, self.t_extrinsics], 'lr': self.input_kwargs['lr'] * 0.1, 'name': 'extrinsics'})
-        return torch.optim.Adam(params_list)
+        # 0.7 momentum reduces the influence of "bad" momentum from prior iterations.
+        return torch.optim.Adam(params_list, betas=(0.7, 0.999))
 
     def getBestParams(self):
         smplx_params, other_params = self.model.getParams()
@@ -433,7 +461,7 @@ class SMPLXOptimizer():
         if self.input_kwargs['Z_3D_LOSS_WEIGHT'] > 0.0:
             trackers['z_3d_loss'] = 0.0
         if self.poses_3d_chunks is not None:
-            trackers['pose3d'], trackers['face3d'], trackers['hand3d'] = 0.0, 0.0, 0.0
+            trackers['body3d'], trackers['face3d'], trackers['hand3d'] = 0.0, 0.0, 0.0
         if self.input_kwargs['REG_NORM_EXPRESSION_W'] > 0.0:
             trackers['exp_loss'] = 0.0
         if self.input_kwargs['MESH_INTERSECTION_LOSS_WEIGHT'] > 0:
@@ -442,6 +470,16 @@ class SMPLXOptimizer():
             trackers[f'{triplet[0]}_{triplet[1]}_loss'] = 0.0
         if self.input_kwargs['ANGLES_REG_W'] > 0.0 and len(self.angles_reg_idxs) > 0:
             trackers['angles_reg_loss'] = 0.0
+        if self.input_kwargs['loss_original_contacts'] > 0.0:
+            trackers['orig_contact'] = 0.0
+        if self.input_kwargs['body_angles_reg_weight'] > 0.0:
+            trackers['b_angle_reg'] = 0.0
+        if self.input_kwargs['body_angles_reg_weight_first_order'] > 0.0:
+            trackers['b_angle_reg1'] = 0.0
+        if self.input_kwargs['body_angles_reg_weight_second_order'] > 0.0:
+            trackers['b_angle_reg2'] = 0.0
+        if self.input_kwargs['body_angles_reg_weight_third_order'] > 0.0:
+            trackers['b_angle_reg3'] = 0.0
         time_start = time.time()
         saved_iter = 0
         optimizer_init_lrs = {param_group['name']: param_group['lr'] for param_group in optimizer.param_groups}
@@ -476,7 +514,12 @@ class SMPLXOptimizer():
 
                     loss2d = loss_fn(proj_2d, self.poses_2d_chunks[chunk_idx].to(self.input_kwargs['device']))
                     if self.poses_2d_weights_chunks is not None:
-                        loss += (loss2d * self.poses_2d_weights_chunks[chunk_idx].to(self.input_kwargs['device'])).sum() / (self.poses_2d_weights_chunks[chunk_idx].to(self.input_kwargs['device']).sum() + 1e-9)
+                        w = self.poses_2d_weights_chunks[chunk_idx].to(self.input_kwargs['device'])
+                        if self.keypoint_weights is not None:
+                            combined = w * self.keypoint_weights[None, None, :, None]
+                        else:
+                            combined = w
+                        loss += (loss2d * combined).sum() / (combined.sum() * 2 + 1e-9)
                     else:
                         loss += loss2d.mean()
                     
@@ -494,15 +537,13 @@ class SMPLXOptimizer():
 
                 if self.poses_3d_chunks is not None:
                     loss3d = loss_fn(joints, self.poses_3d_chunks[chunk_idx].to(self.input_kwargs['device']))
-                    if False:
-                        from drawer import plotPoses
-                        idx = min(100, joints.shape[0]-1)
-                        plotPoses([joints[idx]], self.mapper.edges, title='3D check', show=True)
-                        plotPoses([joints[idx], self.poses_3d_chunks[chunk_idx][idx]], self.mapper.edges, title='3D supervision check', show=False, legend=['predicted', 'target'])
-                        plotPoses([torch.cat((joints[idx].cpu(), self.poses_3d_chunks[chunk_idx][idx]))], getEdgesPairs(len(joints[0])), title='3D supervision check', show=True, legend=['predicted', 'target'])
-                    loss += loss3d.mean()
+                    if self.poses_3d_weights_chunks is not None:
+                        loss3d = (loss3d * self.poses_3d_weights_chunks[chunk_idx].to(self.input_kwargs['device'])).sum() / (self.poses_3d_weights_chunks[chunk_idx].to(self.input_kwargs['device']).sum()*3 + 1e-9)
+                    else:
+                        loss3d = loss3d.mean()
+                    loss += self.input_kwargs['loss_3d_weight'] * loss3d
                     with torch.no_grad():
-                        trackers['pose3d'] += avgL2distance(joints[:, self.mapper.body_subidxs], self.poses_3d_chunks[chunk_idx][:, self.mapper.body_subidxs].to(self.input_kwargs['device'])).item()
+                        trackers['body3d'] += avgL2distance(joints[:, self.mapper.body_subidxs], self.poses_3d_chunks[chunk_idx][:, self.mapper.body_subidxs].to(self.input_kwargs['device'])).item()
                         trackers['hand3d'] += avgL2distance(joints[:, self.mapper.hand_subidxs], self.poses_3d_chunks[chunk_idx][:, self.mapper.hand_subidxs].to(self.input_kwargs['device'])).item()
                         trackers['face3d'] += avgL2distance(joints[:, self.mapper.face_subidxs], self.poses_3d_chunks[chunk_idx][:, self.mapper.face_subidxs].to(self.input_kwargs['device'])).item()
 
@@ -565,26 +606,62 @@ class SMPLXOptimizer():
                     if self.input_kwargs['OPTIMIZE_FLAME_SHAPE'] and self.input_kwargs['is_smplfx']:
                         loss += self.input_kwargs['BETA_REG_W'] * torch.linalg.norm(smplx_params_chunk['shape'], dim=-1).mean()
 
-                if self.input_kwargs['ANGLES_REG_W'] > 0.0 and len(self.angles_reg_idxs) > 0:
-                    loss_angles_reg = torch.abs(smplx_params_chunk['body_pose'][:, self.angles_reg_idxs]).mean()
+                if self.input_kwargs['ANGLES_REG_W'] > 0.0 and len(self.angles_reg_idxs) > 0 and self.input_kwargs['OPTIMIZE_BODY_POSE']:
+                    if self.model.IS_BODY_POSE_6D:
+                        loss_angles_reg = torch.abs(smplx_params_chunk['body_pose'].reshape(smplx_params_chunk['body_pose'].shape[0], 21, -1)[:, self.input_kwargs['ANGLES_REG_IDXS']] - torch.eye(3)[:2].flatten()[None,None].to(output.vertices.device)).mean()
+                    else:
+                        loss_angles_reg = torch.abs(smplx_params_chunk['body_pose'][:, self.angles_reg_idxs]).mean()
                     loss += self.input_kwargs['ANGLES_REG_W'] * loss_angles_reg
                     trackers['angles_reg_loss'] += loss_angles_reg.detach().item()
 
+                if self.input_kwargs['body_angles_reg_weight'] > 0.0:
+                    body_angles_err = torch.abs(smplx_params_chunk['body_pose'] - self.body_angles_reg_chunks[chunk_idx].to(smplx_params_chunk['body_pose'].device)).mean()
+                    loss += self.input_kwargs['body_angles_reg_weight'] * body_angles_err
+                    trackers['b_angle_reg'] += body_angles_err.detach().item()
+
+                if self.input_kwargs['body_angles_reg_weight_first_order'] > 0.0:
+                    diff1 = smplx_params_chunk['body_pose'][1:] - smplx_params_chunk['body_pose'][:-1]
+                    diff1_reg = self.body_angles_reg_chunks[chunk_idx][1:] - self.body_angles_reg_chunks[chunk_idx][:-1]
+                    err1 = torch.abs(diff1 - diff1_reg.to(diff1.device)).mean()
+                    loss += self.input_kwargs['body_angles_reg_weight_first_order'] * err1
+                    trackers['b_angle_reg1'] += err1.detach().item()
+
+                if self.input_kwargs['body_angles_reg_weight_second_order'] > 0.0:
+                    diff2 = smplx_params_chunk['body_pose'][2:] - 2*smplx_params_chunk['body_pose'][1:-1] + smplx_params_chunk['body_pose'][:-2]
+                    diff2_reg = self.body_angles_reg_chunks[chunk_idx][2:] - 2*self.body_angles_reg_chunks[chunk_idx][1:-1] + self.body_angles_reg_chunks[chunk_idx][:-2]
+                    err2 = torch.abs(diff2 - diff2_reg.to(diff2.device)).mean()
+                    loss += self.input_kwargs['body_angles_reg_weight_second_order'] * err2
+                    trackers['b_angle_reg2'] += err2.detach().item()
+
+                if self.input_kwargs['body_angles_reg_weight_third_order'] > 0.0:
+                    diff3 = smplx_params_chunk['body_pose'][3:] - 3*smplx_params_chunk['body_pose'][2:-1] + 3*smplx_params_chunk['body_pose'][1:-2] - smplx_params_chunk['body_pose'][:-3]
+                    diff3_reg = self.body_angles_reg_chunks[chunk_idx][3:] - 3*self.body_angles_reg_chunks[chunk_idx][2:-1] + 3*self.body_angles_reg_chunks[chunk_idx][1:-2] - self.body_angles_reg_chunks[chunk_idx][:-3]
+                    err3 = torch.abs(diff3 - diff3_reg.to(diff3.device)).mean()
+                    loss += self.input_kwargs['body_angles_reg_weight_third_order'] * err3
+                    trackers['b_angle_reg3'] += err3.detach().item()
+
+                if self.input_kwargs['loss_original_contacts'] > 0.0:
+                    orig_loss = ((self.contacts.get_relative_contacts_joints(output.joints) - self.original_contacts[chunk_idx].to(output.joints.device)).abs() * self.original_contacts_weights[chunk_idx].to(output.joints.device)).sum() / (1e-9 + self.original_contacts_weights[chunk_idx].to(output.joints.device).sum())
+                    loss += self.input_kwargs['loss_original_contacts'] * orig_loss
+                    trackers['orig_contact'] += orig_loss.detach().item()
+
                 loss.backward()
+                assert not (torch.isnan(loss) or torch.isinf(loss)), f"Loss is {loss.item()}, which is not finite!"
+                torch.nn.utils.clip_grad_norm_([p for group in optimizer.param_groups for p in group['params']], max_norm=1.0)
 
                 if self.input_kwargs['OPTIMIZE_RT'] and self.input_kwargs.get('opt_rt_extrinsics_fix_first_view', False):
                     self.r_extrinsics.grad[0].zero_()
                     self.t_extrinsics.grad[0].zero_()
 
                 optimizer.step()
-                scheduler.step(loss)
-                for optimizer_param_group in optimizer.param_groups:
-                    optimizer_param_group['lr'] = min(optimizer_param_group['lr'], optimizer_init_lrs[optimizer_param_group['name']])
-
                 loss_it += loss.detach().item()
 
                 self.model.apply_constraints(chunk_idx)
-    
+
+            scheduler.step(loss_it)
+            for optimizer_param_group in optimizer.param_groups:
+                optimizer_param_group['lr'] = min(optimizer_param_group['lr'], optimizer_init_lrs[optimizer_param_group['name']])
+
             if it % self.input_kwargs['PRINT_EVERY'] == 0:
                 log_str = f"Iter {it}, Loss {loss_it:.3f}, time {(time.time() - time_start)/60:.2f}m, lr {optimizer.param_groups[0]['lr']:.2e}"
                 for key in trackers.keys():
@@ -605,5 +682,29 @@ class SMPLXOptimizer():
                 print(f"Stopping optimization at iteration {it} due to learning rate reaching minimum.")
                 break
 
-        # torch.save({'smplx': best_smplx_params, 'others': best_other_params}, '')
+            if self.input_kwargs['MAX_TIME_MINUTES'] > 0 and (time.time() - time_start) / 60 > self.input_kwargs['MAX_TIME_MINUTES']:
+                print(f"Stopping optimization at iteration {it} due to reaching maximum time limit of {self.input_kwargs['MAX_TIME_MINUTES']} minutes.")
+                break
+
+        if best_smplx_params is None:
+            print(PrintColors.WARNING + "Optimization did not converge, returning the last parameters!" + PrintColors.ENDC)
+        else:
+            with torch.no_grad():
+                joints = getModelOut(self.model.model, best_smplx_params, with_vertices=False, device=self.input_kwargs['device'])['joints']
+                if self.poses_2d_chunks is not None:
+                    P = self.K.to(joints.device) @ best_other_params.get('RTs', self.input_kwargs['RT']).to(joints.device)
+                    proj_2d = projectP(P, joints[:, self.mapper.smplx_idxs], with_depth=False)
+                    dists = torch.linalg.norm(proj_2d - torch.cat(self.poses_2d_chunks).to(proj_2d.device), dim=-1)
+                    if self.poses_2d_weights_chunks is not None:
+                        w_all = torch.cat(self.poses_2d_weights_chunks).to(dists.device).squeeze(-1)
+                        dists = (dists * w_all).sum(-1) / (w_all.sum(-1) + 1e-9)
+                    else:
+                        dists = dists.mean(-1)
+                    best_other_params['per_pose_2d_error'] = dists.detach().cpu().numpy()
+
+                if self.poses_3d_chunks is not None:
+                    dists = torch.linalg.norm(joints[:, self.mapper.smplx_idxs] - torch.cat(self.poses_3d_chunks).to(joints.device), dim=-1).mean(-1)
+                    best_other_params['per_pose_3d_error'] = dists.detach().cpu().numpy()
+
+        best_other_params['final_lr'] = {param_group['name']: param_group['lr'] for param_group in optimizer.param_groups}
         return best_smplx_params, best_other_params
