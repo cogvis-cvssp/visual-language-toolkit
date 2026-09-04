@@ -14,6 +14,7 @@ import shutil
 import subprocess
 from dataclasses import fields
 from pathlib import Path
+from typing import Any
 
 import click
 
@@ -126,6 +127,8 @@ def _run_extractor(
     """
     import torch
 
+    extractor_cls: type
+    config_cls: type
     if backend == "rtmpose":
         from sltk.extraction.rtmpose import RTMPoseConfig, RTMPoseExtractor
 
@@ -138,7 +141,7 @@ def _run_extractor(
     # Only forward options the config dataclass actually declares so a flag
     # valid for one backend isn't passed to another that lacks the field.
     config_fields = {f.name for f in fields(config_cls)}
-    config_kwargs = {"device": device}
+    config_kwargs: dict[str, Any] = {"device": device}
     for key, value in backend_opts.items():
         if value is not None and key in config_fields:
             config_kwargs[key] = value

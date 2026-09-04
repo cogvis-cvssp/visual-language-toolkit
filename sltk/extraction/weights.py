@@ -175,7 +175,7 @@ def get_weight_path(name: str, custom_path: str | None = None) -> Path | None:
 
     # Check HF cache directory
     try:
-        from sltk.weights.hub import WEIGHT_TO_MODEL, _DEFAULT_CACHE_DIR, get_cache_dir
+        from sltk.weights.hub import _DEFAULT_CACHE_DIR, WEIGHT_TO_MODEL, get_cache_dir
     except (ImportError, ModuleNotFoundError):
         return None
 
