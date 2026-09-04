@@ -14,15 +14,15 @@ Quick Start:
 
 __version__ = "0.1.12"
 
-# Attach a NullHandler so the library never configures logging itself
+# Attach a NullHandler as a floor so SLTK never errors on a missing handler
 # (https://docs.python.org/3/howto/logging.html#library-config).
 import logging
 
 logging.getLogger("sltk").addHandler(logging.NullHandler())
 
-# Opt-in logging: silent by default, but call sltk.setup_logging() to route
-# SLTK's log messages to stderr, or set SLTK_LOG_LEVEL=INFO to enable it
-# automatically without touching any code.
+# SLTK logs to stderr at INFO by default.  Override the level with
+# SLTK_LOG_LEVEL (e.g. DEBUG, WARNING) or disable it entirely with
+# SLTK_LOG_LEVEL=none — see sltk.setup_logging() to reconfigure at runtime.
 from sltk.logging_utils import configure_from_env, setup_logging
 
 configure_from_env()

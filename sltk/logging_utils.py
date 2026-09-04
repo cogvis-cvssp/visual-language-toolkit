@@ -79,14 +79,25 @@ def setup_logging(
     return logger
 
 
-def configure_from_env() -> logging.Logger | None:
-    """Configure SLTK logging from ``SLTK_LOG_LEVEL`` if it is set.
+# Level applied on import when SLTK_LOG_LEVEL is not set.
+_DEFAULT_LEVEL = "INFO"
 
-    Called once at ``import sltk``.  Returns the configured logger, or ``None``
-    when the environment variable is unset (leaving the default NullHandler in
-    place so the library stays silent).
+# Values of SLTK_LOG_LEVEL that disable logging entirely (case-insensitive),
+# leaving only the NullHandler so the library stays silent.
+_OFF_VALUES = {"none", "off", "silent", "disable", "disabled", "0"}
+
+
+def configure_from_env() -> logging.Logger | None:
+    """Configure SLTK logging on ``import sltk``.
+
+    SLTK logs are on by default at ``INFO``.  ``SLTK_LOG_LEVEL`` overrides the
+    level (``DEBUG``, ``WARNING``, ...), and setting it to ``none``/``off``/``0``
+    disables logging entirely (only the NullHandler remains, so the library is
+    silent — the convention for embedding SLTK in a larger application).
+
+    Returns the configured logger, or ``None`` when logging was disabled.
     """
-    level_name = os.environ.get("SLTK_LOG_LEVEL")
-    if not level_name:
+    level_name = os.environ.get("SLTK_LOG_LEVEL", _DEFAULT_LEVEL)
+    if level_name.strip().lower() in _OFF_VALUES:
         return None
     return setup_logging(level_name)
