@@ -344,10 +344,6 @@ class ViTDetGPUProcessor:
         # Get image dimensions
         N, H, W, C = images.shape
 
-        # Convert images: (N, H, W, 3) -> (N, 3, H, W) float32
-        # This is the main format conversion - done once
-        images_nchw = images.permute(0, 3, 1, 2).to(dtype=torch.float32)
-
         # Compute bbox geometry (vectorized)
         centers, bbox_sizes = self._compute_bbox_geometry(boxes, rescale_factor)
 
@@ -357,13 +353,18 @@ class ViTDetGPUProcessor:
         max_downsample = downsample_factors.max().item() / 2.0  # Match official WiLoR
         sigma = max(0, (max_downsample - 1) / 2)
 
-        # Apply Gaussian blur for antialiasing if needed
-        if sigma > 0.55:
-            images_nchw = self._apply_gaussian_blur_batched(images_nchw, sigma)
+        # Gather the source frame for each detection *before* converting to
+        # float32, so only the (M, H, W, 3) gathered frames are ever held in
+        # float32 — never all N frames at once. Materialising every frame in
+        # float32 costs ~12.7 GiB for 128 4K frames and is pure waste when only
+        # a handful are actually indexed. Convert (M, H, W, 3) -> (M, 3, H, W).
+        src_images = images[img_indices].permute(0, 3, 1, 2).to(dtype=torch.float32)
 
-        # Gather source images for each detection
-        # This expands images from (N, C, H, W) to (M, C, H, W)
-        src_images = images_nchw[img_indices]
+        # Apply Gaussian blur for antialiasing if needed. Applying it to the
+        # gathered per-detection frames is equivalent to blurring the source
+        # frames first (same pixels, same kernel) but bounded by M, not N.
+        if sigma > 0.55:
+            src_images = self._apply_gaussian_blur_batched(src_images, sigma)
 
         # Build affine sampling grids for all detections
         grids = self._build_affine_grids(centers, bbox_sizes, is_right, H, W)

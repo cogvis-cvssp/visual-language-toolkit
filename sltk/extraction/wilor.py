@@ -57,9 +57,13 @@ class WiLoRConfig(ExtractionConfig):
             clip fingers.
         detection_confidence: Minimum YOLO confidence for hand bounding
             boxes.  Lower values find more hands but increase false positives.
-        img_batch_size: Cropped hand images per WiLoR inference batch.
-            128 uses ~8 GB VRAM on a 24 GB GPU.  Reduce for smaller GPUs.
-        det_batch_size: Frames per YOLO hand detection batch.
+        img_batch_size: Video frames uploaded to the GPU per sub-batch.
+            128 uses ~8 GB VRAM on a 24 GB GPU at ~1080p.  Peak VRAM scales
+            with frame resolution, so reduce this for 4K clips or smaller GPUs.
+        det_batch_size: Hand detections preprocessed and run through WiLoR per
+            batch.  Preprocessing gathers a full-resolution frame per detection,
+            so this bounds peak VRAM on dense/high-res clips — lower it (e.g. 64)
+            if you hit CUDA out-of-memory during inference.
         max_truncation: Maximum number of video frames decoded into CPU memory
             at once.  The video is processed in chunks of this size so peak host
             memory stays bounded regardless of clip length; each chunk is then
@@ -360,6 +364,7 @@ class WiLoRExtractor(PoseExtractor):
             return result
 
         except Exception as e:
+            print(f"WiLoR extraction failed for {video_path}: {e}")
             logger.exception("%s extraction failed", self.name)
             return ExtractionResult(
                 errors=[str(e)],
