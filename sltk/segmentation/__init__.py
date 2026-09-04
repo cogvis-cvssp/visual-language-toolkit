@@ -51,8 +51,18 @@ def __getattr__(name):
 
         return locals()[name]
 
-    if name in ("h5_to_features", "load_h5_directory"):
-        from sltk.segmentation.h5_loader import h5_to_features, load_h5_directory
+    if name in (
+        "h5_to_features",
+        "load_h5_directory",
+        "h5_to_features_multi_person",
+        "h5_to_features_multi_person_wilor",
+    ):
+        from sltk.segmentation.h5_loader import (
+            h5_to_features,
+            h5_to_features_multi_person,
+            h5_to_features_multi_person_wilor,
+            load_h5_directory,
+        )
 
         return locals()[name]
 
@@ -80,5 +90,7 @@ __all__ = [
     "extract_segments",
     "merge_begin_tags",
     "h5_to_features",
+    "h5_to_features_multi_person",
+    "h5_to_features_multi_person_wilor",
     "load_h5_directory",
 ]

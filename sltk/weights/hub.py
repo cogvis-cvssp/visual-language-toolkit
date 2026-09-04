@@ -35,7 +35,7 @@ LICENSE_GATED_MODELS: dict[str, dict[str, str]] = {
     "mano": {
         "name": "MANO hand model",
         "url": "https://mano.is.tue.mpg.de",
-        "files": "MANO_LEFT.pkl, MANO_RIGHT.pkl, mano_mean_params.npz",
+        "files": "MANO_LEFT.pkl, MANO_RIGHT.pkl",
         "env_var": "SLTK_MANO_DIR",
         "default_path": "wilor/mano_data",
     },
@@ -57,6 +57,11 @@ MODEL_FILES: dict[str, list[str]] = {
         "wilor/wilor_final.ckpt",
         "wilor/detector.pt",
         "wilor/model_config.yaml",
+        # mano_mean_params.npz and selected_hand_ver.npy are not license-gated
+        # (only MANO_LEFT/RIGHT.pkl are), so they can be auto-downloaded from
+        # HF Hub alongside WiLoR.
+        "wilor/mano_data/mano_mean_params.npz",
+        "wilor/mano_data/selected_hand_ver.npy",
     ],
     "nlf": [
         "nlf/nlf_l_multi_0.3.2.torchscript",
@@ -68,6 +73,7 @@ MODEL_FILES: dict[str, list[str]] = {
         "nlf/flame_l_eyelid.npy",
         "nlf/flame_r_eyelid.npy",
         "nlf/mediapipe_landmark_embedding.npz",
+        "nlf/smplx_vert_segmentation.json",
     ],
     "signrep": [
         "signrep/ckpt.pt",
@@ -81,6 +87,7 @@ MODEL_FILES: dict[str, list[str]] = {
         "teaser/flame_assets/r_eyelid.npy",
         "teaser/flame_assets/landmark_embedding.npy",
         "teaser/flame_assets/mediapipe_landmark_embedding.npz",
+        "teaser/flame_assets/flame_static_embedding.pkl",
     ],
 }
 
@@ -100,6 +107,7 @@ WEIGHT_TO_MODEL: dict[str, str] = {
     "wilor_config": "wilor",
     "nlf_model": "nlf",
     "nlf_detector": "nlf",
+    "smplfx_segmentation": "nlf",
     "signrep_checkpoint": "signrep",
     "segmenter": "segmenter",
     "segmenter_v2": "segmenter",

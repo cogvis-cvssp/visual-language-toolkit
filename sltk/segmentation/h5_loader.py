@@ -326,7 +326,47 @@ def h5_to_features_multi_person(
 # ---------------------------------------------------------------------------
 
 
-def h5_to_features(file_path: Path) -> torch.Tensor:
+def _fill_hand_features(
+    det,
+    go_all: np.ndarray,
+    hp_all: np.ndarray,
+    person_id: int | None = None,
+) -> np.ndarray:
+    """Fill a ``(T, 2, 96)`` hand-feature array from WiLoR MANO params.
+
+    Slot 0 = left, slot 1 = right (keyed on ``handedness``); each hand is
+    ``hand_pose (15 x 6D) + global_orient (6D)``.  The first valid detection per
+    hand-side per frame wins; later duplicates are ignored.
+
+    When ``person_id`` is given, only detections whose ``det.person_id`` matches
+    contribute — this lets a multi-person WiLoR H5 (carrying a ``person_id``
+    dataset written by :func:`sltk.tracking.write_person_ids`) be split per
+    person without an NLF companion.  ``person_id=None`` uses every detection
+    (single-person path).
+    """
+    T = det.num_frames
+    features = np.zeros((T, 2, 96), dtype=np.float32)
+    filter_pid = person_id is not None and det.person_id is not None
+
+    for t in range(T):
+        filled: set[int] = set()
+        for d in range(det.num_detections):
+            if not det.valid[t, d]:
+                continue
+            if filter_pid and int(det.person_id[t, d]) != person_id:
+                continue
+            slot = int(det.handedness[t, d])
+            if slot not in (0, 1) or slot in filled:
+                continue
+            filled.add(slot)
+            go_6d = matrix_to_rotation_6d(go_all[t, d].squeeze(0))
+            hp_6d = matrix_to_rotation_6d(hp_all[t, d].reshape(15, 3, 3)).reshape(15, 6)
+            features[t, slot] = np.concatenate([hp_6d.reshape(-1), go_6d])
+
+    return features
+
+
+def h5_to_features(file_path: Path, person_id: int | None = None) -> torch.Tensor:
     """Convert a WiLoR H5 file to a 192-dim feature tensor (per frame, 2 hands).
 
     Reads through the unified detection reader, so it works on both the
@@ -337,6 +377,10 @@ def h5_to_features(file_path: Path) -> torch.Tensor:
 
     Args:
         file_path: Path to the .h5 file.
+        person_id: When set, keep only hand detections tagged with this
+            ``person_id`` (requires a ``person_id`` dataset in the H5).  Used by
+            :func:`h5_to_features_multi_person_wilor` to build one tensor per
+            person.  ``None`` (default) uses every detection.
 
     Returns:
         Tensor of shape ``(num_frames, 192)``.
@@ -345,7 +389,6 @@ def h5_to_features(file_path: Path) -> torch.Tensor:
 
     det = load_detections(Path(file_path))
     num_frames = det.num_frames
-    features = np.zeros((num_frames, 2, 96), dtype=np.float32)
 
     go_all = det.params.get("mano/global_orient")  # (T, D, 1, 3, 3)
     hp_all = det.params.get("mano/hand_pose")  # (T, D, 15, 3, 3)
@@ -357,20 +400,71 @@ def h5_to_features(file_path: Path) -> torch.Tensor:
         )
         return torch.zeros((num_frames, 192), dtype=torch.float32)
 
-    for t in range(num_frames):
-        filled: set[int] = set()
-        for d in range(det.num_detections):
-            if not det.valid[t, d]:
-                continue
-            slot = int(det.handedness[t, d])
-            if slot not in (0, 1) or slot in filled:
-                continue
-            filled.add(slot)
-            go_6d = matrix_to_rotation_6d(go_all[t, d].squeeze(0))
-            hp_6d = matrix_to_rotation_6d(hp_all[t, d].reshape(15, 3, 3)).reshape(15, 6)
-            features[t, slot] = np.concatenate([hp_6d.reshape(-1), go_6d])
-
+    features = _fill_hand_features(det, go_all, hp_all, person_id=person_id)
     return torch.tensor(features, dtype=torch.float32).reshape(num_frames, -1)
+
+
+def h5_to_features_multi_person_wilor(
+    wilor_path: Path,
+    select_primary: bool = True,
+) -> dict[str, torch.Tensor]:
+    """Build per-person 192-dim features from a WiLoR H5 that carries person_id.
+
+    This is the WiLoR-only counterpart to :func:`h5_to_features_multi_person`:
+    it needs **no** NLF companion because it reads the ``person_id`` dataset
+    written back by :func:`sltk.tracking.write_person_ids` (from
+    :func:`sltk.tracking.match_wilor_hands`).  Hands tagged ``-1`` (unmatched)
+    are dropped.
+
+    Return contract matches :func:`h5_to_features_multi_person`:
+
+    * ``{"": tensor}`` when the file has no ``person_id``, only one person, or
+      ``select_primary=True`` with multiple persons (primary signer only).
+    * ``{"__person_0": t0, "__person_1": t1, ...}`` when ``select_primary=False``
+      and multiple persons are present, person_ids left-to-right.
+
+    Args:
+        wilor_path: WiLoR hand-pose H5 file (ideally patched with ``person_id``).
+        select_primary: Return only the primary signer when multiple persons are
+            present.  The primary is taken from the ``primary_person_id`` H5
+            attr, falling back to the lowest (leftmost) person_id.
+    """
+    from sltk.io.detections import load_detections
+
+    wilor_path = Path(wilor_path)
+    det = load_detections(wilor_path)
+    T = det.num_frames
+
+    go_all = det.params.get("mano/global_orient")
+    hp_all = det.params.get("mano/hand_pose")
+    if go_all is None or hp_all is None or det.handedness is None:
+        logger.warning("%s has no MANO/handedness data; returning zero features.", wilor_path.name)
+        return {"": torch.zeros((T, 192), dtype=torch.float32)}
+
+    # No per-detection person tags → nothing to split on; single-person result.
+    if det.person_id is None:
+        return {"": h5_to_features(wilor_path)}
+
+    pids = sorted(int(p) for p in np.unique(det.person_id) if p >= 0)
+    if len(pids) <= 1:
+        # 0 persons (all unmatched) or 1 person → single-person tensor, but still
+        # honour the person filter so unmatched hands don't leak in.
+        only = pids[0] if pids else None
+        feat = _fill_hand_features(det, go_all, hp_all, person_id=only)
+        return {"": torch.tensor(feat, dtype=torch.float32).reshape(T, -1)}
+
+    if select_primary:
+        primary = det.attrs.get("primary_person_id")
+        primary_pid = int(primary) if primary is not None and int(primary) in pids else pids[0]
+        feat = _fill_hand_features(det, go_all, hp_all, person_id=primary_pid)
+        return {"": torch.tensor(feat, dtype=torch.float32).reshape(T, -1)}
+
+    return {
+        f"__person_{pid}": torch.tensor(
+            _fill_hand_features(det, go_all, hp_all, person_id=pid), dtype=torch.float32
+        ).reshape(T, -1)
+        for pid in pids
+    }
 
 
 def load_h5_directory(dir_path: Path, recursive: bool = True) -> dict[str, torch.Tensor]:

@@ -17,7 +17,7 @@ import pytest
 
 torch = pytest.importorskip("torch")
 
-from sltk.extraction.base import decode_video_frames, read_video_frames  # noqa: E402
+from sltk.extraction.base import decode_video_frames, read_video_array  # noqa: E402
 from sltk.extraction.smplfx_deps.h5_adapters import (  # noqa: E402
     load_nlf_for_fitting,
     summarize_nlf_persons,
@@ -244,4 +244,4 @@ class TestDecodeVideoFrames:
         assert frames.shape[0] >= 1
         # decord and the OpenCV fallback must agree on the frame count so the
         # cross-modality indices stay aligned.
-        assert frames.shape[0] == read_video_frames(path).shape[0]
+        assert frames.shape[0] == read_video_array(path).shape[0]

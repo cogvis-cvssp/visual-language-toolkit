@@ -283,8 +283,22 @@ def pipeline(
                 features = seg.load_features(wilor_h5)
                 per_person = {"": features}
         else:
-            features = seg.load_features(wilor_h5)
-            per_person = {"": features}
+            # No NLF companion: use the WiLoR file's own ``person_id`` (if
+            # present) for multi-person splitting, else a single person.
+            from sltk.segmentation.h5_loader import h5_to_features_multi_person_wilor
+
+            try:
+                per_person = h5_to_features_multi_person_wilor(
+                    Path(wilor_h5), select_primary=select_primary
+                )
+            except Exception as e:
+                click.secho(
+                    f"  Warning: WiLoR feature loading via person_id failed ({e}); "
+                    "falling back to single-person path.",
+                    fg="yellow",
+                    err=True,
+                )
+                per_person = {"": seg.load_features(wilor_h5)}
 
         # predict() already applies label_fixes internally.
         all_predictions: dict[str, object] = {}

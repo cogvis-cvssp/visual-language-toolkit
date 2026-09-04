@@ -399,17 +399,6 @@ class WiLORProcessorOptimized:
         num_detections = boxes.shape[0]
         det_batch_size = self.config.det_batch_size
 
-        # Pre-process all detections using GPU ViTDet
-        # img_indices here are RELATIVE (0 to N-1) for correct indexing into frames
-        preprocessed = self.vitdet(
-            frames,
-            boxes,
-            is_right,
-            img_indices,
-            confidences,
-            rescale_factor=self.config.rescale_factor,
-        )
-
         # Output accumulators
         all_right = []
         all_img_idx = []
@@ -420,19 +409,25 @@ class WiLORProcessorOptimized:
         all_kpts_2d = []
         all_kpts_3d = []
 
-        # Process in batches for memory efficiency
+        # Process in batches for memory efficiency. Preprocessing (ViTDet crop
+        # extraction) is done *per batch* rather than once up front: it gathers a
+        # full-resolution source frame per detection, so preprocessing all
+        # detections at once can allocate tens of GiB on high-res clips and OOM.
+        # Doing it here makes det_batch_size the single knob that bounds both
+        # preprocessing and inference memory.
+        # img_indices are RELATIVE (0 to N-1) for correct indexing into frames.
         for batch_start in range(0, num_detections, det_batch_size):
             batch_end = min(batch_start + det_batch_size, num_detections)
 
-            # Slice preprocessed batch
-            batch = {
-                "img": preprocessed["img"][batch_start:batch_end],
-                "box_center": preprocessed["box_center"][batch_start:batch_end],
-                "box_size": preprocessed["box_size"][batch_start:batch_end],
-                "right": preprocessed["right"][batch_start:batch_end],
-                "img_idx": preprocessed["img_idx"][batch_start:batch_end],
-                "img_size": preprocessed["img_size"][batch_start:batch_end],
-            }
+            # Preprocess only this slice of detections
+            batch = self.vitdet(
+                frames,
+                boxes[batch_start:batch_end],
+                is_right[batch_start:batch_end],
+                img_indices[batch_start:batch_end],
+                confidences[batch_start:batch_end],
+                rescale_factor=self.config.rescale_factor,
+            )
 
             # Run WiLoR inference with AMP
             with torch.cuda.stream(self.inference_stream) if self.inference_stream else nullcontext():

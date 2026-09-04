@@ -1,9 +1,9 @@
 import numpy as np, torch
-import pytorch3d
-import pytorch3d.transforms
-from pytorch3d.transforms import matrix_to_axis_angle, axis_angle_to_matrix
 
-from .utils import matrix_to_euler_angles
+from .utils import (
+	matrix_to_euler_angles, euler_angles_to_matrix,
+	axis_angle_to_matrix, matrix_to_axis_angle,
+)
 
 
 def distanceL2(T1, T2, weights=None):
@@ -152,7 +152,7 @@ def matrix_to_axis(x):
 	"""
 	x: ... x 3 x 3
 	"""
-	return pytorch3d.transforms.matrix_to_axis_angle(x)
+	return matrix_to_axis_angle(x)
 
 
 def axis_to_euler_pytorch3d(axis_angles, convention='ZYX'):
@@ -161,8 +161,8 @@ def axis_to_euler_pytorch3d(axis_angles, convention='ZYX'):
 	"""
 	num_dim = axis_angles.ndim
 	assert num_dim == 2 or num_dim == 3, f"Expected axis_angles to have 2 or 3 dimensions, but got {num_dim}"
-	rot_mat = pytorch3d.transforms.axis_angle_to_matrix(axis_angles.reshape(len(axis_angles), -1, 3))
-	euler_angles = pytorch3d.transforms.matrix_to_euler_angles(rot_mat, convention=convention)
+	rot_mat = axis_angle_to_matrix(axis_angles.reshape(len(axis_angles), -1, 3))
+	euler_angles = matrix_to_euler_angles(rot_mat, convention=convention)
 	if num_dim == 2:
 		euler_angles = euler_angles.reshape(len(axis_angles), -1)
 	return euler_angles
@@ -173,7 +173,7 @@ def axis_to_6d_pytorch3d(axis_angles):
 	"""
 	num_dim = axis_angles.ndim
 	assert num_dim == 2 or num_dim == 3, f"Expected axis_angles to have 2 or 3 dimensions, but got {num_dim}"
-	rot_mat = pytorch3d.transforms.axis_angle_to_matrix(axis_angles.reshape(len(axis_angles), -1, 3))
+	rot_mat = axis_angle_to_matrix(axis_angles.reshape(len(axis_angles), -1, 3))
 	d6 = matrix_to_rotation_6d(rot_mat)
 	if num_dim == 2:
 		d6 = d6.reshape(len(axis_angles), -1)
@@ -185,7 +185,7 @@ def euler_to_6d_pytorch3d(euler_angles, convention='ZYX'):
 	"""
 	euler_angles: B x (NUM_JOINTS*3)
 	"""
-	rot_mat = pytorch3d.transforms.euler_angles_to_matrix(euler_angles.reshape(len(euler_angles), -1, 3), convention=convention)
+	rot_mat = euler_angles_to_matrix(euler_angles.reshape(len(euler_angles), -1, 3), convention=convention)
 	d6 = matrix_to_rotation_6d(rot_mat).flatten(1, -1)
 	return d6
 
@@ -196,7 +196,7 @@ def six_d_to_euler_pytorch(rot6d, convention='ZYX'):
 	rot_mat = rotation_6d_to_matrix(rot6d.reshape(len(rot6d), -1, 6))
 	# assert rot_mat.isnan().any() == False
 	# assert rot_mat.isinf().any() == False
-	eulers = pytorch3d.transforms.matrix_to_euler_angles(rot_mat, convention=convention).flatten(1, -1)
+	eulers = matrix_to_euler_angles(rot_mat, convention=convention).flatten(1, -1)
 	# assert eulers.isnan().any() == False
 	# assert eulers.isinf().any() == False
 

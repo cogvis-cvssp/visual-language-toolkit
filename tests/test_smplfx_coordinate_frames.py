@@ -60,46 +60,42 @@ def test_save_keypoints_uses_body_centred_features(
                 "keys": set(params.keys()),
             }
         )
-        if run_with_verts:
-            return (
-                {
-                    "joints": torch.full((2, 127, 3), 3.0),
-                    "vertices": torch.zeros((2, 10475, 3)),
-                },
-                object(),
-            )
-        return ({"joints": torch.full((2, 127, 3), 7.0)}, object())
+        # Both passes now use run_with_verts=False; return joints only.
+        return ({"joints": torch.full((2, 127, 3), 7.0 if "transl" in params else 3.0)}, object())
 
     _install_fake_utils_module(monkeypatch, fake_get_smplx_out)
 
     h5_path = tmp_path / "body_smplfx.h5"
-    loc_path = SMPLFXFitter._save_keypoints_h5(
+    SMPLFXFitter._save_keypoints_h5(
         smplx_kwargs={"dummy": 1},
         smplx_params=_mock_params(),
+        others={},
         output_path=h5_path,
         device="cpu",
     )
 
+    # Two getSMPLXOut calls: first camera-space (no verts), then body-centred (with verts)
     assert len(calls) == 2
     assert calls[0]["run_with_verts"] is False
-    assert calls[1]["run_with_verts"] is True
+    assert calls[1]["run_with_verts"] is False
+    # Camera-space call uses full params (including transl / global_orient)
     assert {"transl", "global_orient"}.issubset(calls[0]["keys"])
+    # Body-centred call strips transl and global_orient
     assert "transl" not in calls[1]["keys"]
     assert "global_orient" not in calls[1]["keys"]
 
     assert h5_path.exists()
     with h5py.File(str(h5_path), "r") as hf:
-        np.testing.assert_allclose(hf["joints3d"][:], 7.0)
+        # v2 schema: keypoints_3d shape is (T, D, J, 3) = (2, 1, 127, 3)
+        kp3d = hf["keypoints_3d"][:]
+        assert kp3d.shape == (2, 1, 127, 3)
+        np.testing.assert_allclose(kp3d, 7.0)
 
-    assert loc_path is not None
-    assert loc_path.exists()
-    try:
-        features = torch.load(str(loc_path), map_location="cpu", weights_only=True)
-    except TypeError:
-        features = torch.load(str(loc_path), map_location="cpu")
-    assert isinstance(features, torch.Tensor)
-    assert tuple(features.shape) == (2, 1268, 3)
-    torch.testing.assert_close(features[:, :127, :], torch.full((2, 127, 3), 3.0))
+        # location_features: joints-only (T, 127, 3), body-centred
+        assert "location_features" in hf
+        loc = hf["location_features"][:]
+        assert loc.shape == (2, 127, 3)
+        np.testing.assert_allclose(loc, 3.0)
 
 
 def test_save_keypoints_still_writes_h5_when_body_centred_export_fails(
@@ -107,7 +103,8 @@ def test_save_keypoints_still_writes_h5_when_body_centred_export_fails(
     tmp_path: Path,
 ) -> None:
     """Failure in body-centred vertex pass should not break camera-space H5 output."""
-    calls: list[bool] = []
+
+    call_count = 0
 
     def fake_get_smplx_out(
         smplx_kwargs: dict,
@@ -116,24 +113,30 @@ def test_save_keypoints_still_writes_h5_when_body_centred_export_fails(
         BS: int = 512,
         run_with_verts: bool = True,
     ) -> tuple[dict[str, torch.Tensor], object]:
-        del smplx_kwargs, device, params, BS
-        calls.append(run_with_verts)
-        if run_with_verts:
-            raise RuntimeError("vertex pass failed")
+        nonlocal call_count
+        del smplx_kwargs, device, BS
+        call_count += 1
+        if call_count == 2:
+            raise RuntimeError("body-centred pass failed")
         return ({"joints": torch.full((2, 127, 3), 11.0)}, object())
 
     _install_fake_utils_module(monkeypatch, fake_get_smplx_out)
 
     h5_path = tmp_path / "body_smplfx.h5"
-    loc_path = SMPLFXFitter._save_keypoints_h5(
+    SMPLFXFitter._save_keypoints_h5(
         smplx_kwargs={"dummy": 1},
         smplx_params=_mock_params(),
+        others={},
         output_path=h5_path,
         device="cpu",
     )
 
-    assert calls == [False, True]
-    assert loc_path is None
+    assert call_count == 2
     assert h5_path.exists()
     with h5py.File(str(h5_path), "r") as hf:
-        np.testing.assert_allclose(hf["joints3d"][:], 11.0)
+        # Camera-space joints still written despite body-centred pass failing
+        kp3d = hf["keypoints_3d"][:]
+        assert kp3d.shape == (2, 1, 127, 3)
+        np.testing.assert_allclose(kp3d, 11.0)
+        # location_features absent when second pass raises
+        assert "location_features" not in hf

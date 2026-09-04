@@ -81,6 +81,13 @@ WEIGHT_PATHS_RELATIVE = {
     # EHM asset directories (directories, not files — resolved from env or cache)
     "smplx_assets_dir": "nlf",
     "flame_assets_dir": "teaser/flame_assets",
+    # SMPLFX — resolved from cache structure created under smplfx/
+    # _resolve_weight_paths takes resolved.parent.parent as model_path, so
+    # SMPLX loads from  smplfx/smplx/  and FLAME from  smplfx/flame/
+    "smplfx_model": "smplfx/smplx/SMPLX_NEUTRAL.npz",
+    "smplfx_flame_masks": "teaser/flame_assets/FLAME_masks.pkl",
+    "smplfx_flame_corr": "nlf/SMPL-X__FLAME_vertex_ids.npy",
+    "smplfx_segmentation": "nlf/smplx_vert_segmentation.json",
 }
 
 # Default paths within the bundled weights directory
@@ -168,15 +175,24 @@ def get_weight_path(name: str, custom_path: str | None = None) -> Path | None:
 
     # Check HF cache directory
     try:
-        from sltk.weights.hub import WEIGHT_TO_MODEL, get_cache_dir
+        from sltk.weights.hub import _DEFAULT_CACHE_DIR, WEIGHT_TO_MODEL, get_cache_dir
     except (ImportError, ModuleNotFoundError):
         return None
 
     rel_path = WEIGHT_PATHS_RELATIVE.get(name)
     if rel_path:
-        cached = get_cache_dir() / rel_path
+        cache_dir = get_cache_dir()
+        cached = cache_dir / rel_path
         if cached.exists():
             return cached
+        # SLTK_WEIGHTS_DIR may redirect get_cache_dir() to a directory that
+        # doesn't contain this particular weight; fall back to the default
+        # cache location (~/.cache/sltk/weights/) so weights placed there by
+        # earlier downloads are still found.
+        if cache_dir != _DEFAULT_CACHE_DIR:
+            default_cached = _DEFAULT_CACHE_DIR / rel_path
+            if default_cached.exists():
+                return default_cached
 
     # Auto-download from HF Hub if this is a known model weight
     model = WEIGHT_TO_MODEL.get(name)

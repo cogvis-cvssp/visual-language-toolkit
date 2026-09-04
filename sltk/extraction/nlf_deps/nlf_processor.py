@@ -502,6 +502,7 @@ class NLFProcessorOptimized:
         self,
         frames: torch.Tensor,
         base_frame_idx: int = 0,
+        progress=None,
     ) -> Optional[Dict[str, Union[np.ndarray, Dict]]]:
         """
         Full pipeline: Send frames to NLF which does detection + SMPLX estimation internally.
@@ -513,6 +514,10 @@ class NLFProcessorOptimized:
         Args:
             frames: (N, H, W, 3) uint8 tensor on GPU
             base_frame_idx: Starting frame index for output img_idx
+            progress: Optional external ``tqdm`` bar to advance by the number of
+                frames processed per batch.  When provided, no internal bar is
+                created (so a chunked caller can show a single clip-wide bar);
+                when ``None``, a local per-call "NLF inference" bar is shown.
 
         Returns:
             Dictionary with all SMPLX estimation results, or None if no persons detected.
@@ -529,8 +534,6 @@ class NLFProcessorOptimized:
             "img_idx": [],
         }
 
-        from tqdm import tqdm
-
         num_frames = frames.shape[0]
 
         # OPTIMIZATION: Batch multiple frames together (reduces model call overhead)
@@ -539,10 +542,22 @@ class NLFProcessorOptimized:
         nlf_batch_size = min(32, num_frames)  # Process as many frames as possible
         n_batches = (num_frames + nlf_batch_size - 1) // nlf_batch_size
 
-        for batch_start in tqdm(
-            range(0, num_frames, nlf_batch_size), total=n_batches, desc="NLF inference"
-        ):
+        # Show a local bar only when the caller isn't driving its own; a chunked
+        # caller passes ``progress`` so a single clip-wide bar advances smoothly
+        # (per batch) instead of a duplicate bar that jumps once per chunk.
+        if progress is None:
+            from tqdm import tqdm
+
+            batch_iter = tqdm(
+                range(0, num_frames, nlf_batch_size), total=n_batches, desc="NLF inference"
+            )
+        else:
+            batch_iter = range(0, num_frames, nlf_batch_size)
+
+        for batch_start in batch_iter:
             batch_end = min(batch_start + nlf_batch_size, num_frames)
+            if progress is not None:
+                progress.update(batch_end - batch_start)
             batch_frames = frames[batch_start:batch_end]
 
             # Convert batch to NLF format: (B, H, W, 3) uint8 → (B, 3, H, W) float32

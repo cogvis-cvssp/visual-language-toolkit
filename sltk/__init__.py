@@ -14,11 +14,18 @@ Quick Start:
 
 __version__ = "0.1.12"
 
-# Attach a NullHandler so the library never configures logging itself
+# Attach a NullHandler as a floor so SLTK never errors on a missing handler
 # (https://docs.python.org/3/howto/logging.html#library-config).
 import logging
 
 logging.getLogger("sltk").addHandler(logging.NullHandler())
+
+# SLTK logs to stderr at INFO by default.  Override the level with
+# SLTK_LOG_LEVEL (e.g. DEBUG, WARNING) or disable it entirely with
+# SLTK_LOG_LEVEL=none — see sltk.setup_logging() to reconfigure at runtime.
+from sltk.logging_utils import configure_from_env, setup_logging
+
+configure_from_env()
 
 # Core data structures
 from sltk.data.core import PoseSequence, Sample, Segment, SegmentList
@@ -76,6 +83,7 @@ __all__ = [
     "load_poses",
     "read_elan",
     "normalize",
+    "setup_logging",
     # Exceptions
     "SLTKError",
     "ConfigurationError",

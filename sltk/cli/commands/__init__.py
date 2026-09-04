@@ -21,6 +21,7 @@ from sltk.cli.commands.inspect import convert, formats, info
 from sltk.cli.commands.nms import nms
 from sltk.cli.commands.pipeline import pipeline
 from sltk.cli.commands.segment import segment, spot
+from sltk.cli.commands.smplfx import smplfx
 
 __all__ = [
     "annotation_formats",
@@ -36,6 +37,7 @@ __all__ = [
     "nms",
     "pipeline",
     "segment",
+    "smplfx",
     "spot",
     "to_elan",
     "validate_annotations",

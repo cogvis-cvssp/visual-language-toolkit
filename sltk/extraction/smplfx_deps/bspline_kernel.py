@@ -234,90 +234,55 @@ class NeuralSplineFilter(nn.Module):
 
 
 class NeuralSplineFilterDecoder(nn.Module):
-    def __init__(self, input_length, input_dim, chunk_size=10000, spacing=4, constraints=None, 
+    def __init__(self, input_length, input_dim, chunk_size=10000, spacing=4, constraints=None,
                  init_cp_params=None, init_params=None, apply_constraints_before_decode=True):
         super().__init__()
-        
+
         self.input_length = input_length
         self.input_dim = input_dim
         self.spacing = spacing
         self.chunk_size = chunk_size
         self.apply_constraints_before_decode = apply_constraints_before_decode
-        if not apply_constraints_before_decode:
-            print("SplineDecoder: Applying constraints AFTER decoding.")
-        
-        # 1. Calculation (Trust the Math, not the User arg)
-        # We calculate exactly how many chunks cover the input_length
-        self.total_knots = int(np.ceil(input_length / spacing)) + 4 
-        self.knots_per_chunk = int(np.ceil(chunk_size / spacing))
-        self.num_chunks = int(np.ceil(self.total_knots / self.knots_per_chunk))
-        
-        print(f"SplineDecoder: Initialized {self.num_chunks} chunks for {self.total_knots} total knots.")
 
-        # --- PREPARE INITIALIZATION DATA ---
+        self.total_knots = int(np.ceil(input_length / spacing)) + 1
+        self.knots_per_chunk = int(np.ceil(chunk_size / spacing))
+        frames_per_chunk = self.knots_per_chunk * self.spacing
+        self.num_chunks = int(np.ceil(self.input_length / frames_per_chunk))
+
         init_tensor = None
-        
+
         if init_cp_params is not None:
-            # User gave sparse knots
             init_tensor = init_cp_params
             if init_tensor.dim() == 2: init_tensor = init_tensor.permute(1, 0).unsqueeze(0)
-                
+
         elif init_params is not None:
-            # User gave dense frames (T, D) -> We downsample to knots
-            # Ensure shape (1, D, T)
-            if init_params.dim() == 2: 
+            if init_params.dim() == 2:
                 x = init_params.permute(1, 0).unsqueeze(0)
             else:
                 x = init_params
-
-            # --- THE FIX ---
-            # 1. Create a grid of time indices: 0, 4, 8, ...
-            # Shape: (1, 1, K)
             indices = torch.arange(self.total_knots, device=x.device) * self.spacing
-            
-            # 2. Handle the "Padding Knots" at the end
-            # The indices will eventually go past the end of the video (e.g. index 104 for a 100-frame video).
-            # We CLAMP them to the last valid frame (Replication Padding).
             indices = torch.clamp(indices, max=self.input_length - 1)
-            
-            # 3. Gather the values
-            # x is (1, D, T). We select specific columns.
-            # Result: (1, D, K)
             init_tensor = x[..., indices.long()]
-            
-            print(f"SplineDecoder: Sampled init params with stride {self.spacing}. Fixed time alignment.")
 
-        # 2. HANDLE CONSTRAINTS (Inverse Sigmoid)
         self.with_constraints = constraints is not None
         if self.with_constraints:
             self.register_buffer('constraints_min', constraints[:,0].view(1, -1, 1))
             self.register_buffer('constraints_diff', (constraints[:,1] - constraints[:,0]).view(1, -1, 1))
-            
             if init_tensor is not None:
-                # Value -> Logit conversion logic is CORRECT.
-                # It prevents the initialization from drifting when sigmoid is applied later.
-                min_v = self.constraints_min
-                diff_v = self.constraints_diff
                 eps = 1e-6
-                
-                init_normalized = (init_tensor - min_v) / (diff_v + eps)
+                init_normalized = (init_tensor - self.constraints_min) / (self.constraints_diff + eps)
                 init_normalized = torch.clamp(init_normalized, eps, 1.0 - eps)
                 init_tensor = torch.log(init_normalized / (1.0 - init_normalized))
-                print("SplineDecoder: Converted initialization data to Logit Space.")
 
-        # 3. CREATE CHUNKS
         self.chunks = nn.ParameterList()
-        
         for i in range(self.num_chunks):
             start_k = i * self.knots_per_chunk
-            end_k = min((i + 1) * self.knots_per_chunk, self.total_knots)
+            # Last chunk absorbs remaining knots — avoids a degenerate 1-knot trailing chunk.
+            end_k = self.total_knots if i == self.num_chunks - 1 else (i + 1) * self.knots_per_chunk
             size = end_k - start_k
-            
             if size > 0:
                 if init_tensor is not None:
-                    # Clone is critical so gradients don't leak back to init_tensor
-                    chunk_data = init_tensor[..., start_k:end_k].clone()
-                    p = nn.Parameter(chunk_data)
+                    p = nn.Parameter(init_tensor[..., start_k:end_k].clone())
                 else:
                     p = nn.Parameter(torch.zeros(1, input_dim, size))
                 self.chunks.append(p)
@@ -328,85 +293,49 @@ class NeuralSplineFilterDecoder(nn.Module):
         if chunk_idx < 0 or chunk_idx >= len(self.chunks):
             raise ValueError(f"Chunk index {chunk_idx} out of bounds")
 
-        # --- 1. Fetch & Stitch Knots ---
         core_knots = self.chunks[chunk_idx]
-        
-        # Why pad_k=2? 
-        # Kernel size is 4*spacing. Radius is 2*spacing.
-        # We need 2 knots of context to cover that radius.
-        pad_k = 2 
-        
+        pad_k = 2
         knots_to_decode = [core_knots]
-        
-        # Padding Logic (Correct B-Spline Boundary conditions)
+
         if chunk_idx > 0:
-            knots_to_decode.insert(0, self.chunks[chunk_idx - 1][..., -pad_k:])
+            # Detach: prevents this chunk's backward from double-updating the previous
+            # chunk's boundary knots (they were already updated in that chunk's pass).
+            knots_to_decode.insert(0, self.chunks[chunk_idx - 1][..., -pad_k:].detach())
         else:
-            # knots_to_decode.insert(0, core_knots[..., :1].repeat(1, 1, pad_k)) # Clamp Start
             if core_knots.shape[-1] >= 2:
-                p_0 = core_knots[..., 0:1]      # (1, D, 1)
-                p_1 = core_knots[..., 1:2]      # (1, D, 1)
-                slope = p_1 - p_0               # Velocity
-                
-                # Extrapolation Ramp: [1, 2] -> We want P_-1, P_-2
+                p_0 = core_knots[..., 0:1]
+                slope = core_knots[..., 1:2] - p_0
                 ramp = torch.arange(1, pad_k + 1, device=core_knots.device).view(1, 1, -1)
-                
-                # Backwards: P_pad = P_0 - slope * ramp
-                # Note: ramp is 1, 2. So we get P0-v, P0-2v. Correct.
-                # We need to flip it so it connects: [P_-2, P_-1] -> [P_0...]
-                padding = p_0 - (slope * ramp)
-                padding = torch.flip(padding, dims=[-1]) 
-                
-                knots_to_decode.insert(0, padding)
+                knots_to_decode.insert(0, torch.flip(p_0 - slope * ramp, dims=[-1]))
             else:
                 knots_to_decode.insert(0, core_knots[..., :1].repeat(1, 1, pad_k))
 
         if chunk_idx < len(self.chunks) - 1:
-            knots_to_decode.append(self.chunks[chunk_idx + 1][..., :pad_k])
+            # Detach: prevents this chunk's backward from updating the next chunk's boundary.
+            knots_to_decode.append(self.chunks[chunk_idx + 1][..., :pad_k].detach())
         else:
-            # knots_to_decode.append(core_knots[..., -1:].repeat(1, 1, pad_k)) # Clamp End
-            # We must Extrapolate velocity forwards to avoid "Zero Velocity Wall"
             if core_knots.shape[-1] >= 2:
-                p_last = core_knots[..., -1:]      # (1, D, 1)
-                p_prev = core_knots[..., -2:-1]    # (1, D, 1)
-                slope = p_last - p_prev            # Velocity
-                
-                # Extrapolation Ramp: [1, 2]
+                p_last = core_knots[..., -1:]
+                slope = p_last - core_knots[..., -2:-1]
                 ramp = torch.arange(1, pad_k + 1, device=core_knots.device).view(1, 1, -1)
-                
-                # Forwards: P_pad = P_last + slope * ramp
-                padding = p_last + (slope * ramp)
-                
-                knots_to_decode.append(padding)
+                knots_to_decode.append(p_last + slope * ramp)
             else:
                 knots_to_decode.append(core_knots[..., -1:].repeat(1, 1, pad_k))
-            
 
         knots_window = torch.cat(knots_to_decode, dim=-1)
 
-        # --- 2. Constraints ---
         if self.with_constraints and self.apply_constraints_before_decode:
             knots_window = torch.sigmoid(knots_window) * self.constraints_diff + self.constraints_min
 
-        # --- 3. Decode ---
-        # Output shape is approx: (Knots * Spacing)
         decoded_window = self.decoder(knots_window)
-        
-        # --- 4. Crop (The most important math) ---
-        # We added 'pad_k' knots to the left. 
-        # Since decoder is centered, we must trim exactly 'pad_k * spacing' frames.
+
         frames_to_crop_left = pad_k * self.spacing
         valid_length = core_knots.shape[-1] * self.spacing
-        
         decoded_frames = decoded_window[..., frames_to_crop_left : frames_to_crop_left + valid_length]
-        
-        # --- 5. Global Boundary Safety ---
-        # If the last chunk overshoots the original input_length, trim it.
+
         global_start_frame = chunk_idx * self.knots_per_chunk * self.spacing
-        
         if global_start_frame + decoded_frames.shape[-1] > self.input_length:
-             valid_len = self.input_length - global_start_frame
-             decoded_frames = decoded_frames[..., :valid_len]
+            decoded_frames = decoded_frames[..., : self.input_length - global_start_frame]
 
         assert len(decoded_frames) == 1
         if self.with_constraints and (not self.apply_constraints_before_decode):

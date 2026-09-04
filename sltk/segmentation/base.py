@@ -259,6 +259,19 @@ class BaseSegmenter(ABC):
                         label = suffix or " (single person)"
                         logger.info("Segmenting %s%s (%d frames)", f.stem, label, features.shape[0])
                     predictions[key] = self.predict(features, include_begin=include_begin)
+            elif self.input_spec.source_format == "wilor":
+                # No NLF companion, but a WiLoR file may itself carry a
+                # ``person_id`` dataset (patched by tracking.write_person_ids);
+                # split per person when present, else a single {"": tensor}.
+                from sltk.segmentation.h5_loader import h5_to_features_multi_person_wilor
+
+                per_person = h5_to_features_multi_person_wilor(f, select_primary=select_primary)
+                for suffix, features in per_person.items():
+                    key = f.stem + suffix
+                    if self.config.verbose:
+                        label = suffix or " (single person)"
+                        logger.info("Segmenting %s%s (%d frames)", f.stem, label, features.shape[0])
+                    predictions[key] = self.predict(features, include_begin=include_begin)
             else:
                 features = self.load_features(f)
                 if self.config.verbose:

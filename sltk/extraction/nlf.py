@@ -53,6 +53,9 @@ class NLFConfig(ExtractionConfig):
         img_batch_size: Cropped person images per NLF inference batch.
             Reduce if running out of GPU memory.
         det_batch_size: Frames per YOLO detection batch.
+        max_truncation: Maximum number of video frames decoded and processed at
+            once.  The video is handled in chunks of this size so peak host/GPU
+            memory stays bounded regardless of clip length.
         detection_confidence: Minimum YOLO confidence for person bounding
             boxes.
         use_amp: Use automatic mixed precision (float16) for faster inference.
@@ -69,6 +72,7 @@ class NLFConfig(ExtractionConfig):
     detection_confidence: float = 0.05
     img_batch_size: int = 64
     det_batch_size: int = 64
+    max_truncation: int = 1000
 
     # SMPLX parameters
     num_betas: int = 10
@@ -198,30 +202,77 @@ class NLFExtractor(PoseExtractor):
 
         try:
             import torch
+            from tqdm import tqdm
 
-            # Use GPU video decoding if available
-            if self.config.use_gpu_decode:
-                frames = self._decode_video_gpu(
-                    video_path, start_frame=start_frame, end_frame=end_frame
-                )
-            else:
-                from sltk.extraction.base import read_video_frames
+            from sltk.extraction.base import get_frame_count, merge_detection_results
 
-                raw_frames = read_video_frames(
-                    video_path, start_frame=start_frame, end_frame=end_frame
+            # Process the clip in chunks of ``max_truncation`` frames so peak
+            # host/GPU memory stays bounded instead of decoding the whole video
+            # up front.
+            total_frames = get_frame_count(video_path)
+            if end_frame is not None:
+                total_frames = min(total_frames, end_frame)
+            n_to_process = max(0, total_frames - start_frame)
+
+            chunk_size = self.config.max_truncation
+            all_results: list[dict] = []
+            # ``processed`` is the running 0-based offset within the decoded
+            # subset; process_frames adds it as base_frame_idx so merged img_idx
+            # span [0, processed) and align with the dense (T, 55, 3) layout.
+            processed = 0
+
+            pbar = tqdm(total=n_to_process, desc="NLF inference")
+            for chunk_start in range(start_frame, start_frame + n_to_process, chunk_size):
+                chunk_end = min(chunk_start + chunk_size, start_frame + n_to_process)
+
+                # Silence the per-chunk decode bar; the outer pbar is the single
+                # source of progress for the whole clip.
+                if self.config.use_gpu_decode:
+                    frames = self._decode_video_gpu(
+                        video_path,
+                        start_frame=chunk_start,
+                        end_frame=chunk_end,
+                        show_progress=False,
+                    )
+                else:
+                    from sltk.extraction.base import read_video_array
+
+                    raw_frames = read_video_array(
+                        video_path,
+                        start_frame=chunk_start,
+                        end_frame=chunk_end,
+                        show_progress=False,
+                    )
+                    frames = torch.from_numpy(raw_frames).to(self.config.device)
+
+                n_chunk = int(frames.shape[0])
+                if n_chunk == 0:
+                    break
+
+                # Pass the clip-wide bar so it advances per inference batch
+                # (smoothly) rather than jumping once per chunk.
+                chunk_result = self._processor.process_frames(
+                    frames, base_frame_idx=processed, progress=pbar
                 )
-                frames = torch.from_numpy(raw_frames).to(self.config.device)
+
+                del frames
+                if torch.cuda.is_available():
+                    torch.cuda.empty_cache()
+
+                if chunk_result is not None:
+                    all_results.append(chunk_result)
+
+                processed += n_chunk
+            pbar.close()
 
             # The decoded length is authoritative for per-frame alignment;
             # CAP_PROP_FRAME_COUNT (info["num_frames"]) can disagree and would
             # mis-size the dense layout and the H5 ``num_frames`` attr that the
             # SMPLFX adapter scatters detections into.
-            info["num_frames"] = int(frames.shape[0])
+            info["num_frames"] = processed
 
-            # Process frames
-            results = self._processor.process_frames(frames, base_frame_idx=0)
-            if results is None:
-                results = {}
+            # Merge chunk results
+            results = merge_detection_results(all_results) if all_results else {}
 
             # Convert to PoseSequence
             poses = self._results_to_poses(results, info["fps"], info["num_frames"])
@@ -257,6 +308,7 @@ class NLFExtractor(PoseExtractor):
         video_path: Path,
         start_frame: int = 0,
         end_frame: int | None = None,
+        show_progress: bool = True,
     ) -> torch.Tensor:
         """Decode video using GPU acceleration (falls back to CPU on non-CUDA)."""
         from sltk.utils.device import is_cuda_device
@@ -264,9 +316,14 @@ class NLFExtractor(PoseExtractor):
         if not is_cuda_device(self.config.device):
             import torch
 
-            from sltk.extraction.base import read_video_frames
+            from sltk.extraction.base import read_video_array
 
-            frames = read_video_frames(video_path, start_frame=start_frame, end_frame=end_frame)
+            frames = read_video_array(
+                video_path,
+                start_frame=start_frame,
+                end_frame=end_frame,
+                show_progress=show_progress,
+            )
             return torch.from_numpy(frames).to(self.config.device)
 
         try:
@@ -299,9 +356,14 @@ class NLFExtractor(PoseExtractor):
                 "GPU video decode failed, using CPU fallback: %s", e
             )
 
-            from sltk.extraction.base import read_video_frames
+            from sltk.extraction.base import read_video_array
 
-            frames = read_video_frames(video_path, start_frame=start_frame, end_frame=end_frame)
+            frames = read_video_array(
+                video_path,
+                start_frame=start_frame,
+                end_frame=end_frame,
+                show_progress=show_progress,
+            )
             return torch.from_numpy(frames).to(self.config.device)
 
     def _results_to_poses(
@@ -456,9 +518,9 @@ class NLFExtractor(PoseExtractor):
         if self.config.use_gpu_decode:
             frames = self._decode_video_gpu(video_path)
         else:
-            from sltk.extraction.base import read_video_frames
+            from sltk.extraction.base import read_video_array
 
-            raw_frames2 = read_video_frames(video_path)
+            raw_frames2 = read_video_array(video_path)
             frames = torch.from_numpy(raw_frames2).to(self.config.device)
 
         results = self._processor.process_frames(frames, base_frame_idx=0)

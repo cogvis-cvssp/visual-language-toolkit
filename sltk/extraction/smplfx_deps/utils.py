@@ -1,4 +1,5 @@
 import torch
+import torch.nn.functional as F
 import numpy as np
 import matplotlib.pyplot as plt
 import pdb
@@ -208,6 +209,94 @@ def matrix_to_euler_angles(matrix: torch.Tensor, convention: str) -> torch.Tenso
 	return torch.stack(o, -1)
 
 
+# ---------------------------------------------------------------------------
+# Axis-angle ↔ matrix conversions (pure torch, no pytorch3d dependency).
+# Ported from pytorch3d.transforms (BSD licence).
+# ---------------------------------------------------------------------------
+
+def _copysign(a: torch.Tensor, b: torch.Tensor) -> torch.Tensor:
+	signs_differ = (a < 0) != (b < 0)
+	return torch.where(signs_differ, -a, a)
+
+def _sqrt_positive_part(x: torch.Tensor) -> torch.Tensor:
+	ret = torch.zeros_like(x)
+	positive_mask = x > 0
+	if torch.is_grad_enabled():
+		ret[positive_mask] = torch.sqrt(x[positive_mask])
+	else:
+		ret = torch.where(positive_mask, torch.sqrt(x.clamp(min=0)), ret)
+	return ret
+
+def axis_angle_to_quaternion(axis_angle: torch.Tensor) -> torch.Tensor:
+	"""Axis-angle (..., 3) → unit quaternion (..., 4) as (w, x, y, z)."""
+	angles = torch.norm(axis_angle, p=2, dim=-1, keepdim=True).clamp_min(1e-8)
+	half_angles = angles * 0.5
+	small = angles < 1e-6
+	sin_half_over_angles = torch.where(
+		small,
+		0.5 - angles * angles / 48,
+		torch.sin(half_angles) / angles,
+	)
+	return torch.cat([torch.cos(half_angles), axis_angle * sin_half_over_angles], dim=-1)
+
+def quaternion_to_matrix(quaternions: torch.Tensor) -> torch.Tensor:
+	"""Unit quaternions (..., 4) as (w, x, y, z) → rotation matrices (..., 3, 3)."""
+	r, i, j, k = torch.unbind(quaternions, -1)
+	two_s = 2.0 / (quaternions * quaternions).sum(-1)
+	o = torch.stack([
+		1 - two_s * (j * j + k * k),
+		two_s * (i * j - k * r),
+		two_s * (i * k + j * r),
+		two_s * (i * j + k * r),
+		1 - two_s * (i * i + k * k),
+		two_s * (j * k - i * r),
+		two_s * (i * k - j * r),
+		two_s * (j * k + i * r),
+		1 - two_s * (i * i + j * j),
+	], -1)
+	return o.reshape(quaternions.shape[:-1] + (3, 3))
+
+def axis_angle_to_matrix(axis_angle: torch.Tensor) -> torch.Tensor:
+	"""Axis-angle (..., 3) → rotation matrix (..., 3, 3)."""
+	return quaternion_to_matrix(axis_angle_to_quaternion(axis_angle))
+
+def matrix_to_quaternion(matrix: torch.Tensor) -> torch.Tensor:
+	"""Rotation matrix (..., 3, 3) → unit quaternion (..., 4) as (w, x, y, z)."""
+	batch_dim = matrix.shape[:-2]
+	m00, m01, m02, m10, m11, m12, m20, m21, m22 = torch.unbind(
+		matrix.reshape(batch_dim + (9,)), dim=-1
+	)
+	q_abs = _sqrt_positive_part(torch.stack([
+		1.0 + m00 + m11 + m22,
+		1.0 + m00 - m11 - m22,
+		1.0 - m00 + m11 - m22,
+		1.0 - m00 - m11 + m22,
+	], dim=-1))
+	x0, x1, x2, x3 = torch.unbind(q_abs, dim=-1)
+	q = torch.stack([
+		x0,
+		_copysign(x1, m21 - m12),
+		_copysign(x2, m02 - m20),
+		_copysign(x3, m10 - m01),
+	], dim=-1)
+	return torch.nn.functional.normalize(q, dim=-1)
+
+def quaternion_to_axis_angle(quaternions: torch.Tensor) -> torch.Tensor:
+	"""Unit quaternions (..., 4) as (w, x, y, z) → axis-angle (..., 3)."""
+	norms = torch.norm(quaternions[..., 1:], p=2, dim=-1, keepdim=True)
+	half_angles = torch.atan2(norms, quaternions[..., :1])
+	angles = 2 * half_angles
+	small = angles.abs() < 1e-6
+	sin_half_over_angles = torch.where(
+		small, torch.full_like(angles, 0.5), torch.sin(half_angles) / angles
+	)
+	return quaternions[..., 1:] / sin_half_over_angles
+
+def matrix_to_axis_angle(matrix: torch.Tensor) -> torch.Tensor:
+	"""Rotation matrix (..., 3, 3) → axis-angle (..., 3)."""
+	return quaternion_to_axis_angle(matrix_to_quaternion(matrix))
+
+
 def convertMMPoseScores2WeightsOpenPose133(weights, face_idxs, hand_idxs, body_idxs, low_q_face=0.05, high_q_face=0.95, low_q_body=0.05, high_q_body=0.95, low_q_hand=0.05, high_q_hand=0.95, verbose=False, normalize_min_body=None, normalize_min_hand=None):
 	assert weights.ndim == 3 or weights.ndim == 4, 'weights should have shape (B, T, 133) or (B, T, 133, 1)'
 	weights[:,:,face_idxs] = convertMMPoseScores2Weights(weights[:,:,face_idxs], low_q=low_q_face, high_q=high_q_face, verbose=verbose)
@@ -231,7 +320,8 @@ def convertMMPoseScores2Weights(weights, normalize_min=None, normalize_max=None,
 		normalize_min = torch.sort(weights.flatten()).values[int(num_weights * low_q)].item()
 	if normalize_max is None:
 		normalize_max = torch.sort(weights.flatten()).values[int(num_weights * high_q)].item()
-	assert normalize_max > normalize_min, 'normalize_max must be greater than normalize_min'
+	if normalize_max <= normalize_min:
+		return torch.zeros_like(weights)
 	weights = (weights - normalize_min) / (normalize_max - normalize_min)
 	weights = weights.clamp(0, 1)
 	weights = weights.pow(gamma)
@@ -308,3 +398,40 @@ def fastKNN_batched(x, y, k, exclude_self=False):
     dists_all = dists_all.sqrt()  # convert from squared distance
 
     return knn, dists_all
+
+
+def interpolateTensors(tensor1, tensor2, target_length, is_rotation_mat):
+    """Linear interpolation between two tensors; Gram-Schmidt for rotation matrices."""
+    is_torch = torch.is_tensor(tensor1)
+    linspace = torch.linspace(0, 1, target_length + 2) if is_torch else np.linspace(0, 1, target_length + 2)
+    if is_torch:
+        linspace = linspace.to(tensor1.device).to(tensor1.dtype)
+    extra_dims = tensor1.ndim - 1
+    for _ in range(extra_dims):
+        linspace = linspace.unsqueeze(-1) if is_torch else linspace[..., None]
+
+    if is_rotation_mat:
+        assert tensor1.shape[-2:] == (3, 3)
+        if is_torch:
+            t1 = tensor1[..., :2, :].clone().reshape(*tensor1.shape[:-2], 6)
+            t2 = tensor2[..., :2, :].clone().reshape(*tensor2.shape[:-2], 6)
+        else:
+            t1 = tensor1[..., :2, :].copy().reshape(*tensor1.shape[:-2], 6)
+            t2 = tensor2[..., :2, :].copy().reshape(*tensor2.shape[:-2], 6)
+        linspace = linspace.squeeze(-1)
+        tensor = (1 - linspace) * t1[None] + linspace * t2[None]
+        tensor = tensor[1:-1]
+        if not is_torch:
+            tensor = torch.from_numpy(tensor).float()
+        d6 = tensor.view(*tensor.shape[:-1], 2, 3)
+        a1, a2 = d6[..., 0, :], d6[..., 1, :]
+        b1 = F.normalize(a1, dim=-1)
+        b2 = F.normalize(a2 - (b1 * a2).sum(-1, keepdim=True) * b1, dim=-1)
+        b3 = torch.cross(b1, b2, dim=-1)
+        result = torch.stack((b1, b2, b3), dim=-2)
+        if not is_torch:
+            result = result.numpy().astype(tensor1.dtype)
+        return result
+
+    tensor = (1 - linspace) * tensor1[None] + linspace * tensor2[None]
+    return tensor[1:-1]
