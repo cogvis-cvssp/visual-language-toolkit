@@ -34,10 +34,10 @@ from sltk.extraction.smplfx_fitting import (
     _clip_first_dim,
 )
 
-
 # ---------------------------------------------------------------------------
 # SMPLFXFittingConfig
 # ---------------------------------------------------------------------------
+
 
 class TestSMPLFXFittingConfig:
     def test_defaults(self):
@@ -79,6 +79,7 @@ class TestSMPLFXFittingConfig:
 # FittingResult
 # ---------------------------------------------------------------------------
 
+
 class TestFittingResult:
     def test_named_fields(self, tmp_path):
         p = tmp_path / "out.h5"
@@ -96,6 +97,7 @@ class TestFittingResult:
 # ---------------------------------------------------------------------------
 # _clip_first_dim
 # ---------------------------------------------------------------------------
+
 
 class TestClipFirstDim:
     def test_tensor_clips(self):
@@ -132,6 +134,7 @@ class TestClipFirstDim:
 # ---------------------------------------------------------------------------
 # _align_smpl_translation
 # ---------------------------------------------------------------------------
+
 
 class TestAlignSmplTranslation:
     def _make_K(self, fx, fy, cx, cy) -> torch.Tensor:
@@ -185,6 +188,7 @@ class TestAlignSmplTranslation:
 # SMPLFXFitter._infer_num_frames
 # ---------------------------------------------------------------------------
 
+
 class TestInferNumFrames:
     def test_from_body_pose(self):
         params = {"body_pose": torch.zeros(12, 21, 3, 3)}
@@ -217,6 +221,7 @@ class TestInferNumFrames:
 # ---------------------------------------------------------------------------
 # _append_h5_datasets
 # ---------------------------------------------------------------------------
+
 
 class TestAppendH5Datasets:
     def test_creates_dataset_in_existing_file(self, tmp_path):
@@ -357,7 +362,9 @@ class TestResolveWeightPaths:
         monkeypatch.setattr(_CACHE_DIR_TARGET, lambda: tmp_path / "_empty_cache")
         monkeypatch.delenv("SLTK_SMPLFX_MODEL", raising=False)
 
-        cfg = _empty_fitter_cfg(segmentation_path="/seg", flame_masks_path="/m", flame_corr_path="/c")
+        cfg = _empty_fitter_cfg(
+            segmentation_path="/seg", flame_masks_path="/m", flame_corr_path="/c"
+        )
         fitter = SMPLFXFitter.__new__(SMPLFXFitter)
         fitter.config = cfg
         with patch(_GWP_TARGET, return_value=None):
@@ -365,7 +372,9 @@ class TestResolveWeightPaths:
                 fitter._resolve_weight_paths()
 
     def test_segmentation_path_queried_when_none(self):
-        cfg = _empty_fitter_cfg(model_path="/fake/path/", flame_masks_path="/m", flame_corr_path="/c")
+        cfg = _empty_fitter_cfg(
+            model_path="/fake/path/", flame_masks_path="/m", flame_corr_path="/c"
+        )
         fitter = SMPLFXFitter.__new__(SMPLFXFitter)
         fitter.config = cfg
         with patch(_GWP_TARGET, return_value=None) as mock_gwp:

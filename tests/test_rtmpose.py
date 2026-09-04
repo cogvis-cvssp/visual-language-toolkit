@@ -21,10 +21,10 @@ import h5py
 import numpy as np
 import pytest
 
-
 # ---------------------------------------------------------------------------
 # Helpers
 # ---------------------------------------------------------------------------
+
 
 def _rng(seed: int = 0) -> np.random.Generator:
     return np.random.default_rng(seed)
@@ -47,6 +47,7 @@ def _make_rtmpose_h5(path, T: int = 4, N: int = 1, K: int = 133) -> None:
 # ---------------------------------------------------------------------------
 # Config
 # ---------------------------------------------------------------------------
+
 
 class TestRTMPoseConfig:
     def test_defaults(self):
@@ -84,6 +85,7 @@ class TestRTMPoseConfig:
 # Extractor initialisation
 # ---------------------------------------------------------------------------
 
+
 class TestRTMPoseExtractor:
     def test_name_and_format(self):
         from sltk.extraction.rtmpose import RTMPoseExtractor
@@ -118,6 +120,7 @@ class TestRTMPoseExtractor:
 # RTMPoseProcessorConfig
 # ---------------------------------------------------------------------------
 
+
 class TestRTMPoseProcessorConfig:
     def test_defaults(self):
         from sltk.extraction.rtmpose_deps.rtmpose_processor import RTMPoseProcessorConfig
@@ -137,6 +140,7 @@ class TestRTMPoseProcessorConfig:
 # ---------------------------------------------------------------------------
 # RTMPoseProcessor._run_pose_sequential
 # ---------------------------------------------------------------------------
+
 
 class TestRunPoseSequential:
     def _make_processor(self):
@@ -180,6 +184,7 @@ class TestRunPoseSequential:
 # ---------------------------------------------------------------------------
 # RTMPoseProcessor._run_pose_batch
 # ---------------------------------------------------------------------------
+
 
 class TestRunPoseBatch:
     def _make_processor(self, pose_batch_size: int = 0):
@@ -254,7 +259,7 @@ class TestRunPoseBatch:
         frames = [np.zeros((64, 64, 3), np.uint8)] * 3
         bboxes = [
             np.array([[5.0, 5.0, 30.0, 50.0]]),  # 1 person → crop 0
-            np.zeros((0, 4), np.float32),          # no detection
+            np.zeros((0, 4), np.float32),  # no detection
             np.array([[5.0, 5.0, 30.0, 50.0]]),  # 1 person → crop 1
         ]
         # 2 crops total: override session to return (2, K, W) shaped outputs
@@ -317,6 +322,7 @@ class TestRunPoseBatch:
 # RTMPoseProcessor.process_frames (routing)
 # ---------------------------------------------------------------------------
 
+
 class TestProcessFrames:
     def _make_processor(self, backend: str = "onnxruntime"):
         from sltk.extraction.rtmpose_deps.rtmpose_processor import (
@@ -349,8 +355,10 @@ class TestProcessFrames:
     def test_onnxruntime_calls_batch(self):
         proc = self._make_processor(backend="onnxruntime")
         frames = [np.zeros((64, 64, 3), np.uint8)]
-        with patch.object(proc, "_run_pose_batch", return_value=[None]) as mock_batch, \
-             patch.object(proc, "_run_pose_sequential") as mock_seq:
+        with (
+            patch.object(proc, "_run_pose_batch", return_value=[None]) as mock_batch,
+            patch.object(proc, "_run_pose_sequential") as mock_seq,
+        ):
             proc.process_frames(frames, [0])
         mock_batch.assert_called_once()
         mock_seq.assert_not_called()
@@ -358,8 +366,10 @@ class TestProcessFrames:
     def test_non_onnxruntime_calls_sequential(self):
         proc = self._make_processor(backend="opencv")
         frames = [np.zeros((64, 64, 3), np.uint8)]
-        with patch.object(proc, "_run_pose_sequential", return_value=[None]) as mock_seq, \
-             patch.object(proc, "_run_pose_batch") as mock_batch:
+        with (
+            patch.object(proc, "_run_pose_sequential", return_value=[None]) as mock_seq,
+            patch.object(proc, "_run_pose_batch") as mock_batch,
+        ):
             proc.process_frames(frames, [0])
         mock_seq.assert_called_once()
         mock_batch.assert_not_called()
@@ -382,6 +392,7 @@ class TestProcessFrames:
 # ---------------------------------------------------------------------------
 # RTMPoseExtractor._collect_per_person
 # ---------------------------------------------------------------------------
+
 
 class TestCollectPerPerson:
     def test_empty_inputs(self):
@@ -411,6 +422,7 @@ class TestCollectPerPerson:
 # RTMPoseExtractor._results_to_poses
 # ---------------------------------------------------------------------------
 
+
 class TestResultsToPoses:
     def _make_extractor(self):
         from sltk.extraction.rtmpose import RTMPoseConfig, RTMPoseExtractor
@@ -432,8 +444,8 @@ class TestResultsToPoses:
         ext = self._make_extractor()
         T, K = 4, 133
         kp = np.zeros((T, 2, K, 3), dtype=np.float32)
-        kp[:, 0] = 1.0   # person 0 present all frames
-        kp[:, 1] = 2.0   # person 1 present all frames
+        kp[:, 0] = 1.0  # person 0 present all frames
+        kp[:, 1] = 2.0  # person 1 present all frames
         # person 1 has more valid frames
         masks = np.array([[True, False], [True, True], [True, True], [True, True]])
         results = {"filtered": True, "keypoints": kp, "person_masks": masks}
@@ -464,9 +476,11 @@ class TestResultsToPoses:
     def test_metadata_keypoint_layout(self):
         ext = self._make_extractor()
         T, K = 2, 133
-        results = {"filtered": True,
-                   "keypoints": np.zeros((T, 1, K, 3), dtype=np.float32),
-                   "person_masks": np.ones((T, 1), dtype=bool)}
+        results = {
+            "filtered": True,
+            "keypoints": np.zeros((T, 1, K, 3), dtype=np.float32),
+            "person_masks": np.ones((T, 1), dtype=bool),
+        }
         poses = ext._results_to_poses(results, fps=25.0, num_frames=T)
         layout = poses.metadata["keypoint_layout"]
         assert layout["body"] == (0, 17)
@@ -477,6 +491,7 @@ class TestResultsToPoses:
 # ---------------------------------------------------------------------------
 # RTMPoseExtractor.extract_from_frames
 # ---------------------------------------------------------------------------
+
 
 class TestExtractFromFrames:
     def test_returns_extraction_result(self):
@@ -535,6 +550,7 @@ class TestExtractFromFrames:
 # ---------------------------------------------------------------------------
 # load_detections RTMPose H5 – keypoints_3d shape fix
 # ---------------------------------------------------------------------------
+
 
 class TestLoadDetectionsRTMPose:
     def test_keypoints_3d_has_correct_shape(self, tmp_path):

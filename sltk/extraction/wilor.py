@@ -364,7 +364,6 @@ class WiLoRExtractor(PoseExtractor):
             return result
 
         except Exception as e:
-            print(f"WiLoR extraction failed for {video_path}: {e}")
             logger.exception("%s extraction failed", self.name)
             return ExtractionResult(
                 errors=[str(e)],

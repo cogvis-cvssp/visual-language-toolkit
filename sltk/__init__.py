@@ -20,6 +20,13 @@ import logging
 
 logging.getLogger("sltk").addHandler(logging.NullHandler())
 
+# Opt-in logging: silent by default, but call sltk.setup_logging() to route
+# SLTK's log messages to stderr, or set SLTK_LOG_LEVEL=INFO to enable it
+# automatically without touching any code.
+from sltk.logging_utils import configure_from_env, setup_logging
+
+configure_from_env()
+
 # Core data structures
 from sltk.data.core import PoseSequence, Sample, Segment, SegmentList
 
@@ -76,6 +83,7 @@ __all__ = [
     "load_poses",
     "read_elan",
     "normalize",
+    "setup_logging",
     # Exceptions
     "SLTKError",
     "ConfigurationError",
