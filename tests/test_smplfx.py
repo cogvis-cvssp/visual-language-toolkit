@@ -282,6 +282,11 @@ class TestAppendH5Datasets:
 _GWP_TARGET = "sltk.extraction.weights.get_weight_path"
 _WEIGHTS_DIR_TARGET = "sltk.extraction.weights.WEIGHTS_DIR"
 _CACHE_DIR_TARGET = "sltk.weights.hub.get_cache_dir"
+# _resolve_weight_paths also searches the real default cache dir as a final
+# fallback (independent of get_cache_dir), so tests asserting "nothing found"
+# must redirect it too — otherwise a model in the developer's real
+# ~/.cache/sltk/weights makes the search succeed unexpectedly.
+_DEFAULT_CACHE_DIR_TARGET = "sltk.weights.hub._DEFAULT_CACHE_DIR"
 
 
 def _empty_fitter_cfg(**overrides):
@@ -360,6 +365,7 @@ class TestResolveWeightPaths:
         """FileNotFoundError when no SMPLX file exists anywhere."""
         monkeypatch.setattr(_WEIGHTS_DIR_TARGET, tmp_path)
         monkeypatch.setattr(_CACHE_DIR_TARGET, lambda: tmp_path / "_empty_cache")
+        monkeypatch.setattr(_DEFAULT_CACHE_DIR_TARGET, tmp_path / "_empty_default_cache")
         monkeypatch.delenv("SLTK_SMPLFX_MODEL", raising=False)
 
         cfg = _empty_fitter_cfg(
@@ -400,6 +406,7 @@ class TestResolveWeightPaths:
         """SMPLFXFitter() raises FileNotFoundError when no SMPLX file is found."""
         monkeypatch.setattr(_WEIGHTS_DIR_TARGET, tmp_path)
         monkeypatch.setattr(_CACHE_DIR_TARGET, lambda: tmp_path / "_empty_cache")
+        monkeypatch.setattr(_DEFAULT_CACHE_DIR_TARGET, tmp_path / "_empty_default_cache")
         monkeypatch.delenv("SLTK_SMPLFX_MODEL", raising=False)
         with pytest.raises(FileNotFoundError, match="SMPLX model not found"):
             SMPLFXFitter(SMPLFXFittingConfig(model_path=None))

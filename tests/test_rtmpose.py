@@ -524,7 +524,7 @@ class TestExtractFromFrames:
         from sltk.extraction.rtmpose import RTMPoseConfig, RTMPoseExtractor
 
         ext = RTMPoseExtractor(RTMPoseConfig(filter=False))
-        T, K = 2, 133
+        T, _K = 2, 133
         mock_result = {
             "all_kp": [],
             "all_bboxes": [],

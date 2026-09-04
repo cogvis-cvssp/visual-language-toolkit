@@ -72,11 +72,25 @@ def setup_logging(
     logger.addHandler(handler)
 
     logger.setLevel(level)
-    # Don't also bubble up to the root logger's handlers (if the application
-    # configured any); that would print each SLTK line twice.
-    logger.propagate = False
-
+    # Leave propagation on (the default) so records still reach the root logger
+    # — this is what pytest's caplog and application-level root handlers rely
+    # on.  To avoid printing each line twice when the root logger is *also*
+    # configured with a handler (e.g. the CLI, or an app that called
+    # basicConfig), tear our handler back down via remove_logging() first.
     return logger
+
+
+def remove_logging() -> None:
+    """Remove the stream handler installed by :func:`setup_logging`.
+
+    Leaves the ``sltk`` logger with only its :class:`~logging.NullHandler`, so
+    SLTK log records flow solely through whatever the surrounding application
+    (or the CLI) has configured on the root logger — no duplicate lines.
+    """
+    logger = logging.getLogger("sltk")
+    for handler in list(logger.handlers):
+        if getattr(handler, _SLTK_HANDLER_ATTR, False):
+            logger.removeHandler(handler)
 
 
 # Level applied on import when SLTK_LOG_LEVEL is not set.

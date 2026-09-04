@@ -103,7 +103,6 @@ def test_save_keypoints_still_writes_h5_when_body_centred_export_fails(
     tmp_path: Path,
 ) -> None:
     """Failure in body-centred vertex pass should not break camera-space H5 output."""
-    calls: list[bool] = []
 
     call_count = 0
 

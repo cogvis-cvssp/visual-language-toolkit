@@ -76,6 +76,14 @@ def main(ctx, log_level, verbose):
     else:
         level = getattr(logging, log_level.upper(), logging.WARNING)
 
+    # ``import sltk`` installs a stream handler on the "sltk" logger (logs on
+    # by default).  The CLI configures the root logger instead so *all*
+    # libraries are visible, so drop the SLTK-specific handler first — otherwise
+    # SLTK records would print twice (once per handler via propagation).
+    from sltk.logging_utils import remove_logging
+
+    remove_logging()
+
     logging.basicConfig(
         level=level,
         format="%(asctime)s %(levelname)s %(name)s: %(message)s",
