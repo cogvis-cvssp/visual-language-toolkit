@@ -125,6 +125,9 @@ class RTMPoseProcessor:
             pose_per_frame = self._run_pose_batch(frames, all_bboxes_xyxy)
         else:
             pose_per_frame = self._run_pose_sequential(frames, all_bboxes_xyxy)
+        # frames are no longer needed; drop our reference so the caller's del
+        # can reclaim the frame buffers as early as possible.
+        del frames
 
         # Phase 3: package per-frame results
         for abs_idx, bboxes_xyxy, pose in zip(frame_indices, all_bboxes_xyxy, pose_per_frame):
@@ -161,6 +164,7 @@ class RTMPoseProcessor:
             all_bboxes.append(frame_bbox)
             all_bboxes_scores.append(bbox_scores)
 
+        del all_bboxes_xyxy, pose_per_frame
         return {
             "all_kp": all_kp,
             "all_bboxes": all_bboxes,
@@ -218,14 +222,19 @@ class RTMPoseProcessor:
                 np.stack([c.transpose(2, 0, 1) for c in batch_crops]),
                 dtype=np.float32,
             )
+            del batch_crops  # free stacked crops after building the array
             outputs = session.run(output_names, {input_name: batch_arr})
+            del batch_arr    # free the ONNX input array after inference
             simcc_x, simcc_y = outputs  # (N, K, Wx), (N, K, Wy)
             locs, vals = get_simcc_maximum(simcc_x, simcc_y)  # (N, K, 2), (N, K)
+            del outputs, simcc_x, simcc_y
             all_locs.append(locs)
             all_vals.append(vals)
 
+        del crops  # all crops preprocessed; free before concatenation
         all_locs_arr = np.concatenate(all_locs, axis=0)  # (total_crops, K, 2)
         all_vals_arr = np.concatenate(all_vals, axis=0)   # (total_crops, K)
+        del all_locs, all_vals
 
         # Postprocess each crop with its own affine params
         per_frame_kp: list[list[np.ndarray]] = [[] for _ in frames]

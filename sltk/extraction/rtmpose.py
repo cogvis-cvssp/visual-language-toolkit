@@ -16,6 +16,8 @@ Usage::
 
 from __future__ import annotations
 
+import ctypes
+import ctypes.util
 import gc
 import logging
 from dataclasses import dataclass
@@ -32,6 +34,15 @@ from sltk.extraction.base import (
 )
 
 logger = logging.getLogger(__name__)
+
+
+def _malloc_trim() -> None:
+    """Return free glibc memory pages to the OS (Linux only, soft-fail)."""
+    try:
+        _lib = ctypes.CDLL(ctypes.util.find_library("c"))
+        _lib.malloc_trim(ctypes.c_int(0))
+    except Exception:
+        pass
 
 
 def _to_numpy_batch(batch: Any) -> np.ndarray:
@@ -206,32 +217,39 @@ class RTMPoseExtractor(PoseExtractor):
             _end = end_frame if end_frame is not None else total_frames
             frame_ids = list(range(start_frame, min(_end, total_frames)))
             pbar = tqdm(total=len(frame_ids), desc="RTMPose inference", unit="frames")
-            for batch_start in range(0, len(frame_ids), batch_size):
-                batch_indices = frame_ids[batch_start : batch_start + batch_size]
-                batch = vr.get_batch(batch_indices)
-                frames_np = list(_to_numpy_batch(batch))
+            try:
+                for batch_start in range(0, len(frame_ids), batch_size):
+                    batch_indices = frame_ids[batch_start : batch_start + batch_size]
+                    batch = vr.get_batch(batch_indices)
+                    frames_np = list(_to_numpy_batch(batch))
+                    del batch  # release decord NDArray immediately
 
-                batch_result = self._processor.process_frames(
-                    frames_np,
-                    batch_indices,
-                )
+                    batch_result = self._processor.process_frames(
+                        frames_np,
+                        batch_indices,
+                    )
+                    del frames_np  # frame data no longer needed
+                    gc.collect()
+                    _malloc_trim()  # return free pages to OS immediately
 
-                acc_kp.extend(batch_result["all_kp"])
-                acc_bboxes.extend(batch_result["all_bboxes"])
-                acc_bboxes_scores.extend(batch_result["all_bboxes_scores"])
-                total_detections += batch_result["num_total_detections"]
+                    acc_kp.extend(batch_result["all_kp"])
+                    acc_bboxes.extend(batch_result["all_bboxes"])
+                    acc_bboxes_scores.extend(batch_result["all_bboxes_scores"])
+                    total_detections += batch_result["num_total_detections"]
 
-                for pid, fids in batch_result["successful_frames_per_person"].items():
-                    acc_sf.setdefault(pid, []).extend(fids)
+                    for pid, fids in batch_result["successful_frames_per_person"].items():
+                        acc_sf.setdefault(pid, []).extend(fids)
 
-                pbar.update(len(batch_indices))
-                logger.debug(
-                    "Batch %d-%d: %d detections",
-                    batch_start,
-                    batch_start + len(batch_indices),
-                    batch_result["num_total_detections"],
-                )
-            pbar.close()
+                    pbar.update(len(batch_indices))
+                    logger.debug(
+                        "Batch %d-%d: %d detections",
+                        batch_start,
+                        batch_start + len(batch_indices),
+                        batch_result["num_total_detections"],
+                    )
+            finally:
+                pbar.close()
+                del vr  # release VideoReader before post-processing
 
             # Post-process
             if self.config.filter:
@@ -248,6 +266,10 @@ class RTMPoseExtractor(PoseExtractor):
                     acc_bboxes_scores,
                     acc_sf,
                 )
+
+            # Raw accumulation buffers no longer needed after post-processing
+            del acc_kp, acc_bboxes, acc_bboxes_scores
+            gc.collect()
 
             results["fps"] = fps
             results["num_frames"] = total_frames

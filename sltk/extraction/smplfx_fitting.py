@@ -7,7 +7,6 @@ parameters and 3D keypoints that can be consumed by downstream classifiers.
 
 from __future__ import annotations
 
-import json
 import logging
 from dataclasses import dataclass
 from pathlib import Path
@@ -81,6 +80,7 @@ class SMPLFXFittingConfig:
     depth_weight_loss: float = 20.0
     mesh_intersection_weight: float = 100.0
     model_path: str | None = None
+    gender: str = "neutral"  # "neutral", "male", or "female"
     segmentation_path: str | None = None
     flame_masks_path: str | None = None
     flame_corr_path: str | None = None
@@ -138,7 +138,7 @@ class SMPLFXFitter:
             {
                 "model_path": cfg.model_path,
                 "model_type": "smplx",
-                "gender": "female",
+                "gender": cfg.gender,
                 "use_face_contour": False,
                 "num_betas": num_betas,
                 "num_expression_coeffs": num_expression,
@@ -178,22 +178,59 @@ class SMPLFXFitter:
 
     def _resolve_weight_paths(self) -> None:
         """Auto-resolve model weight paths from the SLTK weights dir."""
-        from sltk.extraction.weights import get_weight_path
+        import os
+
+        from sltk.extraction.weights import WEIGHTS_DIR, get_weight_path
 
         cfg = self.config
 
         if cfg.model_path is None:
-            resolved = get_weight_path("smplfx_model")
-            if resolved is not None:
-                # The optimizer expects the *directory* containing the model
-                # SMPLFX body_models.py uses string concat (model_path+'smplx/')
-                # so we need a trailing /
-                cfg.model_path = str(resolved.parent.parent) + "/"
+            # Environment variable takes priority (must point to the directory
+            # that contains the smplx/ subdirectory, i.e. model_path+'smplx/')
+            env_path = os.environ.get("SLTK_SMPLFX_MODEL")
+            if env_path:
+                cfg.model_path = env_path if env_path.endswith("/") else env_path + "/"
             else:
-                raise FileNotFoundError(
-                    "SMPLX model not found. Set config.model_path or place "
-                    "SMPLX_NEUTRAL.npz at sltk/weights/smplfx/smplx/"
-                )
+                # Search bundled weights dir then HF cache for
+                # SMPLX_{GENDER}.npz, trying the configured gender first then
+                # "neutral" as a universal fallback.
+                # Always include the default cache dir (~/.cache/sltk/weights/)
+                # so that SLTK_WEIGHTS_DIR overrides for other weights don't
+                # hide an SMPLX model the user placed in the standard location.
+                from sltk.weights.hub import _DEFAULT_CACHE_DIR, get_cache_dir
+
+                genders_to_try = [cfg.gender]
+                if cfg.gender != "neutral":
+                    genders_to_try.append("neutral")
+
+                cache_dir = get_cache_dir()
+                search_dirs = [WEIGHTS_DIR, cache_dir]
+                if cache_dir != _DEFAULT_CACHE_DIR:
+                    search_dirs.append(_DEFAULT_CACHE_DIR)
+
+                resolved = None
+                for search_dir in search_dirs:
+                    for g in genders_to_try:
+                        candidate = search_dir / "smplfx" / "smplx" / f"SMPLX_{g.upper()}.npz"
+                        if candidate.exists():
+                            resolved = candidate
+                            cfg.gender = g
+                            break
+                    if resolved is not None:
+                        break
+
+                if resolved is not None:
+                    # SMPLX body_models.py appends 'smplx/' to model_path, so
+                    # we need the directory one level above the smplx/ folder.
+                    cfg.model_path = str(resolved.parent.parent) + "/"
+                else:
+                    raise FileNotFoundError(
+                        "SMPLX model not found. "
+                        "Set SLTK_SMPLFX_MODEL=/path/to/dir/ (the directory "
+                        "whose smplx/ sub-folder contains SMPLX_NEUTRAL.npz), "
+                        "or place the file at "
+                        "~/.cache/sltk/weights/smplfx/smplx/SMPLX_NEUTRAL.npz"
+                    )
 
         if cfg.segmentation_path is None:
             resolved = get_weight_path("smplfx_segmentation")
@@ -679,7 +716,7 @@ class SMPLFXFitter:
             extra_attrs={"num_joints": J},
         )
 
-        # location_features: 127 joints + 1141 sampled vertices → (T, 1268, 3)
+        # location_features: 127 body-centred joints → (T, 127, 3)
         try:
             body_centred_params = {
                 k: v for k, v in smplx_params.items() if k not in {"transl", "global_orient"}
@@ -690,28 +727,11 @@ class SMPLFXFitter:
                     device,
                     body_centred_params,
                     BS=512,
-                    run_with_verts=True,
+                    run_with_verts=False,
                 )
-            verts = out_body_centred.get("vertices")
             joints = out_body_centred.get("joints")
-            if verts is None or joints is None:
-                raise ValueError("SMPLFX body-centred output missing vertices/joints.")
-
-            vertex_idx_path = (
-                Path(__file__).parent
-                / "smplfx_deps"
-                / "assets"
-                / "sampled_vertex_indices_seed42.json"
-            )
-            if not vertex_idx_path.exists():
-                raise FileNotFoundError(f"Vertex index file not found: {vertex_idx_path}")
-
-            sampled_payload = json.loads(vertex_idx_path.read_text())
-            sampled_indices = sampled_payload.get("vertex_indices") or sampled_payload.get(
-                "sampled_vertex_indices"
-            )
-            if not isinstance(sampled_indices, list):
-                raise ValueError("Invalid sampled vertex index payload.")
+            if joints is None:
+                raise ValueError("SMPLFX body-centred output missing joints.")
 
             n_frames = int(joints.shape[0])
             if int(joints.shape[1]) < 127:
@@ -722,16 +742,10 @@ class SMPLFXFitter:
                     device=joints.device,
                     dtype=joints.dtype,
                 )
-                joints_127 = torch.cat([joints, pad], dim=1)
+                location_features = torch.cat([joints, pad], dim=1)
             else:
-                joints_127 = joints[:, :127, :]
+                location_features = joints[:, :127, :]
 
-            max_vert = int(verts.shape[1])
-            sampled_indices = [int(i) for i in sampled_indices if 0 <= int(i) < max_vert]
-            if not sampled_indices:
-                raise ValueError("No valid sampled vertex indices.")
-
-            location_features = torch.cat([joints_127, verts[:, sampled_indices, :]], dim=1)
             _append_h5_datasets(
                 output_path,
                 {

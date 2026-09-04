@@ -275,44 +275,97 @@ class TestAppendH5Datasets:
 # ---------------------------------------------------------------------------
 
 _GWP_TARGET = "sltk.extraction.weights.get_weight_path"
+_WEIGHTS_DIR_TARGET = "sltk.extraction.weights.WEIGHTS_DIR"
+_CACHE_DIR_TARGET = "sltk.weights.hub.get_cache_dir"
+
+
+def _empty_fitter_cfg(**overrides):
+    """Build a bare SMPLFXFittingConfig without triggering __post_init__ weight resolution."""
+    cfg = SMPLFXFittingConfig.__new__(SMPLFXFittingConfig)
+    cfg.device = "cpu"
+    cfg.model_path = None
+    cfg.gender = "neutral"
+    cfg.segmentation_path = None
+    cfg.flame_masks_path = None
+    cfg.flame_corr_path = None
+    for k, v in overrides.items():
+        setattr(cfg, k, v)
+    return cfg
 
 
 class TestResolveWeightPaths:
-    def test_model_path_set_explicitly_not_overridden(self, tmp_path):
-        p = tmp_path / "SMPLX_NEUTRAL.npz"
-        p.touch()
-        cfg = SMPLFXFittingConfig(model_path=str(p))
+    def test_model_path_set_explicitly_not_overridden(self, tmp_path, monkeypatch):
+        """When model_path is already set the filesystem search is skipped."""
+        monkeypatch.delenv("SLTK_SMPLFX_MODEL", raising=False)
+        cfg = _empty_fitter_cfg(model_path="/preset/path/")
         fitter = SMPLFXFitter.__new__(SMPLFXFitter)
         fitter.config = cfg
-        with patch(_GWP_TARGET, return_value=None) as mock_gwp:
+        # No candidate files exist — would raise if the search ran
+        with patch(_GWP_TARGET, return_value=None):
             fitter._resolve_weight_paths()
-        calls = [c.args[0] for c in mock_gwp.call_args_list]
-        assert "smplfx_model" not in calls
+        assert fitter.config.model_path == "/preset/path/"
 
-    def test_missing_model_path_queried(self):
-        cfg = SMPLFXFittingConfig.__new__(SMPLFXFittingConfig)
-        cfg.device = "cpu"
-        cfg.model_path = None
-        cfg.segmentation_path = "/seg"
-        cfg.flame_masks_path = "/masks"
-        cfg.flame_corr_path = "/corr"
+    def test_env_var_overrides_filesystem_search(self, tmp_path, monkeypatch):
+        """SLTK_SMPLFX_MODEL env var is used directly, no filesystem scan."""
+        monkeypatch.setenv("SLTK_SMPLFX_MODEL", str(tmp_path))
+        cfg = _empty_fitter_cfg()
         fitter = SMPLFXFitter.__new__(SMPLFXFitter)
         fitter.config = cfg
-        with patch(_GWP_TARGET, return_value=None) as mock_gwp:
-            try:
+        with patch(_GWP_TARGET, return_value=None):
+            fitter._resolve_weight_paths()
+        assert fitter.config.model_path == str(tmp_path) + "/"
+
+    def test_neutral_model_found_in_bundled_dir(self, tmp_path, monkeypatch):
+        """SMPLX_NEUTRAL.npz in the bundled weights dir is resolved correctly."""
+        smplfx_smplx = tmp_path / "smplfx" / "smplx"
+        smplfx_smplx.mkdir(parents=True)
+        (smplfx_smplx / "SMPLX_NEUTRAL.npz").touch()
+        monkeypatch.setattr(_WEIGHTS_DIR_TARGET, tmp_path)
+        monkeypatch.setattr(_CACHE_DIR_TARGET, lambda: tmp_path / "_empty_cache")
+        monkeypatch.delenv("SLTK_SMPLFX_MODEL", raising=False)
+
+        cfg = _empty_fitter_cfg(gender="neutral")
+        fitter = SMPLFXFitter.__new__(SMPLFXFitter)
+        fitter.config = cfg
+        with patch(_GWP_TARGET, return_value=None):
+            fitter._resolve_weight_paths()
+
+        assert fitter.config.model_path == str(tmp_path / "smplfx") + "/"
+        assert fitter.config.gender == "neutral"
+
+    def test_neutral_fallback_when_requested_gender_missing(self, tmp_path, monkeypatch):
+        """When the requested gender file is absent, neutral is used as fallback."""
+        smplfx_smplx = tmp_path / "smplfx" / "smplx"
+        smplfx_smplx.mkdir(parents=True)
+        (smplfx_smplx / "SMPLX_NEUTRAL.npz").touch()  # only neutral present
+        monkeypatch.setattr(_WEIGHTS_DIR_TARGET, tmp_path)
+        monkeypatch.setattr(_CACHE_DIR_TARGET, lambda: tmp_path / "_empty_cache")
+        monkeypatch.delenv("SLTK_SMPLFX_MODEL", raising=False)
+
+        cfg = _empty_fitter_cfg(gender="female")  # female requested but absent
+        fitter = SMPLFXFitter.__new__(SMPLFXFitter)
+        fitter.config = cfg
+        with patch(_GWP_TARGET, return_value=None):
+            fitter._resolve_weight_paths()
+
+        assert fitter.config.gender == "neutral"  # updated to match found file
+        assert fitter.config.model_path == str(tmp_path / "smplfx") + "/"
+
+    def test_missing_model_raises_file_not_found(self, tmp_path, monkeypatch):
+        """FileNotFoundError when no SMPLX file exists anywhere."""
+        monkeypatch.setattr(_WEIGHTS_DIR_TARGET, tmp_path)
+        monkeypatch.setattr(_CACHE_DIR_TARGET, lambda: tmp_path / "_empty_cache")
+        monkeypatch.delenv("SLTK_SMPLFX_MODEL", raising=False)
+
+        cfg = _empty_fitter_cfg(segmentation_path="/seg", flame_masks_path="/m", flame_corr_path="/c")
+        fitter = SMPLFXFitter.__new__(SMPLFXFitter)
+        fitter.config = cfg
+        with patch(_GWP_TARGET, return_value=None):
+            with pytest.raises(FileNotFoundError, match="SMPLX model not found"):
                 fitter._resolve_weight_paths()
-            except FileNotFoundError:
-                pass
-        calls = [c.args[0] for c in mock_gwp.call_args_list]
-        assert "smplfx_model" in calls
 
     def test_segmentation_path_queried_when_none(self):
-        cfg = SMPLFXFittingConfig.__new__(SMPLFXFittingConfig)
-        cfg.device = "cpu"
-        cfg.model_path = "/fake/path"
-        cfg.segmentation_path = None
-        cfg.flame_masks_path = "/masks"
-        cfg.flame_corr_path = "/corr"
+        cfg = _empty_fitter_cfg(model_path="/fake/path/", flame_masks_path="/m", flame_corr_path="/c")
         fitter = SMPLFXFitter.__new__(SMPLFXFitter)
         fitter.config = cfg
         with patch(_GWP_TARGET, return_value=None) as mock_gwp:
@@ -320,15 +373,10 @@ class TestResolveWeightPaths:
         calls = [c.args[0] for c in mock_gwp.call_args_list]
         assert "smplfx_segmentation" in calls
 
-    def test_resolved_path_stored_in_config(self, tmp_path):
+    def test_resolved_segmentation_path_stored(self, tmp_path):
         fake_seg = tmp_path / "smplx_vert_segmentation.json"
         fake_seg.touch()
-        cfg = SMPLFXFittingConfig.__new__(SMPLFXFittingConfig)
-        cfg.device = "cpu"
-        cfg.model_path = "/fake/path"
-        cfg.segmentation_path = None
-        cfg.flame_masks_path = None
-        cfg.flame_corr_path = None
+        cfg = _empty_fitter_cfg(model_path="/fake/path/")
         fitter = SMPLFXFitter.__new__(SMPLFXFitter)
         fitter.config = cfg
 
@@ -339,8 +387,10 @@ class TestResolveWeightPaths:
             fitter._resolve_weight_paths()
         assert fitter.config.segmentation_path == str(fake_seg)
 
-    def test_init_raises_when_model_weight_unavailable(self):
-        """SMPLFXFitter() raises FileNotFoundError when smplfx_model can't be found."""
-        with patch(_GWP_TARGET, return_value=None):
-            with pytest.raises(FileNotFoundError, match="SMPLX model not found"):
-                SMPLFXFitter(SMPLFXFittingConfig(model_path=None))
+    def test_init_raises_when_model_weight_unavailable(self, tmp_path, monkeypatch):
+        """SMPLFXFitter() raises FileNotFoundError when no SMPLX file is found."""
+        monkeypatch.setattr(_WEIGHTS_DIR_TARGET, tmp_path)
+        monkeypatch.setattr(_CACHE_DIR_TARGET, lambda: tmp_path / "_empty_cache")
+        monkeypatch.delenv("SLTK_SMPLFX_MODEL", raising=False)
+        with pytest.raises(FileNotFoundError, match="SMPLX model not found"):
+            SMPLFXFitter(SMPLFXFittingConfig(model_path=None))

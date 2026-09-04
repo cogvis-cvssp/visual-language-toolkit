@@ -37,25 +37,72 @@ from sltk.cli._helpers import EXTRACTOR_BACKENDS, _run_extractor, _run_viz
     default=None,
     help="End of video subset (exclusive): frame number or time code",
 )
-def extract(backend, video, output, device, batch_size, compile, viz, start, end):
+# ── RTMPose-specific options (ignored for other backends) ─────────────────
+@click.option(
+    "--mode",
+    type=click.Choice(["performance", "balanced", "lightweight"]),
+    default=None,
+    help="RTMPose model quality preset (rtmpose only, default: balanced).",
+)
+@click.option(
+    "--filter/--no-filter",
+    "rtm_filter",
+    default=None,
+    help="Enable/disable person tracking and bad-detection removal (rtmpose only).",
+)
+@click.option(
+    "--pose-batch-size",
+    type=int,
+    default=None,
+    help="RTMPose crops per ONNX call; 0=whole img-batch at once (rtmpose only).",
+)
+@click.option(
+    "--kpt-thr",
+    type=float,
+    default=None,
+    help="Per-keypoint confidence threshold (rtmpose only, default: 0.5).",
+)
+@click.option(
+    "--bbox-thr",
+    type=float,
+    default=None,
+    help="Person detection score threshold (rtmpose only, default: 0.7).",
+)
+def extract(
+    backend,
+    video,
+    output,
+    device,
+    batch_size,
+    compile,
+    viz,
+    start,
+    end,
+    mode,
+    rtm_filter,
+    pose_batch_size,
+    kpt_thr,
+    bbox_thr,
+):
     """Extract poses from video.
 
     \b
     Backends:
-      wilor   - 3D hand keypoints + MANO rotations (~2.5 GB weights)
-      nlf     - 55 SMPL-X body joints + params (~540 MB weights)
-      teaser  - FLAME face parameters (~360 MB weights)
+      wilor    - 3D hand keypoints + MANO rotations (~2.5 GB weights)
+      nlf      - 55 SMPL-X body joints + params (~540 MB weights)
+      teaser   - FLAME face parameters (~360 MB weights)
+      rtmpose  - 133 COCO-WholeBody keypoints; requires onnxruntime
 
     \b
     Examples:
       sltk extract wilor video.mp4
       sltk extract wilor video.mp4 -o hands.h5
       sltk extract teaser video.mp4 --device cpu
+      sltk extract rtmpose video.mp4
+      sltk extract rtmpose video.mp4 --mode performance --pose-batch-size 8
+      sltk extract rtmpose video.mp4 --no-filter
       sltk extract wilor video.mp4 --viz 50
-      sltk extract wilor video.mp4 --viz 10:20
-      sltk extract wilor video.mp4 --viz video
       sltk extract wilor video.mp4 --start 0:00:30 --end 0:01:00
-      sltk extract wilor video.mp4 --start 450 --end 900
     """
     # --compile is only wired into the wilor backend (NLF/Teaser configs have
     # no use_compile field), so reject it elsewhere instead of silently ignoring.
@@ -87,8 +134,9 @@ def extract(backend, video, output, device, batch_size, compile, viz, start, end
     click.echo(f"Extracting {backend} from {video_path.name}...")
 
     try:
-        # use_compile is wilor-only; _run_extractor drops it for configs that
-        # don't declare the field, so passing it for every backend is safe.
+        # RTMPose options: map CLI names back to config field names.
+        # _run_extractor discards keys not in the config, so passing them for
+        # every backend is safe (they're None for non-rtmpose runs anyway).
         result = _run_extractor(
             backend,
             video,
@@ -98,6 +146,11 @@ def extract(backend, video, output, device, batch_size, compile, viz, start, end
             use_compile=compile,
             start_frame=start_frame,
             end_frame=end_frame,
+            mode=mode,
+            filter=rtm_filter,
+            pose_batch_size=pose_batch_size,
+            kpt_thr=kpt_thr,
+            bbox_thr=bbox_thr,
         )
 
         click.echo(f"  Frames:     {result.num_frames}")

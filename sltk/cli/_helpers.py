@@ -20,7 +20,7 @@ import click
 # Backends accepted by the ``extract`` command, and video extensions the
 # ``segment`` command treats as "run extraction first" inputs.  Kept here so
 # multiple command modules can share them.
-EXTRACTOR_BACKENDS = ["wilor", "nlf", "teaser"]
+EXTRACTOR_BACKENDS = ["wilor", "nlf", "teaser", "rtmpose"]
 
 _VIDEO_EXTENSIONS = {".mp4", ".avi", ".mov", ".mkv", ".webm", ".mpg", ".mpeg"}
 
@@ -126,9 +126,14 @@ def _run_extractor(
     """
     import torch
 
-    from sltk.extraction.registry import get_extractor
+    if backend == "rtmpose":
+        from sltk.extraction.rtmpose import RTMPoseConfig, RTMPoseExtractor
 
-    extractor_cls, config_cls = get_extractor(backend)
+        extractor_cls, config_cls = RTMPoseExtractor, RTMPoseConfig
+    else:
+        from sltk.extraction.registry import get_extractor
+
+        extractor_cls, config_cls = get_extractor(backend)
 
     # Only forward options the config dataclass actually declares so a flag
     # valid for one backend isn't passed to another that lacks the field.

@@ -39,6 +39,7 @@ from sltk.cli.commands import (
     nms,
     pipeline,
     segment,
+    smplfx,
     spot,
     to_elan,
     validate_annotations,
@@ -105,6 +106,7 @@ main.add_command(extract)
 main.add_command(segment)
 main.add_command(spot)
 main.add_command(nms)
+main.add_command(smplfx)
 main.add_command(pipeline)
 
 
