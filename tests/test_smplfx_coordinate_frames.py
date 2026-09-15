@@ -5,12 +5,16 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 from types import ModuleType
+from typing import TYPE_CHECKING, Any
 
 import h5py
 import numpy as np
 import pytest
 
-torch = pytest.importorskip("torch")
+if TYPE_CHECKING:
+    import torch
+else:
+    torch = pytest.importorskip("torch")
 
 from sltk.extraction.smplfx_fitting import SMPLFXFitter
 
@@ -44,7 +48,7 @@ def test_save_keypoints_uses_body_centred_features(
     tmp_path: Path,
 ) -> None:
     """H5 export stays camera-space while location features use body-centred params."""
-    calls: list[dict[str, object]] = []
+    calls: list[dict[str, Any]] = []
 
     def fake_get_smplx_out(
         smplx_kwargs: dict,

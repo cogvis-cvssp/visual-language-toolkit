@@ -21,7 +21,7 @@ try:
 
     HAS_TORCH = True
 except ImportError:
-    torch = None
+    torch = None  # type: ignore[assignment]
     HAS_TORCH = False
 
 requires_torch = pytest.mark.skipif(not HAS_TORCH, reason="torch not installed")
