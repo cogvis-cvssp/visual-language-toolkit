@@ -635,6 +635,7 @@ class SMPLX(nn.Module):
         self,
         smplx_assets_dir,
         flame_assets_dir,
+        shared_assets_dir=None,
         n_shape=200,
         n_exp=50,
         with_texture=False,
@@ -645,6 +646,18 @@ class SMPLX(nn.Module):
         self.n_shape = n_shape
         self.check_pose = check_pose
         self.with_texture = with_texture
+
+        # Cross-model correspondence files live in the shared assets dir under
+        # the body_models/ layout.  Fall back to the SMPL-X dir for the legacy
+        # self-contained layout where they sat alongside SMPLX_NEUTRAL.npz.
+        shared_dir = shared_assets_dir or smplx_assets_dir
+
+        def _shared(name):
+            cand = osp.join(shared_dir, name)
+            if osp.exists(cand):
+                return cand
+            return osp.join(smplx_assets_dir, name)
+
         smplx_model_path = osp.join(smplx_assets_dir, "SMPLX_NEUTRAL.npz")
         ss = np.load(smplx_model_path, allow_pickle=True)
         smplx_model = Struct(**ss)
@@ -756,7 +769,7 @@ class SMPLX(nn.Module):
         self.use_joint_regressor = True
         self.keypoint_names = SMPLX_names
         if self.use_joint_regressor:
-            j14_regressor_path = osp.join(smplx_assets_dir, "SMPLX_to_J14.pkl")
+            j14_regressor_path = _shared("SMPLX_to_J14.pkl")
             with open(j14_regressor_path, "rb") as f:
                 j14_regressor = pickle.load(f, encoding="latin1")
             source = []
@@ -773,21 +786,31 @@ class SMPLX(nn.Module):
             self.register_buffer("extra_joint_regressor", joint_regressor)
             self.part_indices = part_indices
 
-        self.smplx2flame_ind = np.load(osp.join(smplx_assets_dir, "SMPL-X__FLAME_vertex_ids.npy"))
+        self.smplx2flame_ind = np.load(_shared("SMPL-X__FLAME_vertex_ids.npy"))
+
+        # FLAME eyelid offsets: canonical location is the FLAME dir
+        # (l_eyelid.npy / r_eyelid.npy); fall back to the legacy names that
+        # used to live alongside the SMPL-X model (flame_l_eyelid.npy).
+        def _eyelid(canonical, legacy):
+            cand = osp.join(flame_assets_dir, canonical)
+            if osp.exists(cand):
+                return cand
+            return osp.join(smplx_assets_dir, legacy)
+
         self.register_buffer(
             "face_l_eyelid",
-            torch.from_numpy(np.load(osp.join(smplx_assets_dir, "flame_l_eyelid.npy"))).to(
+            torch.from_numpy(np.load(_eyelid("l_eyelid.npy", "flame_l_eyelid.npy"))).to(
                 self.dtype
             )[None],
         )
         self.register_buffer(
             "face_r_eyelid",
-            torch.from_numpy(np.load(osp.join(smplx_assets_dir, "flame_r_eyelid.npy"))).to(
+            torch.from_numpy(np.load(_eyelid("r_eyelid.npy", "flame_r_eyelid.npy"))).to(
                 self.dtype
             )[None],
         )
 
-        lmk_embeddings_mp = np.load(osp.join(smplx_assets_dir, "mediapipe_landmark_embedding.npz"))
+        lmk_embeddings_mp = np.load(_shared("mediapipe_landmark_embedding.npz"))
         self.register_buffer(
             "mp_lmk_faces_idx",
             torch.from_numpy(lmk_embeddings_mp["lmk_face_idx"].astype("int32")).long(),
@@ -797,11 +820,11 @@ class SMPLX(nn.Module):
         )
         self.lmk_mp_indices = lmk_embeddings_mp["landmark_indices"].tolist()
 
-        with open(osp.join(smplx_assets_dir, "MANO_SMPLX_vertex_ids.pkl"), "rb") as fid:
+        with open(_shared("MANO_SMPLX_vertex_ids.pkl"), "rb") as fid:
             self.smplx2mano_ind = pickle.load(fid, encoding="latin1")
 
         self.using_lmk203 = False
-        lmk203_path = osp.join(smplx_assets_dir, "203_landmark_embeding.npz")
+        lmk203_path = _shared("203_landmark_embeding.npz")
         if osp.exists(lmk203_path):
             self.using_lmk203 = True
             lmk_embeddings_203 = np.load(lmk203_path)

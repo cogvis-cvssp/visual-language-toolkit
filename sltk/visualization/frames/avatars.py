@@ -24,7 +24,7 @@ from typing import Any
 
 import numpy as np
 
-from sltk.io.detections import open_legacy_h5
+from sltk.io.detections import open_legacy_h5, select_teaser_group
 from sltk.visualization.frames._common import _read_exact_frame, _umeyama_align, logger
 
 # ``_get_flame_processor`` / ``_get_mano_model`` are re-imported here (and used by
@@ -238,6 +238,7 @@ def _read_teaser_frame_for_ehm(
     """
     import torch
 
+    f = select_teaser_group(f)
     if "successful_frames" in f:
         successful = np.asarray(f["successful_frames"][:])
         det_mask = successful == frame_num
@@ -412,7 +413,7 @@ def _build_flame_at_origin(
         with FLAME's 5 joints (0=root, 1=head, 2=jaw, 3=L eye, 4=R eye) in
         the same (Y-down, Z-flipped) frame as the vertices.
     """
-    f = teaser_h5_file
+    f = select_teaser_group(teaser_h5_file)
     if "successful_frames" not in f:
         return None
 

@@ -130,6 +130,189 @@ class TestGetWeightPath:
         assert result is not None
         assert result == cached
 
+    @pytest.fixture(autouse=True)
+    def _reset_migration_guard(self):
+        """Clear the per-process migration guard so each test migrates fresh."""
+        import sltk.extraction.weights as w
+
+        w._migrated_roots.clear()
+        yield
+        w._migrated_roots.clear()
+
+    def test_legacy_cache_layout_migrates_file(self, tmp_path, monkeypatch):
+        """A file in the pre-body_models/ layout is moved into the new layout."""
+        from sltk.extraction.weights import get_weight_path
+
+        monkeypatch.setattr("sltk.weights.hub.get_cache_dir", lambda: tmp_path)
+        monkeypatch.setattr("sltk.weights.hub._DEFAULT_CACHE_DIR", tmp_path)
+        monkeypatch.delenv("SLTK_SMPLFX_FLAME_MASKS", raising=False)
+
+        # The new body_models/flame/FLAME_masks.pkl is absent, but the old
+        # teaser/flame_assets/FLAME_masks.pkl still exists in the cache.
+        legacy = tmp_path / "teaser" / "flame_assets" / "FLAME_masks.pkl"
+        legacy.parent.mkdir(parents=True, exist_ok=True)
+        legacy.write_bytes(b"masks")
+
+        new = tmp_path / "body_models" / "flame" / "FLAME_masks.pkl"
+
+        result = get_weight_path("smplfx_flame_masks")
+        assert result == new
+        assert new.exists()
+        assert new.read_bytes() == b"masks"
+        # The legacy file was moved, not copied.
+        assert not legacy.exists()
+
+    def test_flame_group_migrated_together(self, tmp_path, monkeypatch):
+        """The whole FLAME asset group moves together, not one file at a time.
+
+        Resolving a single FLAME file must not leave the FLAME dir half-migrated
+        (which previously broke _resolve_flame_assets — generic_model.pkl left
+        behind in the legacy dir).
+        """
+        from sltk.extraction.weights import get_weight_path
+
+        monkeypatch.setattr("sltk.weights.hub.get_cache_dir", lambda: tmp_path)
+        monkeypatch.setattr("sltk.weights.hub._DEFAULT_CACHE_DIR", tmp_path)
+        monkeypatch.delenv("SLTK_SMPLFX_FLAME_MASKS", raising=False)
+
+        legacy_dir = tmp_path / "teaser" / "flame_assets"
+        legacy_dir.mkdir(parents=True, exist_ok=True)
+        for fname in ("FLAME_masks.pkl", "generic_model.pkl", "landmark_embedding.npy"):
+            (legacy_dir / fname).write_bytes(fname.encode())
+
+        # Resolving just the masks file triggers a full-group migration.
+        get_weight_path("smplfx_flame_masks")
+
+        new_dir = tmp_path / "body_models" / "flame"
+        assert (new_dir / "FLAME_masks.pkl").exists()
+        assert (new_dir / "generic_model.pkl").exists()
+        assert (new_dir / "landmark_embedding.npy").exists()
+        # Legacy dir emptied and pruned.
+        assert not legacy_dir.exists()
+
+    def test_migration_preserves_existing_new_file(self, tmp_path, monkeypatch):
+        """Migration never clobbers a file already present in the new layout."""
+        from sltk.extraction.weights import migrate_legacy_weights_cache
+
+        monkeypatch.setattr("sltk.weights.hub.get_cache_dir", lambda: tmp_path)
+        monkeypatch.setattr("sltk.weights.hub._DEFAULT_CACHE_DIR", tmp_path)
+
+        legacy = tmp_path / "teaser" / "flame_assets" / "FLAME_masks.pkl"
+        legacy.parent.mkdir(parents=True, exist_ok=True)
+        legacy.write_bytes(b"legacy")
+        new = tmp_path / "body_models" / "flame" / "FLAME_masks.pkl"
+        new.parent.mkdir(parents=True, exist_ok=True)
+        new.write_bytes(b"new")
+
+        migrate_legacy_weights_cache()
+
+        assert new.read_bytes() == b"new"  # untouched
+        assert legacy.exists()  # left in place (destination already present)
+
+    def test_smplx_adjacent_assets_replicated(self, tmp_path, monkeypatch):
+        """J14/vmask are copied to body_models/ root for the external smplx lib.
+
+        The external smplx lib resolves these as <models_root>/<NAME> (one level
+        above the smplx/ dir). Their canonical homes differ (J14 in smplx/, vmask
+        in shared/); migration copies both to the root without disturbing them.
+        """
+        from sltk.extraction.weights import migrate_legacy_weights_cache
+
+        monkeypatch.setattr("sltk.weights.hub.get_cache_dir", lambda: tmp_path)
+        monkeypatch.setattr("sltk.weights.hub._DEFAULT_CACHE_DIR", tmp_path)
+
+        bm = tmp_path / "body_models"
+        (bm / "smplx").mkdir(parents=True, exist_ok=True)
+        (bm / "smplx" / "SMPLX_NEUTRAL.npz").touch()
+        (bm / "smplx" / "SMPLX_to_J14.pkl").write_bytes(b"j14")  # canonical: smplx/
+        shared = bm / "shared"
+        shared.mkdir(parents=True, exist_ok=True)
+        (shared / "smplx_vert_segmentation.json").write_bytes(b"{}")  # canonical: shared/
+
+        migrate_legacy_weights_cache()
+
+        # Replicated one level above smplx/ (where the external lib looks).
+        assert (bm / "SMPLX_to_J14.pkl").read_bytes() == b"j14"
+        assert (bm / "smplx_vert_segmentation.json").read_bytes() == b"{}"
+        # Canonical copies remain where their consumers expect them.
+        assert (bm / "smplx" / "SMPLX_to_J14.pkl").exists()
+        assert (shared / "smplx_vert_segmentation.json").exists()
+
+    def test_incomplete_new_dir_does_not_shadow_stranded_files(self, tmp_path, monkeypatch):
+        """A partial body_models/shared must not block migrating stranded files.
+
+        Reproduces the EHM failure: body_models/shared/ already exists (holding
+        only some files) so resolving 'shared_assets_dir' used to return it
+        immediately without migrating, leaving SMPL-X__FLAME_vertex_ids.npy
+        stranded in nlf/. Eager migration must move it into shared/.
+        """
+        from sltk.extraction.weights import get_weight_path
+
+        monkeypatch.setattr("sltk.weights.hub.get_cache_dir", lambda: tmp_path)
+        monkeypatch.setattr("sltk.weights.hub._DEFAULT_CACHE_DIR", tmp_path)
+        monkeypatch.delenv("SLTK_SHARED_ASSETS_DIR", raising=False)
+
+        # New-layout smplx model present; shared dir exists but is incomplete.
+        (tmp_path / "body_models" / "smplx").mkdir(parents=True, exist_ok=True)
+        (tmp_path / "body_models" / "smplx" / "SMPLX_NEUTRAL.npz").touch()
+        shared = tmp_path / "body_models" / "shared"
+        shared.mkdir(parents=True, exist_ok=True)
+        (shared / "FLAME_masks.pkl").touch()  # unrelated file already there
+        # The correspondence file is still stranded in the old nlf/ location.
+        stranded = tmp_path / "nlf" / "SMPL-X__FLAME_vertex_ids.npy"
+        stranded.parent.mkdir(parents=True, exist_ok=True)
+        stranded.write_bytes(b"corr")
+
+        shared_dir = get_weight_path("shared_assets_dir")
+        assert shared_dir == shared
+        # Eager migration relocated the stranded file into the (existing) shared dir.
+        assert (shared / "SMPL-X__FLAME_vertex_ids.npy").read_bytes() == b"corr"
+        assert not stranded.exists()
+
+    def test_legacy_mano_directory_migrated(self, tmp_path, monkeypatch):
+        """The dedicated wilor/mano_data dir is merged into body_models/mano."""
+        from sltk.extraction.weights import get_weight_path
+
+        monkeypatch.setattr("sltk.weights.hub.get_cache_dir", lambda: tmp_path)
+        monkeypatch.setattr("sltk.weights.hub._DEFAULT_CACHE_DIR", tmp_path)
+        monkeypatch.delenv("SLTK_MANO_DIR", raising=False)
+
+        legacy = tmp_path / "wilor" / "mano_data"
+        legacy.mkdir(parents=True, exist_ok=True)
+        (legacy / "MANO_LEFT.pkl").touch()
+
+        new_dir = tmp_path / "body_models" / "mano"
+        result = get_weight_path("wilor_mano_dir")
+        assert result == new_dir
+        assert (new_dir / "MANO_LEFT.pkl").exists()
+        assert not legacy.exists()
+
+    def test_new_layout_preferred_over_legacy(self, tmp_path, monkeypatch):
+        """When both layouts exist, the new body_models/ path wins."""
+        from sltk.extraction.weights import get_weight_path
+
+        monkeypatch.setattr("sltk.weights.hub.get_cache_dir", lambda: tmp_path)
+        monkeypatch.setattr("sltk.weights.hub._DEFAULT_CACHE_DIR", tmp_path)
+        monkeypatch.delenv("SLTK_SMPLFX_FLAME_MASKS", raising=False)
+
+        new = tmp_path / "body_models" / "flame" / "FLAME_masks.pkl"
+        new.parent.mkdir(parents=True, exist_ok=True)
+        new.touch()
+        legacy = tmp_path / "teaser" / "flame_assets" / "FLAME_masks.pkl"
+        legacy.parent.mkdir(parents=True, exist_ok=True)
+        legacy.touch()
+
+        result = get_weight_path("smplfx_flame_masks")
+        assert result == new
+
+    def test_legacy_fallback_none_for_unchanged_weight(self, tmp_path, monkeypatch):
+        """Weights whose layout never moved have no legacy fallback."""
+        from sltk.extraction.weights import _resolve_legacy_cache_path
+
+        monkeypatch.setattr("sltk.weights.hub.get_cache_dir", lambda: tmp_path)
+        assert _resolve_legacy_cache_path("wilor_checkpoint") is None
+        assert _resolve_legacy_cache_path("unknown_weight") is None
+
 
 class TestEnsureWeights:
     """Tests for the ensure_weights download function."""

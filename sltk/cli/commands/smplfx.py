@@ -63,9 +63,9 @@ import click
 @click.option(
     "--lr",
     type=float,
-    default=5e-3,
+    default=1e-2,
     show_default=True,
-    help="Initial learning rate.",
+    help="Initial learning rate (matches the reference reoptimize_smplfx --lr).",
 )
 @click.option(
     "--optimize-hands",
@@ -101,9 +101,9 @@ import click
 @click.option(
     "--mesh-intersection-weight",
     type=float,
-    default=100.0,
+    default=20.0,
     show_default=True,
-    help="Body-part collision penalty weight.",
+    help="Body-part collision penalty weight (matches the reference default).",
 )
 @click.option(
     "--nlf-person",
@@ -148,8 +148,9 @@ def smplfx(
     parameters, and body-centred location features for downstream classifiers.
 
     Requires the SMPL-X model files from smpl-x.is.tue.mpg.de (license-gated).
-    Place SMPLX_FEMALE.npz at ~/.cache/sltk/weights/smplfx/smplx/ or set
-    SLTK_SMPLFX_MODEL to the containing directory.
+    Place SMPLX_NEUTRAL.npz at ~/.cache/sltk/weights/body_models/smplx/ (the
+    legacy smplfx/smplx/ layout still works) or set SLTK_SMPLFX_MODEL to the
+    directory whose smplx/ sub-folder contains the model.
 
     \b
     Examples:

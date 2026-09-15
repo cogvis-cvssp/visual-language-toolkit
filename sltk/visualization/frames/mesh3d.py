@@ -68,29 +68,40 @@ def _get_mano_model(is_right: bool = True):
     mismatch when calling ``forward(pose2rot=False)``.
 
     Searches for MANO data in the same locations as the WiLoR extractor:
-    ``sltk/weights/wilor/mano_data/`` or ``~/.cache/sltk/weights/wilor/mano_data/``.
+    ``sltk/weights/body_models/mano/`` or ``~/.cache/sltk/weights/body_models/mano/``
+    (with the legacy ``wilor/mano_data/`` layout as a fallback), and honours
+    the ``SLTK_MANO_DIR`` environment variable.
     """
     key = "right" if is_right else "left"
     if key in _MANO_MODEL_CACHE:
         return _MANO_MODEL_CACHE[key]
 
+    import os
+
     from smplx import MANOLayer
 
-    # Find mano_data directory
+    # Find the MANO data directory. Canonical layout is body_models/mano/;
+    # the legacy wilor/mano_data/ layout is kept as a fallback.
+    _bundled = Path(__file__).resolve().parent.parent.parent / "weights"
+    _cache = Path.home() / ".cache" / "sltk" / "weights"
+    _env_mano = os.environ.get("SLTK_MANO_DIR")
     candidates = [
-        Path(__file__).resolve().parent.parent.parent / "weights" / "wilor" / "mano_data",
-        Path.home() / ".cache" / "sltk" / "weights" / "wilor" / "mano_data",
+        Path(_env_mano) if _env_mano else None,
+        _bundled / "body_models" / "mano",
+        _cache / "body_models" / "mano",
+        _bundled / "wilor" / "mano_data",
+        _cache / "wilor" / "mano_data",
     ]
     mano_dir = None
     for c in candidates:
-        if c.exists():
+        if c is not None and c.exists():
             mano_dir = c
             break
     if mano_dir is None:
         raise FileNotFoundError(
             "MANO model data not found. Run a WiLoR extraction first to "
             "download weights, or place MANO_RIGHT.pkl in "
-            "~/.cache/sltk/weights/wilor/mano_data/"
+            "~/.cache/sltk/weights/body_models/mano/ (or set SLTK_MANO_DIR)."
         )
 
     model = MANOLayer(
@@ -144,14 +155,27 @@ def _get_smplx_model():
             "  1. Register at https://smpl-x.is.tue.mpg.de\n"
             "  2. Download 'SMPL-X Models' and extract SMPLX_NEUTRAL.npz\n"
             "  3. Place the file at:\n"
-            "       ~/.cache/sltk/weights/nlf/SMPLX_NEUTRAL.npz\n"
+            "       ~/.cache/sltk/weights/body_models/smplx/SMPLX_NEUTRAL.npz\n"
             "     or point to it via:\n"
             "       export SLTK_NLF_SMPLX=/path/to/SMPLX_NEUTRAL.npz\n"
             "\n"
         )
 
+    # The external smplx lib resolves its auxiliary files (SMPLX_to_J14.pkl,
+    # smplx_vert_segmentation.json) relative to the model dir as
+    # ``<models_root>/<NAME>`` — i.e. one level above the ``smplx/`` folder. Pass
+    # the models-root dir (parent of ``smplx/``) so those files, replicated there
+    # by the weights-cache migration, are found and the J14 regressor / vertex
+    # mask load without warnings. Fall back to the raw file path for a
+    # non-standard layout (e.g. a custom SLTK_NLF_SMPLX outside a smplx/ dir).
+    smplx_path = Path(smplx_path)
+    if smplx_path.parent.name == "smplx":
+        model_path = str(smplx_path.parent.parent)
+    else:
+        model_path = str(smplx_path)
+
     model = smplx_lib.create(
-        model_path=str(smplx_path),
+        model_path=model_path,
         model_type="smplx",
         gender="neutral",
         num_betas=10,
@@ -449,7 +473,9 @@ def _reconstruct_teaser_for_frame(
     Returns:
         ``(vertices, faces, cam_t, focal_length)`` or ``None`` if no detection.
     """
-    f = h5_file
+    from sltk.io.detections import select_teaser_group
+
+    f = select_teaser_group(h5_file)
 
     # Locate this frame's detection row. Prefer the per-detection frame-number
     # index (``successful_frames`` / ``img_idx``): this is what BOTH the legacy
@@ -520,10 +546,11 @@ def _reconstruct_teaser_for_frame(
             "  1. Register at https://flame.is.tue.mpg.de\n"
             "  2. Download the FLAME 2020 model archive and extract generic_model.pkl\n"
             "  3. Download the FLAME Vertex Masks archive and extract FLAME_masks.pkl\n"
-            "  4. Place it at:\n"
-            "       ~/.cache/sltk/weights/teaser/flame_assets/generic_model.pkl\n"
+            "  4. Place both files at:\n"
+            "       ~/.cache/sltk/weights/body_models/flame/generic_model.pkl\n"
+            "       ~/.cache/sltk/weights/body_models/flame/FLAME_masks.pkl\n"
             "     or point to the containing directory via:\n"
-            "       export SLTK_FLAME_ASSETS_DIR=/path/to/flame_assets/\n"
+            "       export SLTK_FLAME_ASSETS_DIR=/path/to/flame/\n"
             "\n"
             "The eyelid/landmark files (l_eyelid.npy etc.) auto-download with:\n"
             "       sltk extract teaser video.mp4 -o face.h5"

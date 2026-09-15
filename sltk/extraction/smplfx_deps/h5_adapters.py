@@ -18,6 +18,7 @@ logger = logging.getLogger(__name__)
 
 
 from sltk.io.detections import open_legacy_h5 as _open_for_fitting
+from sltk.io.detections import select_teaser_group as _select_teaser_group
 
 # ---------------------------------------------------------------------------
 # TEASER (face_teaser.h5) – nearly identical to original readH5FileFLAME
@@ -29,6 +30,7 @@ def load_teaser_for_fitting(
     median_shape: bool = True,
     jaw_pose: str = "euler",
     conv: str = "ZYX",
+    person: str | int = "largest",
 ) -> dict:
     """Load TEASER FLAME H5 in the format expected by the optimizer.
 
@@ -37,6 +39,11 @@ def load_teaser_for_fitting(
         median_shape: Collapse shape to a single median vector.
         jaw_pose: Target rotation format for jaw_pose (``'axis'`` or ``'euler'``).
         conv: Euler angle convention when ``jaw_pose='euler'``.
+        person: Which person to fit when TEASER wrote a multi-person file
+            (``save_all_bbox=True`` nests one group per detection). ``"largest"``
+            (default) takes the longest track (the signer); an ``int`` selects a
+            specific track ranked largest-first. Ignored for flat single-person
+            files.
 
     Returns:
         Dict with keys ``cam``, ``pose_params``, ``successful_frames``,
@@ -51,21 +58,23 @@ def load_teaser_for_fitting(
     with _open_for_fitting(h5_path) as hf:
         out["meta"] = {k: hf.attrs[k] for k in hf.attrs.keys()}
 
+        src = _select_teaser_group(hf, person)
+
         for name in ("cam", "pose_params", "successful_frames"):
-            assert name in hf, f"Missing dataset: {name}"
-            out[name] = hf[name][()]
+            assert name in src, f"Missing dataset: {name}"
+            out[name] = src[name][()]
 
-        if "kpts_2d" in hf:
-            out["kpts_2d"] = torch.FloatTensor(hf["kpts_2d"][()])
+        if "kpts_2d" in src:
+            out["kpts_2d"] = torch.FloatTensor(src["kpts_2d"][()])
         else:
-            out["boxes"] = hf["boxes"][()]
-            out["boxes_scores"] = hf["boxes_scores"][()]
+            out["boxes"] = src["boxes"][()]
+            out["boxes_scores"] = src["boxes_scores"][()]
 
-        assert "flame" in hf, "Missing group: flame"
+        assert "flame" in src, "Missing group: flame"
         out["flame"] = {}
         for name in ("shape", "expression", "jaw_pose", "eyelid_params"):
-            assert name in hf["flame"], f"Missing dataset in flame group: {name}"
-            out["flame"][name] = torch.FloatTensor(hf["flame"][name][()])
+            assert name in src["flame"], f"Missing dataset in flame group: {name}"
+            out["flame"][name] = torch.FloatTensor(src["flame"][name][()])
 
     if median_shape:
         out["flame"]["shape"] = out["flame"]["shape"].median(0).values[None]
@@ -681,6 +690,36 @@ def load_wilor_for_fitting(
                 data_mano["global_orient_l"][fi] = mano_global_orient[li]
                 data_mano["right_hand_pose"][fi] = mano_hand_pose[ri]
                 data_mano["left_hand_pose"][fi] = mano_hand_pose[li]
+
+    # Fill failed-detection frames from the nearest successful frame instead of
+    # leaving them at the identity rotation they were initialised to. An identity
+    # global orientation points a signing hand in a canonical direction unrelated
+    # to the true pose, so it reprojects hundreds of pixels away and dominates the
+    # hand reprojection loss (mean hand2d ~2.5x higher). The reference pipeline
+    # interpolates these interior gaps; nearest-neighbour fill is a close, robust
+    # approximation (gaps are typically 1-3 frames). Leading/trailing runs are
+    # additionally replaced by the NLF wrist in remapIndependentHandToBody via the
+    # success masks, so only the copy-vs-interpolate difference remains here.
+    def _nearest_fill(arr: np.ndarray, success: np.ndarray) -> np.ndarray:
+        good = np.nonzero(success)[0]
+        if len(good) == 0 or len(good) == len(success):
+            return arr
+        filled = arr.copy()
+        bad = np.nonzero(~success)[0]
+        # nearest good index for each bad frame (searchsorted on sorted `good`)
+        pos = np.searchsorted(good, bad)
+        left = good[np.clip(pos - 1, 0, len(good) - 1)]
+        right = good[np.clip(pos, 0, len(good) - 1)]
+        nearest = np.where(np.abs(bad - left) <= np.abs(right - bad), left, right)
+        filled[bad] = arr[nearest]
+        return filled
+
+    for side in ("r", "l"):
+        succ = data_mano[f"success_{side}"]
+        data_mano[f"global_orient_{side}"] = _nearest_fill(data_mano[f"global_orient_{side}"], succ)
+        data_mano[f"betas_{side}"] = _nearest_fill(data_mano[f"betas_{side}"], succ)
+    data_mano["right_hand_pose"] = _nearest_fill(data_mano["right_hand_pose"], data_mano["success_r"])
+    data_mano["left_hand_pose"] = _nearest_fill(data_mano["left_hand_pose"], data_mano["success_l"])
 
     # Flip left-hand rotations (mirror symmetry)
     for key in ("global_orient_l", "left_hand_pose"):

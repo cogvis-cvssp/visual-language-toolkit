@@ -23,7 +23,7 @@ import numpy as np
 
 import torch
 import torch.nn.functional as F
-import pdb
+from .. import rotation_conversions
 
 from .utils import rot_mat_to_euler, Tensor
 
@@ -153,8 +153,6 @@ def vertices2landmarks(
     landmarks = torch.einsum('blfi,blf->bli', [lmk_vertices, lmk_bary_coords])
     return landmarks
 
-from ..utils import euler_angles_to_matrix
-from ..utils_smplx import compute_normals_diff
 
 def generate_mesh_from_4_points_batch(p1, p2, p3, p4, uu, vv):
     """
@@ -273,7 +271,7 @@ def lbs(
     ident = torch.eye(3, dtype=dtype, device=device)
     if pose2rot:
         if are_euler_angles:
-            rot_mats = euler_angles_to_matrix(pose.view(-1, 3), convention).view([batch_size, -1, 3, 3])
+            rot_mats = rotation_conversions.euler_angles_to_matrix(pose.view(-1, 3), convention=convention).view([batch_size, -1, 3, 3])
         else:
             if are_rot_matrices:
                 rot_mats = pose

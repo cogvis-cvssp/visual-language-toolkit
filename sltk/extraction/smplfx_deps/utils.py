@@ -1,10 +1,15 @@
 import torch
-import torch.nn.functional as F
 import numpy as np
 import matplotlib.pyplot as plt
 import pdb
+import torch.nn.functional as F
 
 from pykeops.torch import LazyTensor
+
+from .maths_utils import avgL2distance
+from .vision3d import projectBatchP
+from .utils_smplx import getSMPLXOut, getModelOut
+
 
 class PrintColors:
 	# https://stackoverflow.com/questions/287871/how-do-i-print-colored-text-to-the-terminal
@@ -19,25 +24,42 @@ class PrintColors:
 	UNDERLINE = '\033[4m'
 
 def getTemporalIndicesBasedKeys(sorted_keys, diff=2):
-	"""
-	for diff = 2:
-		sorted_keys_: N, sorted, e.g., 0, 2, 3, 10, 12, 13, 14, 20, 21, 22, 23, 24, 30, 33, 34
-		output: sorted temporal indices K x 2, [[1, 2], [4, 5], [5, 6], [7, 8], [8, 9], [9, 10], [10, 11], [13, 14]]
-	"""
-	assert sorted_keys.ndim == 1
-	assert isinstance(sorted_keys, np.ndarray)
-	j = 0
-	temp_matrix = []
-	diff_m1 = diff - 1
-	while j < len(sorted_keys)-diff_m1:
-		if (sorted_keys[j+diff_m1] - sorted_keys[j])+1 == diff:
-			temp_matrix.append(np.arange(j, j+diff_m1+1))
-		j += 1
-	temp_matrix = np.stack(temp_matrix)
-	assert temp_matrix.min() >= 0 and temp_matrix.max() <= len(sorted_keys)-1
-	assert ((sorted_keys[temp_matrix][:,-1] - sorted_keys[temp_matrix][:,0]) == diff_m1).all()
-	for kk in range(diff_m1): assert ((sorted_keys[temp_matrix][:,kk+1] - sorted_keys[temp_matrix][:,kk]) == 1).all()
-	return temp_matrix
+    """
+    for diff = 2:
+        sorted_keys_: N, sorted, e.g., 0, 2, 3, 10, 12, 13, 14, 20, 21, 22, 23, 24, 30, 33, 34
+        output: sorted temporal indices K x 2, [[1, 2], [4, 5], [5, 6], [7, 8], [8, 9], [9, 10], [10, 11], [13, 14]]
+    """
+    assert sorted_keys.ndim == 1
+    assert isinstance(sorted_keys, np.ndarray)
+    
+    # Array is smaller than the required difference
+    if len(sorted_keys) < diff:
+        print(PrintColors.WARNING + 'Array is smaller than the required difference' + PrintColors.ENDC)
+        return np.empty((0, diff), dtype=int)
+
+    j = 0
+    temp_matrix = []
+    diff_m1 = diff - 1
+    
+    while j < len(sorted_keys) - diff_m1:
+        # Simplified condition: +1 and == diff is the same as == diff_m1
+        if (sorted_keys[j+diff_m1] - sorted_keys[j]) == diff_m1:
+            temp_matrix.append(np.arange(j, j+diff_m1+1))
+        j += 1
+        
+    # No valid sequences were found
+    if len(temp_matrix) == 0:
+        print(PrintColors.WARNING + 'No valid sequences were found' + PrintColors.ENDC)
+        return np.empty((0, diff), dtype=int)
+         
+    temp_matrix = np.stack(temp_matrix)
+    
+    assert temp_matrix.min() >= 0 and temp_matrix.max() <= len(sorted_keys)-1
+    assert ((sorted_keys[temp_matrix][:,-1] - sorted_keys[temp_matrix][:,0]) == diff_m1).all()
+    for kk in range(diff_m1): 
+        assert ((sorted_keys[temp_matrix][:,kk+1] - sorted_keys[temp_matrix][:,kk]) == 1).all()
+        
+    return temp_matrix
 
 def createBatchTemporalIndices(sorted_keys, NUM_ELEMENTS, batch_size, diff=2):
 	batched_temp_indices = []
@@ -209,94 +231,6 @@ def matrix_to_euler_angles(matrix: torch.Tensor, convention: str) -> torch.Tenso
 	return torch.stack(o, -1)
 
 
-# ---------------------------------------------------------------------------
-# Axis-angle ↔ matrix conversions (pure torch, no pytorch3d dependency).
-# Ported from pytorch3d.transforms (BSD licence).
-# ---------------------------------------------------------------------------
-
-def _copysign(a: torch.Tensor, b: torch.Tensor) -> torch.Tensor:
-	signs_differ = (a < 0) != (b < 0)
-	return torch.where(signs_differ, -a, a)
-
-def _sqrt_positive_part(x: torch.Tensor) -> torch.Tensor:
-	ret = torch.zeros_like(x)
-	positive_mask = x > 0
-	if torch.is_grad_enabled():
-		ret[positive_mask] = torch.sqrt(x[positive_mask])
-	else:
-		ret = torch.where(positive_mask, torch.sqrt(x.clamp(min=0)), ret)
-	return ret
-
-def axis_angle_to_quaternion(axis_angle: torch.Tensor) -> torch.Tensor:
-	"""Axis-angle (..., 3) → unit quaternion (..., 4) as (w, x, y, z)."""
-	angles = torch.norm(axis_angle, p=2, dim=-1, keepdim=True).clamp_min(1e-8)
-	half_angles = angles * 0.5
-	small = angles < 1e-6
-	sin_half_over_angles = torch.where(
-		small,
-		0.5 - angles * angles / 48,
-		torch.sin(half_angles) / angles,
-	)
-	return torch.cat([torch.cos(half_angles), axis_angle * sin_half_over_angles], dim=-1)
-
-def quaternion_to_matrix(quaternions: torch.Tensor) -> torch.Tensor:
-	"""Unit quaternions (..., 4) as (w, x, y, z) → rotation matrices (..., 3, 3)."""
-	r, i, j, k = torch.unbind(quaternions, -1)
-	two_s = 2.0 / (quaternions * quaternions).sum(-1)
-	o = torch.stack([
-		1 - two_s * (j * j + k * k),
-		two_s * (i * j - k * r),
-		two_s * (i * k + j * r),
-		two_s * (i * j + k * r),
-		1 - two_s * (i * i + k * k),
-		two_s * (j * k - i * r),
-		two_s * (i * k - j * r),
-		two_s * (j * k + i * r),
-		1 - two_s * (i * i + j * j),
-	], -1)
-	return o.reshape(quaternions.shape[:-1] + (3, 3))
-
-def axis_angle_to_matrix(axis_angle: torch.Tensor) -> torch.Tensor:
-	"""Axis-angle (..., 3) → rotation matrix (..., 3, 3)."""
-	return quaternion_to_matrix(axis_angle_to_quaternion(axis_angle))
-
-def matrix_to_quaternion(matrix: torch.Tensor) -> torch.Tensor:
-	"""Rotation matrix (..., 3, 3) → unit quaternion (..., 4) as (w, x, y, z)."""
-	batch_dim = matrix.shape[:-2]
-	m00, m01, m02, m10, m11, m12, m20, m21, m22 = torch.unbind(
-		matrix.reshape(batch_dim + (9,)), dim=-1
-	)
-	q_abs = _sqrt_positive_part(torch.stack([
-		1.0 + m00 + m11 + m22,
-		1.0 + m00 - m11 - m22,
-		1.0 - m00 + m11 - m22,
-		1.0 - m00 - m11 + m22,
-	], dim=-1))
-	x0, x1, x2, x3 = torch.unbind(q_abs, dim=-1)
-	q = torch.stack([
-		x0,
-		_copysign(x1, m21 - m12),
-		_copysign(x2, m02 - m20),
-		_copysign(x3, m10 - m01),
-	], dim=-1)
-	return torch.nn.functional.normalize(q, dim=-1)
-
-def quaternion_to_axis_angle(quaternions: torch.Tensor) -> torch.Tensor:
-	"""Unit quaternions (..., 4) as (w, x, y, z) → axis-angle (..., 3)."""
-	norms = torch.norm(quaternions[..., 1:], p=2, dim=-1, keepdim=True)
-	half_angles = torch.atan2(norms, quaternions[..., :1])
-	angles = 2 * half_angles
-	small = angles.abs() < 1e-6
-	sin_half_over_angles = torch.where(
-		small, torch.full_like(angles, 0.5), torch.sin(half_angles) / angles
-	)
-	return quaternions[..., 1:] / sin_half_over_angles
-
-def matrix_to_axis_angle(matrix: torch.Tensor) -> torch.Tensor:
-	"""Rotation matrix (..., 3, 3) → axis-angle (..., 3)."""
-	return quaternion_to_axis_angle(matrix_to_quaternion(matrix))
-
-
 def convertMMPoseScores2WeightsOpenPose133(weights, face_idxs, hand_idxs, body_idxs, low_q_face=0.05, high_q_face=0.95, low_q_body=0.05, high_q_body=0.95, low_q_hand=0.05, high_q_hand=0.95, verbose=False, normalize_min_body=None, normalize_min_hand=None):
 	assert weights.ndim == 3 or weights.ndim == 4, 'weights should have shape (B, T, 133) or (B, T, 133, 1)'
 	weights[:,:,face_idxs] = convertMMPoseScores2Weights(weights[:,:,face_idxs], low_q=low_q_face, high_q=high_q_face, verbose=verbose)
@@ -320,8 +254,7 @@ def convertMMPoseScores2Weights(weights, normalize_min=None, normalize_max=None,
 		normalize_min = torch.sort(weights.flatten()).values[int(num_weights * low_q)].item()
 	if normalize_max is None:
 		normalize_max = torch.sort(weights.flatten()).values[int(num_weights * high_q)].item()
-	if normalize_max <= normalize_min:
-		return torch.zeros_like(weights)
+	assert normalize_max > normalize_min, 'normalize_max must be greater than normalize_min'
 	weights = (weights - normalize_min) / (normalize_max - normalize_min)
 	weights = weights.clamp(0, 1)
 	weights = weights.pow(gamma)
@@ -399,39 +332,162 @@ def fastKNN_batched(x, y, k, exclude_self=False):
 
     return knn, dists_all
 
-
 def interpolateTensors(tensor1, tensor2, target_length, is_rotation_mat):
-    """Linear interpolation between two tensors; Gram-Schmidt for rotation matrices."""
     is_torch = torch.is_tensor(tensor1)
-    linspace = torch.linspace(0, 1, target_length + 2) if is_torch else np.linspace(0, 1, target_length + 2)
     if is_torch:
-        linspace = linspace.to(tensor1.device).to(tensor1.dtype)
-    extra_dims = tensor1.ndim - 1
-    for _ in range(extra_dims):
-        linspace = linspace.unsqueeze(-1) if is_torch else linspace[..., None]
+        linspace = torch.linspace(0, 1, target_length + 2).to(tensor1.device).to(tensor1.dtype)
+    else:
+        linspace = np.linspace(0, 1, target_length + 2)
+    if tensor1.ndim == 1:
+        linspace = linspace[:, None]
+    elif tensor1.ndim == 2:
+        linspace = linspace[:, None, None]
+    elif tensor1.ndim == 3:
+        linspace = linspace[:, None, None, None]
+    else:
+        assert False, f"Unsupported tensor shape for interpolation: {tensor1.shape}"
 
     if is_rotation_mat:
-        assert tensor1.shape[-2:] == (3, 3)
+        assert tensor1.shape[-2:] == (3, 3), f"Expected last two dimensions to be (3, 3) for rotation matrices, got {tensor1.shape[-2:]}"
+        assert tensor2.shape[-2:] == (3, 3), f"Expected last two dimensions to be (3, 3) for rotation matrices, got {tensor2.shape[-2:]}"
+
+        # matrix_to_6d: Flatten the first two rows
         if is_torch:
-            t1 = tensor1[..., :2, :].clone().reshape(*tensor1.shape[:-2], 6)
-            t2 = tensor2[..., :2, :].clone().reshape(*tensor2.shape[:-2], 6)
+            tensor1 = tensor1[..., :2, :].clone().reshape(*tensor1.shape[:-2], 6)
+            tensor2 = tensor2[..., :2, :].clone().reshape(*tensor2.shape[:-2], 6)
         else:
-            t1 = tensor1[..., :2, :].copy().reshape(*tensor1.shape[:-2], 6)
-            t2 = tensor2[..., :2, :].copy().reshape(*tensor2.shape[:-2], 6)
-        linspace = linspace.squeeze(-1)
-        tensor = (1 - linspace) * t1[None] + linspace * t2[None]
-        tensor = tensor[1:-1]
-        if not is_torch:
-            tensor = torch.from_numpy(tensor).float()
-        d6 = tensor.view(*tensor.shape[:-1], 2, 3)
-        a1, a2 = d6[..., 0, :], d6[..., 1, :]
-        b1 = F.normalize(a1, dim=-1)
-        b2 = F.normalize(a2 - (b1 * a2).sum(-1, keepdim=True) * b1, dim=-1)
-        b3 = torch.cross(b1, b2, dim=-1)
-        result = torch.stack((b1, b2, b3), dim=-2)
-        if not is_torch:
-            result = result.numpy().astype(tensor1.dtype)
-        return result
+            tensor1 = tensor1[..., :2, :].copy().reshape(*tensor1.shape[:-2], 6)
+            tensor2 = tensor2[..., :2, :].copy().reshape(*tensor2.shape[:-2], 6)
+
+        linspace = linspace.squeeze(-1) # flatten 2 dim to 1
 
     tensor = (1 - linspace) * tensor1[None] + linspace * tensor2[None]
-    return tensor[1:-1]
+    tensor = tensor[1:-1] # not include the endpoints
+
+    if is_rotation_mat:
+        if not is_torch:
+            tensor = torch.from_numpy(tensor).type(torch.float32)
+
+        d6 = tensor.view(*tensor.shape[:-1], 2, 3)
+        a1, a2 = d6[..., 0, :], d6[..., 1, :]
+        
+        b1 = F.normalize(a1, dim=-1)
+        b2 = a2 - (b1 * a2).sum(dim=-1, keepdim=True) * b1
+        b2 = F.normalize(b2, dim=-1)
+        b3 = torch.cross(b1, b2, dim=-1)
+        
+        # Stack as rows
+        tensor = torch.stack((b1, b2, b3), dim=-2)
+
+        if not is_torch:
+            tensor = tensor.numpy().astype(tensor1.dtype)
+    return tensor
+
+def getError(smplx_params, poses_2d, poses_2d_weights, mapper, smplx_kwargs, K, RT, str_name='', device='cuda'):
+    assert K.shape == (3, 3) and RT.shape == (3, 4)
+    assert poses_2d.ndim == 3
+    assert poses_2d_weights.ndim == 2
+
+    with torch.no_grad():
+        if isinstance(smplx_kwargs, dict):
+            smplx_out, _ = getSMPLXOut(smplx_kwargs, device, smplx_params, BS=512, run_with_verts=False, to_cpu=True)
+        else:
+            smplx_out = getModelOut(smplx_kwargs, smplx_params, BS=512, with_vertices=False, device=device, to_cpu=True)
+
+        proj = projectBatchP(K @ RT, smplx_out['joints'][:,mapper.smplx_idxs])
+
+    body2d_err = avgL2distance(proj[:, mapper.body_subidxs], poses_2d[:, mapper.idxs][:, mapper.body_subidxs].to(proj.device), poses_2d_weights[:, mapper.idxs][:, mapper.body_subidxs].to(proj.device)).item()
+    hand2d_err = avgL2distance(proj[:, mapper.hand_subidxs], poses_2d[:, mapper.idxs][:, mapper.hand_subidxs].to(proj.device), poses_2d_weights[:, mapper.idxs][:, mapper.hand_subidxs].to(proj.device)).item()
+    face2d_err = avgL2distance(proj[:, mapper.face_subidxs], poses_2d[:, mapper.idxs][:, mapper.face_subidxs].to(proj.device), poses_2d_weights[:, mapper.idxs][:, mapper.face_subidxs].to(proj.device)).item()
+    print(f"2D Reprojection Error - Body: {body2d_err:.4f}, Hands: {hand2d_err:.4f}, Face: {face2d_err:.4f} for {str_name}")
+    return avgL2distance(proj, poses_2d[:, mapper.idxs], poses_2d_weights[:, mapper.idxs])
+
+def adjust_hand_shapes(smplx_kwargs, betas, mano_params, MAX_ITERS, lr, device, min_lr, reg_w_vertices, reg_w_betas, mano_model_path, mano_model_vertex_ids_path):
+    betas_in_device = betas.device
+    from .smpl_fx.body_models import SMPLFX
+    import smplx, pickle
+    mano_betas = torch.cat([mano_params['betas_r'], mano_params['betas_l']], dim=0).median(dim=0).values[None]
+    mano_model = smplx.create(model_path=mano_model_path, model_type='mano', flat_hand_mean=smplx_kwargs['flat_hand_mean'])
+
+    # Official MANO<->SMPL-X vertex correspondence: for each MANO vertex i (0..777),
+    # {left,right}_hand[i] gives the matching SMPL-X vertex index. This preserves MANO's
+    # vertex ordering, unlike np.unique(segmentation) which returns the same 778 vertices
+    # but SORTED, scrambling the per-vertex correspondence with mano_out.vertices.
+    mano_smplx = pickle.load(open(mano_model_vertex_ids_path, 'rb'), encoding='latin1')
+    r_hand_idxs = np.asarray(mano_smplx['right_hand'])
+    l_hand_idxs = np.asarray(mano_smplx['left_hand'])
+
+    with torch.no_grad():
+        mano_out = mano_model(betas=mano_betas)
+
+    # Align by the hand-vertex CENTROID, not the wrist joint. MANO's wrist (joint 0) and
+    # SMPL-X's wrists (joints 20/21) come from different joint regressors, so anchoring on
+    # them injects a ~1.5cm rigid offset into every vertex (mean err 0.015 -> 0.003 when
+    # switching to centroid). Centroid alignment is a pure, translation-invariant shape match.
+    mano_hand = (mano_out.vertices - mano_out.vertices.mean(dim=1, keepdim=True)).to(device)
+    smplx_model = SMPLFX(**smplx_kwargs).to(device)
+
+    betas = betas.clone().detach().to(device).requires_grad_(True)
+    # Anchor toward the INITIAL betas (which carry the face/body identity from the detectors),
+    # NOT toward zero. betas are shared across the whole SMPL-X mesh, so a pull-to-zero prior
+    # neutralises the face identity while chasing the near-neutral MANO hand shape.
+    betas_init = betas.clone().detach()
+
+    optimizer = torch.optim.Adam([betas], lr=lr)
+    scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(optimizer, factor=0.8, patience=2, min_lr=min_lr)
+    other_vertices_idxs = None
+    vertex_weights = None
+
+    for i in range(MAX_ITERS):
+        optimizer.zero_grad()
+        smplx_out = smplx_model(betas=betas)
+        if other_vertices_idxs is None:
+            # vertices is (B, V, 3): the vertex count is dim 1. Using shape[0] (=batch=1) made
+            # other_vertices_idxs == [0], so the "keep body/face fixed" reg watched a single vertex.
+            other_vertices_idxs = list(set(list(range(smplx_out.vertices.shape[-2]))) - set(list(r_hand_idxs) + list(l_hand_idxs)))
+            other_vertices_copy = smplx_out.vertices[:, other_vertices_idxs].clone().detach()
+            # Per-vertex confidence from the residual that survives centroid alignment at init.
+            # MANO's wrist stump/cap (ring verts ~33-44, 106-122) has no true SMPL-X counterpart
+            # -- it blends into the forearm -- so those verts cannot be matched by any betas.
+            # Down-weight them (Cauchy weight, scale = 90th-pct residual) so they stop dominating.
+            with torch.no_grad():
+                r0 = smplx_out.vertices[:, r_hand_idxs]
+                res = (r0 - r0.mean(dim=1, keepdim=True) - mano_hand).norm(dim=-1)[0]  # (778,)
+                scale = torch.quantile(res, 0.90)
+                vertex_weights = (scale ** 2 / (res ** 2 + scale ** 2))[None, :, None]  # (1,778,1)
+
+        smplx_r_hand = smplx_out.vertices[:, r_hand_idxs]
+        smplx_r_hand = smplx_r_hand - smplx_r_hand.mean(dim=1, keepdim=True)
+        smplx_l_hand = smplx_out.vertices[:, l_hand_idxs]
+        smplx_l_hand = smplx_l_hand - smplx_l_hand.mean(dim=1, keepdim=True)
+        smplx_l_hand[...,0] *= -1
+
+        loss = (torch.abs(smplx_r_hand - mano_hand) * vertex_weights).mean() * 0.5 \
+             + (torch.abs(smplx_l_hand - mano_hand) * vertex_weights).mean() * 0.5
+
+        # mean (not sum) now that this spans ~9700 body/face vertices, so its scale is
+        # comparable to the hand loss. This is the term that keeps the face/body identity.
+        reg_loss = torch.abs(smplx_out.vertices[:, other_vertices_idxs] - other_vertices_copy).mean()
+
+        # deviation from the initial betas, NOT ||betas|| -> does not pull the face to neutral.
+        reg_loss_betas = torch.abs(betas - betas_init).mean()
+
+        loss = loss + reg_w_vertices * reg_loss + reg_w_betas * reg_loss_betas
+        loss.backward()
+        optimizer.step()
+        scheduler.step(loss)
+
+        to_break = optimizer.param_groups[0]['lr'] <= min_lr
+
+        if i == 0 or i == MAX_ITERS - 1 or to_break:
+            print(f'Hand shape optimization: iter {i}, loss {loss.item():.7f} reg loss {reg_loss.item():.7f} reg loss on betas {reg_loss_betas.item():.7f} betas norm %.4f' % torch.linalg.norm(betas, dim=-1).mean().item())
+
+            # from drawer import plotPoses, getEdgesPairs
+            # plotPoses([smplx_r_hand[0], smplx_l_hand[0], mano_hand[0]], None, s=2.0, show=False, legend=['smplx right hand', 'smplx left hand', 'mano left hand'])
+            # plotPoses([torch.cat((smplx_r_hand[0], mano_hand[0]))], getEdgesPairs(mano_hand.shape[-2]), s=1.0, show=False)
+            # plotPoses([smplx_out.vertices[:, other_vertices_idxs][0], other_vertices_copy[0]], None, s=2.0, show=True, legend=['before', 'after'], elev=100, azim=-90)
+
+        if to_break:
+            break
+
+    return betas.detach().to(betas_in_device)

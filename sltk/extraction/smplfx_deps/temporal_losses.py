@@ -5,9 +5,9 @@ def getVelocityStats(data, quantile=0.95, with_stats=True):
     """
     data: T x D or T x N x D
     """
+    assert data.ndim == 2 or data.ndim == 3
     if len(data) < 2:
         return None, {}
-    assert data.ndim == 2 or data.ndim == 3
     vel = torch.linalg.norm(data[1:] - data[:-1], dim=-1)
     if vel.ndim == 2:
         vel = vel.mean(dim=-1)
@@ -22,9 +22,9 @@ def getAccelerationStats(data, quantile=0.95, with_stats=True):
     """
     data: T x D
     """
+    assert data.ndim == 2 or data.ndim == 3
     if len(data) < 3:
         return None, {}
-    assert data.ndim == 2 or data.ndim == 3
     acc = torch.linalg.norm(data[2:] - 2*data[1:-1] + data[:-2], dim=-1)
     if acc.ndim == 2:
         acc = acc.mean(dim=-1)

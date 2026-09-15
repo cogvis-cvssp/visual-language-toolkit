@@ -1,8 +1,10 @@
 import numpy as np, torch
 import json
 import torch.nn.functional as F
+import os
 
 from .utils import fastKNN_batched
+
 
 def getLossFnc(loss_name, **kwargs):
     if loss_name == "huber": return torch.nn.HuberLoss(**kwargs)
@@ -92,23 +94,25 @@ class SegmentTriangleMeshIntersectionLossDualHands(torch.nn.Module):
     Although point-to-plane is simpler and works well, it will fail in some scenarios.
     For example, imagine two faces intersecting but their closest points are still outside of each other, outside the mesh interior.
     """
-    def __init__(self, faces, num_triangles_test=5, target_remove_unlikely_parts=True, far_centroid_thr=0.02, is_intersect_prob = 0.5, intersection_tolerance=3e-3, segmentation_path=None, smplx_model_path=None):
+    def __init__(self, smplfx_assets_path, faces, num_triangles_test=5, target_remove_unlikely_parts=True, far_centroid_thr=0.02, is_intersect_prob = 0.5, intersection_tolerance=3e-3, full_body=False):
+        """full_body : keep the legs and feet in the TARGET face set. The default set was chosen
+        for seated/standing signing, where a hand never reaches a leg, so excluding the lower body
+        buys a large speed-up for free. On full-body motion a hand resting on a thigh or a knee is
+        an ordinary pose, and excluding those faces means the penetration is simply never seen."""
         super().__init__()
         # self.register_buffer('faces', faces)
         self.intersection_tolerance = intersection_tolerance
         self.far_centroid_thr = far_centroid_thr # in meters
         self.is_intersect_prob = is_intersect_prob
-
+        
         if num_triangles_test < 5:
             print('WARNING: not too high to keep efficiency! Current value:', num_triangles_test)
 
         if far_centroid_thr > 0.03:
             print('WARNING: far_centroid_thr should be at most 2.5cm for efficiency! Current value:', far_centroid_thr)
 
-        if segmentation_path is None:
-            raise ValueError("segmentation_path must be provided for SegmentTriangleMeshIntersectionLossDualHands")
-        segmentation_idxs = json.load(open(segmentation_path, 'r'))
-        print('SegmentTriangleMeshIntersectionLoss: number of points', faces.max().item()+1)
+        segmentation_idxs = json.load(open(os.path.join(smplfx_assets_path, 'smplx_vert_segmentation.json'), 'r'))
+        # print('SegmentTriangleMeshIntersectionLoss: number of points', faces.max().item()+1)
         hand_verts_l = np.concatenate([segmentation_idxs[k] for k in ['leftHand', 'leftHandIndex1']])
         hand_verts_r = np.concatenate([segmentation_idxs[k] for k in ['rightHand', 'rightHandIndex1']])
         hand_mask_l = torch.zeros((faces.max().item()+1,), dtype=bool)
@@ -122,25 +126,37 @@ class SegmentTriangleMeshIntersectionLossDualHands(torch.nn.Module):
 
         self.target_remove_unlikely_parts = target_remove_unlikely_parts
         self.likely_mask = None
+        self.full_body = full_body
         if target_remove_unlikely_parts:
-            unlikely_verts_l = np.concatenate([segmentation_idxs[k] for k in ['leftLeg', 'leftToeBase', 'leftFoot', 'leftUpLeg', 'eyeballs', 'rightToeBase', 'rightUpLeg', 'rightLeg', 'rightFoot', 'leftHand', 'leftHandIndex1', 'leftArm', 'leftForeArm']])
-            unlikely_verts_r = np.concatenate([segmentation_idxs[k] for k in ['leftLeg', 'leftToeBase', 'leftFoot', 'leftUpLeg', 'eyeballs', 'rightToeBase', 'rightUpLeg', 'rightLeg', 'rightFoot', 'rightHand', 'rightHandIndex1', 'rightArm', 'rightForeArm']])
+            # Lower body is excluded only in the upper-body (signing) configuration.
+            lower_body = ['leftLeg', 'leftToeBase', 'leftFoot', 'leftUpLeg',
+                          'rightToeBase', 'rightUpLeg', 'rightLeg', 'rightFoot']
+            never_target = ['eyeballs'] + ([] if full_body else lower_body)
+            # A hand is never tested against its OWN arm chain: those faces are adjacent to the
+            # query faces, so they always "intersect" geometrically without a real penetration.
+            unlikely_verts_l = np.concatenate([segmentation_idxs[k] for k in never_target + ['leftHand', 'leftHandIndex1', 'leftArm', 'leftForeArm']])
+            unlikely_verts_r = np.concatenate([segmentation_idxs[k] for k in never_target + ['rightHand', 'rightHandIndex1', 'rightArm', 'rightForeArm']])
 
             likely_verts_l = np.concatenate([segmentation_idxs[k] for k in ['rightHand', 'rightHandIndex1', 'rightArm', 'rightForeArm']])
             likely_verts_r = np.concatenate([segmentation_idxs[k] for k in ['leftHand', 'leftHandIndex1', 'leftArm', 'leftForeArm']])
             import smplx
-            if smplx_model_path is None:
-                raise ValueError("smplx_model_path must be provided when target_remove_unlikely_parts=True")
-            smplx_model_test = smplx.create(**{'model_path': smplx_model_path, 'model_type': 'smplx'}).to('cuda')
+            smplx_model_test = smplx.create(**{'model_path': smplfx_assets_path, 'model_type': 'smplx'}).to('cuda')
             
+            # Back-facing vertices (canonical z < 0) are dropped from the target set: a signer's
+            # hands stay in front of the torso. In full-body motion an arm behind the back is an
+            # ordinary pose, so the whole surface has to stay testable.
+            behind_mask = (smplx_model_test.v_template[..., 2] < 0.0) if not full_body else None
+
             self.likely_mask_l = torch.ones((faces.max().item()+1,), dtype=bool)
             self.likely_mask_l[unlikely_verts_l] = False
-            self.likely_mask_l[smplx_model_test.v_template[...,2] < 0.0] = False # positive
+            if behind_mask is not None:
+                self.likely_mask_l[behind_mask] = False
             self.likely_mask_l[likely_verts_l] = True
 
             self.likely_mask_r = torch.ones((faces.max().item()+1,), dtype=bool)
             self.likely_mask_r[unlikely_verts_r] = False
-            self.likely_mask_r[smplx_model_test.v_template[...,2] < 0.0] = False # positive
+            if behind_mask is not None:
+                self.likely_mask_r[behind_mask] = False
             self.likely_mask_r[likely_verts_r] = True
 
             is_likely_face_l = self.likely_mask_l[faces].all(dim=-1)
@@ -166,7 +182,7 @@ class SegmentTriangleMeshIntersectionLossDualHands(torch.nn.Module):
 
         self.num_test = num_triangles_test # should be high enough to cover for ignored adjacent faces
 
-    def forwardQueryTarget(self, vertices, query_faces, target_faces, query_edges, vis=False):
+    def forwardQueryTarget(self, vertices, query_faces, target_faces, query_edges, vis=False, num_frames_norm=None, return_frame_flags=False):
         with torch.no_grad():
             centroids_t = vertices[:, target_faces].mean(dim=2) # B x F_t x 3
             centroids_q = vertices[:, query_faces].mean(dim=2) # B x F_q x 3
@@ -176,7 +192,10 @@ class SegmentTriangleMeshIntersectionLossDualHands(torch.nn.Module):
         valid_mask = closest_dists < self.far_centroid_thr # (B, F_q, K_test)
 
         if not valid_mask.any():
-            return torch.tensor(0.0, device=vertices.device, requires_grad=True), 0
+            empty = torch.tensor(0.0, device=vertices.device, requires_grad=True)
+            if return_frame_flags:
+                return empty, 0, torch.zeros(len(vertices), dtype=torch.bool, device=vertices.device)
+            return empty, 0
         
         valid_indices = torch.nonzero(valid_mask)
         b_idxs = valid_indices[:, 0]
@@ -264,18 +283,37 @@ class SegmentTriangleMeshIntersectionLossDualHands(torch.nn.Module):
                         show=True)
 
         is_intersect_refined_mask = is_intersect > self.is_intersect_prob
+        # `num_frames_norm` keeps the loss on the same scale when only a SUBSET of the sequence
+        # was forwarded (see SMPLXOptimizer's ACTIVE_FRAMES_ONLY): dividing by the subset size
+        # would silently inflate the term relative to every other loss.
+        norm = len(vertices) if num_frames_norm is None else num_frames_norm
+        frame_flags = None
+        if return_frame_flags:
+            frame_flags = torch.zeros(len(vertices), dtype=torch.bool, device=vertices.device)
         if is_intersect_refined_mask.any():
-            return final_loss.sum() / len(vertices), is_intersect_refined_mask.sum().item()
+            if return_frame_flags:
+                frame_flags[b_idxs_expanded[is_intersect_refined_mask].unique()] = True
+            loss = final_loss.sum() / norm
+            count = is_intersect_refined_mask.sum().item()
         else:
-            return torch.tensor(0.0, device=vertices.device), 0
+            loss, count = torch.tensor(0.0, device=vertices.device), 0
+        return (loss, count, frame_flags) if return_frame_flags else (loss, count)
 
-    def forward(self, smplx_out, vis=False):
-        loss_l, count_l = self.forwardQueryTarget(smplx_out.vertices, self.query_faces_l, self.target_faces_l, self.query_edges_l, vis)
-        loss_r, count_r = self.forwardQueryTarget(smplx_out.vertices, self.query_faces_r, self.target_faces_r, self.query_edges_r, vis)
-        return loss_l + loss_r, count_l + count_r
+    def forward(self, smplx_out, vis=False, num_frames_norm=None, return_frame_flags=False):
+        """num_frames_norm : divide by this frame count instead of the batch size, so a
+        subset forward keeps the same loss scale as a full-sequence one.
+        return_frame_flags : also return a (B,) bool tensor marking which frames penetrate,
+        used to maintain the active-frame set without an extra detection pass."""
+        out_l = self.forwardQueryTarget(smplx_out.vertices, self.query_faces_l, self.target_faces_l, self.query_edges_l, vis,
+                                        num_frames_norm=num_frames_norm, return_frame_flags=return_frame_flags)
+        out_r = self.forwardQueryTarget(smplx_out.vertices, self.query_faces_r, self.target_faces_r, self.query_edges_r, vis,
+                                        num_frames_norm=num_frames_norm, return_frame_flags=return_frame_flags)
+        if return_frame_flags:
+            return out_l[0] + out_r[0], out_l[1] + out_r[1], out_l[2] | out_r[2]
+        return out_l[0] + out_r[0], out_l[1] + out_r[1]
 
 
-def compute_pearson_loss_batched(x, y, mask, eps=1e-8):
+def compute_pearson_loss_batched(x, y, mask, eps=1e-6):
     """
     Computes Pearson Correlation depth loss.
     
@@ -283,6 +321,7 @@ def compute_pearson_loss_batched(x, y, mask, eps=1e-8):
     - Scale differences (meters vs raw logits)
     - Shift differences (absolute distance offsets)
     - Camera focal length mismatches
+    - eps ~ 1e-6, lower value causes numerical instability
     
     Args:
         x: B x D
@@ -313,7 +352,7 @@ def compute_pearson_loss_batched(x, y, mask, eps=1e-8):
     cov_xy = ((x_c * mask) * (y_c * mask)).sum(dim=1, keepdim=True) / mask_sum
 
     # Compute Pearson correlation coefficient
-    std_product = torch.sqrt(var_x * var_y) + eps
+    std_product = torch.sqrt(var_x * var_y + eps)
     rho = cov_xy / std_product
 
     # Return mean loss over batch dimension
@@ -329,7 +368,7 @@ def compute_pearson_loss_batched(x, y, mask, eps=1e-8):
 
     return losses.mean()
 
-def compute_pearson_depth_loss(smpl_metric_depth, vda_relative_depth, visibility_weight, eps=1e-8):
+def compute_pearson_depth_loss(smpl_metric_depth, vda_relative_depth, visibility_weight, eps=1e-6):
     """
     smpl_metric_depth obtain by using persepctive projection of the mesh with known pin-hole camera parameters.
     vda_relative_depth: Video Depth Anything relative depth output. 

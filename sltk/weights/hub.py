@@ -37,14 +37,21 @@ LICENSE_GATED_MODELS: dict[str, dict[str, str]] = {
         "url": "https://mano.is.tue.mpg.de",
         "files": "MANO_LEFT.pkl, MANO_RIGHT.pkl",
         "env_var": "SLTK_MANO_DIR",
-        "default_path": "wilor/mano_data",
+        "default_path": "body_models/mano",
     },
     "smplx": {
         "name": "SMPL-X body model",
         "url": "https://smpl-x.is.tue.mpg.de",
         "files": "SMPLX_NEUTRAL.npz",
         "env_var": "SLTK_SMPLX_MODEL",
-        "default_path": "nlf/SMPLX_NEUTRAL.npz",
+        "default_path": "body_models/smplx/SMPLX_NEUTRAL.npz",
+    },
+    "flame": {
+        "name": "FLAME face model",
+        "url": "https://flame.is.tue.mpg.de",
+        "files": "generic_model.pkl, FLAME_masks.pkl",
+        "env_var": "SLTK_FLAME_ASSETS_DIR",
+        "default_path": "body_models/flame",
     },
 }
 
@@ -59,21 +66,29 @@ MODEL_FILES: dict[str, list[str]] = {
         "wilor/model_config.yaml",
         # mano_mean_params.npz and selected_hand_ver.npy are not license-gated
         # (only MANO_LEFT/RIGHT.pkl are), so they can be auto-downloaded from
-        # HF Hub alongside WiLoR.
-        "wilor/mano_data/mano_mean_params.npz",
-        "wilor/mano_data/selected_hand_ver.npy",
+        # HF Hub alongside WiLoR.  They now live under body_models/mano/ with
+        # the (gated) MANO models rather than under wilor/mano_data/.
+        "body_models/mano/mano_mean_params.npz",
+        "body_models/mano/selected_hand_ver.npy",
     ],
     "nlf": [
         "nlf/nlf_l_multi_0.3.2.torchscript",
         "nlf/yolov8x.pt",
-        # SMPL-X related files that can be auto-downloaded from HF Hub (not license-gated) are included here.
-        "nlf/MANO_SMPLX_vertex_ids.pkl",
-        "nlf/SMPL-X__FLAME_vertex_ids.npy",
-        "nlf/SMPLX_to_J14.pkl",
-        "nlf/flame_l_eyelid.npy",
-        "nlf/flame_r_eyelid.npy",
-        "nlf/mediapipe_landmark_embedding.npz",
-        "nlf/smplx_vert_segmentation.json",
+        # Cross-model correspondence assets consumed by EHM's SMPL-X decoder.
+        # Not license-gated, so they download from HF Hub.  A single copy lives
+        # in body_models/shared/ (previously duplicated under nlf/ and
+        # teaser/flame_assets/); FLAME eyelids come from body_models/flame/.
+        "body_models/shared/MANO_SMPLX_vertex_ids.pkl",
+        "body_models/shared/SMPL-X__FLAME_vertex_ids.npy",
+        # SMPLX_to_J14.pkl lives NEXT TO the SMPL-X model in the vltk repo
+        # (body_models/smplx/), not in shared/ — EHM's _shared() finds it there
+        # via its smplx_assets_dir fallback, and the external smplx lib resolves
+        # it relative to the model dir.
+        "body_models/smplx/SMPLX_to_J14.pkl",
+        "body_models/shared/mediapipe_landmark_embedding.npz",
+        "body_models/shared/smplx_vert_segmentation.json",
+        "body_models/flame/l_eyelid.npy",
+        "body_models/flame/r_eyelid.npy",
     ],
     "signrep": [
         "signrep/ckpt.pt",
@@ -83,11 +98,13 @@ MODEL_FILES: dict[str, list[str]] = {
     ],
     "teaser": [
         "teaser/Teaser.pt",
-        "teaser/flame_assets/l_eyelid.npy",
-        "teaser/flame_assets/r_eyelid.npy",
-        "teaser/flame_assets/landmark_embedding.npy",
-        "teaser/flame_assets/mediapipe_landmark_embedding.npz",
-        "teaser/flame_assets/flame_static_embedding.pkl",
+        # FLAME face assets (non-gated) shared with EHM; the gated FLAME model
+        # (generic_model.pkl) and FLAME_masks.pkl are provided by the user —
+        # see LICENSE_GATED_MODELS["flame"].
+        "body_models/flame/landmark_embedding.npy",
+        "body_models/flame/l_eyelid.npy",
+        "body_models/flame/r_eyelid.npy",
+        "body_models/shared/mediapipe_landmark_embedding.npz",
     ],
 }
 

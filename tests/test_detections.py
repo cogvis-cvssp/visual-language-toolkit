@@ -187,6 +187,41 @@ def test_legacy_frame_idx_densifies(tmp_path):
     assert det.keypoints_3d is None  # FLAME has no explicit keypoints
 
 
+def _write_multiperson_teaser(path):
+    """External TEASER run (save_all_bbox=True): one FLAME track per detected
+    person nested under integer keys, no top-level cam/successful_frames."""
+    with h5py.File(path, "w") as f:
+        # Two tracks: person 0 is the signer (3 frames), person 1 a short spurious
+        # track (1 frame). No top-level num_frames/fps/extractor, mirroring the
+        # real BSLCP cluster files.
+        for key, sf in (("0", np.array([0, 1, 2], np.int32)), ("1", np.array([2], np.int32))):
+            g = f.create_group(key)
+            n = len(sf)
+            g.create_dataset("successful_frames", data=sf)
+            g.create_dataset("boxes", data=np.random.rand(n, 4).astype(np.float16))
+            g.create_dataset("boxes_scores", data=np.random.rand(n).astype(np.float16))
+            g.create_dataset("cam", data=np.random.rand(n, 3).astype(np.float16))
+            g.create_dataset("pose_params", data=np.random.rand(n, 3).astype(np.float16))
+            fl = g.create_group("flame")
+            fl.create_dataset("expression", data=np.random.rand(n, 50).astype(np.float32))
+            fl.create_dataset("shape", data=np.random.rand(n, 300).astype(np.float32))
+
+
+def test_multiperson_teaser_picks_signer(tmp_path):
+    """save_all_bbox=True nests FLAME per person under integer keys; the loader
+    must resolve the largest track (the signer) instead of failing to infer frames."""
+    p = tmp_path / "BF3n.h5"
+    _write_multiperson_teaser(p)
+    det = load_detections(p)
+    assert det.extractor == "teaser"
+    assert det.keypoint_format == "flame"
+    assert det.num_frames == 3 and det.num_detections == 1  # person 0's track
+    assert list(det.counts) == [1, 1, 1]
+    assert det.boxes.shape == (3, 1, 4)
+    assert det.params["flame/expression"].shape == (3, 1, 50)
+    assert "cam" in det.params and "pose_params" in det.params
+
+
 def test_from_extractor_results_real_wilor_shape(tmp_path):
     """The writer path must tolerate the real WiLoR results dict: a scalar
     ``num_detections`` key and corner-format ``bboxes`` (M, 2, 2)."""

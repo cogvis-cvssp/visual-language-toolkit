@@ -45,7 +45,10 @@ class TestSMPLFXFittingConfig:
         assert cfg.max_iters == 350
         assert cfg.depth_weight_loss == 20.0
         assert cfg.mesh_intersection_weight == 100.0
-        assert cfg.optimize_hands is False
+        # Hands are gently refined by default (matches the original pipeline).
+        assert cfg.optimize_hands is True
+        assert cfg.optimize_hands_lr == 1e-5
+        assert cfg.hand_constraints is True
         assert cfg.optimize_shape is False
         assert cfg.optimize_faces is True
         assert cfg.optimize_body_pose is True
@@ -410,3 +413,333 @@ class TestResolveWeightPaths:
         monkeypatch.delenv("SLTK_SMPLFX_MODEL", raising=False)
         with pytest.raises(FileNotFoundError, match="SMPLX model not found"):
             SMPLFXFitter(SMPLFXFittingConfig(model_path=None))
+
+
+# ---------------------------------------------------------------------------
+# Out-of-frame arm correction  (ported from smplx_opt)
+# ---------------------------------------------------------------------------
+
+
+def _rtmp_mapper():
+    from sltk.extraction.smplfx_deps.utils_smplx import SMPLX2DJointMapper
+
+    return SMPLX2DJointMapper(
+        with_hips=False,
+        with_legs=False,
+        with_top_feet=False,
+        with_mp_main_face=False,
+        with_hand_palm=False,
+        with_shoulders=True,
+        detector_name="rtmp",
+        use_face_contour=False,
+        is_full_face=False,
+    )
+
+
+class TestInterpolateTensors:
+    """Regression tests for the interpolateTensors broadcast shapes.
+
+    The rotation-matrix path is exercised for the first time by arm correction,
+    which slices single joints into ``(F, 1, 3, 3)`` tensors.
+    """
+
+    def test_rotation_matrix_slice_shape(self):
+        from sltk.extraction.smplfx_deps.utils import interpolateTensors
+
+        a = torch.eye(3).view(1, 3, 3)
+        b = torch.eye(3).view(1, 3, 3)
+        out = interpolateTensors(a, b, 4, is_rotation_mat=True)
+        assert tuple(out.shape) == (4, 1, 3, 3)
+        # Interpolating between identical rotations returns identities.
+        assert torch.allclose(out, torch.eye(3).expand(4, 1, 3, 3), atol=1e-5)
+
+    def test_vector_interpolation(self):
+        from sltk.extraction.smplfx_deps.utils import interpolateTensors
+
+        out = interpolateTensors(torch.zeros(5), torch.ones(5), 3, is_rotation_mat=False)
+        assert tuple(out.shape) == (3, 5)
+        # Interior samples strictly increase from 0 towards 1.
+        assert bool((out[0] < out[-1]).all())
+
+
+class TestPreserveAnatomicalWrist:
+    def test_roll_axis_clamped_euler(self):
+        from sltk.extraction.smplfx_deps.utils_smplx import preserveAnatomicalWrist
+
+        euler = torch.tensor([[0.1, 0.2, 3.0]])  # ZYX -> X(roll) at index 2
+        out = preserveAnatomicalWrist(euler.clone(), "ZYX")
+        assert float(out[0, 2]) == pytest.approx(np.pi / 2, abs=1e-5)
+        # Non-roll axes are untouched.
+        assert float(out[0, 0]) == pytest.approx(0.1)
+        assert float(out[0, 1]) == pytest.approx(0.2)
+
+    def test_matrix_in_matrix_out(self):
+        from sltk.extraction.smplfx_deps.utils_smplx import (
+            euler_angles_to_matrix,
+            preserveAnatomicalWrist,
+        )
+
+        mat = euler_angles_to_matrix(torch.tensor([[0.1, 0.2, 3.0]]), "ZYX")
+        out = preserveAnatomicalWrist(mat.clone(), "ZYX")
+        assert out.shape == mat.shape
+
+
+class TestCorrectBodyArms:
+    def test_shape_and_finiteness_euler(self):
+        from sltk.extraction.smplfx_deps.out_of_frame_arm_correction import (
+            correctBodyArms,
+        )
+
+        mapper = _rtmp_mapper()
+        n = 12
+        torch.manual_seed(0)
+        body_pose = (torch.rand(n, 63) - 0.5) * 0.4
+        body_init = (torch.rand(n, 63) - 0.5) * 0.4
+        weights = torch.ones(n, 133)
+        success_r = torch.ones(n, dtype=torch.bool)
+        success_l = torch.ones(n, dtype=torch.bool)
+        success_r[4:8] = False  # right hand fails on a middle run
+        weights[5:7, mapper.wrist_r] = 0.0  # + 2D wrist fails -> elbow cascade
+
+        out = correctBodyArms(
+            mapper, weights, body_pose.clone(), success_r, success_l,
+            body_pose_init=body_init, conv="ZYX",
+        )
+        assert tuple(out.shape) == (n, 63)
+        assert bool(torch.isfinite(out).all())
+        # Frames with no failure are left untouched; failed frames change.
+        assert torch.allclose(out[0], body_pose[0], atol=1e-5)
+        assert not torch.allclose(out[5], body_pose[5], atol=1e-5)
+
+    def test_6d_representation_roundtrip(self):
+        from sltk.extraction.smplfx_deps.out_of_frame_arm_correction import (
+            correctBodyArms,
+        )
+
+        mapper = _rtmp_mapper()
+        n = 8
+        torch.manual_seed(1)
+        body_pose = (torch.rand(n, 126) - 0.5) * 0.4
+        weights = torch.ones(n, 133)
+        success_r = torch.ones(n, dtype=torch.bool)
+        success_l = torch.ones(n, dtype=torch.bool)
+        success_l[2:5] = False
+
+        out = correctBodyArms(
+            mapper, weights, body_pose.clone(), success_r, success_l,
+            body_pose_init=None,
+        )
+        assert tuple(out.shape) == (n, 126)
+        assert bool(torch.isfinite(out).all())
+
+    def test_no_failures_is_noop(self):
+        from sltk.extraction.smplfx_deps.out_of_frame_arm_correction import (
+            correctBodyArms,
+        )
+
+        mapper = _rtmp_mapper()
+        n = 6
+        torch.manual_seed(2)
+        body_pose = (torch.rand(n, 63) - 0.5) * 0.4
+        weights = torch.ones(n, 133)
+        success = torch.ones(n, dtype=torch.bool)
+
+        out = correctBodyArms(
+            mapper, weights, body_pose.clone(), success, success,
+            body_pose_init=body_pose.clone(), conv="ZYX",
+        )
+        # With every hand/keypoint successful the pose is unchanged (up to the
+        # euler<->matrix<->euler round-trip precision).
+        assert torch.allclose(out, body_pose, atol=1e-4)
+
+    def test_invalid_shape_raises(self):
+        from sltk.extraction.smplfx_deps.out_of_frame_arm_correction import (
+            correctBodyArms,
+        )
+
+        mapper = _rtmp_mapper()
+        n = 4
+        bad_pose = torch.zeros(n, 40)  # neither 63 nor 126
+        weights = torch.ones(n, 133)
+        success = torch.ones(n, dtype=torch.bool)
+        with pytest.raises(ValueError, match="Unexpected body_pose shape"):
+            correctBodyArms(mapper, weights, bad_pose, success, success)
+
+
+# ---------------------------------------------------------------------------
+# Warmup helpers: camera fov <-> intrinsics, single-camera triangulation
+# ---------------------------------------------------------------------------
+
+
+class TestFovIntrinsicsHelpers:
+    def test_fov_intrinsics_roundtrip(self):
+        from sltk.extraction.smplfx_deps.vision3d import (
+            batched_fov_from_intrinsics,
+            batched_intrinsics_from_fov,
+            intrinsic_matrix_from_field_of_view,
+        )
+
+        K = intrinsic_matrix_from_field_of_view(55.0, [1080, 1920], to_torch=True)[None]
+        fov = batched_fov_from_intrinsics(K)
+        assert float(fov[0]) == pytest.approx(55.0, abs=1e-3)
+        K2 = batched_intrinsics_from_fov(fov, K[:, :2, 2])
+        assert torch.allclose(K2, K, atol=1e-3)
+
+
+class TestTriangulateOneCamera:
+    """Geometry checks with a mocked SMPL-X depth prior."""
+
+    def _setup(self):
+        from sltk.extraction.smplfx_deps.vision3d import (
+            intrinsic_matrix_from_field_of_view,
+        )
+
+        K = intrinsic_matrix_from_field_of_view(55.0, [1080, 1920], to_torch=True)[None]
+        RT = torch.eye(3, 4)[None]
+        P = K @ RT  # (1, 3, 4)
+        prior = torch.tensor([[[0.1, 0.2, 2.0]]])  # (T=1, N=1, 3) prior joint
+        cx, cy = float(K[0, 0, 2]), float(K[0, 1, 2])
+        return P, prior, cx, cy
+
+    def test_confident_point_uses_ray_depth_prior(self):
+        from sltk.extraction.smplfx_deps import triangulation
+
+        P, prior, cx, cy = self._setup()
+        # A confident 2D detection at the principal point back-projects along the
+        # optical axis; at the prior depth (2.0) that is (0, 0, 2).
+        pts_2d = torch.tensor([[[[cx, cy]]]])  # (T,1,N,2)
+        confs = torch.ones(1, 1, 1)  # confident
+        with patch.object(triangulation, "getSMPLXOut", return_value=({"joints": prior}, None)):
+            out = triangulation.triangulate_one_camera(
+                P, pts_2d, confs, thr=0.3, smplx_kwargs={}, smplx_params={},
+                smplx_idxs=[0], device="cpu",
+            )
+        assert out.shape == (1, 1, 3)
+        assert torch.allclose(out[0, 0], torch.tensor([0.0, 0.0, 2.0]), atol=1e-3)
+
+    def test_low_confidence_keeps_prior(self):
+        from sltk.extraction.smplfx_deps import triangulation
+
+        P, prior, cx, cy = self._setup()
+        pts_2d = torch.tensor([[[[cx, cy]]]])
+        confs = torch.zeros(1, 1, 1)  # below threshold -> keep prior
+        with patch.object(triangulation, "getSMPLXOut", return_value=({"joints": prior}, None)):
+            out = triangulation.triangulate_one_camera(
+                P, pts_2d, confs, thr=0.3, smplx_kwargs={}, smplx_params={},
+                smplx_idxs=[0], device="cpu",
+            )
+        assert torch.allclose(out[0, 0], prior[0, 0], atol=1e-6)
+
+
+class TestMatrixToEulerAllConventions:
+    """Regression for the _angle_from_tan fix: utils_smplx.matrix_to_euler_angles
+    previously round-tripped correctly only for ZYX/YXZ/XZY and was wrong for the
+    even-permutation conventions. It must now match utils.matrix_to_euler_angles
+    (the pytorch3d-faithful copy) for all six Tait-Bryan conventions."""
+
+    @pytest.mark.parametrize("conv", ["ZYX", "XYZ", "ZXY", "YXZ", "XZY", "YZX"])
+    def test_roundtrip_and_cross_impl(self, conv):
+        import sltk.extraction.smplfx_deps.utils as U
+        import sltk.extraction.smplfx_deps.utils_smplx as USX
+
+        torch.manual_seed(0)
+        e = (torch.rand(64, 3) - 0.5) * 6.0  # wide range, includes |angle| > pi/2
+        m = USX.euler_angles_to_matrix(e, conv)
+        e2 = USX.matrix_to_euler_angles(m, conv)
+        m2 = USX.euler_angles_to_matrix(e2, conv)
+        assert torch.allclose(m, m2, atol=1e-4)  # rotation round-trips
+        # and matches the reference implementation in utils.py
+        assert torch.allclose(
+            USX.matrix_to_euler_angles(m, conv), U.matrix_to_euler_angles(m, conv), atol=1e-5
+        )
+
+
+class TestFilterWrist:
+    def test_orthonormal_and_smoother(self):
+        from sltk.extraction.smplfx_deps.utils_smplx import (
+            euler_angles_to_matrix,
+            filterWrist,
+        )
+
+        torch.manual_seed(0)
+        n = 60
+        base = euler_angles_to_matrix((torch.rand(n, 3) - 0.5) * 0.5, "ZYX")
+        noise = euler_angles_to_matrix((torch.rand(n, 3) - 0.5) * 0.2, "ZYX")
+        noisy = base @ noise
+
+        out = filterWrist(noisy, fps=25.0)
+        assert out.shape == noisy.shape
+        # orthonormal rotation matrices
+        eye = out @ out.transpose(-1, -2)
+        assert torch.allclose(eye, torch.eye(3).expand_as(eye), atol=1e-5)
+        assert torch.allclose(torch.det(out), torch.ones(n), atol=1e-4)
+        # temporally smoother than the input
+        d_in = (noisy[1:] - noisy[:-1]).abs().mean()
+        d_out = (out[1:] - out[:-1]).abs().mean()
+        assert d_out < d_in
+
+    def test_short_sequence_passthrough(self):
+        from sltk.extraction.smplfx_deps.utils_smplx import (
+            euler_angles_to_matrix,
+            filterWrist,
+        )
+
+        short = euler_angles_to_matrix(torch.zeros(3, 3), "ZYX")  # fewer frames than window
+        out = filterWrist(short, fps=25.0)
+        assert torch.allclose(out, short)
+
+
+class TestHandConstraints:
+    """getSMPLXhandsConstraints was resynced to the original (206-line version).
+    It gates hand refinement (optimize_hands, on by default)."""
+
+    @pytest.mark.parametrize("flat_hand_mean", [True, False])
+    @pytest.mark.parametrize("relaxed", [True, False])
+    def test_shapes_and_validity(self, flat_hand_mean, relaxed):
+        from sltk.extraction.smplfx_deps.utils_smplx import getSMPLXhandsConstraints
+
+        cr, cl = getSMPLXhandsConstraints(
+            flat_hand_mean=flat_hand_mean, relaxed=relaxed, device="cpu"
+        )
+        assert cr.shape == (45, 2) and cl.shape == (45, 2)
+        # min <= max for every joint limit
+        assert bool((cr[:, 0] <= cr[:, 1]).all())
+        assert bool((cl[:, 0] <= cl[:, 1]).all())
+
+    def test_left_is_flipped_from_right(self):
+        from sltk.extraction.smplfx_deps.utils_smplx import getSMPLXhandsConstraints
+
+        cr, cl = getSMPLXhandsConstraints(flat_hand_mean=True, relaxed=True, device="cpu")
+        # The up/down axis (every 3rd, index 0,3,6,...) is mirrored for the left hand.
+        idx = list(range(0, 45, 3))
+        assert torch.allclose(cl[idx], -cr[idx][:, [1, 0]])
+
+
+class TestBodyPoseToEuler:
+    """The body pose is optimised in 6D (to avoid Euler gimbal lock) and
+    converted back to Euler ZYX. The conversion must preserve rotations beyond
+    the ±90° Euler singularity that previously snapped the wrists flat."""
+
+    def test_passthrough_when_already_euler(self):
+        bp = torch.zeros(4, 63)
+        out = SMPLFXFitter._body_pose_to_euler(bp)
+        assert out.shape == (4, 63)
+        assert torch.allclose(out, bp)
+
+    def test_6d_converts_and_preserves_large_rotation(self):
+        from sltk.extraction.smplfx_deps.maths_utils import euler_to_6d_pytorch3d
+        from sltk.extraction.smplfx_deps.utils_smplx import euler_angles_to_matrix
+
+        # Left wrist (joint 19) rotated well past 90° on the Z and X axes.
+        bp_euler = torch.zeros(1, 63)
+        bp_euler[0, 19 * 3 : 19 * 3 + 3] = torch.tensor([2.6, 1.2, 2.9])
+        bp_6d = euler_to_6d_pytorch3d(bp_euler, "ZYX")
+        assert bp_6d.shape == (1, 126)
+
+        recovered = SMPLFXFitter._body_pose_to_euler(bp_6d)
+        assert recovered.shape == (1, 63)
+
+        # Euler values may differ, but the underlying rotation must be identical.
+        M_in = euler_angles_to_matrix(bp_euler.reshape(1, 21, 3), "ZYX")
+        M_out = euler_angles_to_matrix(recovered.reshape(1, 21, 3), "ZYX")
+        assert torch.allclose(M_in, M_out, atol=1e-4)

@@ -1,9 +1,8 @@
 import numpy as np, torch
+from . import rotation_conversions
 
-from .utils import (
-	matrix_to_euler_angles, euler_angles_to_matrix,
-	axis_angle_to_matrix, matrix_to_axis_angle,
-)
+from .rotation_conversions import matrix_to_axis_angle, axis_angle_to_matrix
+from .smpl_fx.utils_3d import matrix_to_rotation_6d, rotation_6d_to_matrix
 
 
 def distanceL2(T1, T2, weights=None):
@@ -23,9 +22,9 @@ def avgL2distance(T1, T2, weights=None):
 		return distanceL2(T1, T2, weights).mean()
 	else:
 		weights_sum = weights.sum()
-		if weights_sum == 0:
-			return torch.tensor(0.0, dtype=T1.dtype, device=T1.device)
-		return distanceL2(T1, T2, weights).sum() / weights_sum
+		# if weights_sum == 0:
+		# 	return torch.tensor(0.0, dtype=T1.dtype, device=T1.device)
+		return distanceL2(T1, T2, weights).sum() / (weights_sum + 1e-8)
 
 def medianL2distance(T1, T2, weights=None):
 	errors = distanceL2(T1, T2, weights)
@@ -90,25 +89,6 @@ def euler2axis_direct(euler_angles, eps=1e-6):
 	final_axis_angles = axis_angles * angle[...,None]
 	return final_axis_angles
 
-def getAxisToEulerAngles_deprecated(angles, convention='ZYX'):
-	"""
-	angles: B x (NUM_JOINTS*3)
-	"""
-	rot_mat = axis_angle_to_matrix(angles.reshape(len(angles), -1, 3))
-	euler_angles = matrix_to_euler_angles(rot_mat, convention=convention)
-	out_euler = euler_angles.reshape(len(angles), -1)
-	########### test ############
-	# axis_back_from_rot_mat = matrix_to_axis_angle(rot_mat).reshape(len(angles), -1)
-	# assert torch.allclose(angles, axis_back_from_rot_mat, atol=1e-4, rtol=1e-4), 'conversion back failed' # this holds
-	# axis_back = getEulerToAxisAngles(out_euler)
-	# diff = (angles - axis_back).abs()
-	# diff_b = diff.sum(-1)
-	# diff_non_zero = torch.where(diff_b > 1e-5)[0]
-	# assert torch.allclose(angles, axis_back, rtol=1e-2, atol=1e-2), 'conversion back failed'
-	# pdb.set_trace()
-	#############################
-	return out_euler
-
 def getAxisToEulerAngles(angles):
 	"""
 	angles: B x (NUM_JOINTS*3)
@@ -152,7 +132,7 @@ def matrix_to_axis(x):
 	"""
 	x: ... x 3 x 3
 	"""
-	return matrix_to_axis_angle(x)
+	return rotation_conversions.matrix_to_axis_angle(x)
 
 
 def axis_to_euler_pytorch3d(axis_angles, convention='ZYX'):
@@ -161,8 +141,8 @@ def axis_to_euler_pytorch3d(axis_angles, convention='ZYX'):
 	"""
 	num_dim = axis_angles.ndim
 	assert num_dim == 2 or num_dim == 3, f"Expected axis_angles to have 2 or 3 dimensions, but got {num_dim}"
-	rot_mat = axis_angle_to_matrix(axis_angles.reshape(len(axis_angles), -1, 3))
-	euler_angles = matrix_to_euler_angles(rot_mat, convention=convention)
+	rot_mat = rotation_conversions.axis_angle_to_matrix(axis_angles.reshape(len(axis_angles), -1, 3))
+	euler_angles = rotation_conversions.matrix_to_euler_angles(rot_mat, convention=convention)
 	if num_dim == 2:
 		euler_angles = euler_angles.reshape(len(axis_angles), -1)
 	return euler_angles
@@ -173,19 +153,17 @@ def axis_to_6d_pytorch3d(axis_angles):
 	"""
 	num_dim = axis_angles.ndim
 	assert num_dim == 2 or num_dim == 3, f"Expected axis_angles to have 2 or 3 dimensions, but got {num_dim}"
-	rot_mat = axis_angle_to_matrix(axis_angles.reshape(len(axis_angles), -1, 3))
+	rot_mat = rotation_conversions.axis_angle_to_matrix(axis_angles.reshape(len(axis_angles), -1, 3))
 	d6 = matrix_to_rotation_6d(rot_mat)
 	if num_dim == 2:
 		d6 = d6.reshape(len(axis_angles), -1)
 	return d6
 
-
-from .smpl_fx.utils_3d import matrix_to_rotation_6d, rotation_6d_to_matrix
 def euler_to_6d_pytorch3d(euler_angles, convention='ZYX'):
 	"""
 	euler_angles: B x (NUM_JOINTS*3)
 	"""
-	rot_mat = euler_angles_to_matrix(euler_angles.reshape(len(euler_angles), -1, 3), convention=convention)
+	rot_mat = rotation_conversions.euler_angles_to_matrix(euler_angles.reshape(len(euler_angles), -1, 3), convention=convention)
 	d6 = matrix_to_rotation_6d(rot_mat).flatten(1, -1)
 	return d6
 
@@ -196,7 +174,7 @@ def six_d_to_euler_pytorch(rot6d, convention='ZYX'):
 	rot_mat = rotation_6d_to_matrix(rot6d.reshape(len(rot6d), -1, 6))
 	# assert rot_mat.isnan().any() == False
 	# assert rot_mat.isinf().any() == False
-	eulers = matrix_to_euler_angles(rot_mat, convention=convention).flatten(1, -1)
+	eulers = rotation_conversions.matrix_to_euler_angles(rot_mat, convention=convention).flatten(1, -1)
 	# assert eulers.isnan().any() == False
 	# assert eulers.isinf().any() == False
 
