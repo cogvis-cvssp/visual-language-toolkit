@@ -714,9 +714,7 @@ def _render_smplfx(
         try:
             all_verts, faces = _smplfx_forward_all(f)
         except Exception as exc:
-            logger.warning(
-                "SMPLFX mesh reconstruction failed (%s); using 2-D joint overlay", exc
-            )
+            logger.warning("SMPLFX mesh reconstruction failed (%s); using 2-D joint overlay", exc)
 
     if all_verts is not None:
         _render_smplfx_mesh(

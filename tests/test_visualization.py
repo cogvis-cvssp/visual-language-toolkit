@@ -282,9 +282,7 @@ class TestPipeline:
             f.create_dataset("valid", data=np.ones((10, 1), dtype=bool))
         return h5_path
 
-    def test_generate_smplfx_overlay_joints_fallback(
-        self, test_video, smplfx_joints_h5, tmp_path
-    ):
+    def test_generate_smplfx_overlay_joints_fallback(self, test_video, smplfx_joints_h5, tmp_path):
         """SMPLFX with no smplx params falls back to a 2-D joint overlay video."""
         from sltk.visualization.pipeline import generate_overlay_video
 

@@ -162,11 +162,17 @@ _LEGACY_FILE_MOVES: list[tuple[str, str]] = [
         "body_models/shared/mediapipe_landmark_embedding.npz",
     ),
     ("nlf/smplx_vert_segmentation.json", "body_models/shared/smplx_vert_segmentation.json"),
-    ("smplfx/smplx/smplx_vert_segmentation.json", "body_models/shared/smplx_vert_segmentation.json"),
+    (
+        "smplfx/smplx/smplx_vert_segmentation.json",
+        "body_models/shared/smplx_vert_segmentation.json",
+    ),
     # FLAME model + face assets (gated + non-gated, migrated as one group)
     ("teaser/flame_assets/generic_model.pkl", "body_models/flame/generic_model.pkl"),
     ("teaser/flame_assets/FLAME_masks.pkl", "body_models/flame/FLAME_masks.pkl"),
-    ("teaser/flame_assets/flame_static_embedding.pkl", "body_models/flame/flame_static_embedding.pkl"),
+    (
+        "teaser/flame_assets/flame_static_embedding.pkl",
+        "body_models/flame/flame_static_embedding.pkl",
+    ),
     ("teaser/flame_assets/landmark_embedding.npy", "body_models/flame/landmark_embedding.npy"),
     ("teaser/flame_assets/l_eyelid.npy", "body_models/flame/l_eyelid.npy"),
     ("teaser/flame_assets/r_eyelid.npy", "body_models/flame/r_eyelid.npy"),

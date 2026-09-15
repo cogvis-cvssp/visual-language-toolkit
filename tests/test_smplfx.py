@@ -44,7 +44,7 @@ class TestSMPLFXFittingConfig:
         cfg = SMPLFXFittingConfig()
         assert cfg.max_iters == 350
         assert cfg.depth_weight_loss == 20.0
-        assert cfg.mesh_intersection_weight == 100.0
+        assert cfg.mesh_intersection_weight == 20.0
         # Hands are gently refined by default (matches the original pipeline).
         assert cfg.optimize_hands is True
         assert cfg.optimize_hands_lr == 1e-5
@@ -502,8 +502,13 @@ class TestCorrectBodyArms:
         weights[5:7, mapper.wrist_r] = 0.0  # + 2D wrist fails -> elbow cascade
 
         out = correctBodyArms(
-            mapper, weights, body_pose.clone(), success_r, success_l,
-            body_pose_init=body_init, conv="ZYX",
+            mapper,
+            weights,
+            body_pose.clone(),
+            success_r,
+            success_l,
+            body_pose_init=body_init,
+            conv="ZYX",
         )
         assert tuple(out.shape) == (n, 63)
         assert bool(torch.isfinite(out).all())
@@ -526,7 +531,11 @@ class TestCorrectBodyArms:
         success_l[2:5] = False
 
         out = correctBodyArms(
-            mapper, weights, body_pose.clone(), success_r, success_l,
+            mapper,
+            weights,
+            body_pose.clone(),
+            success_r,
+            success_l,
             body_pose_init=None,
         )
         assert tuple(out.shape) == (n, 126)
@@ -545,8 +554,13 @@ class TestCorrectBodyArms:
         success = torch.ones(n, dtype=torch.bool)
 
         out = correctBodyArms(
-            mapper, weights, body_pose.clone(), success, success,
-            body_pose_init=body_pose.clone(), conv="ZYX",
+            mapper,
+            weights,
+            body_pose.clone(),
+            success,
+            success,
+            body_pose_init=body_pose.clone(),
+            conv="ZYX",
         )
         # With every hand/keypoint successful the pose is unchanged (up to the
         # euler<->matrix<->euler round-trip precision).
@@ -611,8 +625,14 @@ class TestTriangulateOneCamera:
         confs = torch.ones(1, 1, 1)  # confident
         with patch.object(triangulation, "getSMPLXOut", return_value=({"joints": prior}, None)):
             out = triangulation.triangulate_one_camera(
-                P, pts_2d, confs, thr=0.3, smplx_kwargs={}, smplx_params={},
-                smplx_idxs=[0], device="cpu",
+                P,
+                pts_2d,
+                confs,
+                thr=0.3,
+                smplx_kwargs={},
+                smplx_params={},
+                smplx_idxs=[0],
+                device="cpu",
             )
         assert out.shape == (1, 1, 3)
         assert torch.allclose(out[0, 0], torch.tensor([0.0, 0.0, 2.0]), atol=1e-3)
@@ -625,8 +645,14 @@ class TestTriangulateOneCamera:
         confs = torch.zeros(1, 1, 1)  # below threshold -> keep prior
         with patch.object(triangulation, "getSMPLXOut", return_value=({"joints": prior}, None)):
             out = triangulation.triangulate_one_camera(
-                P, pts_2d, confs, thr=0.3, smplx_kwargs={}, smplx_params={},
-                smplx_idxs=[0], device="cpu",
+                P,
+                pts_2d,
+                confs,
+                thr=0.3,
+                smplx_kwargs={},
+                smplx_params={},
+                smplx_idxs=[0],
+                device="cpu",
             )
         assert torch.allclose(out[0, 0], prior[0, 0], atol=1e-6)
 

@@ -75,14 +75,13 @@ def triangulate_dlt_batched_with_conf(P, x, conf, thr):
     
     return X_3d, is_valid
 
-def triangulate_one_camera(P, pts_2d, confs, thr, smplx_kwargs, smplx_params, smplx_idxs):
+def triangulate_one_camera(P, pts_2d, confs, thr, smplx_kwargs, smplx_params, smplx_idxs, device='cuda'):
     assert P.ndim == 3 and P.shape[0] == 1, "This function is for single camera triangulation fallback"
     assert pts_2d.ndim == 4, "Expected shape (T, 1, N, 2)"
     assert confs.ndim == 3, "Expected shape (T, 1, N)"
-    
+
     T, _, N = pts_2d.shape[:3]
-    device = 'cuda'
-    
+
     # Get prior
     target_3d = getSMPLXOut(smplx_kwargs, device, smplx_params, BS=512, run_with_verts=False, to_cpu=False)[0]['joints'][:, smplx_idxs]
 

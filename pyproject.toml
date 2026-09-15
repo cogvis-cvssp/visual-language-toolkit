@@ -68,6 +68,14 @@ smplfx = [
     "h5py>=3.10.0",
     "hdf5plugin>=4.0.0",
     "decord>=0.6.0",
+    # smplfx_deps import these at module load time (utils.py pulls matplotlib +
+    # pykeops, smpl_fx/utils_3d.py pulls Pillow); opencv-python is used by the
+    # H5 bbox processing in h5_processing_ref.py. pytorch3d is NOT required —
+    # its rotation conversions are vendored in smplfx_deps/rotation_conversions.py.
+    "matplotlib>=3.5.0",
+    "pykeops>=2.1",
+    "Pillow>=9.0.0",
+    "opencv-python>=4.8.0",
 ]
 
 # Deep learning (torch + torchvision)

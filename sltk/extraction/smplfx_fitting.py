@@ -15,8 +15,6 @@ from typing import ClassVar, NamedTuple
 import numpy as np
 import torch
 
-from sltk.exceptions import ValidationError
-
 logger = logging.getLogger(__name__)
 
 
@@ -382,7 +380,6 @@ class SMPLFXFitter:
         from .smplfx_deps.extraction_utils import (
             replaceKeypointsWeightsWithHandModelSuccess,
         )
-        from .smplfx_deps.out_of_frame_arm_correction import correctBodyArms
         from .smplfx_deps.h5_processing_ref import (
             getBBsFrom2DPoses,
             h5_load_mano,
@@ -391,6 +388,7 @@ class SMPLFXFitter:
             readH5FileFLAME,
             readRTMDetections,
         )
+        from .smplfx_deps.out_of_frame_arm_correction import correctBodyArms
         from .smplfx_deps.smplx_smoother_optimizer import SMPLXOptimizer
         from .smplfx_deps.utils import (
             convertMMPoseScores2WeightsOpenPose133,
@@ -423,50 +421,79 @@ class SMPLFXFitter:
         res_h, res_w = int(data_kpts["resolution"][0]), int(data_kpts["resolution"][1])
         kp = data_kpts["people"]["person_0"]["keypoints"]
         rhands_bb, rhands_bb_valid = getBBsFrom2DPoses(
-            kp[..., bbox_mapper.rhand_idxs, :2], res_w, res_h,
+            kp[..., bbox_mapper.rhand_idxs, :2],
+            res_w,
+            res_h,
             valid_mask=kp[..., bbox_mapper.rhand_idxs, 2] > cfg.hand_kpt_thr,
-            pad_left=0.1, pad_top=0.1, pad_right=0.1, pad_bottom=0.1,
-            fix_bottom_to_height=False, return_valid=True,
+            pad_left=0.1,
+            pad_top=0.1,
+            pad_right=0.1,
+            pad_bottom=0.1,
+            fix_bottom_to_height=False,
+            return_valid=True,
         )
         lhands_bb, lhands_bb_valid = getBBsFrom2DPoses(
-            kp[..., bbox_mapper.lhand_idxs, :2], res_w, res_h,
+            kp[..., bbox_mapper.lhand_idxs, :2],
+            res_w,
+            res_h,
             valid_mask=kp[..., bbox_mapper.lhand_idxs, 2] > cfg.hand_kpt_thr,
-            pad_left=0.1, pad_top=0.1, pad_right=0.1, pad_bottom=0.1,
-            fix_bottom_to_height=False, return_valid=True,
+            pad_left=0.1,
+            pad_top=0.1,
+            pad_right=0.1,
+            pad_bottom=0.1,
+            fix_bottom_to_height=False,
+            return_valid=True,
         )
         logger.info("Loading WiLoR MANO (RTM-matched) ...")
         data_wilor = h5_load_mano(
-            data_wilor, angle_format="mat", conv=None, to_torch=True,
-            rhand_rtm_bbs=rhands_bb, lhand_rtm_bbs=lhands_bb,
-            rhand_rtm_valid=rhands_bb_valid, lhand_rtm_valid=lhands_bb_valid,
+            data_wilor,
+            angle_format="mat",
+            conv=None,
+            to_torch=True,
+            rhand_rtm_bbs=rhands_bb,
+            lhand_rtm_bbs=lhands_bb,
+            rhand_rtm_valid=rhands_bb_valid,
+            lhand_rtm_valid=lhands_bb_valid,
         )
         face_bbs = getBBsFrom2DPoses(
-            kp[..., bbox_mapper.face_idxs, :2], res_w, res_h,
+            kp[..., bbox_mapper.face_idxs, :2],
+            res_w,
+            res_h,
             valid_mask=kp[..., bbox_mapper.face_idxs, 2] > cfg.body_kpt_thr,
-            pad_left=0.1, pad_top=0.2, pad_right=0.1, pad_bottom=0.1,
+            pad_left=0.1,
+            pad_top=0.2,
+            pad_right=0.1,
+            pad_bottom=0.1,
             fix_bottom_to_height=False,
         )
         logger.info("Loading TEASER FLAME from %s", teaser_h5)
         data_teaser = readH5FileFLAME(
-            str(teaser_h5), median_shape=True, to_torch=True, jaw_pose="euler",
-            conv="ZYX", max_expression_norm=cfg.max_expression_norm_teaser,
-            num_frames=data_wilor.data["_attrs"]["num_frames"], rtm_face_bbs=face_bbs,
+            str(teaser_h5),
+            median_shape=True,
+            to_torch=True,
+            jaw_pose="euler",
+            conv="ZYX",
+            max_expression_norm=cfg.max_expression_norm_teaser,
+            num_frames=data_wilor.data["_attrs"]["num_frames"],
+            rtm_face_bbs=face_bbs,
         )
         logger.info("Loading NLF body (RTM-matched) from %s", nlf_h5)
         data_nlf = h5_load_smpl(
-            str(nlf_h5), angle_format="euler", conv="ZYX", to_torch=True,
-            rtm_kpts=kp[..., :2], rtm_conf=kp[..., 2] > cfg.body_kpt_thr,
+            str(nlf_h5),
+            angle_format="euler",
+            conv="ZYX",
+            to_torch=True,
+            rtm_kpts=kp[..., :2],
+            rtm_conf=kp[..., 2] > cfg.body_kpt_thr,
         )
 
         # -- 2. Assemble the SMPL-X init (mirrors reference core_run) --
         num_frames = data_wilor.data["_attrs"]["num_frames"]
-        assert data_nlf.num_frames == num_frames, (
-            f"NLF frames {data_nlf.num_frames} != WiLoR frames {num_frames}"
-        )
+        assert (
+            data_nlf.num_frames == num_frames
+        ), f"NLF frames {data_nlf.num_frames} != WiLoR frames {num_frames}"
         resolution_hw = list(data_kpts["resolution"])
-        kpts_2d = torch.from_numpy(
-            data_kpts["people"]["person_0"]["keypoints"]
-        ).float()
+        kpts_2d = torch.from_numpy(data_kpts["people"]["person_0"]["keypoints"]).float()
         assert kpts_2d.shape[0] == num_frames
 
         mapper = SMPLX2DJointMapper(
@@ -594,7 +621,9 @@ class SMPLFXFitter:
         # re-deriving SMPL-X's root-joint convention by hand.
         probe = {k: (v[:1] if v.shape[0] > 1 else v) for k, v in smplx_init.items()}
         with torch.no_grad():
-            verts_before, _ = getSMPLXOut(smplx_kwargs, cfg.device, probe, BS=1, run_with_verts=True)
+            verts_before, _ = getSMPLXOut(
+                smplx_kwargs, cfg.device, probe, BS=1, run_with_verts=True
+            )
             probe["global_orient"] = go_pinned[:1] if go_pinned.shape[0] > 1 else go_pinned
             verts_after, _ = getSMPLXOut(smplx_kwargs, cfg.device, probe, BS=1, run_with_verts=True)
         v_before, v_after = verts_before["vertices"][0].cpu(), verts_after["vertices"][0].cpu()
@@ -602,10 +631,15 @@ class SMPLFXFitter:
         rts = torch.cat([r_cam, t_cam[:, None]], dim=-1)[None]
         smplx_init["global_orient"] = go_pinned
         residual = (v_before - (r_cam @ v_after.T).T - t_cam).norm(dim=-1).max()
-        assert residual < 1e-3, f"root-tilt transfer changed the pose by {residual * 1000:.2f} mm; must be exact"
+        assert (
+            residual < 1e-3
+        ), f"root-tilt transfer changed the pose by {residual * 1000:.2f} mm; must be exact"
         tilt = np.degrees(np.asarray(matrix_to_euler_angles(r_cam, "ZYX")))
-        logger.info("Root tilt moved into camera: extrinsic ZYX (deg) %s, pose preserved to %.4f mm",
-                    tilt.round(2).tolist(), residual * 1000)
+        logger.info(
+            "Root tilt moved into camera: extrinsic ZYX (deg) %s, pose preserved to %.4f mm",
+            tilt.round(2).tolist(),
+            residual * 1000,
+        )
 
         # -- 7. Fitting kwargs (mirrors reference reoptimize_smplfx.core_run) --
         # Up-weight face keypoints in the 2D reprojection loss.
@@ -712,6 +746,7 @@ class SMPLFXFitter:
         if depth_h5 is not None and cfg.depth_weight_loss > 0:
             logger.info("Loading depth data from %s", depth_h5)
             from .smplfx_deps.h5_adapters import load_depth_for_fitting
+
             depths_data = load_depth_for_fitting(depth_h5)
             depths = _clip_first_dim(depths_data["person_0"]["depths"], num_frames)
             depths_mask = _clip_first_dim(depths_data["person_0"]["depths_mask"], num_frames)
