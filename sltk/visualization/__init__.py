@@ -9,6 +9,7 @@ from sltk.visualization.frames import (
 )
 from sltk.visualization.mesh import (
     has_mesh_deps,
+    make_offscreen_renderer,
     render_flame_face,
     render_mano_hands,
     render_smplx_body,
@@ -30,6 +31,7 @@ __all__ = [
     "draw_wilor_hands",
     "generate_overlay_video",
     "has_mesh_deps",
+    "make_offscreen_renderer",
     "parse_viz_spec",
     "render_composite_mesh_frame",
     "render_flame_face",

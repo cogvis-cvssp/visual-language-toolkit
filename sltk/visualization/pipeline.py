@@ -44,7 +44,9 @@ def generate_overlay_video(
         video_path: Path to the original video file.
         h5_path: Path to H5 file containing pose detections.
         output_path: Where to write the overlay MP4.
-        viz_type: One of "mediapipe", "wilor", "nlf".
+        viz_type: One of "mediapipe", "wilor", "nlf", "teaser", "rtmpose",
+            "smplfx". ``smplfx`` renders the fitted SMPL-X mesh (falling back
+            to a 2-D joint overlay when mesh dependencies are unavailable).
         progress_callback: Called with (current_frame, total_frames) during processing.
 
     Returns:
@@ -65,10 +67,10 @@ def generate_overlay_video(
         raise FileNotFoundError(f"Video not found: {video_path}")
     if not h5_path.exists():
         raise FileNotFoundError(f"H5 file not found: {h5_path}")
-    if viz_type not in ("mediapipe", "wilor", "nlf", "teaser", "rtmpose"):
+    if viz_type not in ("mediapipe", "wilor", "nlf", "teaser", "rtmpose", "smplfx"):
         raise ValueError(
             f"Unknown viz_type: {viz_type!r}. "
-            f"Expected 'mediapipe', 'wilor', 'nlf', 'teaser', or 'rtmpose'."
+            f"Expected 'mediapipe', 'wilor', 'nlf', 'teaser', 'rtmpose', or 'smplfx'."
         )
 
     # Open video
@@ -104,6 +106,8 @@ def generate_overlay_video(
                 _render_teaser(cap, writer, f, frame_idx, total_frames, progress_callback)
             elif viz_type == "rtmpose":
                 _render_rtmpose(cap, writer, f, total_frames, progress_callback)
+            elif viz_type == "smplfx":
+                _render_smplfx(cap, writer, f, total_frames, progress_callback)
     finally:
         cap.release()
         writer.release()
@@ -581,6 +585,221 @@ def _render_rtmpose(
             valid = ~np.isnan(frame_kpts[:, :, 0]).all(axis=1)
             if valid.any():
                 draw_rtmpose_wholebody(frame, frame_kpts[valid])
+
+        writer.write(frame)
+        if progress_callback:
+            progress_callback(frame_num + 1, total_frames)
+
+
+def _smplfx_focal_length(f, width: int) -> float:
+    """Resolve the render focal length for an SMPLFX H5.
+
+    Prefers the optimised intrinsics stored under ``camera/K``; otherwise
+    derives it from the ``fov`` attribute (defaulting to 60°).
+    """
+    if "camera/K" in f:
+        return float(f["camera/K"][0, 0])
+    fov = float(f.attrs.get("fov", 60.0))
+    return (width / 2.0) / np.tan(np.radians(fov) / 2.0)
+
+
+def _smplfx_forward_all(f):
+    """Run one batched SMPL-X forward pass over every frame in an SMPLFX H5.
+
+    Reads the optimised parameters stored under ``params/smplx/*`` and returns
+    ``(all_vertices (T, V, 3), faces (F, 3))`` with the stored ``transl`` already
+    baked into the vertices.  Raises if no SMPL-X pose params are present.
+    """
+    import torch
+
+    from sltk.extraction import SMPLFXFitter
+    from sltk.extraction.smplfx_deps.utils_smplx import getSMPLXOut
+
+    def _all(key: str):
+        ds = f.get(f"params/smplx/{key}")
+        if ds is None:
+            return None
+        arr = np.asarray(ds[:], dtype=np.float32)  # (T, 1, ...)
+        if arr.ndim >= 2 and arr.shape[1] == 1:
+            arr = arr[:, 0]  # drop the singleton detection axis -> (T, ...)
+        return torch.from_numpy(arr)
+
+    smplx_params: dict = {}
+    # Shape params are constant across the sequence — keep a single (1, ...) row.
+    for key in ("betas", "shape"):
+        v = _all(key)
+        if v is not None:
+            smplx_params[key] = v[:1]
+    # Everything else varies per frame.
+    for key in (
+        "expression",
+        "body_pose",
+        "global_orient",
+        "transl",
+        "jaw_pose",
+        "left_hand_pose",
+        "right_hand_pose",
+        "leye_pose",
+        "reye_pose",
+        "eyelid_params",
+    ):
+        v = _all(key)
+        if v is not None:
+            smplx_params[key] = v
+
+    if "body_pose" not in smplx_params and "global_orient" not in smplx_params:
+        raise ValueError("SMPLFX H5 has no SMPL-X params under 'params/smplx/'")
+
+    fitter = SMPLFXFitter()
+    smplx_kwargs = fitter._build_smplx_kwargs_from_params(smplx_params)
+    with torch.no_grad():
+        out, model = getSMPLXOut(
+            smplx_kwargs,
+            fitter.config.device,
+            smplx_params,
+            BS=64,
+            run_with_verts=True,
+        )
+    all_verts = out["vertices"].cpu().numpy()  # (T, V, 3) — transl already applied
+
+    # Move the vertices into the camera frame with the optimised extrinsics. The
+    # fit pins global_orient (x=0, z=pi) and parks the real root tilt in
+    # camera/RTs (see smplfx_fitting root-tilt-to-camera), so without applying RT
+    # the overlaid mesh is rotated wrong (e.g. missing a ~37 deg in-plane roll)
+    # and will not align with the video. Mirrors reference renderFromSMPLXParams.
+    rts = f.get("camera/RTs")
+    if rts is not None:
+        from sltk.extraction.smplfx_deps.vision3d import rigidTransformRT
+
+        rt = np.asarray(rts[:], dtype=np.float32)  # (T, 3, 4) or (1, 3, 4)
+        if rt.ndim == 2:
+            rt = rt[None]
+        if rt.shape[0] == 1 and all_verts.shape[0] > 1:
+            rt = np.broadcast_to(rt, (all_verts.shape[0], 3, 4))
+        all_verts = rigidTransformRT(
+            torch.from_numpy(all_verts), torch.from_numpy(rt.copy())
+        ).numpy()
+
+    faces = getattr(model, "faces_original", model.faces)
+    return all_verts, faces
+
+
+def _render_smplfx(
+    cap,
+    writer,
+    f,
+    total_frames: int,
+    progress_callback: Callable[[int, int], None] | None,
+) -> None:
+    """Render an SMPLFX overlay.
+
+    Reconstructs the fitted SMPL-X body mesh from the parameters stored in the
+    canonical schema-2 H5 and composites it onto each frame.  A single batched
+    forward pass produces every frame's vertices, and one offscreen renderer is
+    reused across all frames.  When mesh dependencies are unavailable (or mesh
+    reconstruction fails) it falls back to a fast 2-D joint overlay drawn from
+    the stored ``keypoints_3d``.
+    """
+    import cv2
+
+    from sltk.visualization.mesh import has_mesh_deps
+
+    width = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH))
+    focal_length = _smplfx_focal_length(f, width)
+
+    # Try to build all mesh vertices up front (before consuming any frames) so a
+    # failure can cleanly fall back to the 2-D path with the video untouched.
+    all_verts = faces = None
+    if has_mesh_deps():
+        try:
+            all_verts, faces = _smplfx_forward_all(f)
+        except Exception as exc:
+            logger.warning("SMPLFX mesh reconstruction failed (%s); using 2-D joint overlay", exc)
+
+    if all_verts is not None and faces is not None:
+        _render_smplfx_mesh(
+            cap, writer, all_verts, faces, focal_length, total_frames, progress_callback
+        )
+    else:
+        _render_smplfx_joints(cap, writer, f, focal_length, total_frames, progress_callback)
+
+
+def _render_smplfx_mesh(
+    cap,
+    writer,
+    all_verts: np.ndarray,
+    faces: np.ndarray,
+    focal_length: float,
+    total_frames: int,
+    progress_callback: Callable[[int, int], None] | None,
+) -> None:
+    """Composite the pre-computed SMPL-X mesh onto each frame with one renderer."""
+    import cv2
+
+    from sltk.visualization.mesh import make_offscreen_renderer, render_smplx_body
+
+    width = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH))
+    height = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
+    # getSMPLXOut bakes smplx/transl into the vertices, so no extra translation.
+    cam_t = np.zeros(3, dtype=np.float32)
+
+    renderer = make_offscreen_renderer(width, height)
+    try:
+        for frame_num in range(total_frames):
+            ret, frame = cap.read()
+            if not ret:
+                break
+            if frame_num < len(all_verts):
+                frame = render_smplx_body(
+                    frame,
+                    all_verts[frame_num],
+                    faces,
+                    cam_t,
+                    focal_length=focal_length,
+                    renderer=renderer,
+                )
+            writer.write(frame)
+            if progress_callback:
+                progress_callback(frame_num + 1, total_frames)
+    finally:
+        renderer.delete()
+
+
+def _render_smplfx_joints(
+    cap,
+    writer,
+    f,
+    focal_length: float,
+    total_frames: int,
+    progress_callback: Callable[[int, int], None] | None,
+) -> None:
+    """Fallback 2-D overlay: project stored SMPL-X joints and draw the body skeleton."""
+    import cv2
+
+    from sltk.visualization.skeleton import draw_nlf_body
+
+    kpts_3d = f["keypoints_3d"][:] if "keypoints_3d" in f else None
+    if kpts_3d is None:
+        logger.warning("No 'keypoints_3d' dataset in SMPLFX H5 file")
+        _copy_video(cap, writer, total_frames, progress_callback)
+        return
+
+    width = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH))
+    height = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
+    cx, cy = width / 2.0, height / 2.0
+
+    for frame_num in range(total_frames):
+        ret, frame = cap.read()
+        if not ret:
+            break
+
+        if frame_num < len(kpts_3d):
+            j3d = kpts_3d[frame_num, 0].astype(np.float32)  # (J, 3)
+            valid = j3d[:, 2] > 0
+            kpts_px = np.zeros((j3d.shape[0], 2), dtype=np.float32)
+            kpts_px[valid, 0] = focal_length * j3d[valid, 0] / j3d[valid, 2] + cx
+            kpts_px[valid, 1] = focal_length * j3d[valid, 1] / j3d[valid, 2] + cy
+            draw_nlf_body(frame, kpts_px[None])  # (1, J, 2)
 
         writer.write(frame)
         if progress_callback:

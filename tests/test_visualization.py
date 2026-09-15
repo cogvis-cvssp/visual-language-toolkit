@@ -261,6 +261,44 @@ class TestPipeline:
         assert result.exists()
         assert result.stat().st_size > 0
 
+    @pytest.fixture
+    def smplfx_joints_h5(self, tmp_path):
+        """SMPLFX H5 with only keypoints_3d (no params) -> exercises 2-D fallback."""
+        import h5py
+
+        h5_path = tmp_path / "features" / "test_smplfx.h5"
+        h5_path.parent.mkdir(parents=True, exist_ok=True)
+
+        rng = np.random.default_rng(7)
+        n_joints = 55
+        # Camera-space joints in front of the camera (positive depth).
+        j3d = np.empty((10, 1, n_joints, 3), dtype=np.float32)
+        j3d[..., :2] = rng.uniform(-0.3, 0.3, (10, 1, n_joints, 2))
+        j3d[..., 2] = rng.uniform(1.5, 2.5, (10, 1, n_joints))
+        with h5py.File(h5_path, "w") as f:
+            f.attrs["schema_version"] = 2
+            f.attrs["fov"] = 55.0
+            f.create_dataset("keypoints_3d", data=j3d)
+            f.create_dataset("valid", data=np.ones((10, 1), dtype=bool))
+        return h5_path
+
+    def test_generate_smplfx_overlay_joints_fallback(self, test_video, smplfx_joints_h5, tmp_path):
+        """SMPLFX with no smplx params falls back to a 2-D joint overlay video."""
+        from sltk.visualization.pipeline import generate_overlay_video
+
+        output = tmp_path / "overlays" / "test_smplfx.mp4"
+        progress_calls = []
+        result = generate_overlay_video(
+            video_path=test_video,
+            h5_path=smplfx_joints_h5,
+            output_path=output,
+            viz_type="smplfx",
+            progress_callback=lambda c, t: progress_calls.append((c, t)),
+        )
+        assert result.exists()
+        assert result.stat().st_size > 0
+        assert progress_calls[-1] == (10, 10)
+
     def test_invalid_viz_type(self, test_video, mediapipe_h5, tmp_path):
         """Invalid viz_type raises ValueError."""
         from sltk.visualization.pipeline import generate_overlay_video

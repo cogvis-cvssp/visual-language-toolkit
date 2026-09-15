@@ -206,6 +206,69 @@ def open_legacy_h5(path):
     yield _MappingH5(flat, attrs)
 
 
+def select_teaser_group(hf, person: str | int = "largest"):
+    """Resolve which group inside a TEASER handle holds the FLAME params.
+
+    TEASER writes two layouts. The flat single-person layout keeps ``cam`` /
+    ``pose_params`` / ``successful_frames`` / ``flame`` at the top level (this
+    is also what the canonical schema exposes through :func:`open_legacy_h5`).
+    Run with ``save_all_bbox=True``, TEASER instead nests one such group per
+    detected person under integer-named top-level keys (``"0"``, ``"1"`` ...),
+    so there is no top-level ``cam`` and flat readers can't find it.
+
+    Args:
+        hf: An open h5py-like handle (raw file, group, or flat view).
+        person: ``"largest"``/``"auto"`` for the longest track (the signer), or
+            an ``int`` index into the tracks ranked largest-first.
+
+    Returns:
+        The handle itself for the flat layout, or the chosen person sub-group.
+        Falls back to the handle unchanged if no usable person groups are found
+        (so callers still raise their own familiar "missing dataset" errors).
+    """
+    if "cam" in hf or "successful_frames" in hf or "frame_idx" in hf:
+        return hf  # flat single-person / canonical layout
+
+    groups: list[tuple[int, str, Any]] = []
+    for key in hf.keys():
+        grp = hf[key]
+        if not isinstance(grp, h5py.Group):
+            continue
+        if "cam" in grp and "flame" in grp and "successful_frames" in grp:
+            n = int(np.asarray(grp["successful_frames"]).shape[0])
+            groups.append((n, str(key), grp))
+    if not groups:
+        return hf
+
+    groups.sort(key=lambda t: t[0], reverse=True)  # largest track first
+    if isinstance(person, bool):  # guard: bool is an int subclass
+        raise ValueError(f"Unsupported TEASER person selector: {person!r}")
+    if isinstance(person, str):
+        if person not in ("largest", "auto"):
+            raise ValueError(f"Unsupported TEASER person selector: {person!r}")
+        idx = 0
+    elif isinstance(person, (int, np.integer)):
+        idx = int(person)
+        if idx < 0 or idx >= len(groups):
+            logger.warning(
+                "TEASER person index %d out of range (%d tracked); using largest.",
+                idx,
+                len(groups),
+            )
+            idx = 0
+    else:
+        raise ValueError(f"Unsupported TEASER person selector: {person!r}")
+
+    n, name, grp = groups[idx]
+    logger.info(
+        "TEASER multi-person file: %d person groups; using person %r (%d frames).",
+        len(groups),
+        name,
+        n,
+    )
+    return grp
+
+
 # ---------------------------------------------------------------------------
 # In-memory views
 # ---------------------------------------------------------------------------
@@ -563,14 +626,22 @@ def _scatter(
 
 
 def _load_legacy(f: h5py.File, path: Path | None = None) -> DetectionSequence:
-    extractor = str(f.attrs.get("extractor", f.attrs.get("format", "unknown")))
-    num_frames = int(f.attrs.get("num_frames", 0)) or _infer_num_frames(f)
+    # Multi-person TEASER (save_all_bbox=True) nests one FLAME track per detected
+    # person under integer keys, so successful_frames/flame live inside a subgroup
+    # rather than at the top level. Resolve the signer (largest track) up front so
+    # the flat reader below sees them; a no-op for every other legacy layout.
+    root = f
+    f = select_teaser_group(f)
+    extractor = str(root.attrs.get("extractor", root.attrs.get("format", "unknown")))
+    if extractor == "unknown" and f is not root:
+        extractor = "teaser"  # resolved into a per-person TEASER group
+    num_frames = int(root.attrs.get("num_frames", 0)) or _infer_num_frames(f)
     groups, D = _frame_groups(f, num_frames)
-    res = f.attrs.get("resolution")
+    res = root.attrs.get("resolution")
     common: dict[str, Any] = dict(
         num_frames=num_frames,
         num_detections=D,
-        fps=float(f.attrs.get("fps", 25.0)),
+        fps=float(root.attrs.get("fps", 25.0)),
         extractor=extractor,
         attrs={"legacy": True, "resolution": res.tolist() if hasattr(res, "tolist") else res},
     )
@@ -691,6 +762,11 @@ def _load_legacy(f: h5py.File, path: Path | None = None) -> DetectionSequence:
 
     # Lossless sweep: any remaining top-level per-detection array (cam,
     # pose_params, ...) is preserved under params/ so nothing is dropped.
+    # This must also fire when M == 0 (a file with no detections): the empty
+    # (0, ...) arrays still scatter to dense (T, D, ...) params, keeping the
+    # schema symmetric with the model groups above — otherwise cam/pose_params
+    # silently vanish for no-detection files while flame/ survives, and legacy
+    # consumers crash on the missing dataset.
     M = sum(len(g) for g in groups)
     for key in list(f.keys()):
         if key in _LEGACY_HANDLED or key in _LEGACY_GROUPS or key in params:
@@ -699,7 +775,7 @@ def _load_legacy(f: h5py.File, path: Path | None = None) -> DetectionSequence:
         if not _is_leaf(obj):
             continue
         arr = np.asarray(obj)  # full read; never index a possibly-0-dim handle
-        if arr.ndim >= 1 and arr.shape[0] == M and M > 0:
+        if arr.ndim >= 1 and arr.shape[0] == M:
             params[key], _ = _scatter(arr, groups, num_frames, D)
 
     return DetectionSequence(

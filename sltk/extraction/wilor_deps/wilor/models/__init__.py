@@ -32,24 +32,32 @@ def load_wilor(checkpoint_path, cfg_path, config_only=False):
     if "DATA_DIR" in model_cfg.MANO:
         import os
 
-        # Resolve mano_data path relative to checkpoint (bundled weights)
+        # Resolve mano data path relative to checkpoint (bundled weights)
         # Use absolute() to preserve symlink behavior, not resolve()
         checkpoint_dir = Path(checkpoint_path).absolute().parent
-        mano_data_dir = checkpoint_dir / "mano_data"
+        # Canonical layout: body_models/mano/ (sibling of the wilor/ checkpoint
+        # dir).  Legacy layout: wilor/mano_data/ (next to the checkpoint).
+        _weights_root = checkpoint_dir.parent
+        _bundled_weights = Path(__file__).parent.parent.parent.parent / "weights"
+        mano_data_dir = _weights_root / "body_models" / "mano"
 
         # Fallback paths in order of preference:
         #   1. SLTK_MANO_DIR env var (user-provided; download from https://mano.is.tue.mpg.de)
-        #   2. next to the checkpoint (wilor/mano_data/)
-        #   3. SLTK weight cache (~/.cache/sltk/weights/wilor/mano_data/)
-        #   4. bundled sltk/weights/wilor/mano_data/
-        #   5. current working directory mano_data/
+        #   2. canonical body_models/mano/ (next to the checkpoint's parent)
+        #   3. legacy wilor/mano_data/ (next to the checkpoint)
+        #   4. SLTK weight cache (~/.cache/sltk/weights/body_models/mano/ then legacy)
+        #   5. bundled sltk/weights/{body_models/mano,wilor/mano_data}/
+        #   6. current working directory mano_data/
         _env_mano = os.environ.get("SLTK_MANO_DIR")
-        _cache_mano = Path.home() / ".cache" / "sltk" / "weights" / "wilor" / "mano_data"
+        _cache_root = Path.home() / ".cache" / "sltk" / "weights"
         fallback_paths = [
             Path(_env_mano) if _env_mano else None,
             mano_data_dir,
-            _cache_mano,
-            Path(__file__).parent.parent.parent.parent / "weights" / "wilor" / "mano_data",
+            checkpoint_dir / "mano_data",
+            _cache_root / "body_models" / "mano",
+            _cache_root / "wilor" / "mano_data",
+            _bundled_weights / "body_models" / "mano",
+            _bundled_weights / "wilor" / "mano_data",
             Path("./mano_data"),
         ]
         fallback_paths = [p for p in fallback_paths if p is not None]
@@ -63,7 +71,7 @@ def load_wilor(checkpoint_path, cfg_path, config_only=False):
                 "MANO model files not found. "
                 "Download MANO_LEFT.pkl, MANO_RIGHT.pkl, and mano_mean_params.npz "
                 "from https://mano.is.tue.mpg.de (registration required), then either:\n"
-                f"  • Place files in the default location: {_cache_mano}\n"
+                f"  • Place files in the default location: {_cache_root / 'body_models' / 'mano'}\n"
                 "  • Or set: export SLTK_MANO_DIR=/path/to/mano_data_directory"
             )
 

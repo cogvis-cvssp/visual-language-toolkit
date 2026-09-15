@@ -34,22 +34,87 @@ from sltk.extraction.weights import WEIGHTS_DIR
 
 logger = logging.getLogger(__name__)
 
-# Base directory for FLAME assets bundled in the project tree
-_FLAME_ASSETS = WEIGHTS_DIR / "teaser" / "flame_assets"
+# FLAME asset directories, in preference order. The canonical location under
+# the body_models/ layout is body_models/flame; the legacy self-contained
+# teaser/flame_assets layout is kept as a fallback.
+_FLAME_ASSETS = WEIGHTS_DIR / "body_models" / "flame"
+_FLAME_ASSETS_LEGACY = WEIGHTS_DIR / "teaser" / "flame_assets"
+
+
+def _first_existing(*candidates: Path) -> Path | None:
+    for cand in candidates:
+        if cand.exists():
+            return cand
+    return None
 
 
 def _resolve_flame_assets() -> Path:
-    """Return the flame_assets directory: bundled path first, then HF cache."""
-    if _FLAME_ASSETS.exists():
-        return _FLAME_ASSETS
+    """Return the FLAME assets directory: bundled path first, then HF cache.
+
+    Prefers the ``body_models/flame`` layout and falls back to the legacy
+    ``teaser/flame_assets`` layout for backward compatibility.  An existing cache
+    in the pre-``body_models/`` layout is migrated in place first so the FLAME
+    files end up together under ``body_models/flame``.
+
+    A candidate dir is only accepted if it actually contains the gated
+    ``generic_model.pkl`` — this prevents a partially-populated ``body_models/flame``
+    (e.g. holding only ``FLAME_masks.pkl``) from shadowing a complete legacy dir.
+    """
     try:
-        from sltk.weights.hub import get_cache_dir
-        cached = get_cache_dir() / "teaser" / "flame_assets"
-        if cached.exists():
-            return cached
+        from sltk.extraction.weights import migrate_legacy_weights_cache
+
+        migrate_legacy_weights_cache()
     except (ImportError, ModuleNotFoundError):
         pass
-    return _FLAME_ASSETS  # preserves original FileNotFoundError on open()
+
+    try:
+        from sltk.weights.hub import get_cache_dir
+
+        cache = get_cache_dir()
+    except (ImportError, ModuleNotFoundError):
+        cache = None
+
+    candidates = [_FLAME_ASSETS, _FLAME_ASSETS_LEGACY]
+    if cache is not None:
+        candidates += [cache / "body_models" / "flame", cache / "teaser" / "flame_assets"]
+
+    # Prefer a directory that holds the essential FLAME model file so an
+    # incomplete dir never wins over a complete one.
+    for cand in candidates:
+        if (cand / "generic_model.pkl").exists():
+            return cand
+
+    found = _first_existing(*candidates)
+    # Preserve the original FileNotFoundError on open() when nothing exists.
+    return found if found is not None else _FLAME_ASSETS
+
+
+def _resolve_shared_assets() -> Path:
+    """Return the shared cross-model assets dir (body_models/shared).
+
+    Falls back to the resolved FLAME dir so the legacy self-contained layout,
+    where mediapipe embeddings sat alongside the FLAME model, still works.
+    """
+    try:
+        from sltk.extraction.weights import migrate_legacy_weights_cache
+
+        migrate_legacy_weights_cache()
+    except (ImportError, ModuleNotFoundError):
+        pass
+
+    try:
+        from sltk.weights.hub import get_cache_dir
+
+        cache = get_cache_dir()
+    except (ImportError, ModuleNotFoundError):
+        cache = None
+
+    candidates = [WEIGHTS_DIR / "body_models" / "shared"]
+    if cache is not None:
+        candidates.append(cache / "body_models" / "shared")
+
+    found = _first_existing(*candidates)
+    return found if found is not None else _resolve_flame_assets()
 
 
 def _ensure_chumpy_stub() -> None:
@@ -151,6 +216,13 @@ class FLAME(nn.Module):
             flame_model = _Struct(**ss)
 
         masks_path = assets / "FLAME_masks.pkl"
+        if not masks_path.exists():
+            raise FileNotFoundError(
+                f"FLAME_masks.pkl not found in {assets}. This file is part of the "
+                "license-gated FLAME model — register at https://flame.is.tue.mpg.de "
+                "and place FLAME_masks.pkl (alongside generic_model.pkl) in that "
+                "directory, or set SLTK_FLAME_ASSETS_DIR to a directory containing it."
+            )
         with open(masks_path, "rb") as fp:
             self.flame_masks = pickle.load(fp, encoding="latin1")
 
@@ -255,8 +327,11 @@ class FLAME(nn.Module):
             curr_idx = self.parents[curr_idx]
         self.register_buffer("neck_kin_chain", torch.stack(neck_kin_chain))
 
-        # MediaPipe landmark embeddings (optional — not required for mesh reconstruction)
-        mp_path = assets / "mediapipe_landmark_embedding.npz"
+        # MediaPipe landmark embeddings (optional — not required for mesh reconstruction).
+        # Resolved from the shared assets dir under the body_models/ layout.
+        mp_path = _resolve_shared_assets() / "mediapipe_landmark_embedding.npz"
+        if not mp_path.exists():
+            mp_path = assets / "mediapipe_landmark_embedding.npz"
         if mp_path.exists():
             lmk_embeddings_mp = np.load(str(mp_path))
             self.register_buffer(

@@ -23,6 +23,15 @@ import pickle
 
 import numpy as np
 
+import builtins
+np.bool = np.bool_
+np.int = np.int_
+np.float = np.float64
+np.complex = np.complex128
+np.object = builtins.object
+np.unicode = builtins.str
+np.str = builtins.str
+
 import torch
 import torch.nn as nn
 
@@ -46,7 +55,7 @@ from .body_masks import Mask, FlameMask
 from .utils_3d import rigid_alignment_npy, rigid_alignment, rotation_6d_to_matrix
 from .teeth import add_teeth_to
 
-from ..utils import euler_angles_to_matrix
+from .. import rotation_conversions
 
 TensorOutput = namedtuple('TensorOutput',
                           ['vertices', 'joints', 'betas', 'expression', 'global_orient', 'body_pose', 'left_hand_pose',
@@ -1451,7 +1460,7 @@ class SMPLFX(SMPLX):
 
         assert int(use_euler_angles) + int(are_rot_matrices) <= 1, "Only one of use_euler_angles or are_rot_matrices can be true"
         super(SMPLFX, self).__init__(
-            model_path=model_path+'smplx/',
+            model_path=os.path.join(model_path, 'smplx/'),
             kid_template_path=kid_template_path,
             num_expression_coeffs=0, #  Use FLAME for expressions
             create_expression=False,
@@ -1470,7 +1479,7 @@ class SMPLFX(SMPLX):
         
         # Load the FLAME model
         self.FLAME = create(
-            model_path=osp.dirname(model_path),
+            model_path=model_path,
             model_type='flame',
             num_betas=num_betas_flame,
             betas=betas_flame,
@@ -1546,10 +1555,7 @@ class SMPLFX(SMPLX):
             self.neck_vertices = None # Not required for SMPLFX if neck blending
         else:
             shapedirs[self.flame_corr] = torch.zeros_like(shapedirs[self.flame_corr])
-            if self.FLAME.neck_rings is not None:
-                self.neck_vertices = np.concatenate(list(self.FLAME.neck_rings.values()))
-            else:
-                self.neck_vertices = None
+            self.neck_vertices = np.concatenate(list(self.FLAME.neck_rings.values()))
         self.register_buffer('shapedirs_no_face', shapedirs)
 
         self.with_mouth_interior = with_mouth_interior
@@ -1610,17 +1616,18 @@ class SMPLFX(SMPLX):
             self.FLAME_expr_dirs = addMouthPlanes(self.FLAME_expr_dirs[None], self.mouth_interior_idxs, self.uu_mouth, self.vv_mouth)[0]
             self.shapedirs = addMouthPlanes(self.shapedirs[None], self.mouth_interior_idxs, self.uu_mouth, self.vv_mouth)[0]
 
-            if self.FLAME.use_eyelids:
-                self.r_eyelid_smplx = addMouthPlanes(self.r_eyelid_smplx, self.mouth_interior_idxs, self.uu_mouth, self.vv_mouth)
-                self.l_eyelid_smplx = addMouthPlanes(self.l_eyelid_smplx, self.mouth_interior_idxs, self.uu_mouth, self.vv_mouth)
+            self.r_eyelid_smplx = addMouthPlanes(self.r_eyelid_smplx, self.mouth_interior_idxs, self.uu_mouth, self.vv_mouth)
+            self.l_eyelid_smplx = addMouthPlanes(self.l_eyelid_smplx, self.mouth_interior_idxs, self.uu_mouth, self.vv_mouth)
             #############
         
         vertices_no_flame_constant = self.v_template + blend_shapes(torch.zeros_like(torch.cat([self.betas], dim=-1)), torch.cat([self.shapedirs_no_face], dim=-1))
         self.register_buffer('vertices_no_flame_constant', vertices_no_flame_constant)
         flame_lips_indices = torch.unique(torch.cat((self.FLAME.mask.v.lips, self.FLAME.mask.v.lip_inside, self.FLAME.mask.v.lip_inside_ring, self.FLAME.mask.v.lip_inside_lower, self.FLAME.mask.v.lip_inside_upper, self.FLAME.mask.v.lip_inside_ring_lower, self.FLAME.mask.v.lip_inside_ring_upper, self.FLAME.mask.v.lip_outside_ring_lower, self.FLAME.mask.v.lip_outside_ring_upper, self.FLAME.mask.v.lips_tight), dim=0))
         self.lips_indices = torch.arange(self.num_final_vertices)[self.flame_corr][flame_lips_indices]
-        self.teeth_indices = torch.arange(self.num_final_vertices)[self.flame_corr][self.FLAME.mask.v.teeth]
-
+        if add_teeth:
+            self.teeth_indices = torch.arange(self.num_final_vertices)[self.flame_corr][self.FLAME.mask.v.teeth]
+        else:
+            self.teeth_indices = None
         self.are_rot_matrices = are_rot_matrices
         if self.are_rot_matrices:
             from lbs import batch_rodrigues
@@ -1819,7 +1826,7 @@ class SMPLFX(SMPLX):
                 jaw_pose = rotation_6d_to_matrix(jaw_pose)
             elif jaw_pose.shape[-1] == 3 and jaw_pose.ndim == 2:
                 if self.use_euler_angles:
-                    jaw_pose = euler_angles_to_matrix(jaw_pose, self.euler_angles_convention)
+                    jaw_pose = rotation_conversions.euler_angles_to_matrix(jaw_pose, convention=self.euler_angles_convention)
                 else:
                     assert False
             else:
@@ -1829,7 +1836,7 @@ class SMPLFX(SMPLX):
                 leye_pose = rotation_6d_to_matrix(leye_pose)
             elif leye_pose.shape[-1] == 3 and leye_pose.ndim == 2:
                 if self.use_euler_angles:
-                    leye_pose = euler_angles_to_matrix(leye_pose, self.euler_angles_convention)
+                    leye_pose = rotation_conversions.euler_angles_to_matrix(leye_pose, convention=self.euler_angles_convention)
                 else:
                     assert False
             else:
@@ -1839,7 +1846,7 @@ class SMPLFX(SMPLX):
                 reye_pose = rotation_6d_to_matrix(reye_pose)
             elif reye_pose.shape[-1] == 3 and reye_pose.ndim == 2:
                 if self.use_euler_angles:
-                    reye_pose = euler_angles_to_matrix(reye_pose, self.euler_angles_convention)
+                    reye_pose = rotation_conversions.euler_angles_to_matrix(reye_pose, convention=self.euler_angles_convention)
                 else:
                     assert False
             else:
@@ -1849,7 +1856,7 @@ class SMPLFX(SMPLX):
                 right_hand_pose = rotation_6d_to_matrix(right_hand_pose)
             elif right_hand_pose.shape[-1] == 45 and right_hand_pose.ndim == 2:
                 if self.use_euler_angles:
-                    right_hand_pose = euler_angles_to_matrix(right_hand_pose.reshape(-1,3), self.euler_angles_convention).reshape(-1, 15, 3, 3)
+                    right_hand_pose = rotation_conversions.euler_angles_to_matrix(right_hand_pose.reshape(-1,3), convention=self.euler_angles_convention).reshape(-1, 15, 3, 3)
                 else:
                     assert False
             else:
@@ -1859,7 +1866,7 @@ class SMPLFX(SMPLX):
                 left_hand_pose = rotation_6d_to_matrix(left_hand_pose)
             elif left_hand_pose.shape[-1] == 45 and left_hand_pose.ndim == 2:
                 if self.use_euler_angles:
-                    left_hand_pose = euler_angles_to_matrix(left_hand_pose.reshape(-1,3), self.euler_angles_convention).reshape(-1, 15, 3, 3)
+                    left_hand_pose = rotation_conversions.euler_angles_to_matrix(left_hand_pose.reshape(-1,3), convention=self.euler_angles_convention).reshape(-1, 15, 3, 3)
                 else:
                     assert False
             else:
@@ -1869,7 +1876,7 @@ class SMPLFX(SMPLX):
                 global_orient = rotation_6d_to_matrix(global_orient)
             elif global_orient.shape[-1] == 3 and global_orient.ndim == 2:
                 if self.use_euler_angles:
-                    global_orient = euler_angles_to_matrix(global_orient, self.euler_angles_convention)
+                    global_orient = rotation_conversions.euler_angles_to_matrix(global_orient, convention=self.euler_angles_convention)
                 else:
                     assert False
             else:

@@ -26,6 +26,7 @@ from __future__ import annotations
 
 import logging
 import os
+import shutil
 from pathlib import Path
 from typing import TypedDict
 
@@ -62,33 +63,149 @@ ENV_OVERRIDES = {
     "depth_anything_vitl": "SLTK_DEPTH_ANYTHING_VITL",
     "smplx_assets_dir": "SLTK_SMPLX_ASSETS_DIR",
     "flame_assets_dir": "SLTK_FLAME_ASSETS_DIR",
+    "shared_assets_dir": "SLTK_SHARED_ASSETS_DIR",
 }
 
-# Relative paths within any weights directory (bundled or cache)
+# Relative paths within any weights directory (bundled or cache).
+#
+# Layout contract (mirrors the cogvis-cvssp/vltk HF repo):
+#   - Task checkpoints live in per-model dirs: wilor/, nlf/, teaser/,
+#     segmenter/, signrep/.
+#   - Parametric human models and their shared assets live under body_models/:
+#       body_models/smplx/  — SMPL-X neutral model            (license-gated)
+#       body_models/mano/   — MANO L/R models + WiLoR extras  (models gated)
+#       body_models/flame/  — FLAME model + face assets        (model gated)
+#       body_models/shared/ — cross-model correspondence files (one copy)
 WEIGHT_PATHS_RELATIVE = {
     "wilor_checkpoint": "wilor/wilor_final.ckpt",
     "wilor_detector": "wilor/detector.pt",
     "wilor_config": "wilor/model_config.yaml",
     "nlf_model": "nlf/nlf_l_multi_0.3.2.torchscript",
-    "nlf_smplx": "nlf/SMPLX_NEUTRAL.npz",
-    "smplx_model": "nlf/SMPLX_NEUTRAL.npz",
-    "wilor_mano_dir": "wilor/mano_data",
+    "nlf_smplx": "body_models/smplx/SMPLX_NEUTRAL.npz",
+    "smplx_model": "body_models/smplx/SMPLX_NEUTRAL.npz",
+    "wilor_mano_dir": "body_models/mano",
     "nlf_detector": "nlf/yolov8x.pt",
     "signrep_checkpoint": "signrep/ckpt.pt",
     "segmenter": "segmenter/segmentor_v2.ckpt",
     "segmenter_v2": "segmenter/segmentor_v2.ckpt",
     "teaser_checkpoint": "teaser/Teaser.pt",
     # EHM asset directories (directories, not files — resolved from env or cache)
-    "smplx_assets_dir": "nlf",
-    "flame_assets_dir": "teaser/flame_assets",
-    # SMPLFX — resolved from cache structure created under smplfx/
-    # _resolve_weight_paths takes resolved.parent.parent as model_path, so
-    # SMPLX loads from  smplfx/smplx/  and FLAME from  smplfx/flame/
-    "smplfx_model": "smplfx/smplx/SMPLX_NEUTRAL.npz",
-    "smplfx_flame_masks": "teaser/flame_assets/FLAME_masks.pkl",
-    "smplfx_flame_corr": "nlf/SMPL-X__FLAME_vertex_ids.npy",
-    "smplfx_segmentation": "nlf/smplx_vert_segmentation.json",
+    "smplx_assets_dir": "body_models/smplx",
+    "flame_assets_dir": "body_models/flame",
+    "shared_assets_dir": "body_models/shared",
+    # SMPLFX — SMPLX model reused from the shared body_models/smplx location.
+    # _resolve_weight_paths takes resolved.parent.parent as model_path, so the
+    # fitter also searches the legacy smplfx/smplx/ cache layout (see
+    # smplfx_fitting._resolve_weight_paths) for backward compatibility.
+    "smplfx_model": "body_models/smplx/SMPLX_NEUTRAL.npz",
+    "smplfx_flame_masks": "body_models/flame/FLAME_masks.pkl",
+    "smplfx_flame_corr": "body_models/shared/SMPL-X__FLAME_vertex_ids.npy",
+    "smplfx_segmentation": "body_models/shared/smplx_vert_segmentation.json",
 }
+
+# Legacy cache layouts (pre-``body_models/`` reorg, vltk 2026-09-14).
+#
+# Before the vltk weights repo was reorganized under ``body_models/``, parametric
+# models and shared assets were scattered across the task dirs and duplicated:
+#   - SMPL-X lived in ``nlf/`` and ``smplfx/smplx/``
+#   - MANO models + WiLoR extras lived in ``wilor/mano_data/``
+#   - FLAME model + face assets lived in ``teaser/flame_assets/``
+#   - cross-model correspondence files were duplicated across ``nlf/``,
+#     ``teaser/flame_assets/`` and ``smplfx/``
+#
+# Existing user caches (~/.cache/sltk/weights) still hold files at these paths.
+# We check them before triggering an auto-download so that upgrading sltk does
+# not force a multi-GB re-download of weights the user already has.  Order
+# matters: earlier candidates win.
+LEGACY_WEIGHT_PATHS_RELATIVE: dict[str, list[str]] = {
+    "nlf_smplx": ["nlf/SMPLX_NEUTRAL.npz", "smplfx/smplx/SMPLX_NEUTRAL.npz"],
+    "smplx_model": ["nlf/SMPLX_NEUTRAL.npz", "smplfx/smplx/SMPLX_NEUTRAL.npz"],
+    "smplfx_model": ["smplfx/smplx/SMPLX_NEUTRAL.npz", "nlf/SMPLX_NEUTRAL.npz"],
+    "wilor_mano_dir": ["wilor/mano_data"],
+    "smplfx_flame_masks": ["teaser/flame_assets/FLAME_masks.pkl"],
+    "smplfx_flame_corr": [
+        "nlf/SMPL-X__FLAME_vertex_ids.npy",
+        "smplfx/SMPL-X__FLAME_vertex_ids.npy",
+    ],
+    "smplfx_segmentation": [
+        "nlf/smplx_vert_segmentation.json",
+        "smplfx/smplx/smplx_vert_segmentation.json",
+    ],
+    # EHM asset directories.
+    "smplx_assets_dir": ["nlf", "smplfx/smplx"],
+    "flame_assets_dir": ["teaser/flame_assets"],
+    "shared_assets_dir": ["nlf", "teaser/flame_assets"],
+}
+
+# Comprehensive legacy→new file moves for migrating an existing cache into the
+# ``body_models/`` layout.  Each entry is ``(legacy_relative, new_relative)``.
+# Migration moves whole asset *groups* together (all FLAME files, all shared
+# correspondence files, …) so directory-based resolvers such as
+# ``_resolve_flame_assets`` never see a half-populated dir.  When the same new
+# file has multiple possible legacy sources, the first that exists wins (later
+# moves are skipped because the destination already exists).
+_LEGACY_FILE_MOVES: list[tuple[str, str]] = [
+    # SMPL-X neutral model
+    ("nlf/SMPLX_NEUTRAL.npz", "body_models/smplx/SMPLX_NEUTRAL.npz"),
+    ("smplfx/smplx/SMPLX_NEUTRAL.npz", "body_models/smplx/SMPLX_NEUTRAL.npz"),
+    # Cross-model correspondence / shared assets
+    ("nlf/MANO_SMPLX_vertex_ids.pkl", "body_models/shared/MANO_SMPLX_vertex_ids.pkl"),
+    ("nlf/SMPL-X__FLAME_vertex_ids.npy", "body_models/shared/SMPL-X__FLAME_vertex_ids.npy"),
+    ("smplfx/SMPL-X__FLAME_vertex_ids.npy", "body_models/shared/SMPL-X__FLAME_vertex_ids.npy"),
+    # SMPLX_to_J14.pkl belongs next to the SMPL-X model (matches the vltk repo),
+    # not in shared/.
+    ("nlf/SMPLX_to_J14.pkl", "body_models/smplx/SMPLX_to_J14.pkl"),
+    ("smplfx/smplx/SMPLX_to_J14.pkl", "body_models/smplx/SMPLX_to_J14.pkl"),
+    ("nlf/mediapipe_landmark_embedding.npz", "body_models/shared/mediapipe_landmark_embedding.npz"),
+    (
+        "teaser/flame_assets/mediapipe_landmark_embedding.npz",
+        "body_models/shared/mediapipe_landmark_embedding.npz",
+    ),
+    ("nlf/smplx_vert_segmentation.json", "body_models/shared/smplx_vert_segmentation.json"),
+    (
+        "smplfx/smplx/smplx_vert_segmentation.json",
+        "body_models/shared/smplx_vert_segmentation.json",
+    ),
+    # FLAME model + face assets (gated + non-gated, migrated as one group)
+    ("teaser/flame_assets/generic_model.pkl", "body_models/flame/generic_model.pkl"),
+    ("teaser/flame_assets/FLAME_masks.pkl", "body_models/flame/FLAME_masks.pkl"),
+    (
+        "teaser/flame_assets/flame_static_embedding.pkl",
+        "body_models/flame/flame_static_embedding.pkl",
+    ),
+    ("teaser/flame_assets/landmark_embedding.npy", "body_models/flame/landmark_embedding.npy"),
+    ("teaser/flame_assets/l_eyelid.npy", "body_models/flame/l_eyelid.npy"),
+    ("teaser/flame_assets/r_eyelid.npy", "body_models/flame/r_eyelid.npy"),
+    ("nlf/flame_l_eyelid.npy", "body_models/flame/l_eyelid.npy"),
+    ("nlf/flame_r_eyelid.npy", "body_models/flame/r_eyelid.npy"),
+]
+
+# Legacy directories migrated wholesale (contents merged into the destination,
+# skipping any file already present).  ``wilor/mano_data`` was a dedicated dir,
+# so it is safe to relocate in full — unlike the shared task dirs (``nlf/`` etc.)
+# which keep their own checkpoints and are never moved.
+_LEGACY_DIR_MOVES: list[tuple[str, str]] = [
+    ("wilor/mano_data", "body_models/mano"),
+]
+
+# Assets the external ``smplx`` library resolves *relative to the model
+# directory* as ``<models_root>/<NAME>`` — i.e. one level ABOVE the ``smplx/``
+# folder (it does ``Path(model_path)/".."/NAME`` where model_path is the resolved
+# ``body_models/smplx`` dir, giving ``body_models/NAME``).  Their canonical homes
+# differ (matching the vltk repo): SMPLX_to_J14.pkl sits in ``body_models/smplx``
+# and smplx_vert_segmentation.json in ``body_models/shared``.  After migration we
+# also replicate them into ``body_models/`` root so the mesh3d visualization path
+# loads the J14 regressor / vertex mask without warnings.  Maps target file name
+# (placed at ``body_models/<name>``) to its canonical source relative to the
+# cache root.
+_SMPLX_ADJACENT_ASSETS: dict[str, str] = {
+    "SMPLX_to_J14.pkl": "body_models/smplx/SMPLX_to_J14.pkl",
+    "smplx_vert_segmentation.json": "body_models/shared/smplx_vert_segmentation.json",
+}
+
+# Cache roots already migrated this process (keyed by str(path)) so the one-shot
+# migration runs at most once per root.
+_migrated_roots: set[str] = set()
 
 # Default paths within the bundled weights directory
 WEIGHT_PATHS = {name: WEIGHTS_DIR / rel_path for name, rel_path in WEIGHT_PATHS_RELATIVE.items()}
@@ -130,6 +247,153 @@ class WeightStatus(TypedDict):
     size_mb: float
     source: str  # 'bundled', 'env', or 'missing'
     description: str
+
+
+def _resolve_legacy_cache_path(name: str) -> Path | None:
+    """Resolve a weight from a pre-``body_models/`` cache layout, if present.
+
+    Before the vltk repo reorg (2026-09-14), weights lived at different relative
+    paths inside the cache (see ``LEGACY_WEIGHT_PATHS_RELATIVE``).  Existing user
+    caches still hold files at those old locations.  This checks both the
+    configured cache dir (``SLTK_WEIGHTS_DIR``/``get_cache_dir()``) and the
+    default cache dir for each known legacy path, returning the first that
+    exists so we can reuse it instead of re-downloading.
+
+    Args:
+        name: Weight registry name (e.g. ``"smplfx_flame_masks"``).
+
+    Returns:
+        Path to the legacy file/dir if found, else ``None``.
+    """
+    legacy_rel_paths = LEGACY_WEIGHT_PATHS_RELATIVE.get(name)
+    if not legacy_rel_paths:
+        return None
+
+    try:
+        from sltk.weights.hub import _DEFAULT_CACHE_DIR, get_cache_dir
+    except (ImportError, ModuleNotFoundError):
+        return None
+
+    cache_dir = get_cache_dir()
+    search_dirs = [cache_dir]
+    if cache_dir != _DEFAULT_CACHE_DIR:
+        search_dirs.append(_DEFAULT_CACHE_DIR)
+
+    for search_dir in search_dirs:
+        for rel_path in legacy_rel_paths:
+            candidate = search_dir / rel_path
+            if candidate.exists():
+                return candidate
+
+    return None
+
+
+def _migrate_cache_root(root: Path) -> None:
+    """Consolidate one cache root's pre-``body_models/`` files into the new layout.
+
+    Moves whole asset groups (see :data:`_LEGACY_FILE_MOVES` /
+    :data:`_LEGACY_DIR_MOVES`) so directory-based resolvers never see a
+    half-populated dir.  A file is moved only if its destination doesn't already
+    exist, so the operation is idempotent and never clobbers a good file.
+    Failures are logged and skipped — the in-place legacy fallback still applies.
+    """
+    for legacy_rel, new_rel in _LEGACY_FILE_MOVES:
+        src = root / legacy_rel
+        dst = root / new_rel
+        if not src.is_file() or dst.exists():
+            continue
+        try:
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.move(str(src), str(dst))
+            logger.info("Migrated cached weight to body_models/ layout: %s -> %s", src, dst)
+        except OSError as e:
+            logger.warning("Could not migrate %s -> %s: %s", src, dst, e)
+
+    for legacy_rel, new_rel in _LEGACY_DIR_MOVES:
+        src = root / legacy_rel
+        if not src.is_dir():
+            continue
+        dst = root / new_rel
+        try:
+            dst.mkdir(parents=True, exist_ok=True)
+            for child in src.iterdir():
+                target = dst / child.name
+                if target.exists():
+                    continue
+                shutil.move(str(child), str(target))
+            logger.info("Migrated cached directory to body_models/ layout: %s -> %s", src, dst)
+        except OSError as e:
+            logger.warning("Could not migrate dir %s -> %s: %s", src, dst, e)
+
+    # Replicate shared assets the external smplx lib expects next to the model.
+    _ensure_smplx_adjacent_assets(root)
+
+    # Best-effort tidy-up: remove legacy dirs left empty by the migration.
+    _prune_empty_legacy_dirs(root)
+
+
+def _ensure_smplx_adjacent_assets(root: Path) -> None:
+    """Replicate assets where the external ``smplx`` lib looks for them.
+
+    That lib resolves ``SMPLX_to_J14.pkl`` and ``smplx_vert_segmentation.json``
+    as ``<models_root>/<NAME>`` (one level above the ``smplx/`` model dir), not
+    from their canonical homes (``body_models/smplx`` and ``body_models/shared``
+    respectively).  Copy each into ``body_models/`` so the mesh3d viz path finds
+    them — copies (not moves) since the canonical copies are consumed elsewhere.
+    """
+    body_models = root / "body_models"
+    # Only bother if there's actually an SMPL-X model dir to sit above.
+    if not (body_models / "smplx").is_dir():
+        return
+    for name, src_rel in _SMPLX_ADJACENT_ASSETS.items():
+        src = root / src_rel
+        dst = body_models / name
+        if not src.is_file() or dst.exists():
+            continue
+        try:
+            shutil.copy2(str(src), str(dst))
+            logger.info("Replicated asset for external smplx lib: %s -> %s", src, dst)
+        except OSError as e:
+            logger.warning("Could not replicate %s -> %s: %s", src, dst, e)
+
+
+def _prune_empty_legacy_dirs(root: Path) -> None:
+    """Remove now-empty legacy asset dirs (e.g. ``teaser/flame_assets``)."""
+    legacy_dirs = {Path(rel).parent for rel, _ in _LEGACY_FILE_MOVES}
+    legacy_dirs |= {Path(rel) for rel, _ in _LEGACY_DIR_MOVES}
+    for rel_dir in legacy_dirs:
+        d = root / rel_dir
+        try:
+            if d.is_dir() and not any(d.iterdir()):
+                d.rmdir()
+        except OSError:
+            pass
+
+
+def migrate_legacy_weights_cache() -> None:
+    """Migrate any pre-``body_models/`` cache into the new layout, in place.
+
+    Runs at most once per cache root per process.  Safe to call eagerly from any
+    resolution path (``get_weight_path`` and the EHM/FLAME directory resolvers)
+    so an existing cache self-heals into the new layout on first access rather
+    than triggering multi-GB re-downloads.
+    """
+    try:
+        from sltk.weights.hub import _DEFAULT_CACHE_DIR, get_cache_dir
+    except (ImportError, ModuleNotFoundError):
+        return
+
+    roots = [get_cache_dir()]
+    if _DEFAULT_CACHE_DIR not in roots:
+        roots.append(_DEFAULT_CACHE_DIR)
+
+    for root in roots:
+        key = str(root)
+        if key in _migrated_roots:
+            continue
+        _migrated_roots.add(key)
+        if root.exists():
+            _migrate_cache_root(root)
 
 
 def get_weight_path(name: str, custom_path: str | None = None) -> Path | None:
@@ -181,6 +445,15 @@ def get_weight_path(name: str, custom_path: str | None = None) -> Path | None:
 
     rel_path = WEIGHT_PATHS_RELATIVE.get(name)
     if rel_path:
+        # Consolidate any legacy-layout cache into body_models/ *before* looking
+        # anything up.  This must run eagerly rather than only on a miss: several
+        # weights resolve to a *directory* (the EHM asset dirs), and a dir that
+        # merely exists — e.g. a body_models/shared/ holding only some files —
+        # would otherwise be returned as-is, shadowing sibling files still
+        # stranded in the old layout (nlf/, teaser/flame_assets/, …) and never
+        # triggering the migration.  It is guarded to run once per cache root.
+        migrate_legacy_weights_cache()
+
         cache_dir = get_cache_dir()
         cached = cache_dir / rel_path
         if cached.exists():
@@ -193,6 +466,17 @@ def get_weight_path(name: str, custom_path: str | None = None) -> Path | None:
             default_cached = _DEFAULT_CACHE_DIR / rel_path
             if default_cached.exists():
                 return default_cached
+
+    # Fall back to resolving a legacy path in place, in case migration could not
+    # move it (e.g. a read-only cache or cross-device error).
+    legacy = _resolve_legacy_cache_path(name)
+    if legacy is not None:
+        logger.info(
+            "Weight '%s' resolved from legacy cache layout at %s (pre-body_models reorg).",
+            name,
+            legacy,
+        )
+        return legacy
 
     # Auto-download from HF Hub if this is a known model weight
     model = WEIGHT_TO_MODEL.get(name)

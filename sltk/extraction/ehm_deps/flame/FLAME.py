@@ -34,6 +34,7 @@ class FLAME(nn.Module):
     def __init__(
         self,
         flame_assets_dir,
+        shared_assets_dir=None,
         n_shape=300,
         n_exp=50,
         with_texture=False,
@@ -41,6 +42,17 @@ class FLAME(nn.Module):
         with_lower_teeth=False,
     ):
         super(FLAME, self).__init__()
+
+        # Cross-model assets (mediapipe / 203 landmark embeddings) live in the
+        # shared dir under body_models/; fall back to the FLAME dir for the
+        # legacy self-contained layout.
+        shared_dir = shared_assets_dir or flame_assets_dir
+
+        def _shared(name):
+            cand = osp.join(shared_dir, name)
+            if osp.exists(cand):
+                return cand
+            return osp.join(flame_assets_dir, name)
 
         flame_model_path = osp.join(flame_assets_dir, "generic_model.pkl")
         flame_lmk_embedding_path = osp.join(flame_assets_dir, "landmark_embedding.npy")
@@ -123,7 +135,7 @@ class FLAME(nn.Module):
             curr_idx = self.parents[curr_idx]
         self.register_buffer("neck_kin_chain", torch.stack(neck_kin_chain))
 
-        lmk_embeddings_mp = np.load(osp.join(flame_assets_dir, "mediapipe_landmark_embedding.npz"))
+        lmk_embeddings_mp = np.load(_shared("mediapipe_landmark_embedding.npz"))
         self.register_buffer(
             "mp_lmk_faces_idx",
             torch.from_numpy(lmk_embeddings_mp["lmk_face_idx"].astype("int32")).long(),
@@ -134,7 +146,7 @@ class FLAME(nn.Module):
         self.lmk_mp_indices = lmk_embeddings_mp["landmark_indices"].tolist()
 
         self.using_lmk203 = False
-        lmk203_path = osp.join(flame_assets_dir, "203_landmark_embeding.npz")
+        lmk203_path = _shared("203_landmark_embeding.npz")
         if osp.exists(lmk203_path):
             self.using_lmk203 = True
             lmk_embeddings_203 = np.load(lmk203_path)

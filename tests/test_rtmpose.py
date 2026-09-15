@@ -30,7 +30,7 @@ def _rng(seed: int = 0) -> np.random.Generator:
     return np.random.default_rng(seed)
 
 
-def _make_rtmpose_h5(path, T: int = 4, N: int = 1, K: int = 133) -> None:
+def _make_rtmpose_h5(path, T: int = 4, N: int = 1, K: int = 133) -> tuple[np.ndarray, np.ndarray]:
     """Write a minimal filtered RTMPose H5 file."""
     kp = _rng().random((T, N, K, 3)).astype(np.float32)
     bx = _rng(1).random((T, N, 2, 3)).astype(np.float32)

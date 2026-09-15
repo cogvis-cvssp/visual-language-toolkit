@@ -86,6 +86,7 @@ class EHMConfig(ExtractionConfig):
     smplx_assets_dir: str | None = None
     flame_assets_dir: str | None = None
     mano_assets_dir: str | None = None
+    shared_assets_dir: str | None = None
 
     nlf_h5: str | None = None
     wilor_h5: str | None = None
@@ -108,6 +109,11 @@ class EHMConfig(ExtractionConfig):
         if self.mano_assets_dir is None:
             p = get_weight_path("wilor_mano_dir")
             self.mano_assets_dir = str(p) if p else None
+        if self.shared_assets_dir is None:
+            p = get_weight_path("shared_assets_dir")
+            # Fall back to the SMPL-X asset dir for legacy self-contained
+            # layouts where correspondence files sat alongside the model.
+            self.shared_assets_dir = str(p) if p else self.smplx_assets_dir
         # Force smplx hands when no WiLoR H5 is provided.
         if self.wilor_h5 is None:
             self.hand_mode = "smplx"
@@ -155,6 +161,7 @@ class EHMExtractor(PoseExtractor):
         smplx_dir = kwargs.get("smplx_assets_dir", cfg.smplx_assets_dir)
         flame_dir = kwargs.get("flame_assets_dir", cfg.flame_assets_dir)
         mano_dir = kwargs.get("mano_assets_dir", cfg.mano_assets_dir)
+        shared_dir = kwargs.get("shared_assets_dir", cfg.shared_assets_dir)
 
         missing = [
             name
@@ -190,6 +197,7 @@ class EHMExtractor(PoseExtractor):
                 flame_assets_dir=flame_dir,
                 smplx_assets_dir=smplx_dir,
                 mano_assets_dir=mano_dir,
+                shared_assets_dir=shared_dir,
                 n_shape=cfg.n_shape,
                 n_exp=cfg.n_exp,
                 hand_mod=cfg.hand_mode,

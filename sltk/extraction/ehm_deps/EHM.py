@@ -17,6 +17,7 @@ class EHM(nn.Module):
         flame_assets_dir,
         smplx_assets_dir,
         mano_assets_dir,
+        shared_assets_dir=None,
         n_shape=300,
         n_exp=50,
         with_texture=False,
@@ -31,6 +32,7 @@ class EHM(nn.Module):
         self.smplx = SMPLX(
             smplx_assets_dir,
             flame_assets_dir=flame_assets_dir,
+            shared_assets_dir=shared_assets_dir,
             n_shape=n_shape,
             n_exp=n_exp,
             check_pose=check_pose,
@@ -38,6 +40,7 @@ class EHM(nn.Module):
         )
         self.flame = FLAME(
             flame_assets_dir=flame_assets_dir,
+            shared_assets_dir=shared_assets_dir,
             n_shape=n_shape,
             n_exp=n_exp,
             with_texture=with_texture,
