@@ -20,7 +20,7 @@ You can override bundled weights using environment variables:
 export SLTK_WILOR_CHECKPOINT=/custom/path/to/wilor.ckpt
 export SLTK_WILOR_DETECTOR=/custom/path/to/detector.pt
 export SLTK_NLF_DETECTOR=/custom/path/to/yolov8x.pt
-export SLTK_SEGMENTOR_CHECKPOINT=/custom/path/to/segmentor.ckpt
+export SLTK_SEGMENTER_CHECKPOINT=/custom/path/to/segmentor.ckpt
 ```
 
 ## Usage in Code
