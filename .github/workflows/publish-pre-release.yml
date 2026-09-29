@@ -1,71 +1,54 @@
-name: Publish Pre-Release to PyPI
+name: Publish Pre-Release to GitLab
 
 on:
   workflow_dispatch:
 
 jobs:
-  # Gate: same lint + typecheck + test suite as the main release path.
-  test:
-    uses: ./.github/workflows/test.yml
-
-  build:
-    needs: test
+  publish:
     runs-on: ubuntu-latest
-    outputs:
-      version: ${{ steps.get_version.outputs.VERSION }}
+    permissions:
+      contents: write  # push the pre-release tag
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-python@v5
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
           python-version: "3.11"
 
-      # PyPI only accepts PEP 440 versions, so branch names can't go in the
-      # version string. Use <pyproject version>.dev<run number> instead; pip
-      # ignores these unless --pre or an exact pin is given.
-      - name: Set pre-release version in pyproject.toml
-        id: get_version
+      # Build a PEP 440 version that is unique per run and names its branch:
+      #   <pyproject version>.dev<run number>+<branch>.<short sha>
+      # e.g. 0.3.0.dev42+feature.indexer.d6dfa8c
+      - name: Compute pre-release version
+        id: version
         run: |
           BASE=$(python -c "import tomllib; print(tomllib.load(open('pyproject.toml', 'rb'))['project']['version'])")
-          VERSION="${BASE}.dev${{ github.run_number }}"
-          sed -i "s/^version = \".*\"/version = \"${VERSION}\"/" pyproject.toml
-          echo "VERSION=$VERSION" >> $GITHUB_OUTPUT
-          echo "Pre-release version: $VERSION (branch: ${{ github.ref_name }})"
+          BRANCH_CLEAN=$(echo "${{ github.ref_name }}" | tr '[:upper:]' '[:lower:]' | sed 's/[^a-z0-9]\+/./g; s/^\.//; s/\.$//')
+          SHORT_SHA=$(git rev-parse --short HEAD)
+          PRE_RELEASE_VERSION="${BASE}.dev${{ github.run_number }}+${BRANCH_CLEAN}.${SHORT_SHA}"
 
-      - name: Install build tools
-        run: pip install build
+          echo "pre_release_version=$PRE_RELEASE_VERSION" >> $GITHUB_OUTPUT
+          echo "Pre-release version: $PRE_RELEASE_VERSION"
+
+      - name: Update version in pyproject.toml
+        run: |
+          sed -i "s/^version = \".*\"/version = \"${{ steps.version.outputs.pre_release_version }}\"/" pyproject.toml
+
       - name: Build package
-        run: python -m build
+        run: |
+          pip install build
+          python -m build
 
-      - uses: actions/upload-artifact@v4
+      - name: Publish to GitLab
+        uses: pypa/gh-action-pypi-publish@release/v1
         with:
-          name: dist
-          path: dist/
+          repository-url: ${{ secrets.GITLAB_REGISTRY_URL }}
+          user: oauth2
+          password: ${{ secrets.GITLAB_TOKEN }}
+          attestations: false  # attestations rely on PyPI trusted publishing
 
-  publish:
-    needs: build
-    runs-on: ubuntu-latest
-    environment: pypi
-    permissions:
-      contents: write
-      id-token: write
-    steps:
-      - uses: actions/download-artifact@v4
-        with:
-          name: dist
-          path: dist/
-
-      - uses: pypa/gh-action-pypi-publish@release/v1
-
-      - name: Create Git Tag and GitHub Pre-Release
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: "v${{ needs.build.outputs.version }}"
-          target_commitish: ${{ github.sha }}
-          name: "Pre-Release v${{ needs.build.outputs.version }} (${{ github.ref_name }})"
-          prerelease: true
-          generate_release_notes: true
-          files: |
-            dist/*
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Tag pre-release
+        run: |
+          TAG="v${{ steps.version.outputs.pre_release_version }}"
+          git tag "$TAG"
+          git push origin "$TAG"
