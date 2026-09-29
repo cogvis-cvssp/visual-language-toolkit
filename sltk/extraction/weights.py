@@ -52,6 +52,16 @@ ENV_OVERRIDES = {
     "segmenter_v2": "SLTK_SEGMENTER_V2_CHECKPOINT",
     "teaser_checkpoint": "SLTK_TEASER_CHECKPOINT",
     "teaser_face_detector": "SLTK_TEASER_FACE_DETECTOR",
+    # IPN (Index Proposal Network). "ipn" is not a weight name itself, but a
+    # pseudo-key so sltk.weights.hub._representative_env_var("ipn") advertises
+    # the coarser SLTK_IPN_DIR root override (a folder containing ipn-b/ and
+    # ipn-m/) rather than one of the per-file vars below. See
+    # sltk.indexing.base.resolve_index_weights_dir for the resolution order.
+    "ipn": "SLTK_IPN_DIR",
+    "ipn_b_config": "SLTK_IPN_B_CONFIG",
+    "ipn_b_weights": "SLTK_IPN_B_WEIGHTS",
+    "ipn_m_config": "SLTK_IPN_M_CONFIG",
+    "ipn_m_weights": "SLTK_IPN_M_WEIGHTS",
     "flame_model": "SLTK_FLAME_MODEL",
     "flame_centroids": "SLTK_FLAME_CENTROIDS",
     "flame_indices": "SLTK_FLAME_INDICES",
@@ -89,6 +99,13 @@ WEIGHT_PATHS_RELATIVE = {
     "segmenter": "segmenter/segmentor_v2.ckpt",
     "segmenter_v2": "segmenter/segmentor_v2.ckpt",
     "teaser_checkpoint": "teaser/Teaser.pt",
+    # IPN (Index Proposal Network) — one config.json + model.safetensors pair
+    # per sign language. sltk.indexing.base.resolve_index_weights_dir resolves
+    # the *folder* (the parent of the config file), not just this one file.
+    "ipn_b_config": "ipn/ipn-b/config.json",
+    "ipn_b_weights": "ipn/ipn-b/model.safetensors",
+    "ipn_m_config": "ipn/ipn-m/config.json",
+    "ipn_m_weights": "ipn/ipn-m/model.safetensors",
     # EHM asset directories (directories, not files — resolved from env or cache)
     "smplx_assets_dir": "body_models/smplx",
     "flame_assets_dir": "body_models/flame",
@@ -225,6 +242,10 @@ WEIGHT_DESCRIPTIONS = {
     "segmenter_v2": "Sign segmentation model v2 (WiLoR-only)",
     "teaser_checkpoint": "TEASER FLAME face encoder checkpoint",
     "teaser_face_detector": "YOLOv8 face detector for TEASER",
+    "ipn_b_config": "Index Proposal Network config (B model, BSL)",
+    "ipn_b_weights": "Index Proposal Network weights (B model, BSL)",
+    "ipn_m_config": "Index Proposal Network config (M model, DGS)",
+    "ipn_m_weights": "Index Proposal Network weights (M model, DGS)",
     "flame_model": "FLAME 2020 generic face model (pickle)",
     "flame_centroids": "K-means centroids for expression classification (20 clusters)",
     "flame_indices": "Indices of interest (lower-face vertices) for classification",
