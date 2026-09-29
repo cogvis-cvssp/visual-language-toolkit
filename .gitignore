@@ -35,6 +35,7 @@ ENV/
 *.webm
 *.npy
 *.npz
+!tests/fixtures/ipn_reference.npz
 *.pkl
 *.h5
 *.hdf5
