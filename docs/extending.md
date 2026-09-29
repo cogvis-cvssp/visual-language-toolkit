@@ -15,7 +15,7 @@ H5 schemas) read the [Architecture](architecture.md) page.
     | Flavour | Mechanism | Points |
     |---------|-----------|--------|
     | Decorator registry | `@register_*(...)` records into a module dict; found by `list_*()` / `get_*()` | pose format, annotation converter, metric, per-signal NMS detector |
-    | Lazy-string registry | `register_*(name, module=…, class=…, config_class=…)` — a **function** call with string import-coordinates (lazy, no torch import), resolved through a cached `get_*()` accessor | extractor, segmenter, embedder, spotter, NMS detector backend |
+    | Lazy-string registry | `register_*(name, module=…, class=…, config_class=…)` — a **function** call with string import-coordinates (lazy, no torch import), resolved through a cached `get_*()` accessor | extractor, segmenter, embedder, spotter, NMS detector backend, index detector |
     | Base class + dict | subclass an ABC, then add a `DATASETS` entry | dataset loader |
     | Dispatch convention | produce the right output contract; reuse the shared downstream layer | visualization drawer, CLI subcommand |
 
@@ -23,7 +23,8 @@ H5 schemas) read the [Architecture](architecture.md) page.
     `Config` dataclass + a lazy by-name registry + a cached `get_*()` accessor
     (`register_extractor`/`get_extractor`, `register_segmenter`/`get_segmenter`,
     `register_embedder`/`get_embedder`, `register_spotter`/`get_spotter`,
-    `register_nms_detector`/`get_nms_detector`). The `@register_*` decorators
+    `register_nms_detector`/`get_nms_detector`,
+    `register_index_detector`/`get_index_detector`). The `@register_*` decorators
     (`@register_format`, `@register_converter`, `@register_metric`,
     `@register_detector`) are live too. For a runnable, CPU-only walkthrough of
     every recipe below (including a worked new segmenter and new spotter), see
@@ -487,6 +488,43 @@ reuse `postprocess.py` + `output.py` unchanged; `sltk/cli/commands/segment.py` /
 
 ---
 
+## New index-detection backend
+
+Add a model that classifies a sign segment (body + hand 3D keypoints) as
+*index* (pointing) or *lexical*. Index detectors use the same registry shape
+as the other backends: a `BaseIndexDetector` contract (documented, not
+subclassed by `ipn` — see below) + an `IndexDetectorConfig`, registered lazily
+by name and resolved through the cached `get_index_detector(name, language=...)`
+accessor. The default (and only built-in) backend is `"ipn"` (`IndexDetector`,
+the Index Proposal Network).
+
+**Files to touch:** `sltk/indexing/<name>.py` (your detector + config), plus a
+`register_index_detector(...)` call in `sltk/indexing/registry.py`.
+
+```python
+# sltk/indexing/registry.py (next to the existing register_index_detector(...) call)
+register_index_detector(
+    "mymodel",
+    module="sltk.indexing.mymodel",
+    detector_class="MyIndexDetector",
+    config_class="MyIndexDetectorConfig",
+)
+```
+
+`get_index_detector("mymodel", language="bsl")` then resolves the backend,
+builds its config, and calls `MyIndexDetector.from_pretrained(weights_path,
+device=..., threshold=...)`, caching the loaded instance.
+
+**Canonical example:** `sltk/indexing/detector.py` (`IndexDetector`, ported
+byte-for-byte from the standalone `ipn` package — it satisfies
+`BaseIndexDetector`'s contract (`predict` / `predict_batch` / `predict_proba` /
+`predict_proba_batch` / `preprocess` / `trained_on` / `threshold`) by duck
+typing rather than subclassing, so its public API stays identical to the
+original package) and `sltk/indexing/base.py` (`IndexDetectorConfig`,
+`resolve_index_weights_dir`).
+
+---
+
 ## New spotter / embedding backend
 
 Add a gloss-spotting / video-embedding model, a new pooling strategy, or a new
@@ -636,8 +674,9 @@ commands), wired in `sltk/cli/main.py`.
 
 - [ ] Use the right seam: a `@register_*` decorator, a lazy-string registry
       (`register_extractor` / `register_segmenter` / `register_embedder` /
-      `register_spotter` / `register_nms_detector`), or a base-class + dict
-      (`BaseDataset`) — so the new thing is discoverable through its `get_*()`.
+      `register_spotter` / `register_nms_detector` / `register_index_detector`),
+      or a base-class + dict (`BaseDataset`) — so the new thing is discoverable
+      through its `get_*()`.
 - [ ] Google-style docstrings with `Args` / `Returns` / `Raises` on public API.
 - [ ] Add it to the relevant `__all__` (and `DATASETS` / `EXTRACTOR_BACKENDS` /
       `ALL_DETECTORS` / `_TRANSLATION_DISPATCH_ORDER` / `METRIC_INFO` as applicable).

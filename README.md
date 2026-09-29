@@ -223,6 +223,38 @@ segment_h5("video_wilor.h5", output_path="segments.eaf",
 
 ---
 
+## Index Detection
+
+Classify each detected sign segment as **index** (pointing) or **lexical** using the
+Index Proposal Network (IPN): an SL-GCN encoder over SMPL-X body + WiLoR hand keypoints.
+Two released models, selected by sign language (`bsl` / `dgs`).
+
+```bash
+# CLI
+sltk index video_nlf.h5 video_wilor.h5 -s segments.json -l bsl -o index.json
+
+# Or add an "Index" ELAN tier straight from the full pipeline
+sltk pipeline video.mp4 --index --language bsl
+```
+
+```python
+# Python
+from sltk.indexing import get_index_detector
+
+detector = get_index_detector(language="bsl")   # cached; loads the model once
+pred = detector.predict(body, right, left)       # body (T,55,3), right/left (T,21,3)
+pred.label, pred.probability                      # ("index", 0.97)
+
+# Straight from SLTK per-video H5 files:
+preds = detector.predict_segments("video_nlf.h5", "video_wilor.h5", segments=[(10, 34)])
+```
+
+Install with `pip install "signlangtk[indexing]"`. See the
+[Indexing API reference](https://sign-language-toolkit.readthedocs.io/en/latest/api/indexing/)
+for details.
+
+---
+
 ## Gloss Spotting
 
 Match detected segments to a dictionary of known signs using SignRep embeddings (768-dim ViT features).
@@ -370,6 +402,9 @@ sltk segment hands.h5 -o segments.eaf -f elan --video video.mp4
 # Non-manual signal detection
 sltk nms face.h5 -o nms_output/
 
+# Index (pointing) vs lexical classification
+sltk index body.h5 hands.h5 -s segments.json -l bsl -o index.json
+
 # Gloss spotting
 sltk spot video.mp4 --segments segments.json --dictionary dict/
 
@@ -415,6 +450,7 @@ All weights auto-download from [HuggingFace Hub](https://huggingface.co/cogvis-c
 | TEASER (face) | ~350 MB | HF Hub (auto) | `SLTK_TEASER_CHECKPOINT` |
 | SignRep (embedding) | ~350 MB | HF Hub (auto) | `SLTK_SIGNREP_CHECKPOINT` |
 | Segmenter | ~180 MB | HF Hub (auto) | `SLTK_SEGMENTOR_V2_CHECKPOINT` |
+| IPN (index detection, B + M models) | ~60 MB | HF Hub (auto) | `SLTK_IPN_DIR` |
 | **MANO** (hand model) | ~6 MB | [mano.is.tue.mpg.de](https://mano.is.tue.mpg.de) ⚠️ | `SLTK_MANO_DIR` |
 | **SMPL-X** (body model, NLF) | ~300 MB | [smpl-x.is.tue.mpg.de](https://smpl-x.is.tue.mpg.de) ⚠️ | `SLTK_SMPLX_MODEL` |
 | **FLAME** (face model, TEASER) | ~150 MB | [flame.is.tue.mpg.de](https://flame.is.tue.mpg.de) ⚠️ | `SLTK_FLAME_ASSETS_DIR` |
