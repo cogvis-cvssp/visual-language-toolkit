@@ -35,6 +35,7 @@ from sltk.cli.commands import (
     formats,
     from_elan,
     generate_manifest_cmd,
+    index,
     info,
     nms,
     pipeline,
@@ -111,6 +112,7 @@ main.add_command(generate_manifest_cmd)
 main.add_command(annotation_formats)
 main.add_command(annotation_info)
 main.add_command(extract)
+main.add_command(index)
 main.add_command(segment)
 main.add_command(spot)
 main.add_command(nms)

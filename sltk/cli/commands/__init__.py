@@ -17,6 +17,7 @@ from sltk.cli.commands.annotate import (
 )
 from sltk.cli.commands.evaluate import evaluate
 from sltk.cli.commands.extract import extract
+from sltk.cli.commands.index import index
 from sltk.cli.commands.inspect import convert, formats, info
 from sltk.cli.commands.nms import nms
 from sltk.cli.commands.pipeline import pipeline
@@ -33,6 +34,7 @@ __all__ = [
     "formats",
     "from_elan",
     "generate_manifest_cmd",
+    "index",
     "info",
     "nms",
     "pipeline",
