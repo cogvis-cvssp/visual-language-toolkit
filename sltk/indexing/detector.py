@@ -229,10 +229,10 @@ def _full_fp32():
 
     * **torch >= 2.9** (per-op ``fp32_precision`` API present): op-level
       ``"ieee"`` overrides any backend- or global-level TF32 setting for the
-      three affected ops (cuda matmul, cudnn conv, cudnn rnn). This is the
-      original ``ipn`` implementation. The legacy ``allow_tf32`` flags are
-      deliberately not touched here: torch 2.9 deprecates them, and once a
-      caller has used the new API, writing the legacy flags raises
+      three affected ops (cuda matmul, cudnn conv, cudnn rnn). The legacy
+      ``allow_tf32`` flags are deliberately not touched here: torch 2.9
+      deprecates them, and once a caller has used the new API, writing the
+      legacy flags raises
       ``RuntimeError: ... mix of the legacy and new APIs`` -- reproducible even
       on CPU, since the check is unconditional.
     * **older torch** (no ``fp32_precision`` attribute): fall back to the
@@ -254,9 +254,17 @@ def _full_fp32():
         return
 
     saved_matmul = torch.backends.cuda.matmul.allow_tf32
+    cudnn = torch.backends.cudnn
     try:
         torch.backends.cuda.matmul.allow_tf32 = False
-        with torch.backends.cudnn.flags(allow_tf32=False):
+        # cudnn.flags() resets every argument not passed (enabled defaults to False),
+        # so pass the caller's current settings through and override only allow_tf32.
+        with cudnn.flags(
+            enabled=cudnn.enabled,
+            benchmark=cudnn.benchmark,
+            deterministic=cudnn.deterministic,
+            allow_tf32=False,
+        ):
             yield
     finally:
         torch.backends.cuda.matmul.allow_tf32 = saved_matmul

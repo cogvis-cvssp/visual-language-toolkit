@@ -304,8 +304,17 @@ class TestTF32Fix:
             detector_mod.torch.backends.cuda, "matmul", _NoFp32Precision(torch.backends.cuda.matmul)
         )
         body, right, left = _segment()
-        pred = tiny_detector.predict(body, right, left)
+        seen = {}
+        hook = tiny_detector.model.register_forward_pre_hook(
+            lambda *_: seen.update(enabled=torch.backends.cudnn.enabled)
+        )
+        try:
+            pred = tiny_detector.predict(body, right, left)
+        finally:
+            hook.remove()
         assert pred.label in ("index", "lexical")
+        # cudnn.flags() defaults enabled=False; the fallback must keep the caller's setting.
+        assert seen["enabled"] == torch.backends.cudnn.enabled
 
 
 # ===========================================================================
