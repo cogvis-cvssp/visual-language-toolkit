@@ -516,7 +516,8 @@ builds its config, and calls `MyIndexDetector.from_pretrained(weights_path,
 device=..., threshold=...)`, caching the loaded instance.
 
 **Canonical example:** `sltk/indexing/detector.py` (`IndexDetector`, ported
-byte-for-byte from the standalone `ipn` package — it satisfies
+from the standalone `ipn` package with only imports and formatting changed,
+plus the SLTK-specific `predict_segments` — it satisfies
 `BaseIndexDetector`'s contract (`predict` / `predict_batch` / `predict_proba` /
 `predict_proba_batch` / `preprocess` / `trained_on` / `threshold`) by duck
 typing rather than subclassing, so its public API stays identical to the

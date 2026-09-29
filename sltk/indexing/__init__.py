@@ -53,8 +53,9 @@ def __getattr__(name):
 
         return preprocess_segment
 
-    if name in ("load_segment", "resolve_segment_frames", "frames_from_seconds"):
+    if name in ("VideoPoses", "load_segment", "resolve_segment_frames", "frames_from_seconds"):
         from sltk.indexing.h5_loader import (
+            VideoPoses,
             frames_from_seconds,
             load_segment,
             resolve_segment_frames,
@@ -84,6 +85,7 @@ __all__ = [
     "IPNConfig",
     "preprocess_segment",
     # H5 adapter
+    "VideoPoses",
     "load_segment",
     "resolve_segment_frames",
     "frames_from_seconds",

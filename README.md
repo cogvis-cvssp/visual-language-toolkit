@@ -230,11 +230,8 @@ Index Proposal Network (IPN): an SL-GCN encoder over SMPL-X body + WiLoR hand ke
 Two released models, selected by sign language (`bsl` / `dgs`).
 
 ```bash
-# CLI
+# CLI (add --eaf-out video.eaf to also write an "Index" ELAN tier)
 sltk index video_nlf.h5 video_wilor.h5 -s segments.json -l bsl -o index.json
-
-# Or add an "Index" ELAN tier straight from the full pipeline
-sltk pipeline video.mp4 --index --language bsl
 ```
 
 ```python
@@ -249,7 +246,7 @@ pred.label, pred.probability                      # ("index", 0.97)
 preds = detector.predict_segments("video_nlf.h5", "video_wilor.h5", segments=[(10, 34)])
 ```
 
-Install with `pip install "signlangtk[indexing]"`. See the
+Install with `pip install "signlangtk[indexing]"` (requires torch >= 2.9). See the
 [Indexing API reference](https://sign-language-toolkit.readthedocs.io/en/latest/api/indexing/)
 for details.
 

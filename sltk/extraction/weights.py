@@ -54,14 +54,10 @@ ENV_OVERRIDES = {
     "teaser_face_detector": "SLTK_TEASER_FACE_DETECTOR",
     # IPN (Index Proposal Network). "ipn" is not a weight name itself, but a
     # pseudo-key so sltk.weights.hub._representative_env_var("ipn") advertises
-    # the coarser SLTK_IPN_DIR root override (a folder containing ipn-b/ and
-    # ipn-m/) rather than one of the per-file vars below. See
-    # sltk.indexing.base.resolve_index_weights_dir for the resolution order.
+    # SLTK_IPN_DIR (a folder containing ipn-b/ and ipn-m/). The IPN weights
+    # have no per-file overrides: a model is a config.json + model.safetensors
+    # pair, resolved together by sltk.indexing.base.resolve_index_weights_dir.
     "ipn": "SLTK_IPN_DIR",
-    "ipn_b_config": "SLTK_IPN_B_CONFIG",
-    "ipn_b_weights": "SLTK_IPN_B_WEIGHTS",
-    "ipn_m_config": "SLTK_IPN_M_CONFIG",
-    "ipn_m_weights": "SLTK_IPN_M_WEIGHTS",
     "flame_model": "SLTK_FLAME_MODEL",
     "flame_centroids": "SLTK_FLAME_CENTROIDS",
     "flame_indices": "SLTK_FLAME_INDICES",

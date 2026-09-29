@@ -8,8 +8,8 @@ Frame range convention: ``[start, end]`` is **inclusive** on both ends, matching
 :func:`sltk.segmentation.postprocess.extract_segments` and the
 ``start_frame``/``end_frame`` fields of the segments JSON written by
 ``sltk segment`` -- so segments produced by SLTK's own segmenter can be fed to
-:func:`load_segment` / :meth:`IndexDetector.predict_segments` without
-adjustment.
+:class:`VideoPoses` / :func:`load_segment` /
+:meth:`IndexDetector.predict_segments` without adjustment.
 
 This module only needs numpy + h5py (via :mod:`sltk.io.detections`), no torch,
 so it can be imported and tested without a torch install.
@@ -17,13 +17,121 @@ so it can be imported and tested without a torch install.
 
 from __future__ import annotations
 
+import logging
 from pathlib import Path
 
 import numpy as np
 
+logger = logging.getLogger(__name__)
+
 # WiLoR handedness slot convention used throughout SLTK (see
 # sltk.segmentation.h5_loader._fill_hand_features): 0 = left, 1 = right.
 _LEFT, _RIGHT = 0, 1
+
+
+class VideoPoses:
+    """One video's NLF body + WiLoR hand detections, read from disk once.
+
+    Use this to load many segments of the same video: each file is read a
+    single time when the object is created, and :meth:`segment` then only
+    slices the in-memory arrays. :func:`load_segment` is the one-shot
+    convenience wrapper.
+
+    Args:
+        nlf_h5: NLF body H5 path (dense schema, ``keypoints_3d`` in the SMPL-X
+            55-joint layout, ``keypoint_format == "smplx_55"``).
+        wilor_h5: WiLoR hand H5 path (dense schema, ``keypoints_3d`` in the
+            21-point WiLoR/MANO layout, per-detection ``handedness``).
+    """
+
+    def __init__(self, nlf_h5: str | Path, wilor_h5: str | Path) -> None:
+        from sltk.io.detections import load_detections
+
+        self.nlf = load_detections(Path(nlf_h5))
+        self.wilor = load_detections(Path(wilor_h5))
+
+    @property
+    def fps(self) -> float:
+        """Frame rate, from the NLF file."""
+        return self.nlf.fps
+
+    def default_person_id(self) -> int | None:
+        """The person :meth:`segment` uses when ``person_id`` is ``None``.
+
+        The NLF file's ``primary_person_id`` attribute if present, else the
+        person id of the first valid body detection, else ``None`` (no person
+        filtering; single-signer files have no ``person_id`` data).
+        """
+        primary = self.nlf.attrs.get("primary_person_id")
+        if primary is not None:
+            return int(primary)
+        if self.nlf.person_id is not None:
+            valid_idx = np.argwhere(self.nlf.valid)
+            if len(valid_idx):
+                t0, d0 = valid_idx[0]
+                return int(self.nlf.person_id[t0, d0])
+        return None
+
+    def segment(
+        self, start: int, end: int, person_id: int | None = None
+    ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+        """Body + hand keypoints of frames ``[start, end]`` (inclusive).
+
+        Args:
+            start: First frame of the segment, inclusive.
+            end: Last frame of the segment, inclusive.
+            person_id: Restrict to detections tagged with this person id (both
+                files). ``None`` uses :meth:`default_person_id`.
+
+        Returns:
+            ``(body, right, left)`` float32 arrays of shape ``(T, 55, 3)``,
+            ``(T, 21, 3)``, ``(T, 21, 3)`` where ``T = end - start + 1``.
+            Frames with no detection for a stream are filled by
+            nearest-valid-frame hold (forward-fill, then backward-fill for any
+            still-missing leading frames). A hand with no detection anywhere
+            in the segment (a one-handed sign, or a resting hand out of frame)
+            is all zeros, which :func:`sltk.indexing.preprocess_segment`
+            handles; a warning is logged.
+
+        Raises:
+            ValueError: If ``end < start``, the segment lies outside the
+                video, or there is no valid body detection anywhere in
+                ``[start, end]``.
+        """
+        if end < start:
+            raise ValueError(f"end ({end}) must be >= start ({start})")
+
+        last_frame = min(self.nlf.num_frames, self.wilor.num_frames) - 1
+        if last_frame < 0:
+            raise ValueError("nlf_h5 / wilor_h5 contain no frames")
+        clamped_start = max(0, start)
+        clamped_end = min(end, last_frame)
+        if clamped_end < clamped_start:
+            raise ValueError(
+                f"segment [{start}, {end}] does not overlap the available frames [0, {last_frame}]"
+            )
+
+        pid = int(person_id) if person_id is not None else self.default_person_id()
+
+        body, body_valid = _select_body(self.nlf, clamped_start, clamped_end, pid)
+        right, right_valid = _select_hand(self.wilor, clamped_start, clamped_end, pid, _RIGHT)
+        left, left_valid = _select_hand(self.wilor, clamped_start, clamped_end, pid, _LEFT)
+
+        if not body_valid.any():
+            raise ValueError(f"No valid body detections in frames [{start}, {end}].")
+        body = _hold_fill(body, body_valid)
+        for name, hand, valid in (("right", right, right_valid), ("left", left, left_valid)):
+            if not valid.any():
+                logger.warning(
+                    "No %s hand detected in frames [%d, %d]; using zeros for that hand.",
+                    name,
+                    start,
+                    end,
+                )
+        right = _hold_fill(right, right_valid) if right_valid.any() else right
+        left = _hold_fill(left, left_valid) if left_valid.any() else left
+
+        return body, right, left
 
 
 def load_segment(
@@ -35,58 +143,12 @@ def load_segment(
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """Load one segment's body + hand keypoints from SLTK per-video H5 files.
 
-    Args:
-        nlf_h5: NLF body H5 path (dense schema, ``keypoints_3d`` in the SMPL-X
-            55-joint layout, ``keypoint_format == "smplx_55"``).
-        wilor_h5: WiLoR hand H5 path (dense schema, ``keypoints_3d`` in the
-            21-point WiLoR/MANO layout, per-detection ``handedness``).
-        start: First frame of the segment, inclusive.
-        end: Last frame of the segment, inclusive.
-        person_id: Restrict to detections tagged with this person id (both
-            files). ``None`` (default) uses the NLF file's
-            ``primary_person_id`` attribute if present, else the person id of
-            the first valid body detection in range, else no person
-            filtering (single-signer files have no ``person_id`` data).
-
-    Returns:
-        ``(body, right, left)`` float32 arrays of shape ``(T, 55, 3)``,
-        ``(T, 21, 3)``, ``(T, 21, 3)`` where ``T = end - start + 1``. Frames
-        with no detection for a stream are filled by nearest-valid-frame hold
-        (forward-fill, then backward-fill for any still-missing leading frames).
-
-    Raises:
-        ValueError: If ``end < start``, or if a stream has zero valid
-            detections anywhere in ``[start, end]``.
+    Reads both files on every call; to load several segments of the same
+    video, create one :class:`VideoPoses` and call :meth:`VideoPoses.segment`.
+    See :meth:`VideoPoses.segment` for the arguments, return value, and
+    missing-detection handling.
     """
-    from sltk.io.detections import load_detections
-
-    if end < start:
-        raise ValueError(f"end ({end}) must be >= start ({start})")
-
-    nlf = load_detections(Path(nlf_h5))
-    wilor = load_detections(Path(wilor_h5))
-
-    last_frame = min(nlf.num_frames, wilor.num_frames) - 1
-    if last_frame < 0:
-        raise ValueError("nlf_h5 / wilor_h5 contain no frames")
-    clamped_start = max(0, start)
-    clamped_end = min(end, last_frame)
-    if clamped_end < clamped_start:
-        raise ValueError(
-            f"segment [{start}, {end}] does not overlap the available frames " f"[0, {last_frame}]"
-        )
-
-    pid = _resolve_person_id(nlf, person_id)
-
-    body, body_valid = _select_body(nlf, clamped_start, clamped_end, pid)
-    right, right_valid = _select_hand(wilor, clamped_start, clamped_end, pid, _RIGHT)
-    left, left_valid = _select_hand(wilor, clamped_start, clamped_end, pid, _LEFT)
-
-    body = _hold_fill(body, body_valid, "body")
-    right = _hold_fill(right, right_valid, "right hand")
-    left = _hold_fill(left, left_valid, "left hand")
-
-    return body, right, left
+    return VideoPoses(nlf_h5, wilor_h5).segment(start, end, person_id=person_id)
 
 
 def frames_from_seconds(start_sec: float, end_sec: float, fps: float) -> tuple[int, int]:
@@ -110,7 +172,9 @@ def frames_from_seconds(start_sec: float, end_sec: float, fps: float) -> tuple[i
     return start_frame, end_frame
 
 
-def resolve_segment_frames(segments, nlf_h5: str | Path | None = None) -> list[tuple[int, int]]:
+def resolve_segment_frames(
+    segments, nlf_h5: str | Path | None = None, *, fps: float | None = None
+) -> list[tuple[int, int]]:
     """Normalise a mix of frame tuples and time-based segment objects to
     inclusive ``(start_frame, end_frame)`` tuples.
 
@@ -122,18 +186,19 @@ def resolve_segment_frames(segments, nlf_h5: str | Path | None = None) -> list[t
 
     Args:
         segments: Iterable of frame tuples and/or time-based segment objects.
-        nlf_h5: NLF H5 path to read ``fps`` from. Only required if any item is
-            time-based.
+        nlf_h5: NLF H5 path to read ``fps`` from. Only needed if any item is
+            time-based and ``fps`` is not given.
+        fps: Frame rate to use instead of reading it from ``nlf_h5``.
 
     Returns:
         List of inclusive ``(start_frame, end_frame)`` tuples, in input order.
 
     Raises:
         TypeError: If an item is neither a 2-tuple nor has ``.start``/``.end``.
-        ValueError: If a time-based item is given but ``nlf_h5`` is ``None``.
+        ValueError: If a time-based item is given but neither ``fps`` nor
+            ``nlf_h5`` is.
     """
     resolved: list[tuple[int, int]] = []
-    fps: float | None = None
     for seg in segments:
         if isinstance(seg, (tuple, list)):
             start, end = seg
@@ -148,30 +213,14 @@ def resolve_segment_frames(segments, nlf_h5: str | Path | None = None) -> list[t
             )
         if fps is None:
             if nlf_h5 is None:
-                raise ValueError("nlf_h5 is required to convert time-based segments to frames")
+                raise ValueError(
+                    "nlf_h5 or fps is required to convert time-based segments to frames"
+                )
             from sltk.io.detections import load_detections
 
             fps = load_detections(Path(nlf_h5)).fps
         resolved.append(frames_from_seconds(start_sec, end_sec, fps))
     return resolved
-
-
-def _resolve_person_id(nlf, person_id: int | None) -> int | None:
-    """Pick the person id to filter detections by, or ``None`` for no filtering."""
-    if person_id is not None:
-        return int(person_id)
-
-    primary = nlf.attrs.get("primary_person_id")
-    if primary is not None:
-        return int(primary)
-
-    if nlf.person_id is not None:
-        valid_idx = np.argwhere(nlf.valid)
-        if len(valid_idx):
-            t0, d0 = valid_idx[0]
-            return int(nlf.person_id[t0, d0])
-
-    return None
 
 
 def _select_body(det, start: int, end: int, person_id: int | None):
@@ -226,11 +275,11 @@ def _select_hand(det, start: int, end: int, person_id: int | None, handedness: i
     return out, valid
 
 
-def _hold_fill(arr: np.ndarray, valid: np.ndarray, name: str) -> np.ndarray:
-    """Nearest-valid-frame hold: forward-fill, then backward-fill leading gaps."""
-    if not valid.any():
-        raise ValueError(f"No valid {name} detections in the requested frame range.")
+def _hold_fill(arr: np.ndarray, valid: np.ndarray) -> np.ndarray:
+    """Nearest-valid-frame hold: forward-fill, then backward-fill leading gaps.
 
+    ``valid`` must have at least one True entry.
+    """
     n = len(valid)
     forward = np.full(n, -1, dtype=np.int64)
     last = -1

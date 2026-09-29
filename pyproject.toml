@@ -63,7 +63,9 @@ rtmpose = [
     "decord>=0.6.0",
 ]
 indexing = [
-    "signlangtk[torch-base]",
+    # The IPN forward pass uses the per-op fp32_precision API (torch >= 2.9),
+    # exactly as the original ipn package does; see sltk.indexing.detector.
+    "torch>=2.9",
     "safetensors>=0.4",
 ]
 smplfx = [

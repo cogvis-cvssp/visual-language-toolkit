@@ -7,13 +7,18 @@ import click
 
 
 def _segments_from_json(
-    path: Path, video_key: str | None, person: str | None
-) -> list[tuple[int, int]]:
+    path: Path, video_key: str | None, person_id: int | None, default_person_id: int | None
+) -> tuple[list[tuple[int, int]], int | None]:
     """Read ``(start_frame, end_frame)`` tuples from a ``sltk segment`` JSON output.
 
     Accepts either the full ``{video_name: {"segments": [...]}}`` (or
     ``{"persons": {...}}``) document written by ``sltk segment -f json``, or a
     bare ``[{"start_frame": ..., "end_frame": ...}, ...]`` list.
+
+    In a multi-person document the ``persons`` keys are person ids, so one id
+    picks both the segments and the H5 detections: ``person_id`` if given,
+    else ``default_person_id`` (the H5 files' primary signer), else the only
+    person. Returns the segments and the person id to load poses for.
     """
     data = json.loads(path.read_text())
 
@@ -35,16 +40,27 @@ def _segments_from_json(
 
         if "persons" in video_entry:
             persons = video_entry["persons"]
-            key = person if person is not None else next(iter(persons))
+            if person_id is not None:
+                key = str(person_id)
+            elif default_person_id is not None and str(default_person_id) in persons:
+                key = str(default_person_id)
+            elif len(persons) == 1:
+                key = next(iter(persons))
+            else:
+                raise click.ClickException(
+                    f"{path} has segments for several people ({', '.join(persons)}); "
+                    "pass --person-id to pick one."
+                )
             if key not in persons:
                 raise click.ClickException(
-                    f"--person {key!r} not found in {path}; available: {', '.join(persons)}"
+                    f"--person-id {key} not found in {path}; available: {', '.join(persons)}"
                 )
             entries = persons[key]["segments"]
+            person_id = int(key)
         else:
             entries = video_entry["segments"]
 
-    return [(int(e["start_frame"]), int(e["end_frame"])) for e in entries]
+    return [(int(e["start_frame"]), int(e["end_frame"])) for e in entries], person_id
 
 
 def _segments_from_eaf(path: Path, tier: str | None):
@@ -94,12 +110,13 @@ def _segments_from_eaf(path: Path, tier: str | None):
     default=None,
     help="Which video's entry to use in a multi-video --segments JSON.",
 )
-@click.option("--person", default=None, help="Which person's segments to use (multi-person JSON).")
 @click.option(
     "--person-id",
     type=int,
     default=None,
-    help="Restrict H5 detections to this person id (multi-signer recordings).",
+    help="Which signer to classify in a multi-person recording: picks both that person's "
+    "segments (multi-person --segments JSON) and their H5 detections. Default: the "
+    "primary signer recorded in the NLF file.",
 )
 @click.option(
     "--language",
@@ -134,7 +151,6 @@ def index(
     eaf_path,
     tier,
     video_key,
-    person,
     person_id,
     language,
     threshold,
@@ -159,27 +175,40 @@ def index(
         raise click.ClickException("Provide exactly one of --segments or --eaf.")
 
     try:
-        from sltk.indexing import get_index_detector
+        from sltk.indexing.h5_loader import VideoPoses, resolve_segment_frames
+
+        poses = VideoPoses(nlf_h5, wilor_h5)  # read each H5 once for the whole video
 
         if segments_json is not None:
-            segments = _segments_from_json(Path(segments_json), video_key, person)
+            segments, person_id = _segments_from_json(
+                Path(segments_json), video_key, person_id, poses.default_person_id()
+            )
         else:
             segments = _segments_from_eaf(Path(eaf_path), tier)
+        frame_segments = resolve_segment_frames(segments, fps=poses.fps)
+
+        # Load every segment up front; one with no body anywhere is skipped
+        # rather than stopping the run (a missing hand is zero-filled by the loader).
+        kept, triples = [], []
+        for s, e in frame_segments:
+            try:
+                triples.append(poses.segment(s, e, person_id=person_id))
+                kept.append((s, e))
+            except ValueError as err:
+                click.secho(f"  Warning: skipping segment [{s}, {e}]: {err}", fg="yellow", err=True)
+
+        from sltk.indexing import get_index_detector
 
         click.echo(f"Loading IPN ({language}) model...")
         detector = get_index_detector(language=language, device=device, threshold=threshold)
 
-        click.echo(f"Classifying {len(segments)} segment(s)...")
-        predictions = detector.predict_segments(
-            nlf_h5, wilor_h5, segments, person_id=person_id, batch_size=batch_size
-        )
-
-        from sltk.indexing.h5_loader import resolve_segment_frames
-
-        frame_segments = resolve_segment_frames(segments, nlf_h5)
+        click.echo(f"Classifying {len(kept)} segment(s)...")
+        predictions = detector.predict_batch(triples, batch_size=batch_size) if triples else []
 
         n_index = sum(p.is_index for p in predictions)
         click.echo(f"  {n_index} index, {len(predictions) - n_index} lexical")
+        if len(kept) < len(frame_segments):
+            click.echo(f"  {len(frame_segments) - len(kept)} segment(s) skipped")
 
         results = [
             {
@@ -189,7 +218,7 @@ def index(
                 "probability": p.probability,
                 "threshold": p.threshold,
             }
-            for (s, e), p in zip(frame_segments, predictions)
+            for (s, e), p in zip(kept, predictions)
         ]
 
         if output is None:
@@ -198,20 +227,18 @@ def index(
         click.echo(f"  Output: {output}")
 
         if eaf_out is not None:
-            from sltk.io.detections import load_detections
             from sltk.io.elan_roundtrip import ElanDocument
 
             eaf_out_path = Path(eaf_out)
             doc = ElanDocument.open(eaf_out_path) if eaf_out_path.exists() else ElanDocument.new()
-            if "Index" not in [t.name for t in doc.get_tiers()]:
-                doc.add_tier("Index")
-            fps = load_detections(Path(nlf_h5)).fps
-            for (s, e), p in zip(frame_segments, predictions):
-                doc.add_segment("Index", s / fps, (e + 1) / fps, p.label)
+            # Replace any Index tier from an earlier run instead of appending to it.
+            if "Index" in [t.name for t in doc.get_tiers()]:
+                doc.delete_tier("Index")
+            doc.add_tier("Index")
+            for (s, e), p in zip(kept, predictions):
+                doc.add_segment("Index", s / poses.fps, (e + 1) / poses.fps, p.label)
             doc.save(eaf_out_path)
             click.echo(f"  ELAN tier: {eaf_out_path}")
 
-    except FileNotFoundError as e:
-        raise click.ClickException(str(e))
-    except ValueError as e:
+    except (FileNotFoundError, ImportError, ValueError) as e:
         raise click.ClickException(str(e))

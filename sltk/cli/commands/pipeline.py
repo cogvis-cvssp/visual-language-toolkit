@@ -58,21 +58,6 @@ from sltk.cli._helpers import _open_in_elan, _run_extractor, _run_viz
         "the frame centre (primary signer).  Disable to get one output per person."
     ),
 )
-@click.option(
-    "--index/--no-index",
-    "run_index",
-    default=False,
-    help="Classify each segment as index (pointing) or lexical, adding an 'Index' "
-    "ELAN tier. Requires --language and NLF body extraction (not --skip-nlf).",
-)
-@click.option(
-    "--language",
-    "-l",
-    type=click.Choice(["bsl", "dgs"]),
-    default=None,
-    help="Sign language of the video, required with --index: bsl (British) or "
-    "dgs (German). Each released IPN model transfers poorly to the other language.",
-)
 def pipeline(
     video,
     output,
@@ -87,8 +72,6 @@ def pipeline(
     start,
     end,
     select_primary,
-    run_index,
-    language,
 ):
     """Run the full extraction-to-ELAN pipeline on a video.
 
@@ -109,16 +92,7 @@ def pipeline(
       sltk pipeline video.mp4 -b 32  # smaller batches for low VRAM
       sltk pipeline video.mp4 --start 0:00:30 --end 0:01:00
       sltk pipeline video.mp4 --no-select-primary  # multi-person ELAN output
-      sltk pipeline video.mp4 --index --language bsl  # + Index (pointing/lexical) tier
     """
-    if run_index:
-        if skip_nlf:
-            raise click.ClickException(
-                "--index requires NLF body extraction; cannot combine with --skip-nlf."
-            )
-        if language is None:
-            raise click.ClickException("--index requires --language (bsl or dgs).")
-
     video_path = Path(video)
     out_dir = Path(output) if output else Path("output")
     # Convert filesystem errors into clean ClickExceptions like the rest of the CLI.
@@ -343,33 +317,6 @@ def pipeline(
     except Exception as e:
         raise click.ClickException(f"Segmentation failed: {e}")
 
-    # ── Step 4.5: Index classification (optional) ──────────────
-    index_predictions: dict[str, list] = {}
-    if run_index:
-        click.echo(f"\n[Index] Classifying segments as index/lexical ({language})...")
-        try:
-            from sltk.indexing import get_index_detector
-
-            detector = get_index_detector(language=language, device=device)
-            for suffix, segs in all_segments.items():
-                if not segs:
-                    index_predictions[suffix] = []
-                    continue
-                preds = detector.predict_segments(
-                    nlf_h5, wilor_h5, segs, batch_size=batch_size or 8
-                )
-                index_predictions[suffix] = preds
-                n_index = sum(p.is_index for p in preds)
-                label = suffix or " (single person)"
-                click.echo(f"  {stem}{label}: {n_index}/{len(preds)} index")
-        except Exception as e:
-            click.secho(
-                f"  Warning: index classification failed ({e}); skipping Index tier.",
-                fg="yellow",
-                err=True,
-            )
-            index_predictions = {}
-
     # ── Step 5: NMS detection (optional) ───────────────────────
     blinks = []
     nms_events = []
@@ -416,22 +363,6 @@ def pipeline(
                     time_offset + seg_start / fps,
                     time_offset + (seg_end + 1) / fps,
                     "SIGN",
-                )
-
-        # Index tiers — one per person suffix, label "index" or "lexical" per segment.
-        for suffix, preds in index_predictions.items():
-            if not preds:
-                continue
-            tier_name = (
-                "Index" if suffix == "" else "Index" + suffix.replace("__person_", "_person_")
-            )
-            doc.add_tier(tier_name)
-            for (seg_start, seg_end), pred in zip(all_segments[suffix], preds):
-                doc.add_segment(
-                    tier_name,
-                    time_offset + seg_start / fps,
-                    time_offset + (seg_end + 1) / fps,
-                    pred.label,
                 )
 
         # NMS tiers

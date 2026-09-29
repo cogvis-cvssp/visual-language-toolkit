@@ -94,6 +94,18 @@ class BaseIndexDetector(ABC):
         """Default index-probability decision threshold."""
 
 
+_WEIGHT_FILES = ("config.json", "model.safetensors")
+
+
+def _require_weight_files(folder: Path, source: str) -> Path:
+    missing = [f for f in _WEIGHT_FILES if not (folder / f).exists()]
+    if missing:
+        raise FileNotFoundError(
+            f"IPN weights folder {folder} ({source}) is missing {', '.join(missing)}"
+        )
+    return folder
+
+
 def resolve_index_weights_dir(language: str, weights_dir: str | Path | None = None) -> Path:
     """Resolve the local weights folder (``config.json`` + ``model.safetensors``)
     for a sign language.
@@ -102,8 +114,9 @@ def resolve_index_weights_dir(language: str, weights_dir: str | Path | None = No
         1. ``weights_dir`` if given explicitly.
         2. ``SLTK_IPN_DIR`` env var -- a folder containing ``ipn-b/`` and
            ``ipn-m/`` subfolders.
-        3. Bundled / HF-cached / auto-downloaded weight (see
-           :mod:`sltk.extraction.weights`).
+        3. The SLTK weights cache, downloading from the weights hub any file
+           that is missing (so an interrupted download is completed on the
+           next call; see :mod:`sltk.extraction.weights`).
 
     Args:
         language: ``"bsl"`` or ``"dgs"``.
@@ -114,13 +127,11 @@ def resolve_index_weights_dir(language: str, weights_dir: str | Path | None = No
 
     Raises:
         ValueError: If ``language`` is not a known IPN language.
-        FileNotFoundError: If no weights can be resolved.
+        FileNotFoundError: If an explicit folder is incomplete, or no weights
+            can be resolved.
     """
     if weights_dir is not None:
-        d = Path(weights_dir)
-        if not (d / "config.json").exists():
-            raise FileNotFoundError(f"IPN weights folder {d} is missing config.json")
-        return d
+        return _require_weight_files(Path(weights_dir), "weights_dir")
 
     lang = language.lower()
     if lang not in LANGUAGE_TO_MODEL:
@@ -133,19 +144,24 @@ def resolve_index_weights_dir(language: str, weights_dir: str | Path | None = No
 
     env_root = os.environ.get("SLTK_IPN_DIR")
     if env_root:
-        candidate = Path(env_root) / f"ipn-{model_key}"
-        if (candidate / "config.json").exists():
-            return candidate
+        return _require_weight_files(Path(env_root) / f"ipn-{model_key}", "SLTK_IPN_DIR")
 
     from sltk.extraction.weights import get_weight_path
 
+    # Resolve both files: each lookup downloads its file if it is missing, so a
+    # cache holding only config.json (an interrupted download) gets repaired.
     config_path = get_weight_path(f"ipn_{model_key}_config")
-    if config_path is not None:
+    weights_path = get_weight_path(f"ipn_{model_key}_weights")
+    if (
+        config_path is not None
+        and weights_path is not None
+        and Path(config_path).parent == Path(weights_path).parent
+    ):
         return Path(config_path).parent
 
     raise FileNotFoundError(
         f"IPN {lang.upper()} weights not found. Set SLTK_IPN_DIR=/path/to/folder "
-        f"(containing ipn-b/ and ipn-m/ subfolders), or SLTK_IPN_{model_key.upper()}_CONFIG / "
-        f"SLTK_IPN_{model_key.upper()}_WEIGHTS, or install `signlangtk[indexing]` to enable "
-        "auto-download from the SLTK weights hub."
+        "(containing ipn-b/ and ipn-m/ subfolders, each with config.json and "
+        "model.safetensors), or set SLTK_AUTO_DOWNLOAD=1 to download them from the "
+        "SLTK weights hub."
     )
