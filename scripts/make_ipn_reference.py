@@ -12,25 +12,27 @@ port (verified once here -- see ``scripts/make_ipn_reference.py`` output --
 and re-verified by the test itself), so only the *inputs* and *expected
 outputs* need to be committed, not any weights.
 
-Usage::
+Usage (from the SLTK repo root, with a checkout of the ``indexer`` repo)::
 
-    PYTHONPATH=/home/shyam/Code/indexer-index-model/index_model/src \\
-        /home/shyam/.pyenv/versions/3.14.7/bin/python3.14 scripts/make_ipn_reference.py
+    python scripts/make_ipn_reference.py --ipn-src <indexer checkout>/index_model/src
 
-Generated with: /home/shyam/.pyenv/versions/3.14.7/bin/python3.14 (torch 2.14.0+cu130),
-against the ``ipn`` package at
-/home/shyam/Code/indexer-index-model/index_model/src/ipn (commit b3b42bd).
+``--ipn-src`` is the ``src`` folder of the original ``ipn`` package. Omit it if
+``ipn`` is already importable (e.g. ``pip install <indexer checkout>/index_model``).
+
+The committed fixture was generated with Python 3.14, torch 2.14.0, from the
+``ipn`` package on the ``indexer`` branch ``index-model-torch-2.9`` (commit
+``b3b42bd``).
 """
 
 from __future__ import annotations
 
+import argparse
 import sys
 from pathlib import Path
 
 import numpy as np
 import torch
 
-ORIGINAL_PKG_SRC = "/home/shyam/Code/indexer-index-model/index_model/src"
 OUT_PATH = Path(__file__).resolve().parent.parent / "tests" / "fixtures" / "ipn_reference.npz"
 
 TORCH_SEED = 0
@@ -43,10 +45,23 @@ SEGMENT_LENGTHS = [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 3, 4, 5, 6, 7, 8, 9,
 
 
 def main() -> None:
-    if ORIGINAL_PKG_SRC not in sys.path:
-        sys.path.insert(0, ORIGINAL_PKG_SRC)
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument(
+        "--ipn-src",
+        type=Path,
+        default=None,
+        help="src folder of the original ipn package (<indexer checkout>/index_model/src).",
+    )
+    args = parser.parse_args()
+    if args.ipn_src is not None:
+        if not (args.ipn_src / "ipn" / "__init__.py").exists():
+            parser.error(f"no ipn package found in {args.ipn_src}")
+        sys.path.insert(0, str(args.ipn_src.resolve()))
 
-    from ipn import IndexDetector, IndexProposalNetwork, IPNConfig  # original package
+    try:
+        from ipn import IndexDetector, IndexProposalNetwork, IPNConfig  # original package
+    except ImportError:
+        parser.error("the original ipn package is not importable; pass --ipn-src")
 
     torch.manual_seed(TORCH_SEED)
     model = IndexProposalNetwork(IPNConfig(trained_on="synthetic-reference"))
