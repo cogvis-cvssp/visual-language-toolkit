@@ -49,6 +49,32 @@ class VideoPoses:
 
         self.nlf = load_detections(Path(nlf_h5))
         self.wilor = load_detections(Path(wilor_h5))
+        if self.nlf.person_id is None or self.wilor.person_id is None:
+            self._assign_person_ids()
+
+    def _assign_person_ids(self) -> None:
+        """Tag detections with person ids in memory, as ``sltk pipeline`` does.
+
+        ``sltk extract`` output has no ``person_id`` data, so without this a
+        multi-signer video would take the first body / hand detection in each
+        frame, whoever it belongs to. Single-person videos are left untouched.
+        """
+        from sltk.tracking import match_wilor_hands, track_persons
+
+        tracking = track_persons(self.nlf)
+        if tracking.num_persons <= 1:
+            return
+        if self.nlf.person_id is None:
+            nlf_pid = np.full(self.nlf.valid.shape, -1, dtype=np.int32)
+            for track in tracking.tracks:
+                nlf_pid[:, track.slot_idx] = np.where(
+                    self.nlf.valid[:, track.slot_idx], track.person_id, -1
+                )
+            self.nlf.person_id = nlf_pid
+        if self.wilor.person_id is None:
+            self.wilor.person_id = match_wilor_hands(self.wilor, self.nlf, tracking)
+        if tracking.primary_person_id is not None:
+            self.nlf.attrs.setdefault("primary_person_id", tracking.primary_person_id)
 
     @property
     def fps(self) -> float:

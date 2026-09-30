@@ -213,6 +213,41 @@ class TestH5Loader:
         body_default, _, _ = load_segment(nlf, wilor, 0, 4)
         np.testing.assert_allclose(body_default, kp_body[0:5, 1])
 
+    def test_multi_person_without_person_id_matches_hands_to_bodies(self, tmp_path):
+        """`sltk extract` output has no person_id: persons come from tracking,
+        and each hand goes to the body it spatially belongs to."""
+        from sltk.indexing.h5_loader import load_segment
+
+        nlf = tmp_path / "v_nlf.h5"
+        wilor = tmp_path / "v_wilor.h5"
+        num_frames = 10
+        write_nlf_h5(nlf, num_frames=num_frames, num_detections=2, primary_person_id=None)
+        # NLF slot 0 on the right of the frame, slot 1 on the left -> person ids 1 / 0.
+        body_boxes = np.zeros((num_frames, 2, 4), dtype=np.float32)
+        body_boxes[:, 0] = [200, 0, 300, 400]
+        body_boxes[:, 1] = [0, 0, 100, 400]
+        with h5py.File(nlf, "a") as f:
+            f.create_dataset("boxes", data=body_boxes)
+
+        # WiLoR slots 0/1 = right-hand person's left/right, slots 2/3 = left-hand person's.
+        handedness = np.tile(np.array([0, 1, 0, 1], dtype=np.int8), (num_frames, 1))
+        kp_wilor, _, _ = write_wilor_h5(
+            wilor, num_frames=num_frames, num_detections=4, handedness=handedness
+        )
+        hand_boxes = np.zeros((num_frames, 4, 4), dtype=np.float32)
+        hand_boxes[:, 0:2] = [240, 100, 260, 120]
+        hand_boxes[:, 2:4] = [40, 100, 60, 120]
+        with h5py.File(wilor, "a") as f:
+            f.create_dataset("boxes", data=hand_boxes)
+
+        _, right, left = load_segment(nlf, wilor, 0, 4, person_id=0)
+        np.testing.assert_allclose(left, kp_wilor[0:5, 2])
+        np.testing.assert_allclose(right, kp_wilor[0:5, 3])
+
+        _, right, left = load_segment(nlf, wilor, 0, 4, person_id=1)
+        np.testing.assert_allclose(left, kp_wilor[0:5, 0])
+        np.testing.assert_allclose(right, kp_wilor[0:5, 1])
+
     def test_resolve_segment_frames_tuples_passthrough(self):
         from sltk.indexing.h5_loader import resolve_segment_frames
 

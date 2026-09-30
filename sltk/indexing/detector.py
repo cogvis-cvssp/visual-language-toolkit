@@ -14,6 +14,7 @@ gets the same result alone or in a batch, on CPU or GPU (to ~1e-5).
 
 from __future__ import annotations
 
+import threading
 from collections.abc import Iterable, Iterator, Mapping, Sequence
 from contextlib import contextmanager
 from dataclasses import dataclass
@@ -245,6 +246,19 @@ def _full_fp32():
     finally:
         for op, precision in zip(ops, saved):
             op.fp32_precision = precision
+
+
+# SLTK addition: _full_fp32 saves/restores process-wide torch settings, so two
+# threads sharing a cached detector could interleave and leave the caller's
+# setting changed. Serialise it; _forward looks the name up at call time.
+_fp32_lock = threading.Lock()
+_unlocked_full_fp32 = _full_fp32
+
+
+@contextmanager
+def _full_fp32():  # noqa: F811
+    with _fp32_lock, _unlocked_full_fp32():
+        yield
 
 
 __all__ = ["IndexDetector", "IndexDetectorConfig", "IndexPrediction", "INDEX", "LEXICAL"]
