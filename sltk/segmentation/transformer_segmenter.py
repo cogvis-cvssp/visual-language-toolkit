@@ -34,7 +34,7 @@ class TransformerSegmenterConfig(SegmenterConfig):
             checkpoint hyperparameters (default 25).
     """
 
-    weight_name: str = "segmentor"
+    weight_name: str = "segmenter"
     window_size: int | None = None
 
     def __post_init__(self) -> None:
@@ -103,7 +103,7 @@ class TransformerSegmenter(BaseSegmenter):
         # the restricted unpickler cannot handle. This deserializes arbitrary
         # pickled objects, so it is an arbitrary-code-execution boundary: only load
         # checkpoints from a trusted source (the bundled weights dir or a
-        # SLTK_SEGMENTOR_CHECKPOINT path you control).
+        # SLTK_SEGMENTER_CHECKPOINT path you control).
         ckpt = torch.load(checkpoint_path, map_location="cpu", weights_only=False)
         hp = ckpt["hyper_parameters"]
         model_config = hp["model_config"]

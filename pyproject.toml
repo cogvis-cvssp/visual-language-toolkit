@@ -1,6 +1,6 @@
 [project]
 name = "signlangtk"
-version = "0.2.6"
+version = "0.2.7"
 description = "Sign Language Toolkit for sign language research"
 readme = "README.md"
 requires-python = ">=3.10"
