@@ -255,7 +255,7 @@ _fp32_lock = threading.Lock()
 _unlocked_full_fp32 = _full_fp32
 
 
-@contextmanager
+@contextmanager  # type: ignore[no-redef]
 def _full_fp32():  # noqa: F811
     with _fp32_lock, _unlocked_full_fp32():
         yield
