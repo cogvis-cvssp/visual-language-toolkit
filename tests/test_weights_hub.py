@@ -70,6 +70,99 @@ class TestWeightRegistries:
         assert "teaser_checkpoint" in ENV_OVERRIDES
         assert ENV_OVERRIDES["teaser_checkpoint"] == "SLTK_TEASER_CHECKPOINT"
 
+    def test_ipn_in_all_registries(self):
+        """Verify the Index Proposal Network (ipn) is fully registered."""
+        from sltk.extraction.weights import ENV_OVERRIDES, WEIGHT_PATHS_RELATIVE
+        from sltk.weights.hub import (
+            MODEL_ENV_VARS,
+            MODEL_FILES,
+            MODEL_SIZES_MB,
+            WEIGHT_TO_MODEL,
+        )
+
+        # Hub registries
+        assert "ipn" in MODEL_FILES
+        assert "ipn/ipn-b/config.json" in MODEL_FILES["ipn"]
+        assert "ipn/ipn-b/model.safetensors" in MODEL_FILES["ipn"]
+        assert "ipn/ipn-m/config.json" in MODEL_FILES["ipn"]
+        assert "ipn/ipn-m/model.safetensors" in MODEL_FILES["ipn"]
+        assert "ipn" in MODEL_SIZES_MB
+        assert "ipn" in MODEL_ENV_VARS
+        assert MODEL_ENV_VARS["ipn"] == "SLTK_IPN_DIR"
+        for name in ("ipn_b_config", "ipn_b_weights", "ipn_m_config", "ipn_m_weights"):
+            assert WEIGHT_TO_MODEL[name] == "ipn"
+
+        # weights.py registries
+        assert WEIGHT_PATHS_RELATIVE["ipn_b_config"] == "ipn/ipn-b/config.json"
+        assert WEIGHT_PATHS_RELATIVE["ipn_b_weights"] == "ipn/ipn-b/model.safetensors"
+        assert WEIGHT_PATHS_RELATIVE["ipn_m_config"] == "ipn/ipn-m/config.json"
+        assert WEIGHT_PATHS_RELATIVE["ipn_m_weights"] == "ipn/ipn-m/model.safetensors"
+        # One folder-level override; no per-file ones (a model is a config + weights pair).
+        assert ENV_OVERRIDES["ipn"] == "SLTK_IPN_DIR"
+        assert not any(k.startswith("ipn_") for k in ENV_OVERRIDES)
+
+    def test_resolve_index_weights_dir_via_sltk_ipn_dir(self, tmp_path, monkeypatch):
+        """sltk.indexing.base.resolve_index_weights_dir honours SLTK_IPN_DIR."""
+        from sltk.indexing.base import resolve_index_weights_dir
+
+        b_dir = tmp_path / "ipn-b"
+        b_dir.mkdir()
+        (b_dir / "config.json").write_text("{}")
+        (b_dir / "model.safetensors").write_bytes(b"")
+        monkeypatch.setenv("SLTK_IPN_DIR", str(tmp_path))
+
+        assert resolve_index_weights_dir("bsl") == b_dir
+
+    def test_resolve_index_weights_dir_incomplete_sltk_ipn_dir_raises(self, tmp_path, monkeypatch):
+        from sltk.indexing.base import resolve_index_weights_dir
+
+        (tmp_path / "ipn-b").mkdir()
+        (tmp_path / "ipn-b" / "config.json").write_text("{}")
+        monkeypatch.setenv("SLTK_IPN_DIR", str(tmp_path))
+
+        with pytest.raises(FileNotFoundError, match="missing model.safetensors"):
+            resolve_index_weights_dir("bsl")
+
+    def test_resolve_index_weights_dir_repairs_partial_cache(self, tmp_path, monkeypatch):
+        """A cache holding only config.json (interrupted download) fetches the weights file."""
+        from sltk.indexing.base import resolve_index_weights_dir
+        from sltk.weights import hub
+
+        monkeypatch.delenv("SLTK_IPN_DIR", raising=False)
+        monkeypatch.setenv("SLTK_WEIGHTS_DIR", str(tmp_path))
+        monkeypatch.setattr(hub, "_DEFAULT_CACHE_DIR", tmp_path)
+        b_dir = tmp_path / "ipn" / "ipn-b"
+        b_dir.mkdir(parents=True)
+        (b_dir / "config.json").write_text("{}")
+
+        downloaded = []
+
+        def fake_ensure_weights(model):
+            downloaded.append(model)
+            (b_dir / "model.safetensors").write_bytes(b"")
+            return {
+                "ipn/ipn-b/config.json": b_dir / "config.json",
+                "ipn/ipn-b/model.safetensors": b_dir / "model.safetensors",
+            }
+
+        monkeypatch.setattr(hub, "ensure_weights", fake_ensure_weights)
+
+        assert resolve_index_weights_dir("bsl") == b_dir
+        assert downloaded == ["ipn"]
+
+    def test_resolve_index_weights_dir_unknown_language_raises(self):
+        from sltk.indexing.base import resolve_index_weights_dir
+
+        with pytest.raises(ValueError, match="transfers poorly"):
+            resolve_index_weights_dir("asl")
+
+    def test_resolve_index_weights_dir_explicit_override(self, tmp_path):
+        from sltk.indexing.base import resolve_index_weights_dir
+
+        (tmp_path / "config.json").write_text("{}")
+        (tmp_path / "model.safetensors").write_bytes(b"")
+        assert resolve_index_weights_dir("bsl", weights_dir=tmp_path) == tmp_path
+
 
 class TestGetWeightPath:
     """Tests for the get_weight_path resolution chain."""

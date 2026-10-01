@@ -106,6 +106,12 @@ MODEL_FILES: dict[str, list[str]] = {
         "body_models/flame/r_eyelid.npy",
         "body_models/shared/mediapipe_landmark_embedding.npz",
     ],
+    "ipn": [
+        "ipn/ipn-b/config.json",
+        "ipn/ipn-b/model.safetensors",
+        "ipn/ipn-m/config.json",
+        "ipn/ipn-m/model.safetensors",
+    ],
 }
 
 # Approximate download sizes per model group (MB)
@@ -115,6 +121,7 @@ MODEL_SIZES_MB: dict[str, float] = {
     "signrep": 350.0,
     "segmenter": 180.0,
     "teaser": 520.0,
+    "ipn": 60.0,
 }
 
 # Map weight registry names (from weights.py) to model groups
@@ -129,6 +136,10 @@ WEIGHT_TO_MODEL: dict[str, str] = {
     "segmenter": "segmenter",
     "segmenter_v2": "segmenter",
     "teaser_checkpoint": "teaser",
+    "ipn_b_config": "ipn",
+    "ipn_b_weights": "ipn",
+    "ipn_m_config": "ipn",
+    "ipn_m_weights": "ipn",
     # nlf_smplx and wilor_mano_dir are NOT listed here — these are license-gated
     # models from https://smpl-x.is.tue.mpg.de and https://mano.is.tue.mpg.de
     # and cannot be auto-downloaded from HF Hub.

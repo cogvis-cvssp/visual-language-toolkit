@@ -1,6 +1,6 @@
 [project]
 name = "signlangtk"
-version = "0.2.7"
+version = "0.3.0"
 description = "Sign Language Toolkit for sign language research"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -61,6 +61,12 @@ rtmpose = [
     "mmcv>=2.0.0",
     "openmim>=0.3.0",
     "decord>=0.6.0",
+]
+indexing = [
+    # The IPN forward pass uses the per-op fp32_precision API (torch >= 2.9),
+    # exactly as the original ipn package does; see sltk.indexing.detector.
+    "torch>=2.9",
+    "safetensors>=0.4",
 ]
 smplfx = [
     "signlangtk[torch-base]",
@@ -146,7 +152,7 @@ docs = [
 # special mim-based install (`mim install mmcv mmdet`) that pip cannot resolve.
 # Install those backends separately, e.g. `pip install signlangtk[rtmpose]` then
 # `mim install mmcv mmdet mmpose`.
-all = ["signlangtk[mediapipe,torch,metrics,metrics-neural,metrics-video,analysis,validation,tables,vis,mesh-viz,teaser,wilor,nlf]"]
+all = ["signlangtk[mediapipe,torch,metrics,metrics-neural,metrics-video,analysis,validation,tables,vis,mesh-viz,teaser,wilor,nlf,indexing]"]
 
 [project.scripts]
 sltk = "sltk.cli.main:main"
@@ -361,6 +367,12 @@ omit = [
     "sltk/segmentation/postprocess.py",
     "sltk/segmentation/transformer/*",
     "sltk/segmentation/transformer/**/*",
+    # Index Proposal Network (torch + weights); mirrors segmentation above.
+    # sltk/indexing/{base,registry,cache,graph,h5_loader}.py stay covered (torch-free).
+    "sltk/indexing/model.py",
+    "sltk/indexing/slgcn.py",
+    "sltk/indexing/detector.py",
+    "sltk/indexing/preprocessing.py",
     # Mesh / skeleton overlay rendering (torch + trimesh/opencv)
     "sltk/visualization/frames/*",
     "sltk/visualization/mesh.py",
@@ -415,6 +427,12 @@ omit = [
     "sltk/segmentation/postprocess.py",
     "sltk/segmentation/transformer/*",
     "sltk/segmentation/transformer/**/*",
+    # Index Proposal Network (torch + weights); mirrors segmentation above.
+    # sltk/indexing/{base,registry,cache,graph,h5_loader}.py stay covered (torch-free).
+    "sltk/indexing/model.py",
+    "sltk/indexing/slgcn.py",
+    "sltk/indexing/detector.py",
+    "sltk/indexing/preprocessing.py",
     # Mesh / skeleton overlay rendering (torch + trimesh/opencv)
     "sltk/visualization/frames/*",
     "sltk/visualization/mesh.py",
