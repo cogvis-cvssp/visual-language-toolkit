@@ -49,7 +49,10 @@ LICENSE_GATED_MODELS: dict[str, dict[str, str]] = {
     "flame": {
         "name": "FLAME face model",
         "url": "https://flame.is.tue.mpg.de",
-        "files": "generic_model.pkl, FLAME_masks.pkl",
+        # Only TEASER's generic_model.pkl stays gated. FLAME_NEUTRAL.pkl and
+        # FLAME_masks.pkl (used by SMPLFX) are mirrored on HF and auto-download
+        # via the "smplfx" model group.
+        "files": "generic_model.pkl",
         "env_var": "SLTK_FLAME_ASSETS_DIR",
         "default_path": "body_models/flame",
     },
@@ -98,10 +101,18 @@ MODEL_FILES: dict[str, list[str]] = {
     ],
     "teaser": [
         "teaser/Teaser.pt",
-        # FLAME face assets (non-gated) shared with EHM; the gated FLAME model
-        # (generic_model.pkl) and FLAME_masks.pkl are provided by the user —
-        # see LICENSE_GATED_MODELS["flame"].
+        # FLAME face assets (non-gated) shared with EHM. Only TEASER's
+        # generic_model.pkl is provided by the user (see
+        # LICENSE_GATED_MODELS["flame"]); FLAME_masks.pkl auto-downloads via the
+        # "smplfx" group.
         "body_models/flame/landmark_embedding.npy",
+        # Barycentric landmark embedding consumed by the FLAME body model
+        # (smplfx_deps/smpl_fx/body_models.py) during SMPLFX face fitting.
+        "body_models/flame/flame_static_embedding.pkl",
+        # Neck-ring vertex indices required by the SMPLFX neck-blending path
+        # (body_models.py builds self.neck_vertices from these; neck_blending is
+        # False by default, so this file is mandatory for SMPLFX construction).
+        "body_models/flame/neck_rings.json",
         "body_models/flame/l_eyelid.npy",
         "body_models/flame/r_eyelid.npy",
         "body_models/shared/mediapipe_landmark_embedding.npz",
@@ -111,6 +122,16 @@ MODEL_FILES: dict[str, list[str]] = {
         "ipn/ipn-b/model.safetensors",
         "ipn/ipn-m/config.json",
         "ipn/ipn-m/model.safetensors",
+    ],
+    "smplfx": [
+        # FLAME neutral face model + vertex masks for SMPLFX fitting. Both are
+        # mirrored (non-gated) in the vltk HF repo — unlike TEASER's
+        # generic_model.pkl, which stays gated. FLAME_masks.pkl drives the
+        # lip/eye/face region indices built in SMPLFX.__init__ (self.FLAME.mask).
+        # The SMPL-X body model and SMPL-X↔FLAME correspondence it also needs come
+        # from the "nlf" group (body_models/smplx + body_models/shared).
+        "body_models/flame/FLAME_NEUTRAL.pkl",
+        "body_models/flame/FLAME_masks.pkl",
     ],
 }
 
@@ -122,6 +143,7 @@ MODEL_SIZES_MB: dict[str, float] = {
     "segmenter": 180.0,
     "teaser": 520.0,
     "ipn": 60.0,
+    "smplfx": 50.0,
 }
 
 # Map weight registry names (from weights.py) to model groups
@@ -129,6 +151,11 @@ WEIGHT_TO_MODEL: dict[str, str] = {
     "wilor_checkpoint": "wilor",
     "wilor_detector": "wilor",
     "wilor_config": "wilor",
+    # Non-gated MANO extras bundled in the wilor group. Mapped here so they can
+    # be auto-downloaded on their own when the main checkpoint is already
+    # cached (ensure_weights only fetches the files that are actually missing).
+    "wilor_mean_params": "wilor",
+    "wilor_selected_hand_ver": "wilor",
     "nlf_model": "nlf",
     "nlf_detector": "nlf",
     "smplfx_segmentation": "nlf",
@@ -140,6 +167,10 @@ WEIGHT_TO_MODEL: dict[str, str] = {
     "ipn_b_weights": "ipn",
     "ipn_m_config": "ipn",
     "ipn_m_weights": "ipn",
+    # FLAME neutral model + vertex masks for SMPLFX — mirrored (non-gated) on HF,
+    # so unlike the gated generic_model.pkl they can be auto-downloaded.
+    "smplfx_flame_model": "smplfx",
+    "smplfx_flame_masks": "smplfx",
     # nlf_smplx and wilor_mano_dir are NOT listed here — these are license-gated
     # models from https://smpl-x.is.tue.mpg.de and https://mano.is.tue.mpg.de
     # and cannot be auto-downloaded from HF Hub.

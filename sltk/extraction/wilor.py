@@ -22,6 +22,7 @@ from __future__ import annotations
 # Note: MANO model files should be pre-converted to remove chumpy dependencies
 # See scripts in sltk/extraction/wilor_deps/ for conversion if needed
 import logging
+import os
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -121,6 +122,17 @@ class WiLoRConfig(ExtractionConfig):
                 candidate = checkpoint_dir / "model_config.yaml"
                 if candidate.exists():
                     self.config_path = str(candidate)
+
+        # Ensure the non-gated MANO extras (mean params + selected hand vertices)
+        # are present. These resolve independently of the checkpoint so they
+        # still auto-download when wilor_final.ckpt is already cached (older
+        # caches predate these files being added to the wilor group). WiLoR's
+        # vendored load_wilor() derives the actual paths from the cache dir, so
+        # we only need the side effect of fetching them into the cache. A
+        # user-set SLTK_MANO_DIR is assumed to already contain them.
+        if not os.environ.get("SLTK_MANO_DIR"):
+            for _extra in ("wilor_mean_params", "wilor_selected_hand_ver"):
+                get_weight_path(_extra)
 
 
 class WiLoRExtractor(PoseExtractor):

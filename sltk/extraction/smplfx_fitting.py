@@ -10,7 +10,7 @@ from __future__ import annotations
 import logging
 from dataclasses import dataclass
 from pathlib import Path
-from typing import ClassVar, NamedTuple
+from typing import NamedTuple
 
 import numpy as np
 import torch
@@ -77,20 +77,18 @@ class SMPLFXFittingConfig:
     max_iters: int = 350
     depth_weight_loss: float = 20.0
     mesh_intersection_weight: float = 20.0
-    # SMPL-X / FLAME asset paths. These point at the smplx_optimization
-    # smplfx_assets bundle (the authoritative source). model_path is the
-    # directory whose smplx/ sub-folder holds SMPLX_NEUTRAL.npz; body_models.py
-    # derives the FLAME dir as dirname(model_path)/flame/FLAME_NEUTRAL.pkl, so
-    # the trailing slash is required. Leave any of these None to fall back to the
-    # bundled-weights / HF-cache resolution below.
-    _SMPLFX_ASSETS: ClassVar[str] = (
-        "/home/ks0085/Documents/libraries/smplx_optimization/smplfx_assets"
-    )
-    model_path: str | None = _SMPLFX_ASSETS + "/"
+    # SMPL-X / FLAME asset paths. Left None by default so _resolve_weight_paths()
+    # resolves them from the SLTK weights registry (env override → bundled →
+    # ~/.cache/sltk/weights body_models/ layout → HF Hub auto-download), the same
+    # way every other model weight is handled. model_path is the directory whose
+    # smplx/ sub-folder holds SMPLX_NEUTRAL.npz; body_models.py derives the FLAME
+    # dir as dirname(model_path)/flame/FLAME_NEUTRAL.pkl, so the trailing slash is
+    # required. Set any of these explicitly to bypass registry resolution.
+    model_path: str | None = None
     gender: str = "neutral"  # "neutral", "male", or "female"
-    segmentation_path: str | None = _SMPLFX_ASSETS + "/smplx_vert_segmentation.json"
-    flame_masks_path: str | None = _SMPLFX_ASSETS + "/FLAME_masks.pkl"
-    flame_corr_path: str | None = _SMPLFX_ASSETS + "/SMPL-X__FLAME_vertex_ids.npy"
+    segmentation_path: str | None = None
+    flame_masks_path: str | None = None
+    flame_corr_path: str | None = None
     # Gently refine the WiLoR hand poses during fitting. The original pipeline
     # does this by default (optimize_hands_lr=1e-5) with MANO anatomical
     # constraints. Set False to freeze hands at the WiLoR init.
@@ -216,8 +214,8 @@ class SMPLFXFitter:
                 "ext_flame": "pkl",
             },
             num_betas_flame=num_betas_flame,
-            # v_mask_path_flame=cfg.flame_masks_path,
-            # corr_fname=cfg.flame_corr_path,
+            v_mask_path_flame=cfg.flame_masks_path,
+            corr_fname=cfg.flame_corr_path,
         )
 
     @staticmethod
@@ -262,7 +260,7 @@ class SMPLFXFitter:
         """Auto-resolve model weight paths from the SLTK weights dir."""
         import os
 
-        from sltk.extraction.weights import WEIGHTS_DIR, get_weight_path
+        from sltk.extraction.weights import get_weight_path
 
         cfg = self.config
 
@@ -273,51 +271,27 @@ class SMPLFXFitter:
             if env_path:
                 cfg.model_path = env_path if env_path.endswith("/") else env_path + "/"
             else:
-                # Search bundled weights dir then HF cache for
-                # SMPLX_{GENDER}.npz, trying the configured gender first then
-                # "neutral" as a universal fallback.
-                # Always include the default cache dir (~/.cache/sltk/weights/)
-                # so that SLTK_WEIGHTS_DIR overrides for other weights don't
-                # hide an SMPLX model the user placed in the standard location.
-                from sltk.weights.hub import _DEFAULT_CACHE_DIR, get_cache_dir
-
-                genders_to_try = [cfg.gender]
-                if cfg.gender != "neutral":
-                    genders_to_try.append("neutral")
-
-                cache_dir = get_cache_dir()
-                search_dirs = [WEIGHTS_DIR, cache_dir]
-                if cache_dir != _DEFAULT_CACHE_DIR:
-                    search_dirs.append(_DEFAULT_CACHE_DIR)
-
-                # Search the canonical body_models/smplx/ layout first, then the
-                # legacy smplfx/smplx/ cache layout, for each candidate gender.
-                subdirs = [("body_models", "smplx"), ("smplfx", "smplx")]
-                resolved = None
-                for search_dir in search_dirs:
-                    for g in genders_to_try:
-                        for parent, child in subdirs:
-                            candidate = search_dir / parent / child / f"SMPLX_{g.upper()}.npz"
-                            if candidate.exists():
-                                resolved = candidate
-                                cfg.gender = g
-                                break
-                        if resolved is not None:
-                            break
-                    if resolved is not None:
-                        break
-
+                # Reuse the shared SMPL-X model from the weights registry
+                # (body_models/smplx/SMPLX_NEUTRAL.npz), which also handles env
+                # override, legacy-cache migration and HF auto-download. SMPLX
+                # body_models.py appends 'smplx/' to model_path, so we hand it the
+                # directory one level above the resolved smplx/ folder.
+                resolved = get_weight_path("smplx_model")
                 if resolved is not None:
-                    # SMPLX body_models.py appends 'smplx/' to model_path, so
-                    # we need the directory one level above the smplx/ folder.
                     cfg.model_path = str(resolved.parent.parent) + "/"
+                    # The vendored SMPLFX derives the FLAME model as
+                    # <model_path>/flame/FLAME_NEUTRAL.pkl. It's mirrored
+                    # (non-gated) on HF, so ensure it's fetched into the cache's
+                    # body_models/flame/ alongside the SMPL-X model we just
+                    # resolved. (ensure_weights only downloads what's missing.)
+                    get_weight_path("smplfx_flame_model")
                 else:
                     raise FileNotFoundError(
                         "SMPLX model not found. "
                         "Set SLTK_SMPLFX_MODEL=/path/to/dir/ (the directory "
                         "whose smplx/ sub-folder contains SMPLX_NEUTRAL.npz), "
                         "or place the file at "
-                        "~/.cache/sltk/weights/smplfx/smplx/SMPLX_NEUTRAL.npz"
+                        "~/.cache/sltk/weights/body_models/smplx/SMPLX_NEUTRAL.npz"
                     )
 
         if cfg.segmentation_path is None:
@@ -569,8 +543,9 @@ class SMPLFXFitter:
             failed_weight=0.1,
         )
 
-        # -- 5. SMPLX kwargs (matches reference: FLAME mask/corr paths are derived
-        # from model_path inside convertSMPLX2SMPLFXKwargs) --
+        # -- 5. SMPLX kwargs (FLAME mask/corr paths come from the resolved weight
+        # registry paths — body_models/flame/ and body_models/shared/ — rather
+        # than being derived from model_path) --
         smplx_kwargs = convertSMPLX2SMPLFXKwargs(
             {
                 "model_path": cfg.model_path,
@@ -586,6 +561,8 @@ class SMPLFXFitter:
                 "use_euler_angles": True,
             },
             num_betas_flame=smplx_init["shape"].shape[-1],
+            v_mask_path_flame=cfg.flame_masks_path,
+            corr_fname=cfg.flame_corr_path,
         )
 
         # -- 6. Camera intrinsics (fov from NLF, resolution from RTM; matches ref) --

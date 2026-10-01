@@ -62,6 +62,7 @@ ENV_OVERRIDES = {
     "flame_centroids": "SLTK_FLAME_CENTROIDS",
     "flame_indices": "SLTK_FLAME_INDICES",
     "smplfx_model": "SLTK_SMPLFX_MODEL",
+    "smplfx_flame_model": "SLTK_SMPLFX_FLAME_MODEL",
     "smplfx_segmentation": "SLTK_SMPLFX_SEGMENTATION",
     "smplfx_flame_masks": "SLTK_SMPLFX_FLAME_MASKS",
     "smplfx_flame_corr": "SLTK_SMPLFX_FLAME_CORR",
@@ -90,6 +91,13 @@ WEIGHT_PATHS_RELATIVE = {
     "nlf_smplx": "body_models/smplx/SMPLX_NEUTRAL.npz",
     "smplx_model": "body_models/smplx/SMPLX_NEUTRAL.npz",
     "wilor_mano_dir": "body_models/mano",
+    # Non-gated WiLoR extras that live alongside the (gated) MANO models. These
+    # are first-class weights so they auto-download even when the main WiLoR
+    # checkpoint is already cached (otherwise ensure_weights("wilor") never
+    # fires and these small files get stranded). WiLoR consumes them via
+    # cfg.MANO.MEAN_PARAMS and EHM's MANO wrapper via selected_hand_ver.npy.
+    "wilor_mean_params": "body_models/mano/mano_mean_params.npz",
+    "wilor_selected_hand_ver": "body_models/mano/selected_hand_ver.npy",
     "nlf_detector": "nlf/yolov8x.pt",
     "signrep_checkpoint": "signrep/ckpt.pt",
     "segmenter": "segmenter/segmentor_v2.ckpt",
@@ -111,6 +119,11 @@ WEIGHT_PATHS_RELATIVE = {
     # fitter also searches the legacy smplfx/smplx/ cache layout (see
     # smplfx_fitting._resolve_weight_paths) for backward compatibility.
     "smplfx_model": "body_models/smplx/SMPLX_NEUTRAL.npz",
+    # FLAME neutral model for the SMPLFX face. Unlike the (upstream-gated)
+    # generic_model.pkl used by TEASER, FLAME_NEUTRAL.pkl is mirrored in the vltk
+    # HF repo and can be auto-downloaded. The vendored SMPLFX loads it as
+    # <model_path>/flame/FLAME_NEUTRAL.pkl, matching this cache-relative path.
+    "smplfx_flame_model": "body_models/flame/FLAME_NEUTRAL.pkl",
     "smplfx_flame_masks": "body_models/flame/FLAME_masks.pkl",
     "smplfx_flame_corr": "body_models/shared/SMPL-X__FLAME_vertex_ids.npy",
     "smplfx_segmentation": "body_models/shared/smplx_vert_segmentation.json",
@@ -186,6 +199,7 @@ _LEGACY_FILE_MOVES: list[tuple[str, str]] = [
         "teaser/flame_assets/flame_static_embedding.pkl",
         "body_models/flame/flame_static_embedding.pkl",
     ),
+    ("teaser/flame_assets/neck_rings.json", "body_models/flame/neck_rings.json"),
     ("teaser/flame_assets/landmark_embedding.npy", "body_models/flame/landmark_embedding.npy"),
     ("teaser/flame_assets/l_eyelid.npy", "body_models/flame/l_eyelid.npy"),
     ("teaser/flame_assets/r_eyelid.npy", "body_models/flame/r_eyelid.npy"),
@@ -232,6 +246,8 @@ WEIGHT_DESCRIPTIONS = {
     "nlf_smplx": "SMPLX body model neutral shape (path to SMPLX_NEUTRAL.npz)",
     "smplx_model": "SMPL-X neutral model — download from https://smpl-x.is.tue.mpg.de",
     "wilor_mano_dir": "MANO model directory — download from https://mano.is.tue.mpg.de",
+    "wilor_mean_params": "WiLoR MANO mean parameters (non-gated, auto-downloaded)",
+    "wilor_selected_hand_ver": "WiLoR selected hand vertex indices (non-gated, auto-downloaded)",
     "nlf_detector": "YOLOv8 body detector for NLF",
     "signrep_checkpoint": "SignRep video embedding model checkpoint",
     "segmenter": "Sign segmentation model checkpoint",
@@ -247,6 +263,7 @@ WEIGHT_DESCRIPTIONS = {
     "flame_indices": "Indices of interest (lower-face vertices) for classification",
     # SMPLFX
     "smplfx_model": "SMPLX neutral body model for SMPLFX fitting",
+    "smplfx_flame_model": "FLAME neutral face model (PKL) for SMPLFX fitting (auto-downloaded)",
     "smplfx_segmentation": "SMPLX vertex segmentation JSON for collision detection",
     "smplfx_flame_masks": "FLAME vertex masks (PKL) for SMPLFX face fitting",
     "smplfx_flame_corr": "SMPLX-to-FLAME correspondence mapping (NPY)",

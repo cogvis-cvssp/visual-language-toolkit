@@ -92,11 +92,15 @@ def compute_normals_diff(vertices, faces, eps=1e-6):
 
 	return vertex_normals, face_normals
 
-def convertSMPLX2SMPLFXKwargs(kwargs, num_betas_flame=100):
+def convertSMPLX2SMPLFXKwargs(kwargs, num_betas_flame=100, v_mask_path_flame=None, corr_fname=None):
 	kwargs['gender'] = 'neutral'
 	kwargs['ext'] = 'pkl'
-	kwargs['v_mask_path_flame'] = os.path.join(kwargs['model_path'], 'FLAME_masks.pkl')
-	kwargs['corr_fname'] = os.path.join(kwargs['model_path'], 'SMPL-X__FLAME_vertex_ids.npy')
+	# FLAME mask and SMPL-X<->FLAME correspondence paths. When the caller resolves
+	# them explicitly (e.g. from the SLTK weights registry, where they live under
+	# body_models/flame/ and body_models/shared/ respectively) use those; only
+	# fall back to the flat model_path-adjacent layout for backward compatibility.
+	kwargs['v_mask_path_flame'] = v_mask_path_flame or os.path.join(kwargs['model_path'], 'FLAME_masks.pkl')
+	kwargs['corr_fname'] = corr_fname or os.path.join(kwargs['model_path'], 'SMPL-X__FLAME_vertex_ids.npy')
 	kwargs['use_eyelids'] = True
 	kwargs['add_teeth'] = True
 	kwargs['num_betas_flame'] = num_betas_flame

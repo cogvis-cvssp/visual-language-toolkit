@@ -2689,10 +2689,17 @@ class FLAME(SMPL):
             add_teeth_to(self, flame_mask=self.mask)
             self.teeth = True
 
-        # Load eyelid blendshapes
+        # Load eyelid blendshapes. Canonical location is the flat FLAME dir
+        # (body_models/flame/l_eyelid.npy) — the same place EHM and TEASER load
+        # them from and where the SLTK weights registry downloads them. Fall back
+        # to the legacy blendshapes/ sub-folder for older asset bundles.
         self.use_eyelids = False
-        l_eyelid_path = osp.dirname(flame_path) + "/blendshapes/l_eyelid.npy"
-        r_eyelid_path = osp.dirname(flame_path) + "/blendshapes/r_eyelid.npy"
+        flame_dir = osp.dirname(flame_path)
+        l_eyelid_path = osp.join(flame_dir, "l_eyelid.npy")
+        r_eyelid_path = osp.join(flame_dir, "r_eyelid.npy")
+        if not (osp.exists(l_eyelid_path) and osp.exists(r_eyelid_path)):
+            l_eyelid_path = osp.join(flame_dir, "blendshapes", "l_eyelid.npy")
+            r_eyelid_path = osp.join(flame_dir, "blendshapes", "r_eyelid.npy")
         if use_eyelids and osp.exists(l_eyelid_path) and osp.exists(r_eyelid_path):
             r_eyelid = load_eyelids(l_eyelid_path, self.dtype)
             l_eyelid = load_eyelids(r_eyelid_path, self.dtype)

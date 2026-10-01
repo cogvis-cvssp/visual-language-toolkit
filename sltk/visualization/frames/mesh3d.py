@@ -92,16 +92,31 @@ def _get_mano_model(is_right: bool = True):
         _bundled / "wilor" / "mano_data",
         _cache / "wilor" / "mano_data",
     ]
+    # The gated MANO model file we actually need (smplx asserts on its presence
+    # with a cryptic message). Select the first candidate dir that *contains*
+    # it, not merely one that exists — the dir may hold only the non-gated
+    # extras (mano_mean_params.npz / selected_hand_ver.npy) that auto-download.
+    mano_pkl = "MANO_RIGHT.pkl" if is_right else "MANO_LEFT.pkl"
     mano_dir = None
     for c in candidates:
-        if c is not None and c.exists():
+        if c is not None and (c / mano_pkl).exists():
             mano_dir = c
             break
     if mano_dir is None:
+        target = _cache / "body_models" / "mano"
         raise FileNotFoundError(
-            "MANO model data not found. Run a WiLoR extraction first to "
-            "download weights, or place MANO_RIGHT.pkl in "
-            "~/.cache/sltk/weights/body_models/mano/ (or set SLTK_MANO_DIR)."
+            f"MANO model files ({mano_pkl}) not found. The MANO hand model is "
+            "license-gated and cannot be auto-downloaded.\n"
+            "\n"
+            "To download:\n"
+            "  1. Register and sign in at https://mano.is.tue.mpg.de\n"
+            "  2. Download 'Models & Code' and extract MANO_LEFT.pkl and "
+            "MANO_RIGHT.pkl\n"
+            f"  3. Place both files in: {target}\n"
+            "     (or set SLTK_MANO_DIR=/path/to/dir containing the .pkl files)\n"
+            "\n"
+            "The non-gated extras (mano_mean_params.npz, selected_hand_ver.npy) "
+            "download automatically; only the two .pkl models need this manual step."
         )
 
     model = MANOLayer(

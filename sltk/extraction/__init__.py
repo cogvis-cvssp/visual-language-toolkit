@@ -107,6 +107,14 @@ def __getattr__(name):
 
         return locals()[name]
 
+    elif name in ("SMPLFX", "create_smplfx"):
+        from sltk.extraction.body_models import (
+            SMPLFX,
+            create_smplfx,
+        )
+
+        return locals()[name]
+
     elif name in ("EHMExtractor", "EHMConfig", "assemble_ehm"):
         from sltk.extraction.ehm import (
             EHMConfig,
@@ -170,6 +178,9 @@ __all__ = [
     # SMPLFX Fitting
     "SMPLFXFitter",
     "SMPLFXFittingConfig",
+    # SMPLFX body model (usable like an smplx model)
+    "SMPLFX",
+    "create_smplfx",
     # EHM unified mesh
     "EHMExtractor",
     "EHMConfig",

@@ -62,17 +62,30 @@ def load_wilor(checkpoint_path, cfg_path, config_only=False):
         ]
         fallback_paths = [p for p in fallback_paths if p is not None]
 
+        # Require the gated model file (MANO_RIGHT.pkl) to be present, not just
+        # a dir that exists: body_models/mano/ may hold only the non-gated
+        # extras (mano_mean_params.npz / selected_hand_ver.npy) that
+        # auto-download, in which case the MANO wrapper would otherwise fail
+        # later with a cryptic 'Path ... does not exist!' assert from smplx.
         for candidate in fallback_paths:
-            if candidate.exists():
+            if (candidate / "MANO_RIGHT.pkl").exists():
                 mano_data_dir = candidate
                 break
         else:
             raise FileNotFoundError(
-                "MANO model files not found. "
-                "Download MANO_LEFT.pkl, MANO_RIGHT.pkl, and mano_mean_params.npz "
-                "from https://mano.is.tue.mpg.de (registration required), then either:\n"
-                f"  • Place files in the default location: {_cache_root / 'body_models' / 'mano'}\n"
-                "  • Or set: export SLTK_MANO_DIR=/path/to/mano_data_directory"
+                "MANO model files (MANO_LEFT.pkl, MANO_RIGHT.pkl) not found. "
+                "The MANO hand model is license-gated and cannot be "
+                "auto-downloaded.\n"
+                "\n"
+                "To download:\n"
+                "  1. Register and sign in at https://mano.is.tue.mpg.de\n"
+                "  2. Download 'Models & Code' and extract MANO_LEFT.pkl and "
+                "MANO_RIGHT.pkl\n"
+                f"  3. Place both files in: {_cache_root / 'body_models' / 'mano'}\n"
+                "     (or set SLTK_MANO_DIR=/path/to/dir containing the .pkl files)\n"
+                "\n"
+                "The non-gated extras (mano_mean_params.npz, selected_hand_ver.npy) "
+                "download automatically; only the two .pkl models need this manual step."
             )
 
         mano_data_str = str(mano_data_dir) + "/"

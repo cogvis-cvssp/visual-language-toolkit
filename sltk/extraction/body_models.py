@@ -33,7 +33,7 @@ from typing import Any
 
 import torch
 
-from sltk.extraction.smplfx_deps.smpl_fx.body_models import SMPLFX as _VendoredSMPLFX
+from sltk.extraction.smplfx_deps.smpl_fx.body_models import SMPLFX as _VendoredSMPLFX  # noqa: N811
 from sltk.extraction.smplfx_deps.utils_smplx import (
     convertSMPLX2SMPLFXKwargs,
     runBatchedSMPLX,
@@ -76,6 +76,11 @@ def _resolve_smplfx_paths(
             # The vendored SMPL-X loader appends 'smplx/' to model_path, so hand
             # it the directory one level above the resolved smplx/ folder.
             model_path = str(resolved.parent.parent) + "/"
+            # The vendored SMPLFX derives the FLAME model as
+            # <model_path>/flame/FLAME_NEUTRAL.pkl. It's mirrored (non-gated) on
+            # HF, so ensure it's fetched into the cache's body_models/flame/
+            # alongside the SMPL-X model. (ensure_weights only fetches missing.)
+            get_weight_path("smplfx_flame_model")
     elif not model_path.endswith("/"):
         model_path = model_path + "/"
 
