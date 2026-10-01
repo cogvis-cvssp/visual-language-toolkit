@@ -164,6 +164,53 @@ nms_output/
 
 ---
 
+## index
+
+Classify sign segments as index (pointing) or lexical signs with the Index
+Proposal Network (IPN). Needs `pip install "signlangtk[indexing]"` (torch >= 2.9).
+See the [Index Detection tutorial](../tutorials/indexing.md).
+
+```bash
+# Segments from a `sltk segment -f json` file
+sltk index video_nlf.h5 video_wilor.h5 -s segments.json -l bsl -o index.json
+
+# Segments from an ELAN tier
+sltk index video_nlf.h5 video_wilor.h5 --eaf video.eaf --tier Segmentation -l dgs
+
+# Also write an "Index" ELAN tier
+sltk index video_nlf.h5 video_wilor.h5 -s segments.json -l bsl --eaf-out video.eaf
+```
+
+**Arguments:** `NLF_H5` (body poses from `sltk extract nlf`) and `WILOR_H5`
+(hand poses from `sltk extract wilor`).
+
+**Options:**
+
+| Option | Description |
+|--------|-------------|
+| `-s, --segments` | Segments JSON from `sltk segment -f json`, or a bare list of `{start_frame, end_frame}` dicts |
+| `--eaf` | Read segments from an ELAN file instead of `--segments` (give exactly one of the two) |
+| `--tier` | ELAN tier to read with `--eaf` (only needed if the file has more than one tier) |
+| `--video-key` | Which video's entry to use in a multi-video `--segments` JSON |
+| `--person-id` | Signer to classify in a multi-person recording: selects both their segments and their H5 detections (default: primary signer in the NLF file) |
+| `-l, --language` | `bsl` or `dgs`, which selects the model (required) |
+| `--threshold` | Index-probability decision threshold (default: value stored with the weights, 0.5) |
+| `-d, --device` | Torch device (default: `auto`) |
+| `-b, --batch-size` | Inference batch size (default: `8`) |
+| `-o, --output` | Output JSON path (default: `<nlf stem>_index.json` next to the NLF file) |
+| `--eaf-out` | Also write an `Index` tier to this `.eaf` file. Updates the file in place if it exists and replaces any existing `Index` tier |
+
+**Output:** a JSON list with one entry per classified segment:
+
+```json
+[{"start_frame": 10, "end_frame": 34, "label": "index", "probability": 0.97, "threshold": 0.5}]
+```
+
+Segments with no body detection anywhere in their frames are skipped with a
+warning. A hand that is missing for a whole segment is filled with zeros.
+
+---
+
 ## spot
 
 Match detected segments to a dictionary of known signs using SignRep embeddings.
@@ -462,6 +509,12 @@ sltk segment poses/recording_wilor.h5 -o segments/recording.eaf \
 
 # 3. Detect non-manual signals
 sltk nms poses/recording_teaser.h5 -o nms/ --video recording.mp4
+
+# 4. Classify index (pointing) vs lexical signs (needs NLF + WiLoR poses)
+sltk extract nlf recording.mp4 -o poses/recording_nlf.h5
+sltk segment poses/recording_wilor.h5 -o segments/recording.json -f json
+sltk index poses/recording_nlf.h5 poses/recording_wilor.h5 \
+    -s segments/recording.json -l bsl -o index/recording.json
 ```
 
 ### Batch Processing
@@ -497,6 +550,7 @@ export SLTK_WILOR_CHECKPOINT=/path/to/wilor_final.ckpt
 export SLTK_NLF_MODEL=/path/to/nlf_model.torchscript
 export SLTK_SIGNREP_CHECKPOINT=/path/to/signrep.pt
 export SLTK_SEGMENTOR_V2_CHECKPOINT=/path/to/segmentor.ckpt
+export SLTK_IPN_DIR=/path/to/ipn            # contains ipn-b/ and ipn-m/
 ```
 
 ---

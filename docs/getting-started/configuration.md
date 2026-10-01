@@ -20,6 +20,7 @@ export SLTK_WILOR_CHECKPOINT="/path/to/wilor_final.ckpt"
 export SLTK_NLF_MODEL="/path/to/nlf_model.torchscript"
 export SLTK_SIGNREP_CHECKPOINT="/path/to/signrep.pt"
 export SLTK_SEGMENTOR_CHECKPOINT="/path/to/segmentor.ckpt"
+export SLTK_IPN_DIR="/path/to/ipn"   # index detection: folder with ipn-b/ and ipn-m/
 ```
 
 ### Dataset Paths
@@ -148,8 +149,29 @@ blinks, nms_events, quality = det.detect("video_teaser.h5")
 
 See `sltk.nms.constants.THRESHOLD_DEFAULTS` for all available threshold keys.
 
+## Index Detection
+
+Choose the model with `language`, and optionally override the device,
+decision threshold or weights folder:
+
+```python
+from sltk.indexing import get_index_detector, IndexDetectorConfig
+
+det = get_index_detector(config=IndexDetectorConfig(
+    language="dgs",        # "bsl" (B model) or "dgs" (M model)
+    device="cuda:0",       # "auto" (default) picks CUDA when available
+    threshold=0.7,         # default: value stored with the weights (0.5)
+    weights_dir=None,      # explicit config.json + model.safetensors folder
+))
+```
+
+When `weights_dir` is `None`, SLTK resolves the weights from `SLTK_IPN_DIR`,
+then the SLTK weights cache (downloading on first use). See the
+[Index Detection tutorial](../tutorials/indexing.md#weights).
+
 ## Next Steps
 
 - [Quick Start](quickstart.md) — Begin using SLTK
 - [End-to-End Pipeline](../tutorials/full_pipeline.md) — Video to multi-tier ELAN
 - [Extraction Tutorial](../tutorials/extraction.md) — Detailed extractor configuration
+- [Index Detection Tutorial](../tutorials/indexing.md) — Index vs lexical sign classification

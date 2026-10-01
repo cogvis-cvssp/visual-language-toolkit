@@ -63,6 +63,17 @@ pip install "signlangtk[teaser]"
 
 Adds: PyTorch, FLAME face model, MediaPipe face detection, timm.
 
+### With Index Detection (IPN)
+
+```bash
+pip install "signlangtk[indexing]"
+```
+
+Adds: PyTorch (**>= 2.9**), safetensors. Classifies sign segments as index
+(pointing) or lexical. Also needs NLF body and WiLoR hand poses, so install
+`[nlf]` and `[wilor]` too if you extract them yourself. See the
+[Index Detection tutorial](../tutorials/indexing.md).
+
 ### With Evaluation Metrics
 
 ```bash

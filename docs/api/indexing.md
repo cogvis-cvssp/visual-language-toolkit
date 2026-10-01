@@ -146,23 +146,8 @@ the per-op `fp32_precision` API, exactly as the original `ipn` package does.
 ## CLI
 
 ```bash
-# From a sltk segment JSON:
 sltk index video_nlf.h5 video_wilor.h5 -s segments.json -l bsl -o index.json
-
-# From an ELAN tier:
-sltk index video_nlf.h5 video_wilor.h5 --eaf video.eaf --tier Segmentation -l dgs
-
-# Also write an "Index" ELAN tier:
-sltk index video_nlf.h5 video_wilor.h5 -s segments.json -l bsl --eaf-out video.eaf
 ```
 
-`--eaf-out` replaces the file's "Index" tier if it already has one, so running
-the command again does not duplicate annotations.
-
-In a multi-person recording, `--person-id` picks the signer: both that
-person's segments (in a multi-person `sltk segment` JSON, whose `persons` keys
-are person ids) and their H5 detections. It defaults to the primary signer
-recorded in the NLF file.
-
-A segment with no body detection anywhere in its frames is skipped with a
-warning; a hand that is missing for a whole segment is filled with zeros.
+See the [CLI reference](cli.md#index) for all options and the
+[Index Detection tutorial](../tutorials/indexing.md) for a walkthrough.
