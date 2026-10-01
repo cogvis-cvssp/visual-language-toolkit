@@ -225,3 +225,4 @@ After segmentation:
 1. [Spot glosses](similarity.md) — match segments to a dictionary of known signs
 2. [Build a full ELAN file](full_pipeline.md) — combine segments with NMS and gloss tiers
 3. [Detect NMS](nms.md) — add non-manual signal tiers
+4. [Classify index signs](indexing.md) — label each segment as index (pointing) or lexical

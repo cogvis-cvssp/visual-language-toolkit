@@ -215,6 +215,33 @@ print(f"\nSaved multi-tier ELAN file: {output_eaf}")
 print(f"Tiers: {[t.name for t in doc.get_tiers()]}")
 ```
 
+## Optional: Add an Index Tier
+
+The NLF and WiLoR files from Step 1 are also the input to index detection,
+which labels each segment from Step 2 as *index* (pointing) or *lexical*. It
+needs `pip install "signlangtk[indexing]"` (torch >= 2.9) and is not part of
+`sltk pipeline`.
+
+```python
+from sltk.indexing import get_index_detector
+
+detector = get_index_detector(language="bsl")   # or "dgs" for German Sign Language
+index_preds = detector.predict_segments(
+    nlf_h5, str(OUTPUT / f"{stem}_wilor.h5"), segments, batch_size=64
+)
+
+doc.add_tier("Index")
+for (start_frame, end_frame), p in zip(segments, index_preds):
+    doc.add_segment("Index", start_frame / fps, (end_frame + 1) / fps, p.label)
+doc.save(output_eaf)
+
+print(f"Index signs: {sum(p.is_index for p in index_preds)} / {len(index_preds)}")
+```
+
+`predict_segments` raises a `ValueError` if a segment has no body detection.
+The `sltk index` CLI skips those segments instead. See the
+[Index Detection tutorial](indexing.md) for details.
+
 ## Batch Processing
 
 Process an entire directory of videos:
@@ -309,5 +336,6 @@ Then pass the dictionary directory to `spotter.load_dictionary()` in Step 3.
 - [Extraction Tutorial](extraction.md) — detailed configuration for each extractor
 - [Segmentation Tutorial](segmentation.md) — tuning the segmenter, evaluation
 - [NMS Tutorial](nms.md) — threshold tuning, detector configuration
+- [Index Detection Tutorial](indexing.md) — index vs lexical sign classification
 - [ELAN Tutorial](elan.md) — reading, modifying, and merging ELAN files
 - [Similarity Tutorial](similarity.md) — cross-dataset search and clustering

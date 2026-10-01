@@ -15,6 +15,6 @@ It is the single source of truth and covers:
 - **"Where things live"** — a quick lookup table for common tasks.
 
 To **add** a new extractor, dataset, metric, pose format, NMS detector,
-annotation converter, segmenter, spotter, visualization drawer, or CLI
+annotation converter, segmenter, index detector, spotter, visualization drawer, or CLI
 subcommand, see the [Extending SLTK](extending.md) guide — with a runnable,
 CPU-only walkthrough in `notebooks/10_extending_sltk.ipynb`.
