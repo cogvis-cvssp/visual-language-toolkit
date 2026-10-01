@@ -210,7 +210,7 @@ print(f"Mean IoU:           {results['mean_iou']:.3f}")
 
 ## Model Checkpoint
 
-The segmenter checkpoint (~180 MB) is downloaded from HuggingFace Hub on first use (with confirmation prompt). Override with the `SLTK_SEGMENTOR_CHECKPOINT` environment variable (resolved by `TransformerSegmenterConfig.__post_init__` when `checkpoint_path` is `None`), or pass `get_segmenter("transformer", config=TransformerSegmenterConfig(checkpoint_path="my.ckpt"))`. Set `SLTK_AUTO_DOWNLOAD=1` to skip the prompt.
+The segmenter checkpoint (~180 MB) is downloaded from HuggingFace Hub on first use (with confirmation prompt). Override with the `SLTK_SEGMENTER_CHECKPOINT` environment variable (resolved by `TransformerSegmenterConfig.__post_init__` when `checkpoint_path` is `None`), or pass `get_segmenter("transformer", config=TransformerSegmenterConfig(checkpoint_path="my.ckpt"))`. Set `SLTK_AUTO_DOWNLOAD=1` to skip the prompt.
 
 The model architecture is a 4-layer Transformer encoder with:
 - Hidden size: 512

@@ -32,8 +32,8 @@ at a specific file to bypass bundled/auto-downloaded weights):
     SLTK_NLF_SMPLX              - SMPLX body model neutral shape
     SLTK_NLF_DETECTOR           - YOLOv8 body detector for NLF
     SLTK_SIGNREP_CHECKPOINT     - SignRep video embedding model checkpoint
-    SLTK_SEGMENTER_CHECKPOINT   - Sign segmentation model checkpoint (resolves "segmentor")
-    SLTK_SEGMENTER_V2_CHECKPOINT- Sign segmentation v2 checkpoint (resolves "segmentor_v2")
+    SLTK_SEGMENTER_CHECKPOINT   - Sign segmentation model checkpoint (resolves "segmenter")
+    SLTK_SEGMENTER_V2_CHECKPOINT- Sign segmentation v2 checkpoint (resolves "segmenter_v2")
     SLTK_TEASER_CHECKPOINT      - TEASER FLAME face encoder checkpoint
     SLTK_TEASER_FACE_DETECTOR   - YOLOv8 face detector for TEASER
     SLTK_FLAME_MODEL            - FLAME 2020 generic face model (pickle)
