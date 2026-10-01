@@ -72,6 +72,14 @@ def _get_ehm_model(hand_mode: str = "mano") -> Any:
     flame_p = get_weight_path("flame_assets_dir")
     flame_dir = str(flame_p) if flame_p else smplx_dir
 
+    # Cross-model correspondence files (SMPL-X__FLAME_vertex_ids.npy,
+    # SMPLX_to_J14.pkl, MANO_SMPLX_vertex_ids.pkl, …) live in body_models/shared/
+    # under the current layout. SMPLX's _shared() falls back to smplx_assets_dir
+    # when this is None, which no longer holds those files — so resolve and pass
+    # it explicitly, mirroring EHMConfig in sltk.extraction.ehm.
+    shared_p = get_weight_path("shared_assets_dir")
+    shared_dir = str(shared_p) if shared_p else smplx_dir
+
     mano_p = get_weight_path("wilor_mano_dir")
     mano_dir = str(mano_p) if mano_p else None
 
@@ -93,6 +101,7 @@ def _get_ehm_model(hand_mode: str = "mano") -> Any:
     ehm = EHM(
         flame_assets_dir=flame_dir,
         smplx_assets_dir=smplx_dir,
+        shared_assets_dir=shared_dir,
         mano_assets_dir=mano_dir,
         hand_mod=hand_mode,
     ).eval()
