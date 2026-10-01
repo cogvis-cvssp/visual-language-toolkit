@@ -2,7 +2,7 @@
 
 **One command. Raw video in, multi-tier ELAN annotation out.**
 
-SLTK is a Python research toolkit that takes sign language video and produces rich, multi-tier ELAN annotation files — extracting 3D hand, body, and face poses, segmenting individual signs, spotting glosses from a dictionary, and detecting non-manual signals like blinks, head nods, and mouth movements.
+SLTK is a Python research toolkit that takes sign language video and produces rich, multi-tier ELAN annotation files — extracting 3D hand, body, and face poses, segmenting individual signs, spotting glosses from a dictionary, classifying index (pointing) signs, and detecting non-manual signals like blinks, head nods, and mouth movements.
 
 ---
 
@@ -20,6 +20,7 @@ SLTK is a Python research toolkit that takes sign language video and produces ri
      │
      ├──► Segmenter ────► Sign boundaries (BIO labels)
      ├──► SignRep ──────► Gloss spotting (dictionary matching)
+     ├──► IPN ──────────► Index (pointing) vs lexical per segment
      ├──► NMS ──────────► Blinks, nods, shakes, mouth, gaze
      │
      └──► ElanDocument ─► Multi-tier ELAN file (.eaf)
@@ -66,6 +67,9 @@ sltk extract wilor video.mp4 -o hands.h5
 sltk extract teaser video.mp4 -o face.h5
 sltk segment hands.h5 -o segments.eaf -f elan --video video.mp4
 sltk nms face.h5 -o nms_output/
+
+# Index (pointing) vs lexical, per segment (needs NLF body + WiLoR hands)
+sltk index body.h5 hands.h5 -s segments.json -l bsl --eaf-out segments.eaf
 ```
 
 ### From Python
@@ -136,6 +140,9 @@ Running the full pipeline on a video generates an ELAN file with these tiers:
 | `EYE-GAZE` | NLF eye pose | Gaze direction |
 | `EYE-SQUINT` | TEASER eyelid | Partial eye closure |
 
+Index detection is a separate step: `sltk index ... --eaf-out video.eaf` adds an
+`Index` tier (`index` / `lexical` per segment). See [Index Detection](tutorials/indexing.md).
+
 ---
 
 ## Extraction Backends
@@ -192,6 +199,7 @@ Step-by-step guides for every part of the toolkit:
 - **[End-to-End Pipeline](tutorials/full_pipeline.md)** — Video to multi-tier ELAN file in 5 steps
 - **[Pose Extraction](tutorials/extraction.md)** — WiLoR hands, NLF body, TEASER face, MediaPipe
 - **[Sign Segmentation](tutorials/segmentation.md)** — Automatic sign boundary detection with BIO labels
+- **[Index Detection](tutorials/indexing.md)** — Classify segments as index (pointing) or lexical signs
 - **[Gloss Spotting](tutorials/similarity.md)** — Dictionary matching with SignRep embeddings
 - **[Non-Manual Signals](tutorials/nms.md)** — Blinks, nods, shakes, mouth, gaze detection
 - **[Feature Processing](tutorials/processing.md)** — Pose features and normalization
@@ -215,6 +223,7 @@ Step-by-step guides for every part of the toolkit:
 - [Overview](api/overview.md) — Architecture and module map
 - [Extraction](api/extraction.md) — All extractor classes and configs
 - [Segmentation](api/segmentation.md) — Segmenter runner and post-processing
+- [Indexing](api/indexing.md) — Index Proposal Network (IPN) detector and H5 adapter
 - [Embedding](api/embedding.md) — SignRep pipeline and similarity search
 - [Processing](api/processing.md) — Feature computation and normalization
 - [I/O](api/io.md) — ELAN and H5 file handling

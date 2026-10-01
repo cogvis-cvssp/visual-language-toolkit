@@ -103,7 +103,7 @@ Adds: scikit-learn, albumentations (required by the SignRep embedding model).
 pip install "signlangtk[all]"
 ```
 
-Installs everything except `rtmpose` and `smplfx` (which require mmcv, installed separately via `mim install mmcv mmdet`). Note that the `rtmpose` backend is currently experimental and not registered — see the [Extraction API](../api/extraction.md#rtmpose-extractor-experimental).
+Installs everything except `rtmpose` and `smplfx` (which require mmcv, installed separately via `mim install mmcv mmdet`). Note that the `rtmpose` backend is currently experimental and not registered — see the [Extraction API](../api/extraction.md#rtmpose-extractor).
 
 ### Development Installation
 

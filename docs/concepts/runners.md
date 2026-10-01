@@ -17,6 +17,7 @@ lifecycle is always the same:
 | [Extraction](#extractors) | `PoseExtractor` | `WiLoRConfig`, … | class / `get_extractor` | H5 + [`ExtractionResult`](data-types.md#extractionresult-and-extractionconfig) |
 | [Segmentation](#segmentation) | `BaseSegmenter` | `SegmenterConfig` | `get_segmenter` | per-frame BIO labels |
 | [Non-manual signals](#non-manual-signals) | `BaseNMSDetector` | `NMSConfig` | `get_nms_detector` | blink + NMS events |
+| [Index detection](#index-detection) | `BaseIndexDetector` | `IndexDetectorConfig` | `get_index_detector` | index / lexical per segment |
 | [Embedding](#embedding) | `BaseVideoEmbedder` | `SignRepConfig` | `get_embedder` | embeddings |
 | [Spotting](#embedding) | `BaseSpotter` | `SpotterConfig` | `get_spotter` | gloss matches |
 
@@ -223,6 +224,42 @@ See the [Non-Manual Signals tutorial](../tutorials/nms.md) and, to add your own,
 
 ---
 
+## Index detection
+
+Index detection classifies each sign segment as *index* (pointing) or
+*lexical* from NLF body + WiLoR hand keypoints. The config is
+`IndexDetectorConfig`, and `get_index_detector()` returns a cached detector
+keyed on `(name, language, weights_dir, device, threshold)`. The only built-in
+backend is `"ipn"` (the Index Proposal Network), with one released model per
+sign language:
+
+```python
+from sltk.indexing import get_index_detector
+
+det = get_index_detector(language="bsl")      # builds + loads + caches on first call
+det = get_index_detector(language="bsl")      # same object, no reload
+det_dgs = get_index_detector(language="dgs")  # different model, separate cache entry
+
+preds = det.predict_segments("clip_nlf.h5", "clip_wilor.h5", [(10, 34), (40, 58)])
+```
+
+`sltk.indexing` itself is torch-free to import. Torch (>= 2.9) is loaded only
+when the detector module is first used. `reset_index_detectors()` clears the
+cache.
+
+!!! note "Duck-typed contract"
+    `BaseIndexDetector` documents the contract a backend must satisfy
+    (`from_pretrained`, `predict`, `predict_batch`, `predict_proba`,
+    `predict_proba_batch`, `preprocess`, `trained_on`, `threshold`). The `ipn`
+    backend's `IndexDetector` satisfies it by duck typing rather than
+    subclassing, so its public API stays identical to the original `ipn`
+    package.
+
+See the [Index Detection tutorial](../tutorials/indexing.md) and, to add your
+own, [Extending SLTK › New index-detection backend](../extending.md#new-index-detection-backend).
+
+---
+
 ## Embedding
 
 Gloss spotting splits into two registry-driven backends that compose: an
@@ -262,6 +299,10 @@ rarely wire them by hand:
 ```bash
 sltk pipeline video.mp4 -o output/      # one command, all runners
 ```
+
+Index detection is not part of `sltk pipeline` yet. Run `sltk index` on the
+pipeline's NLF + WiLoR H5 files and segments afterwards (see the
+[Index Detection tutorial](../tutorials/indexing.md)).
 
 The [End-to-End Pipeline tutorial](../tutorials/full_pipeline.md) shows the same
 flow in Python, runner by runner.

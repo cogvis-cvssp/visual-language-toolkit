@@ -76,6 +76,11 @@ for ev in nms_events:
 doc.save("video_full.eaf")
 ```
 
+To add an `Index` tier (`index` / `lexical` per segment), either run
+`sltk index ... --eaf-out video_full.eaf`, which updates the file in place, or
+add it from Python with `get_index_detector().predict_segments()`. See
+[Index Detection](indexing.md).
+
 ## Reading ELAN Files
 
 ### Simple Read
@@ -254,3 +259,4 @@ sltk to-elan segments.json --output output.eaf --video video.mp4
 - [Segmentation](segmentation.md) — produce sign boundary annotations
 - [NMS detection](nms.md) — produce non-manual signal annotations
 - [Gloss spotting](similarity.md) — match segments to dictionary entries
+- [Index detection](indexing.md) — produce an `Index` tier (index vs lexical signs)
