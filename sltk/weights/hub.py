@@ -106,12 +106,11 @@ MODEL_FILES: dict[str, list[str]] = {
         # LICENSE_GATED_MODELS["flame"]); FLAME_masks.pkl auto-downloads via the
         # "smplfx" group.
         "body_models/flame/landmark_embedding.npy",
-        # Barycentric landmark embedding consumed by the FLAME body model
-        # (smplfx_deps/smpl_fx/body_models.py) during SMPLFX face fitting.
+        # Barycentric landmark embedding read by the FLAME body model (smplx.FLAME,
+        # via smplfx_deps/smpl_fx/body_models.py) during SMPLFX face fitting.
         "body_models/flame/flame_static_embedding.pkl",
-        # Neck-ring vertex indices required by the SMPLFX neck-blending path
-        # (body_models.py builds self.neck_vertices from these; neck_blending is
-        # False by default, so this file is mandatory for SMPLFX construction).
+        # Neck-ring vertex indices. SMPLFX ships its own copy
+        # (smplfx_deps/smpl_fx/neck_rings.json); kept for older asset bundles.
         "body_models/flame/neck_rings.json",
         "body_models/flame/l_eyelid.npy",
         "body_models/flame/r_eyelid.npy",

@@ -70,7 +70,7 @@ indexing = [
 ]
 smplfx = [
     "signlangtk[torch-base]",
-    "smplx>=0.1.28",
+    "smplx==0.1.28",  # smplfx_deps/smpl_fx subclasses its model classes
     "h5py>=3.10.0",
     "hdf5plugin>=4.0.0",
     "decord>=0.6.0",
@@ -182,6 +182,8 @@ sltk = [
     "data/annotations/schema/*.json",
     # Vertex-index asset loaded at runtime by sltk/extraction/smplfx_fitting.py
     "extraction/smplfx_deps/assets/*.json",
+    # FLAME neck-ring vertex ids for the SMPL-FX neck (smplfx_deps/smpl_fx/neck.py)
+    "extraction/smplfx_deps/smpl_fx/neck_rings.json",
 ]
 
 [tool.black]
