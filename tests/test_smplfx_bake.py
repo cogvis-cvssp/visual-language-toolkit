@@ -1,7 +1,7 @@
 """SMPL-FX bakes its neck and mouth planes into the template and blendshapes at construction.
 
 These check, on random fields (no model files needed), that the baked model equals the per-call
-computation it replaced: VLTK's anchored linear neck and its bilinear mouth planes.
+computation it replaced: SMPL optim's anchored linear neck and its bilinear mouth planes.
 """
 
 from __future__ import annotations
@@ -27,37 +27,55 @@ def test_linear_neck_bake_matches_per_call_blend():
     shapedirs = shapedirs_native.clone()
     shapedirs[flame_corr] = 0
     expr_dirs = torch.zeros(num_verts, 3, num_face, dtype=torch.float64)
-    expr_dirs[flame_corr] = torch.randn(len(flame_corr), 3, num_face, generator=gen, dtype=torch.float64)
+    expr_dirs[flame_corr] = torch.randn(
+        len(flame_corr), 3, num_face, generator=gen, dtype=torch.float64
+    )
     betas = torch.randn(2, num_betas, generator=gen, dtype=torch.float64)
     face = torch.randn(2, num_face, generator=gen, dtype=torch.float64)
 
-    # Per call, as VLTK's SMPLFX.forward: anchor the head on the rings' mean, then lerp ring i of n
-    v_flame = template + torch.einsum('bk,vdk->bvd', face, expr_dirs)
-    v_smplx = template + torch.einsum('bk,vdk->bvd', betas, shapedirs_native)
-    expected = v_flame + torch.einsum('bk,vdk->bvd', betas, shapedirs)
+    # Per call, as SMPL optim's SMPLFX.forward: anchor the head on the rings' mean, then lerp ring i of n
+    v_flame = template + torch.einsum("bk,vdk->bvd", face, expr_dirs)
+    v_smplx = template + torch.einsum("bk,vdk->bvd", betas, shapedirs_native)
+    expected = v_flame + torch.einsum("bk,vdk->bvd", betas, shapedirs)
     neck = flame_corr[np.concatenate(list(NECK_RINGS.values()))]
-    expected[:, flame_corr] = v_flame[:, flame_corr] + (template[neck] - v_flame[:, neck]).mean(1, keepdim=True)
+    expected[:, flame_corr] = v_flame[:, flame_corr] + (template[neck] - v_flame[:, neck]).mean(
+        1, keepdim=True
+    )
     for i, ring in enumerate(NECK_RINGS.values()):
         t, idx = i / len(NECK_RINGS), flame_corr[ring]
         expected[:, idx] = t * v_flame[:, idx] + (1 - t) * v_smplx[:, idx]
 
     model = SimpleNamespace(flame_corr=flame_corr, expr_dirs=expr_dirs, shapedirs=shapedirs)
     bake_linear_neck(model, shapedirs_native)
-    baked = (template + torch.einsum('bk,vdk->bvd', betas, model.shapedirs)
-             + torch.einsum('bk,vdk->bvd', face, model.expr_dirs))
+    baked = (
+        template
+        + torch.einsum("bk,vdk->bvd", betas, model.shapedirs)
+        + torch.einsum("bk,vdk->bvd", face, model.expr_dirs)
+    )
     torch.testing.assert_close(baked, expected)
 
 
 def test_mouth_plane_weights_match_bilinear_corners():
     res_u, res_v = 10, 20
     corners = torch.randn(6, 3, dtype=torch.float64)  # the 6 mouth-corner vertices
-    uu, vv = torch.meshgrid(torch.linspace(0, 1, res_u, dtype=torch.float64),
-                            torch.linspace(0, 1, res_v, dtype=torch.float64), indexing='xy')
+    uu, vv = torch.meshgrid(
+        torch.linspace(0, 1, res_u, dtype=torch.float64),
+        torch.linspace(0, 1, res_v, dtype=torch.float64),
+        indexing="xy",
+    )
 
-    def plane(p1, p2, p3, p4):  # VLTK's generate_mesh_from_4_points_batch for one mesh
-        return (((1 - uu) * (1 - vv))[..., None] * p2 + (uu * (1 - vv))[..., None] * p1
-                + ((1 - uu) * vv)[..., None] * p4 + (uu * vv)[..., None] * p3).reshape(-1, 3)
+    def plane(p1, p2, p3, p4):  # SMPL optim's generate_mesh_from_4_points_batch for one mesh
+        return (
+            ((1 - uu) * (1 - vv))[..., None] * p2
+            + (uu * (1 - vv))[..., None] * p1
+            + ((1 - uu) * vv)[..., None] * p4
+            + (uu * vv)[..., None] * p3
+        ).reshape(-1, 3)
 
-    expected = torch.cat([plane(corners[0], corners[1], corners[4], corners[5]),
-                          plane(corners[2], corners[3], corners[4], corners[5])])
+    expected = torch.cat(
+        [
+            plane(corners[0], corners[1], corners[4], corners[5]),
+            plane(corners[2], corners[3], corners[4], corners[5]),
+        ]
+    )
     torch.testing.assert_close(_mouth_plane_weights(res_u, res_v).double() @ corners, expected)

@@ -10,7 +10,9 @@ def load_eyelids(path: str, dtype=torch.float32) -> Tensor:
     blendshapes = torch.from_numpy(np.load(path)).to(dtype=dtype)[None]
     return blendshapes
 
+
 # Mapping for ease of use (Copied from SOKE)
+
 
 @dataclass
 class SOKE_mapping:
@@ -491,11 +493,7 @@ class SOKE_mapping:
                     self.joints_name.index("R_Wrist") + 1,
                 )
             )
-            + list(
-                range(
-                    self.joints_name.index("L_Ear"), self.joints_name.index("Nose") + 1
-                )
-            ),
+            + list(range(self.joints_name.index("L_Ear"), self.joints_name.index("Nose") + 1)),
             "lhand": range(
                 self.joints_name.index("L_Thumb_1"),
                 self.joints_name.index("L_Pinky_4") + 1,
@@ -508,9 +506,7 @@ class SOKE_mapping:
                 self.joints_name.index("L_Thumb_1"),
                 self.joints_name.index("R_Pinky_4") + 1,
             ),
-            "face": range(
-                self.joints_name.index("Face_1"), self.joints_name.index("Face_72") + 1
-            ),
+            "face": range(self.joints_name.index("Face_1"), self.joints_name.index("Face_72") + 1),
         }
 
         self.joint_part2idx = {}

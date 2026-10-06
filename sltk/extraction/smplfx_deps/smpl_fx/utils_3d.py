@@ -1,12 +1,11 @@
 import math
-from typing import Optional, Union
 
 import numpy as np
 import torch
 import torch.nn.functional as F
 from PIL import Image
 
-Device = Union[str, torch.device]
+Device = str | torch.device
 # Mostly taken from PyTorch3D
 
 
@@ -55,42 +54,6 @@ def backproject(depth_maps, normal_maps, Ks, Es, rgb=None, masks=None):
         return points3d, normals3d
     else:
         return points3d, normals3d, rgb3d
-
-
-def get_view_dirs(Ks, Es, image_shape, rgb=None, masks=None):
-    points3d = {}
-    view_dirs = {}
-    for cam_id in Ks.keys():
-        ys = np.arange(image_shape[0])
-        xs = np.arange(image_shape[1])
-        p_screen = np.dstack(np.meshgrid(xs, ys, [1])).reshape((-1, 3))
-        if masks is not None:
-            # upsample mask
-            I = Image.fromarray(masks[cam_id])
-            I = I.resize((I.size[0] * 2, I.size[1] * 2))
-            depth_mask = np.logical_and(depth_mask, np.array(I).astype(np.bool))
-        p_screen = np.reshape(p_screen, [-1, 3])
-        p_screen_canonical = p_screen @ Ks[cam_id].invert().T
-        p_cam = p_screen_canonical * 1
-        p_cam_hom = np.hstack([p_cam, np.ones((p_cam.shape[0], 1))])
-        p_world = p_cam_hom @ Es[cam_id].T
-
-        points3d[cam_id] = p_world[:, :3]
-
-        origin = Es[cam_id][:3, 3]
-        view_dirs[cam_id] = p_world[:, :3] - origin
-        view_dirs[cam_id] /= np.linalg.norm(view_dirs[cam_id], axis=-1, keepdims=True)
-
-        # if rgb is not None:
-        #    rgb_lin = rgb[cam_id].reshape((-1, 3))
-        #    rgb_valid = rgb_lin[depth_mask.reshape(-1)]
-        #    rgb3d[cam_id] = rgb_valid
-
-    # if rgb is None:
-    #    return points3d, normals3d
-    # else:
-
-    return view_dirs
 
 
 def intrinsic_matrix_from_field_of_view(fov_degrees, imshape):
@@ -219,8 +182,7 @@ def euler_angles_to_matrix(euler_angles: torch.Tensor, convention: str) -> torch
         if letter not in ("X", "Y", "Z"):
             raise ValueError(f"Invalid letter {letter} in convention string.")
     matrices = [
-        _axis_angle_rotation(c, e)
-        for c, e in zip(convention, torch.unbind(euler_angles, -1))
+        _axis_angle_rotation(c, e) for c, e in zip(convention, torch.unbind(euler_angles, -1))
     ]
     # return functools.reduce(torch.matmul, matrices)
     return torch.matmul(torch.matmul(matrices[0], matrices[1]), matrices[2])
@@ -285,9 +247,7 @@ def matrix_to_rot_vec(
 
         # Correct the signs of the axes
         axis_pi_corrected = axis_pi * signs.unsqueeze(-1)
-        axis[pi_mask] = axis_pi_corrected / torch.norm(
-            axis_pi_corrected, dim=1, keepdim=True
-        )
+        axis[pi_mask] = axis_pi_corrected / torch.norm(axis_pi_corrected, dim=1, keepdim=True)
 
     rot_vecs = axis * angle.unsqueeze(-1)
     return rot_vecs
@@ -373,9 +333,7 @@ def rigid_alignment(src: torch.Tensor, tgt: torch.Tensor):
         Vt[mask, -1, :] *= -1
         R[mask] = torch.matmul(Vt[mask].transpose(-2, -1), U[mask].transpose(-2, -1))
 
-    t = tgt_mean.squeeze(1) - torch.matmul(
-        R, src_mean.squeeze(1).unsqueeze(-1)
-    ).squeeze(
+    t = tgt_mean.squeeze(1) - torch.matmul(R, src_mean.squeeze(1).unsqueeze(-1)).squeeze(
         -1
     )  # (B, 3)
 
@@ -565,35 +523,6 @@ def _axis_angle_rotation(axis: str, angle: torch.Tensor) -> torch.Tensor:
     return torch.stack(R_flat, -1).reshape(angle.shape + (3, 3))
 
 
-def euler_angles_to_matrix(euler_angles: torch.Tensor, convention: str) -> torch.Tensor:
-    """
-    Convert rotations given as Euler angles in radians to rotation matrices.
-
-    Args:
-        euler_angles: Euler angles in radians as tensor of shape (..., 3).
-        convention: Convention string of three uppercase letters from
-            {"X", "Y", and "Z"}.
-
-    Returns:
-        Rotation matrices as tensor of shape (..., 3, 3).
-    """
-    if euler_angles.dim() == 0 or euler_angles.shape[-1] != 3:
-        raise ValueError("Invalid input euler angles.")
-    if len(convention) != 3:
-        raise ValueError("Convention must have 3 letters.")
-    if convention[1] in (convention[0], convention[2]):
-        raise ValueError(f"Invalid convention {convention}.")
-    for letter in convention:
-        if letter not in ("X", "Y", "Z"):
-            raise ValueError(f"Invalid letter {letter} in convention string.")
-    matrices = [
-        _axis_angle_rotation(c, e)
-        for c, e in zip(convention, torch.unbind(euler_angles, -1))
-    ]
-    # return functools.reduce(torch.matmul, matrices)
-    return torch.matmul(torch.matmul(matrices[0], matrices[1]), matrices[2])
-
-
 def _angle_from_tan(
     axis: str, other_axis: str, data, horizontal: bool, tait_bryan: bool
 ) -> torch.Tensor:
@@ -662,26 +591,21 @@ def matrix_to_euler_angles(matrix: torch.Tensor, convention: str) -> torch.Tenso
     tait_bryan = i0 != i2
     if tait_bryan:
         central_angle = torch.asin(
-            torch.clamp(matrix[..., i0, i2], -1.0, 1.0)
-            * (-1.0 if i0 - i2 in [-1, 2] else 1.0)
+            torch.clamp(matrix[..., i0, i2], -1.0, 1.0) * (-1.0 if i0 - i2 in [-1, 2] else 1.0)
         )
     else:
         central_angle = torch.acos(torch.clamp(matrix[..., i0, i0], -1.0, 1.0))
 
     o = (
-        _angle_from_tan(
-            convention[0], convention[1], matrix[..., i2], False, tait_bryan
-        ),
+        _angle_from_tan(convention[0], convention[1], matrix[..., i2], False, tait_bryan),
         central_angle,
-        _angle_from_tan(
-            convention[2], convention[1], matrix[..., i0, :], True, tait_bryan
-        ),
+        _angle_from_tan(convention[2], convention[1], matrix[..., i0, :], True, tait_bryan),
     )
     return torch.stack(o, -1)
 
 
 def random_quaternions(
-    n: int, dtype: Optional[torch.dtype] = None, device: Optional[Device] = None
+    n: int, dtype: torch.dtype | None = None, device: Device | None = None
 ) -> torch.Tensor:
     """
     Generate random quaternions representing rotations,
@@ -705,7 +629,7 @@ def random_quaternions(
 
 
 def random_rotations(
-    n: int, dtype: Optional[torch.dtype] = None, device: Optional[Device] = None
+    n: int, dtype: torch.dtype | None = None, device: Device | None = None
 ) -> torch.Tensor:
     """
     Generate random rotations as 3x3 rotation matrices.
@@ -723,9 +647,7 @@ def random_rotations(
     return quaternion_to_matrix(quaternions)
 
 
-def random_rotation(
-    dtype: Optional[torch.dtype] = None, device: Optional[Device] = None
-) -> torch.Tensor:
+def random_rotation(dtype: torch.dtype | None = None, device: Device | None = None) -> torch.Tensor:
     """
     Generate a single random 3x3 rotation matrix.
 
@@ -915,14 +837,11 @@ def matrix_to_axis_angle(matrix: torch.Tensor, fast: bool = False) -> torch.Tens
     near_pi = angles.isclose(angles.new_full((1,), torch.pi)).squeeze(-1)
 
     axis_angles = torch.empty_like(omegas)
-    axis_angles[~near_pi] = (
-        0.5 * omegas[~near_pi] / torch.sinc(angles[~near_pi] / torch.pi)
-    )
+    axis_angles[~near_pi] = 0.5 * omegas[~near_pi] / torch.sinc(angles[~near_pi] / torch.pi)
 
     # this derives from: nnT = (R + 1) / 2
     n = 0.5 * (
-        matrix[near_pi][..., 0, :]
-        + torch.eye(1, 3, dtype=matrix.dtype, device=matrix.device)
+        matrix[near_pi][..., 0, :] + torch.eye(1, 3, dtype=matrix.dtype, device=matrix.device)
     )
     axis_angles[near_pi] = angles[near_pi] * n / torch.norm(n)
 
@@ -944,9 +863,7 @@ def axis_angle_to_quaternion(axis_angle: torch.Tensor) -> torch.Tensor:
     """
     angles = torch.norm(axis_angle, p=2, dim=-1, keepdim=True)
     sin_half_angles_over_angles = 0.5 * torch.sinc(angles * 0.5 / torch.pi)
-    return torch.cat(
-        [torch.cos(angles * 0.5), axis_angle * sin_half_angles_over_angles], dim=-1
-    )
+    return torch.cat([torch.cos(angles * 0.5), axis_angle * sin_half_angles_over_angles], dim=-1)
 
 
 def quaternion_to_axis_angle(quaternions: torch.Tensor) -> torch.Tensor:

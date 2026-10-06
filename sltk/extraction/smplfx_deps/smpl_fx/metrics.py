@@ -2,25 +2,26 @@
 # https://github.com/IDEA-Research/OSX
 # https://github.com/2000ZRL/SOKE
 
+import warnings
 from functools import partial
 from math import isinf
-from typing import Union
-import warnings
 
 import numpy as np
 import torch
 from numpy import argmin, array, full, inf, zeros
+from smplx.utils import SMPLXOutput, to_tensor
 from torch import Tensor
 
 from .body_models import SMPLX
-from smplx.utils import SMPLXOutput, to_np, to_tensor
 
 try:
     import fastdtw
+
     FAST_DTW = True
-except:
+except ImportError:
     FAST_DTW = False
     warnings.warn("fastdtw not installed, falling back to (much) slower DTW implementation.")
+
 
 # Helper Functions
 def rigid_transform_3D(A, B):
@@ -40,6 +41,7 @@ def rigid_transform_3D(A, B):
 
     t = -np.dot(c * R, np.transpose(centroid_A)) + np.transpose(centroid_B)
     return c, R, t
+
 
 def rigid_transform_3D_fast(A, B):
     # A, B: (N, 3)
@@ -127,6 +129,7 @@ def rigid_align(A, B):
     A2 = np.transpose(np.dot(c * R, np.transpose(A))) + t
     return A2
 
+
 def rigid_align_torch(A, B):
     A_t = torch.from_numpy(A[None]).cuda()
     B_t = torch.from_numpy(B[None]).cuda()
@@ -134,6 +137,7 @@ def rigid_align_torch(A, B):
     _c, _R, _t = _c[0, 0, 0], _R[0], _t[0, :, 0]
     _A2 = ((_c * _R) @ A_t[0].T).T + _t[None, :]
     return _A2.detach().cpu().numpy()
+
 
 def rigid_align_torch_batch(P, Q):
     c, R, t = rigid_transform_3D_torch_batch(P, Q)
@@ -255,10 +259,10 @@ def l1_dist(x, y, wanted=None):
 def clean_inputs(
     gt: SMPLXOutput = None,
     out: SMPLXOutput = None,
-    mesh_gt: Union[Tensor, np.array] = None,
-    mesh_out: Union[Tensor, np.array] = None,
-    joints_gt: Union[Tensor, np.array] = None,
-    joints_out: Union[Tensor, np.array] = None,
+    mesh_gt: Tensor | np.ndarray = None,
+    mesh_out: Tensor | np.ndarray = None,
+    joints_gt: Tensor | np.ndarray = None,
+    joints_out: Tensor | np.ndarray = None,
     all_tensors: bool = False,
     device="cpu",
 ):
@@ -295,18 +299,19 @@ def clean_inputs(
             joints_gt = joints_gt.cpu().numpy()
         if isinstance(joints_out, Tensor):
             joints_out = joints_out.cpu().numpy()
-    
+
     return mesh_gt, mesh_out, joints_gt, joints_out
+
 
 # Key Metrics
 def DTW_JPE(
     model: SMPLX,
     gt: SMPLXOutput = None,
     out: SMPLXOutput = None,
-    mesh_gt: Union[Tensor, np.array] = None,
-    mesh_out: Union[Tensor, np.array] = None,
-    joints_gt: Union[Tensor, np.array] = None,
-    joints_out: Union[Tensor, np.array] = None,
+    mesh_gt: Tensor | np.ndarray = None,
+    mesh_out: Tensor | np.ndarray = None,
+    joints_gt: Tensor | np.ndarray = None,
+    joints_out: Tensor | np.ndarray = None,
     PA=True,
 ):
     """
@@ -334,7 +339,14 @@ def DTW_JPE(
             rhand_value: DTW distance for right-hand joints.
     """
     mesh_gt, mesh_out, joints_gt, joints_out = clean_inputs(
-        gt, out, mesh_gt, mesh_out, joints_gt, joints_out, device=model.v_template.device, all_tensors=False
+        gt,
+        out,
+        mesh_gt,
+        mesh_out,
+        joints_gt,
+        joints_out,
+        device=model.v_template.device,
+        all_tensors=False,
     )
     f_dtw = fastdtw.fastdtw if FAST_DTW else dtw
 
@@ -363,10 +375,10 @@ def JPE(
     model: SMPLX,
     gt: SMPLXOutput = None,
     out: SMPLXOutput = None,
-    mesh_gt: Union[Tensor, np.array] = None,
-    mesh_out: Union[Tensor, np.array] = None,
-    joints_gt: Union[Tensor, np.array] = None,
-    joints_out: Union[Tensor, np.array] = None,
+    mesh_gt: Tensor | np.ndarray = None,
+    mesh_out: Tensor | np.ndarray = None,
+    joints_gt: Tensor | np.ndarray = None,
+    joints_out: Tensor | np.ndarray = None,
 ):
     """
     Compute mean Joint Position Error (JPE) for SMPL-X outputs.
@@ -394,7 +406,14 @@ def JPE(
 
     """
     mesh_gt, mesh_out, joints_gt, joints_out = clean_inputs(
-        gt, out, mesh_gt, mesh_out, joints_gt, joints_out, all_tensors=True, device=model.v_template.device
+        gt,
+        out,
+        mesh_gt,
+        mesh_out,
+        joints_gt,
+        joints_out,
+        all_tensors=True,
+        device=model.v_template.device,
     )
     # Body PA: Procrustes Aligned
     joint_gt_b = torch.matmul(model.J_14_regressor, mesh_gt)
@@ -406,9 +425,7 @@ def JPE(
     # Body No PA
     pel_idx = model.mapping.J_regressor_idx["pelvis"]
     joint_out_b_a = (
-        joint_out_b
-        - joints_out[:, pel_idx : pel_idx + 1]
-        + joints_gt[:, pel_idx : pel_idx + 1]
+        joint_out_b - joints_out[:, pel_idx : pel_idx + 1] + joints_gt[:, pel_idx : pel_idx + 1]
     )
     body_values = torch.sqrt(torch.sum((joint_out_b_a - joint_gt_b) ** 2, dim=-1))
     body_value = torch.mean(body_values, dim=-1).sum()
