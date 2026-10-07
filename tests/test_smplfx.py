@@ -332,41 +332,21 @@ class TestResolveWeightPaths:
             fitter._resolve_weight_paths()
         assert fitter.config.model_path == str(tmp_path) + "/"
 
-    def test_neutral_model_found_in_bundled_dir(self, tmp_path, monkeypatch):
-        """SMPLX_NEUTRAL.npz in the bundled weights dir is resolved correctly."""
-        smplfx_smplx = tmp_path / "smplfx" / "smplx"
-        smplfx_smplx.mkdir(parents=True)
-        (smplfx_smplx / "SMPLX_NEUTRAL.npz").touch()
-        monkeypatch.setattr(_WEIGHTS_DIR_TARGET, tmp_path)
-        monkeypatch.setattr(_CACHE_DIR_TARGET, lambda: tmp_path / "_empty_cache")
+    def test_model_path_from_weights_registry(self, tmp_path, monkeypatch):
+        """model_path is the dir above the registry's smplx/ folder (trailing slash)."""
+        model_file = tmp_path / "body_models" / "smplx" / "SMPLX_NEUTRAL.npz"
         monkeypatch.delenv("SLTK_SMPLFX_MODEL", raising=False)
 
-        cfg = _empty_fitter_cfg(gender="neutral")
         fitter = SMPLFXFitter.__new__(SMPLFXFitter)
-        fitter.config = cfg
-        with patch(_GWP_TARGET, return_value=None):
+        fitter.config = _empty_fitter_cfg(
+            segmentation_path="/seg", flame_masks_path="/m", flame_corr_path="/c"
+        )
+        with patch(_GWP_TARGET, return_value=model_file) as mock_gwp:
             fitter._resolve_weight_paths()
 
-        assert fitter.config.model_path == str(tmp_path / "smplfx") + "/"
-        assert fitter.config.gender == "neutral"
-
-    def test_neutral_fallback_when_requested_gender_missing(self, tmp_path, monkeypatch):
-        """When the requested gender file is absent, neutral is used as fallback."""
-        smplfx_smplx = tmp_path / "smplfx" / "smplx"
-        smplfx_smplx.mkdir(parents=True)
-        (smplfx_smplx / "SMPLX_NEUTRAL.npz").touch()  # only neutral present
-        monkeypatch.setattr(_WEIGHTS_DIR_TARGET, tmp_path)
-        monkeypatch.setattr(_CACHE_DIR_TARGET, lambda: tmp_path / "_empty_cache")
-        monkeypatch.delenv("SLTK_SMPLFX_MODEL", raising=False)
-
-        cfg = _empty_fitter_cfg(gender="female")  # female requested but absent
-        fitter = SMPLFXFitter.__new__(SMPLFXFitter)
-        fitter.config = cfg
-        with patch(_GWP_TARGET, return_value=None):
-            fitter._resolve_weight_paths()
-
-        assert fitter.config.gender == "neutral"  # updated to match found file
-        assert fitter.config.model_path == str(tmp_path / "smplfx") + "/"
+        assert fitter.config.model_path == str(tmp_path / "body_models") + "/"
+        mock_gwp.assert_any_call("smplx_model")
+        mock_gwp.assert_any_call("smplfx_flame_model")
 
     def test_missing_model_raises_file_not_found(self, tmp_path, monkeypatch):
         """FileNotFoundError when no SMPLX file exists anywhere."""
