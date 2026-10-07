@@ -182,6 +182,8 @@ sltk = [
     "data/annotations/schema/*.json",
     # Vertex-index asset loaded at runtime by sltk/extraction/smplfx_fitting.py
     "extraction/smplfx_deps/assets/*.json",
+    # Default download links for license-gated weights (sltk download-weights)
+    "weights/gated_download_links.yaml",
 ]
 
 [tool.black]
@@ -304,6 +306,8 @@ module = [
     "sacrebleu.*",
     "rouge_score.*",
     "nltk.*",
+    "yaml",
+    "requests",
 ]
 ignore_missing_imports = true
 follow_imports = "skip"
