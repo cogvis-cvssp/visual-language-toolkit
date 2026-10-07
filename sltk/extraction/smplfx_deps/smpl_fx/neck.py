@@ -2,12 +2,11 @@
 
 Every option is affine in the shape and expression coefficients, so it is applied once to the
 template, the SMPL-X shapedirs and the FLAME expr_dirs at construction, and posing is plain LBS.
-- linear: Maxim Ivashechkin's SMPL optim neck. The head is anchored (FLAME's shape and expression leave the
-  mean of the neck rings in place) and each ring lerps from SMPL-X (bottom ring) to FLAME by its index.
-- native: SMPL-X's own neck at FLAME's neck boundary, fading into the FLAME head by a smoothstep of
+- native (default): SMPL-X's own neck at FLAME's neck boundary, fading into the FLAME head by a smoothstep of
   geodesic distance (anchored as linear). Tuned in optimization_3dgs scripts.render.neck_smooth (band
   roughness vs native SMPL-X): 0.99x Laplacian, 0.91x p99 dihedral; the face mask moves <= 0.71 mm.
-- rings: the SMPL-X shape fades over the rings and is cleared above them (the SMPL-FX repo default).
+- linear: Maxim Ivashechkin's SMPL optim neck. The head is anchored (FLAME's shape and expression leave the
+  mean of the neck rings in place) and each ring lerps from SMPL-X (bottom ring) to FLAME by its index.
 """
 
 from __future__ import annotations
@@ -111,16 +110,6 @@ def bake_linear_neck(model: torch.nn.Module, shapedirs_native: torch.Tensor) -> 
         expr_dirs[ring] = t * model.expr_dirs[ring]
         shapedirs[ring] = (1 - t) * shapedirs_native[ring]
     model.expr_dirs, model.shapedirs = expr_dirs, shapedirs
-
-
-def bake_rings_neck(model: torch.nn.Module, shapedirs_native: torch.Tensor) -> None:
-    """The SMPL-X shape scales 0.9 -> 0.1 over the rings and is cleared on the rest of the head."""
-    shapedirs = model.shapedirs.clone()
-    for ratio, ring in zip(
-        np.linspace(0.9, 0.1, len(NECK_RINGS)), _ring_vertices(model.flame_corr)
-    ):
-        shapedirs[ring] = ratio * shapedirs_native[ring]
-    model.shapedirs = shapedirs
 
 
 def bake_native_neck(

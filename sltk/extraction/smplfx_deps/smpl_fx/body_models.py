@@ -23,7 +23,7 @@ from smplx.utils import FLAMEOutput, SMPLXOutput, Tensor, to_tensor
 
 from .body_configs import BodyModelConfig
 from .body_masks import FlameMask, Mask
-from .neck import NECK_RINGS, bake_linear_neck, bake_native_neck, bake_rings_neck
+from .neck import NECK_RINGS, bake_linear_neck, bake_native_neck
 from .teeth import add_teeth_to
 from .utils import SOKE_mapping, load_eyelids
 from .utils_3d import euler_angles_to_matrix, rotation_6d_to_matrix
@@ -41,7 +41,7 @@ for _name, _alias in (
     if not hasattr(np, _name):
         setattr(np, _name, _alias)
 
-NECK_BLENDS = ("linear", "native", "rings", "none")
+NECK_BLENDS = ("native", "linear", "none")
 POSES = (
     "global_orient",
     "body_pose",
@@ -365,7 +365,7 @@ class SMPLFX(SMPLX):
         ext_flame: str | None = None,
         add_teeth: bool = False,
         use_eyelids: bool = False,
-        neck_blend: str = "linear",
+        neck_blend: str = "native",
         corr_fname: str | None = None,
         v_mask_path_flame: str | None = None,
         with_mouth_interior: bool = False,
@@ -399,9 +399,9 @@ class SMPLFX(SMPLX):
         use_eyelids: bool, optional
             Use the Pixel3DMM eyelid blendshapes, driven by eyelid_params (default = False)
         neck_blend: str, optional
-            How the FLAME head joins the SMPL-X body, see SMPLFX.neck: 'linear' (Maxim Ivashechkin's
-            SMPL optim neck), 'native' (SMPL-X's own neck), 'rings' (the SMPL-FX repo default) or 'none'
-            (FLAME up to its neck boundary) (default = 'linear')
+            How the FLAME head joins the SMPL-X body, see SMPLFX.neck: 'native' (SMPL-X's own neck),
+            'linear' (Maxim Ivashechkin's SMPL optim neck) or 'none' (FLAME up to its neck boundary)
+            (default = 'native')
         corr_fname: str, optional
             FLAME -> SMPL-X vertex correspondence (default = model_path/flame_corr.npy)
         v_mask_path_flame: str, optional
@@ -417,7 +417,7 @@ class SMPLFX(SMPLX):
         """
         if "neck_blending" in kwargs:  # smplx would swallow it silently
             raise TypeError(
-                "neck_blending was replaced by neck_blend: False -> 'linear' (SMPL optim), True -> 'rings'"
+                "neck_blending was replaced by neck_blend: 'native' (default) or 'linear' (SMPL optim)"
             )
         if neck_blend not in NECK_BLENDS:
             raise ValueError(f"neck_blend must be one of {NECK_BLENDS}, got {neck_blend!r}")
@@ -547,8 +547,6 @@ class SMPLFX(SMPLX):
             bake_linear_neck(self, shapedirs_native)
         elif neck_blend == "native":
             bake_native_neck(self, v_native, shapedirs_native)
-        elif neck_blend == "rings":
-            bake_rings_neck(self, shapedirs_native)
 
         self.use_euler_angles = use_euler_angles
         self.euler_angles_convention = "ZYX"
