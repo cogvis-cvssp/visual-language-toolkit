@@ -929,8 +929,7 @@ class TestLabelPrecisionRecallF1:
 def _skip_if_bleurt_unusable() -> None:
     """Skip the calling test if bleurt_pytorch is absent or has broken transitive imports."""
     try:
-        import bleurt_pytorch  # noqa: F401
-        import bleurt_pytorch.score  # noqa: F401 — triggers the transformers transitive import
+        from bleurt_pytorch import BleurtForSequenceClassification  # noqa: F401 — what sltk imports
     except (ImportError, Exception) as exc:
         pytest.skip(f"bleurt_pytorch not usable: {exc}")
 
