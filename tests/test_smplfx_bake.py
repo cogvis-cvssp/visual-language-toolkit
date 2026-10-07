@@ -14,7 +14,10 @@ import pytest
 torch = pytest.importorskip("torch")
 pytest.importorskip("smplx")
 
-from sltk.extraction.smplfx_deps.smpl_fx.body_models import _mouth_plane_weights  # noqa: E402
+from sltk.extraction.smplfx_deps.smpl_fx.body_models import (  # noqa: E402
+    _mouth_plane_weights,
+    _to_rotmats,
+)
 from sltk.extraction.smplfx_deps.smpl_fx.neck import NECK_RINGS, bake_linear_neck  # noqa: E402
 
 
@@ -79,3 +82,13 @@ def test_mouth_plane_weights_match_bilinear_corners():
         ]
     )
     torch.testing.assert_close(_mouth_plane_weights(res_u, res_v).double() @ corners, expected)
+
+
+def test_axis_angle_batch_of_three_is_not_read_as_a_rotation():
+    """A (3, 3) pose is three axis-angle rows, not one rotation matrix."""
+    from smplx.lbs import batch_rodrigues
+
+    pose = 0.3 * torch.randn(3, 3, generator=torch.Generator().manual_seed(0))
+    expected = batch_rodrigues(pose).reshape(3, 1, 3, 3)
+    torch.testing.assert_close(_to_rotmats(pose, 1, 3, True, None), expected)
+    torch.testing.assert_close(_to_rotmats(expected, 1, 3, True, None), expected)

@@ -65,6 +65,23 @@ def _broadcast(batch_size: int, inputs: dict) -> dict:
     }
 
 
+def _to_rotmats(
+    pose: Tensor, joints: int, batch_size: int, pose2rot: bool, euler: str | None
+) -> Tensor:
+    """(B, J, 3, 3) rotations from 6D, Euler (`euler` convention) or axis-angle poses, or from rotations."""
+    if not pose2rot or (
+        pose.ndim > 2 and pose.shape[-2:] == (3, 3)
+    ):  # (3, 3) is also B=3 axis-angle
+        return pose.reshape(batch_size, joints, 3, 3)
+    if pose.shape[-1] == 6 * joints:
+        rotmats = rotation_6d_to_matrix(pose.reshape(-1, 6))
+    elif euler is not None:
+        rotmats = euler_angles_to_matrix(pose.reshape(-1, 3), euler)
+    else:
+        rotmats = batch_rodrigues(pose.reshape(-1, 3))
+    return rotmats.reshape(batch_size, joints, 3, 3)
+
+
 def _with_defaults(model: torch.nn.Module, inputs: dict) -> dict:
     """Fill the inputs left as None from the model's own parameters, as `smplx` does."""
     return {k: v if v is not None else getattr(model, k, None) for k, v in inputs.items()}
@@ -623,18 +640,10 @@ class SMPLFX(SMPLX):
             right_hand_pose=self.NUM_HAND_JOINTS,
         )
 
-        def to_rotmats(pose: Tensor, joints: int) -> Tensor:  # -> (B, J, 3, 3)
-            if not pose2rot or pose.shape[-2:] == (3, 3):
-                return pose.reshape(batch_size, joints, 3, 3)
-            if pose.shape[-1] == 6 * joints:
-                rotmats = rotation_6d_to_matrix(pose.reshape(-1, 6))
-            elif self.use_euler_angles:
-                rotmats = euler_angles_to_matrix(pose.reshape(-1, 3), self.euler_angles_convention)
-            else:
-                rotmats = batch_rodrigues(pose.reshape(-1, 3))
-            return rotmats.reshape(batch_size, joints, 3, 3)
-
-        rotmats = {k: to_rotmats(inputs[k], num_joints[k]) for k in POSES}
+        euler = self.euler_angles_convention if self.use_euler_angles else None
+        rotmats = {
+            k: _to_rotmats(inputs[k], num_joints[k], batch_size, pose2rot, euler) for k in POSES
+        }
         face = [inputs["shape"], inputs["expression"]]
         if self.FLAME.use_eyelids:
             face.append(
