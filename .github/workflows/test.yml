@@ -70,8 +70,8 @@ jobs:
         # A plain `pytest` is the default tier: `integration` (real datasets/weights)
         # and `gpu` (torch/CUDA) tests are deselected; they run in gpu-tests.yml,
         # where a missing dataset or CUDA device is also a failure. See docs/testing.md.
-        # Floor: ~57% measured without torch; raise it as coverage grows, never lower.
-        run: pytest --cov=sltk --cov-report=xml --cov-fail-under=55
+        # Floor: 66.6% measured on CI (no torch); raise it as coverage grows, never lower.
+        run: pytest --cov=sltk --cov-report=xml --cov-fail-under=65
       - name: Upload coverage
         uses: codecov/codecov-action@v4
         if: matrix.python-version == '3.11'
