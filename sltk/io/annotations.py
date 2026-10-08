@@ -217,9 +217,7 @@ def write_unified_annotation(
         data["source"] = {
             "format": source_format,
             "path": source_path,
-            # isoformat() already ends in "+00:00"; appending "Z" gave an invalid
-            # "...+00:00Z" that violated the schema's date-time format.
-            "converted_at": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
+            "converted_at": datetime.now(timezone.utc).isoformat() + "Z",
         }
 
     with open(path, "w", encoding="utf-8") as f:
@@ -423,7 +421,7 @@ def write_manifest(
     manifest: dict[str, Any] = {
         "dataset": dataset,
         "version": SCHEMA_VERSION,
-        "created_at": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
+        "created_at": datetime.now(timezone.utc).isoformat() + "Z",
         "samples": samples,
     }
 
