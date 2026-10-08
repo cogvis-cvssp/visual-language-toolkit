@@ -1,4 +1,4 @@
-# GPU integration tests (the `-m gpu` suite).
+# GPU + integration tests (the `-m "gpu or integration"` suites).
 #
 # REQUIRES A SELF-HOSTED GPU RUNNER registered with the 'gpu' label.
 # Until such a runner exists this workflow is effectively a NO-OP: GitHub will
@@ -6,6 +6,10 @@
 # matching runner. The hosted ubuntu-latest runners have no GPU, no torch+CUDA,
 # and none of the downloaded model weights these tests need, so they cannot run
 # here. See test.yml for the CPU suite, which runs `-m "not gpu"`.
+#
+# Skipped tests fail (tests/conftest.py), and a missing dataset or CUDA device is a
+# failure in these suites, never a skip: set the SLTK_TEST_*_ROOT variables (see
+# tests/integration/conftest.py) on the runner to point at the corpora.
 #
 # To enable: register a self-hosted runner with labels [self-hosted, gpu] that
 # has a CUDA-capable GPU, then trigger via the weekly schedule or manually from
@@ -34,6 +38,6 @@ jobs:
         # rtmpose/smplfx are intentionally omitted: they need a special
         # mim-based install (`mim install mmcv mmdet mmpose`) that pip cannot
         # resolve. Install those on the runner image separately if needed.
-        run: pip install -e ".[dev,wilor,nlf,teaser,metrics]"
-      - name: Run GPU tests
-        run: pytest -m gpu
+        run: pip install -e ".[test-gpu,wilor,nlf,teaser]"
+      - name: Run GPU and integration tests
+        run: pytest -m "gpu or integration" --no-cov

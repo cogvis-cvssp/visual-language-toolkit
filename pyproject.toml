@@ -135,9 +135,31 @@ mesh-viz = [
 dev = [
     "pytest>=7.0.0",
     "pytest-cov>=4.0.0",
+    # Reference implementation the WER parity tests compare against.
+    "jiwer>=3.0.0",
     "black==26.3.1",
     "ruff==0.14.11",
     "mypy>=1.0.0",
+]
+
+# Everything the default (CI) tier imports; no torch. Skipped tests are failures
+# (see tests/conftest.py), so a missing dependency here fails CI instead of
+# silently hiding tests.
+test = [
+    "signlangtk[dev,metrics,analysis,validation,tables,mediapipe,mesh-viz]",
+    "scikit-image>=0.21.0",
+    # Without it jsonschema silently ignores "format": "date-time".
+    "rfc3339-validator>=0.1.4",
+]
+
+# Adds what the `gpu` tier needs (torch and the model stacks). Used by the GPU
+# runner and by contributors running `pytest -m gpu` on a CUDA machine.
+test-gpu = [
+    "signlangtk[test,torch,indexing]",
+    "smplx>=0.1.28",
+    # smplfx_deps/utils.py imports matplotlib and pykeops at module load.
+    "matplotlib>=3.5.0",
+    "pykeops>=2.1",
 ]
 
 # Documentation
@@ -319,7 +341,7 @@ addopts = "-v --cov=sltk --cov-config=pyproject.toml"
 markers = [
     "slow: marks tests as slow (deselect with '-m \"not slow\"')",
     "api: marks tests that test API endpoints",
-    "integration: marks integration tests",
+    "integration: needs real datasets/weights; deselected by default, run with -m integration (fails if data is missing)",
     "gpu: marks tests requiring GPU",
     "visualization: marks tests exercising visualization/overlay rendering",
 ]

@@ -1,0 +1,8 @@
+type,start_frame,end_frame,peak_frame,peak_value,prominence,width_ms,duration_ms,confidence,segment_baseline,data_index,tier,label
+blink,37,43,40,0.746223,0.332818,209.701,280.0,0.775764,0.296274,40,,
+blink,87,93,90,0.749138,0.331335,208.609,280.0,0.77659,0.296952,90,,
+blink,147,153,150,0.749134,0.3302,207.652,280.0,0.77732,0.296671,150,,
+nms,51,54,53,0.0611721,,,160.0,0.217424,,,MOUTH-MOVEMENT,mouth movement
+nms,92,134,114,0.124093,,,1720.0,0.209373,,,HEAD-SHAKE,shake
+nms,170,212,176,0.0952045,,,1720.0,0.185943,,,HEAD-NOD,nod
+nms,236,238,237,0.0622957,,,120.0,0.16912,,,MOUTH-MOVEMENT,mouth movement

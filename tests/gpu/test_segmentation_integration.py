@@ -20,7 +20,7 @@ import pytest
 
 torch = pytest.importorskip("torch")
 
-REPO_ROOT = Path(__file__).resolve().parent.parent
+REPO_ROOT = Path(__file__).resolve().parents[2]
 CHECKPOINT = Path(
     os.environ.get(
         "SLTK_SEGMENTOR_CKPT", REPO_ROOT / "sltk" / "weights" / "segmentor" / "segmentor_v2.ckpt"

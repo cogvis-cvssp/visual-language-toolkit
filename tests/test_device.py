@@ -16,7 +16,7 @@ try:
 except ImportError:
     HAS_TORCH = False
 
-requires_torch = pytest.mark.skipif(not HAS_TORCH, reason="torch not installed")
+requires_torch = pytest.mark.gpu  # torch tests are gpu-tier (docs/testing.md)
 
 
 @pytest.fixture(autouse=True)

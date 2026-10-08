@@ -24,7 +24,7 @@ def _check_mediapipe_available():
         return False
 
 
-requires_torch = pytest.mark.skipif(not _check_torch_available(), reason="torch not installed")
+requires_torch = pytest.mark.gpu  # torch tests are gpu-tier (docs/testing.md)
 
 
 # ---------------------------------------------------------------------------
@@ -310,7 +310,6 @@ class TestCropLipsFromVideo:
         assert bboxes.shape[0] == 0
 
     @pytest.mark.slow
-    @pytest.mark.skipif(not _check_mediapipe_available(), reason="mediapipe not installed")
     def test_synthetic_video(self, tmp_path):
         """End-to-end test with a small synthetic video and real MediaPipe."""
         import cv2

@@ -1,4 +1,4 @@
-"""Generate the IPN reference fixture used by ``tests/test_indexing.py``.
+"""Generate the IPN reference fixture used by ``tests/gpu/test_indexing.py``.
 
 Runs the **original** ``ipn`` package (not the SLTK port) to produce a small,
 fully-reproducible reference: a random-init model (fixed torch seed) scored on

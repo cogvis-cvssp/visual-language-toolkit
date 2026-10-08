@@ -332,41 +332,59 @@ class TestResolveWeightPaths:
             fitter._resolve_weight_paths()
         assert fitter.config.model_path == str(tmp_path) + "/"
 
-    def test_neutral_model_found_in_bundled_dir(self, tmp_path, monkeypatch):
-        """SMPLX_NEUTRAL.npz in the bundled weights dir is resolved correctly."""
-        smplfx_smplx = tmp_path / "smplfx" / "smplx"
-        smplfx_smplx.mkdir(parents=True)
-        (smplfx_smplx / "SMPLX_NEUTRAL.npz").touch()
-        monkeypatch.setattr(_WEIGHTS_DIR_TARGET, tmp_path)
-        monkeypatch.setattr(_CACHE_DIR_TARGET, lambda: tmp_path / "_empty_cache")
-        monkeypatch.delenv("SLTK_SMPLFX_MODEL", raising=False)
+    @staticmethod
+    def _registry_with_stub_model(tmp_path):
+        """A get_weight_path stand-in that "finds" a stub SMPLX_NEUTRAL.npz.
 
-        cfg = _empty_fitter_cfg(gender="neutral")
+        The resolver delegates to the weights registry (``get_weight_path``), which
+        would otherwise hit the network. Stubbing it keeps the test offline while
+        still exercising the resolver's own logic (deriving ``model_path`` from the
+        resolved file, and fetching the FLAME model alongside it).
+        """
+        model = tmp_path / "body_models" / "smplx" / "SMPLX_NEUTRAL.npz"
+        model.parent.mkdir(parents=True)
+        model.touch()
+        calls = []
+
+        def fake_get_weight_path(name, custom_path=None):
+            calls.append(name)
+            return model if name == "smplx_model" else None
+
+        return fake_get_weight_path, calls
+
+    def test_neutral_model_resolved_via_registry(self, tmp_path, monkeypatch):
+        """model_path is the dir *above* the resolved smplx/ folder, with a trailing
+        slash (the vendored SMPLX appends 'smplx/'), and FLAME is fetched too."""
+        monkeypatch.delenv("SLTK_SMPLFX_MODEL", raising=False)
+        fake, calls = self._registry_with_stub_model(tmp_path)
+
         fitter = SMPLFXFitter.__new__(SMPLFXFitter)
-        fitter.config = cfg
-        with patch(_GWP_TARGET, return_value=None):
+        fitter.config = _empty_fitter_cfg(gender="neutral")
+        with patch(_GWP_TARGET, side_effect=fake):
             fitter._resolve_weight_paths()
 
-        assert fitter.config.model_path == str(tmp_path / "smplfx") + "/"
+        assert fitter.config.model_path == str(tmp_path / "body_models") + "/"
         assert fitter.config.gender == "neutral"
+        assert "smplfx_flame_model" in calls
 
-    def test_neutral_fallback_when_requested_gender_missing(self, tmp_path, monkeypatch):
-        """When the requested gender file is absent, neutral is used as fallback."""
-        smplfx_smplx = tmp_path / "smplfx" / "smplx"
-        smplfx_smplx.mkdir(parents=True)
-        (smplfx_smplx / "SMPLX_NEUTRAL.npz").touch()  # only neutral present
-        monkeypatch.setattr(_WEIGHTS_DIR_TARGET, tmp_path)
-        monkeypatch.setattr(_CACHE_DIR_TARGET, lambda: tmp_path / "_empty_cache")
+    def test_registry_model_is_neutral_only_gender_not_rewritten(self, tmp_path, monkeypatch):
+        """The registry only provides the neutral model (see sltk.extraction.body_models:
+        other genders need an explicit model_path). The resolver must not silently
+        rewrite the requested gender; asking for a non-neutral gender with only the
+        neutral model is the caller's responsibility to resolve via model_path.
+
+        Replaces the pre-#46 test that expected a neutral fallback, which the
+        refactor removed deliberately."""
         monkeypatch.delenv("SLTK_SMPLFX_MODEL", raising=False)
+        fake, _ = self._registry_with_stub_model(tmp_path)
 
-        cfg = _empty_fitter_cfg(gender="female")  # female requested but absent
         fitter = SMPLFXFitter.__new__(SMPLFXFitter)
-        fitter.config = cfg
-        with patch(_GWP_TARGET, return_value=None):
+        fitter.config = _empty_fitter_cfg(gender="female")
+        with patch(_GWP_TARGET, side_effect=fake):
             fitter._resolve_weight_paths()
 
-        assert fitter.config.gender == "neutral"  # updated to match found file
-        assert fitter.config.model_path == str(tmp_path / "smplfx") + "/"
+        assert fitter.config.gender == "female"
+        assert fitter.config.model_path == str(tmp_path / "body_models") + "/"
 
     def test_missing_model_raises_file_not_found(self, tmp_path, monkeypatch):
         """FileNotFoundError when no SMPLX file exists anywhere."""

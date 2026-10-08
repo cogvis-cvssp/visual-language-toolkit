@@ -53,15 +53,25 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
+          # Reuse downloaded wheels between runs; the key changes with pyproject.toml.
+          cache: pip
+          cache-dependency-path: pyproject.toml
       - name: Install dependencies
-        run: pip install -e ".[dev,analysis,metrics]"
+        # The `test` extra lists everything the default tier imports (no torch:
+        # torch-dependent tests are the gpu tier).
+        run: |
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg libgl1
+          pip install -e ".[test]"
+          python -m nltk.downloader wordnet omw-1.4
       - name: Run tests
-        # CI installs only [dev,analysis,metrics] (no torch/cv2/mediapipe), so the
-        # extraction/embedding/visualization modules are import-skipped and show 0%,
-        # pulling total coverage well below a full-env run. The 45% floor reflects that
-        # reduced surface; the full-env target is fail_under=65 in pyproject.toml, which
-        # a local run with all extras (~72%) clears. Raise this once CI installs torch-cpu.
-        run: pytest --cov=sltk --cov-report=xml --cov-fail-under=45 -m "not gpu"
+        # Skipped tests FAIL (tests/conftest.py): a test that cannot run is not a
+        # passing test, and silent skips hide regressions. A missing dependency
+        # therefore breaks this job instead of quietly shrinking the suite.
+        # A plain `pytest` is the default tier: `integration` (real datasets/weights)
+        # and `gpu` (torch/CUDA) tests are deselected; they run in gpu-tests.yml,
+        # where a missing dataset or CUDA device is also a failure. See docs/testing.md.
+        # Floor: ~57% measured without torch; raise it as coverage grows, never lower.
+        run: pytest --cov=sltk --cov-report=xml --cov-fail-under=55
       - name: Upload coverage
         uses: codecov/codecov-action@v4
         if: matrix.python-version == '3.11'

@@ -34,7 +34,7 @@ def _check_smplx():
 requires_mesh_deps = pytest.mark.skipif(
     not _check_mesh_deps(), reason="pyrender/trimesh not installed"
 )
-requires_smplx = pytest.mark.skipif(not _check_smplx(), reason="smplx not installed")
+requires_smplx = pytest.mark.gpu  # smplx needs torch: gpu tier (docs/testing.md)
 
 
 # ============================================================================

@@ -935,6 +935,7 @@ def _skip_if_bleurt_unusable() -> None:
         pytest.skip(f"bleurt_pytorch not usable: {exc}")
 
 
+@pytest.mark.integration  # downloads the BLEURT model
 class TestBleurtScore:
     """Tests for BLEURT learned metric."""
 
@@ -1108,6 +1109,7 @@ class TestMeteorScore:
 
 
 @pytest.mark.slow
+@pytest.mark.integration  # downloads a BERT model
 class TestBERTScoreMetric:
     """Tests for BERTScore metric."""
 

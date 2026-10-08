@@ -20,7 +20,7 @@ if not hasattr(torch.backends.cuda.matmul, "fp32_precision"):
 
 from tests._indexing_h5 import write_nlf_h5, write_wilor_h5  # noqa: E402
 
-FIXTURE_PATH = Path(__file__).parent / "fixtures" / "ipn_reference.npz"
+FIXTURE_PATH = Path(__file__).parents[1] / "fixtures" / "ipn_reference.npz"
 
 
 # ===========================================================================

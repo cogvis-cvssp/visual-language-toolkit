@@ -12,6 +12,130 @@ import numpy as np
 import pytest
 
 
+def pytest_addoption(parser):
+    parser.addoption(
+        "--allow-skips",
+        action="store_true",
+        default=False,
+        help="Let skipped tests stay skipped. By default a skip is a FAILURE: a test "
+        "that cannot run is not a passing test, and silent skips hide regressions. "
+        "Install the missing dependency, or mark the test `integration`/`gpu` so it "
+        "is excluded from the default run and fails if its requirements are absent.",
+    )
+    parser.addoption(
+        "--update-snapshots",
+        action="store_true",
+        default=False,
+        help="Rewrite tests/snapshots/ expected files from the current output instead of "
+        "comparing against them. Review the resulting diff before committing.",
+    )
+
+
+@pytest.fixture
+def snapshot(request):
+    """Compare text output against ``tests/snapshots/<name>`` (see tests/_snapshot.py)."""
+    from tests._snapshot import Snapshot
+
+    return Snapshot(update=request.config.getoption("--update-snapshots"))
+
+
+@pytest.hookimpl(hookwrapper=True)
+def pytest_runtest_makereport(item, call):
+    outcome = yield
+    report = outcome.get_result()
+    if (
+        report.skipped
+        and not hasattr(report, "wasxfail")
+        and not item.config.getoption("--allow-skips")
+    ):
+        reason = report.longrepr[2] if isinstance(report.longrepr, tuple) else report.longrepr
+        report.outcome = "failed"
+        report.longrepr = f"Skipped tests are failures (use --allow-skips to override): {reason}"
+
+
+@pytest.hookimpl(hookwrapper=True)
+def pytest_make_collect_report(collector):
+    """Module-level skips (``importorskip`` / ``allow_module_level``) happen at collection."""
+    outcome = yield
+    report = outcome.get_result()
+    if report.skipped and not collector.config.getoption("--allow-skips"):
+        reason = report.longrepr[2] if isinstance(report.longrepr, tuple) else report.longrepr
+        report.outcome = "failed"
+        report.longrepr = f"Skipped tests are failures (use --allow-skips to override): {reason}"
+
+
+@pytest.fixture(autouse=True)
+def _seed_global_rngs():
+    """Seed the global RNGs before every test, so tests that still use
+    ``np.random.*`` / ``random.*`` are reproducible and order-independent.
+    New tests should use ``np.random.default_rng(seed)`` (see docs/testing.md)."""
+    import random
+    import sys
+
+    random.seed(0)
+    np.random.seed(0)
+    # Seed torch only if a test module already imported it: importing it here
+    # would mask lazy-import bugs for every in-process test.
+    torch = sys.modules.get("torch")
+    if torch is not None:
+        torch.manual_seed(0)
+
+
+# Tiers excluded from a plain ``pytest`` run (see docs/testing.md).
+OPT_IN_TIERS = ("integration", "gpu")
+
+
+GPU_DIR = Path(__file__).parent / "gpu"
+
+
+def pytest_ignore_collect(collection_path, config):
+    """Don't even import ``tests/gpu/`` unless the gpu tier is selected: its modules
+    import torch at module level, and CI does not install torch."""
+    if "gpu" in (config.getoption("markexpr") or ""):
+        return None
+    if collection_path == GPU_DIR or GPU_DIR in collection_path.parents:
+        return True
+    return None
+
+
+def pytest_collection_modifyitems(config, items):
+    """Deselect opt-in tiers unless the -m expression names them.
+
+    ``integration`` (real datasets/weights) and ``gpu`` (CUDA) tests must not run in
+    the default tier, and must not show up as skips either. Select them with
+    ``-m integration`` / ``-m gpu``; inside those runs a missing requirement fails.
+
+    Everything under ``tests/gpu/`` is marked ``gpu`` (those modules import torch at
+    module level; see ``pytest_ignore_collect``).
+    """
+    for item in items:
+        if GPU_DIR in item.path.parents:
+            item.add_marker(pytest.mark.gpu)
+
+    markexpr = config.getoption("markexpr") or ""
+    excluded = [tier for tier in OPT_IN_TIERS if tier not in markexpr]
+    if not excluded:
+        return
+    kept, dropped = [], []
+    for item in items:
+        (dropped if any(t in item.keywords for t in excluded) else kept).append(item)
+    if dropped:
+        config.hook.pytest_deselected(items=dropped)
+        items[:] = kept
+
+
+def pytest_runtest_setup(item):
+    """A selected ``gpu`` test without CUDA fails with a clear message."""
+    if "gpu" not in item.keywords:
+        return
+    try:
+        import torch
+    except ImportError:
+        pytest.fail("gpu test requires torch with CUDA; torch is not installed", pytrace=False)
+    if not torch.cuda.is_available():
+        pytest.fail("gpu test requires a CUDA device; none is available", pytrace=False)
+
+
 @pytest.fixture
 def sample_poses():
     """Generate random pose data for testing (T, N, C format)."""
