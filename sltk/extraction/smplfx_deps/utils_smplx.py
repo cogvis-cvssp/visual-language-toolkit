@@ -92,7 +92,7 @@ def compute_normals_diff(vertices, faces, eps=1e-6):
 
 	return vertex_normals, face_normals
 
-def convertSMPLX2SMPLFXKwargs(kwargs, num_betas_flame=100, v_mask_path_flame=None, corr_fname=None):
+def convertSMPLX2SMPLFXKwargs(kwargs, num_betas_flame=100, v_mask_path_flame=None, corr_fname=None, flame_version='2020'):
 	kwargs['gender'] = 'neutral'
 	kwargs['ext'] = 'pkl'
 	# FLAME mask and SMPL-X<->FLAME correspondence paths. When the caller resolves
@@ -107,6 +107,8 @@ def convertSMPLX2SMPLFXKwargs(kwargs, num_betas_flame=100, v_mask_path_flame=Non
 	kwargs['with_mouth_interior'] = True
 	kwargs['mount_interior_resolution_u'] = 10
 	kwargs['mount_interior_resolution_v'] = 20
+	if flame_version != '2020':  # 2020 outputs keep the kwargs older readers know
+		kwargs['flame_version'] = flame_version
 	return kwargs
 
 

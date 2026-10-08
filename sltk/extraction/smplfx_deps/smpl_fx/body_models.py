@@ -220,10 +220,14 @@ class FLAME(_FromConfig, smplx.FLAME):
         v_mask_path: str | None = None,
         gender: str = "neutral",
         ext: str = "pkl",
+        version: str = "2020",
         **kwargs,
     ) -> None:
         kwargs["create_betas"] = True  # zero betas by default, even when a config passes None
+        # FLAME 2023 shares the 2020 topology and skinning; smplx reads FLAME_{GENDER}.{ext}, so 2023 is FLAME_NEUTRAL_2023
+        gender = gender if version == "2020" else f"{gender}_{version}"
         super().__init__(model_path, gender=gender, ext=ext, **kwargs)
+        self.version = version
         model_dir = Path(model_path if osp.isdir(model_path) else osp.dirname(model_path))
         self.neck_rings = NECK_RINGS
 
@@ -368,6 +372,7 @@ class SMPLFX(SMPLX):
         neck_blend: str = "native",
         corr_fname: str | None = None,
         v_mask_path_flame: str | None = None,
+        flame_version: str = "2020",
         with_mouth_interior: bool = False,
         mount_interior_resolution_u: int = 10,
         mount_interior_resolution_v: int = 20,
@@ -406,6 +411,9 @@ class SMPLFX(SMPLX):
             FLAME -> SMPL-X vertex correspondence (default = model_path/flame_corr.npy)
         v_mask_path_flame: str, optional
             FLAME region masks (FLAME_masks.pkl), needed for the teeth (default = None)
+        flame_version: str, optional
+            '2020' (FLAME_{GENDER_FLAME}.{ext_flame}) or '2023' (FLAME_{GENDER_FLAME}_2023.{ext_flame}); see
+            smplx_opt/flame_versions.py to convert parameters between them (default = '2020')
         with_mouth_interior: bool, optional
             Close the mouth with two planes of skinned vertices; needs add_teeth (default = False)
         mount_interior_resolution_u, mount_interior_resolution_v: int, optional
@@ -457,6 +465,7 @@ class SMPLFX(SMPLX):
                 dtype=dtype_flame or dtype,
                 add_teeth=add_teeth,
                 v_mask_path=v_mask_path_flame,
+                version=flame_version,
             )
         )
         self.flame_corr = np.load(corr_fname or osp.join(model_path, "flame_corr.npy"))

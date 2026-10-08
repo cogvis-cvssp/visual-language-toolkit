@@ -89,6 +89,10 @@ class SMPLFXFittingConfig:
     segmentation_path: str | None = None
     flame_masks_path: str | None = None
     flame_corr_path: str | None = None
+    # FLAME of the SMPL-FX head: "2020" (FLAME_NEUTRAL.pkl) or "2023" (FLAME_NEUTRAL_2023.pkl, resolved
+    # as smplfx_flame2023_model). TEASER's FLAME 2020 parameters are converted linearly to 2023 (~0.6 mm
+    # mean face vertex error, see smplfx_deps/flame_versions.py); outputs record the version they used.
+    flame_version: str = "2020"
     # Gently refine the WiLoR hand poses during fitting. The original pipeline
     # does this by default (optimize_hands_lr=1e-5) with MANO anatomical
     # constraints. Set False to freeze hands at the WiLoR init.
@@ -215,6 +219,7 @@ class SMPLFXFitter:
             num_betas_flame=num_betas_flame,
             v_mask_path_flame=cfg.flame_masks_path,
             corr_fname=cfg.flame_corr_path,
+            flame_version=cfg.flame_version,
         )
 
     @staticmethod
@@ -284,6 +289,8 @@ class SMPLFXFitter:
                     # body_models/flame/ alongside the SMPL-X model we just
                     # resolved. (ensure_weights only downloads what's missing.)
                     get_weight_path("smplfx_flame_model")
+                    if cfg.flame_version == "2023":
+                        get_weight_path("smplfx_flame2023_model")
                 else:
                     raise FileNotFoundError(
                         "SMPLX model not found. "
@@ -353,6 +360,7 @@ class SMPLFXFitter:
         from .smplfx_deps.extraction_utils import (
             replaceKeypointsWeightsWithHandModelSuccess,
         )
+        from .smplfx_deps.flame_versions import convertFLAMEParams
         from .smplfx_deps.h5_processing_ref import (
             getBBsFrom2DPoses,
             h5_load_mano,
@@ -449,6 +457,13 @@ class SMPLFXFitter:
             max_expression_norm=cfg.max_expression_norm_teaser,
             num_frames=data_wilor.data["_attrs"]["num_frames"],
             rtm_face_bbs=face_bbs,
+        )
+        # TEASER is FLAME 2020; other face inputs record their version
+        data_teaser["flame"] = convertFLAMEParams(
+            data_teaser["flame"],
+            cfg.model_path,
+            str(data_teaser["meta"].get("flame_version", "2020")),
+            cfg.flame_version,
         )
         logger.info("Loading NLF body (RTM-matched) from %s", nlf_h5)
         data_nlf = h5_load_smpl(

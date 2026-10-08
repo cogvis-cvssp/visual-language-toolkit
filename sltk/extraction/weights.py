@@ -63,6 +63,7 @@ ENV_OVERRIDES = {
     "flame_indices": "SLTK_FLAME_INDICES",
     "smplfx_model": "SLTK_SMPLFX_MODEL",
     "smplfx_flame_model": "SLTK_SMPLFX_FLAME_MODEL",
+    "smplfx_flame2023_model": "SLTK_SMPLFX_FLAME2023_MODEL",
     "smplfx_segmentation": "SLTK_SMPLFX_SEGMENTATION",
     "smplfx_flame_masks": "SLTK_SMPLFX_FLAME_MASKS",
     "smplfx_flame_corr": "SLTK_SMPLFX_FLAME_CORR",
@@ -124,6 +125,9 @@ WEIGHT_PATHS_RELATIVE = {
     # HF repo and can be auto-downloaded. The vendored SMPLFX loads it as
     # <model_path>/flame/FLAME_NEUTRAL.pkl, matching this cache-relative path.
     "smplfx_flame_model": "body_models/flame/FLAME_NEUTRAL.pkl",
+    # FLAME 2023 for SMPLFXFittingConfig.flame_version="2023": the 2023 pickle without chumpy, same keys
+    # as FLAME_NEUTRAL.pkl. Not on HF (licence unchecked): place it in the cache or set the env override.
+    "smplfx_flame2023_model": "body_models/flame/FLAME_NEUTRAL_2023.pkl",
     "smplfx_flame_masks": "body_models/flame/FLAME_masks.pkl",
     "smplfx_flame_corr": "body_models/shared/SMPL-X__FLAME_vertex_ids.npy",
     "smplfx_segmentation": "body_models/shared/smplx_vert_segmentation.json",
@@ -264,6 +268,7 @@ WEIGHT_DESCRIPTIONS = {
     # SMPLFX
     "smplfx_model": "SMPLX neutral body model for SMPLFX fitting",
     "smplfx_flame_model": "FLAME neutral face model (PKL) for SMPLFX fitting (auto-downloaded)",
+    "smplfx_flame2023_model": "FLAME 2023 face model (PKL) for SMPLFX fitting with flame_version='2023'",
     "smplfx_segmentation": "SMPLX vertex segmentation JSON for collision detection",
     "smplfx_flame_masks": "FLAME vertex masks (PKL) for SMPLFX face fitting",
     "smplfx_flame_corr": "SMPLX-to-FLAME correspondence mapping (NPY)",
