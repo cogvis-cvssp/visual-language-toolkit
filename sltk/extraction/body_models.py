@@ -159,7 +159,6 @@ class SMPLFX(_VendoredSMPLFX):
                 "batch_size": batch_size,
                 "flat_hand_mean": flat_hand_mean,
                 "use_euler_angles": use_euler_angles,
-                "gender_flame": "generic",
                 "ext_flame": "pkl",
                 **kwargs,
             },

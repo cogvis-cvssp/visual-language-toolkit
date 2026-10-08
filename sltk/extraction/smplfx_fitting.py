@@ -210,7 +210,6 @@ class SMPLFXFitter:
                 "batch_size": 1,
                 "flat_hand_mean": True,
                 "use_euler_angles": True,
-                "gender_flame": "generic",
                 "ext_flame": "pkl",
             },
             num_betas_flame=num_betas_flame,
