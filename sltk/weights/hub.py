@@ -31,30 +31,145 @@ HF_REPO_ID = "cogvis-cvssp/vltk"
 
 # License-gated models that cannot be auto-downloaded from HF.
 # Users must register and download these from the official sites.
-LICENSE_GATED_MODELS: dict[str, dict[str, str]] = {
+#
+# ``archives`` drives the credentialed auto-download path in
+# :mod:`sltk.weights.gated` (``sltk download-weights <model>``).  A model is one
+# or more archives, each keyed by the name used in the links YAML:
+#
+#     "<archive_key>": {
+#         "auth": bool,          # True  -> POST the portal login (download.php)
+#                                # False -> plain GET (public direct download)
+#         "extract_map": {       # member basename -> cache-relative destination
+#             "<basename>": "body_models/.../<file>",
+#         },
+#     }
+#
+# The links YAML supplies each archive's URL (a flat ``model: url`` entry is
+# treated as a single archive keyed by the model name).  Members are matched by
+# basename, so the archive's internal folder depth does not matter.  Destinations
+# follow the ``WEIGHT_PATHS_RELATIVE`` layout so the normal resolver finds them.
+# Models without ``archives`` can only be placed manually (see
+# :func:`print_license_model_instructions`).
+LICENSE_GATED_MODELS: dict[str, dict] = {
     "mano": {
         "name": "MANO hand model",
         "url": "https://mano.is.tue.mpg.de",
         "files": "MANO_LEFT.pkl, MANO_RIGHT.pkl",
         "env_var": "SLTK_MANO_DIR",
         "default_path": "body_models/mano",
+        "archives": {
+            # mano_v1_2.zip -> mano_v1_2/models/MANO_{LEFT,RIGHT}.pkl
+            "mano": {
+                "auth": True,
+                "extract_map": {
+                    "MANO_LEFT.pkl": "body_models/mano/MANO_LEFT.pkl",
+                    "MANO_RIGHT.pkl": "body_models/mano/MANO_RIGHT.pkl",
+                },
+            },
+        },
     },
     "smplx": {
         "name": "SMPL-X body model",
         "url": "https://smpl-x.is.tue.mpg.de",
-        "files": "SMPLX_NEUTRAL.npz",
+        "files": (
+            "SMPLX_NEUTRAL.npz, SMPLX_NEUTRAL.pkl, MANO_SMPLX_vertex_ids.pkl, "
+            "SMPL-X__FLAME_vertex_ids.npy, smplx_vert_segmentation.json"
+        ),
         "env_var": "SLTK_SMPLX_MODEL",
         "default_path": "body_models/smplx/SMPLX_NEUTRAL.npz",
+        "archives": {
+            # models_smplx_v1_1.zip -> models/smplx/SMPLX_*.{npz,pkl}; grab both the
+            # neutral .npz (SLTK's canonical model) and the .pkl (some loaders /
+            # the external smplx lib read the pickle form).
+            "smplx": {
+                "auth": True,
+                "extract_map": {
+                    "SMPLX_NEUTRAL.npz": "body_models/smplx/SMPLX_NEUTRAL.npz",
+                    "SMPLX_NEUTRAL.pkl": "body_models/smplx/SMPLX_NEUTRAL.pkl",
+                },
+            },
+            # smplx_mano_flame_correspondences.zip (gated, domain=smplx) -> the
+            # cross-model vertex-id maps consumed by EHM's SMPL-X decoder.
+            "correspondences": {
+                "auth": True,
+                "extract_map": {
+                    "MANO_SMPLX_vertex_ids.pkl": "body_models/shared/MANO_SMPLX_vertex_ids.pkl",
+                    "SMPL-X__FLAME_vertex_ids.npy": "body_models/shared/SMPL-X__FLAME_vertex_ids.npy",
+                },
+            },
+            # Per-vertex body-part segmentation — a public raw .json from the
+            # Meshcapade wiki (pinned commit), not an archive.
+            "vert_segmentation": {
+                "auth": False,
+                "dest": "body_models/shared/smplx_vert_segmentation.json",
+            },
+        },
     },
     "flame": {
         "name": "FLAME face model",
         "url": "https://flame.is.tue.mpg.de",
-        # Only TEASER's generic_model.pkl stays gated. FLAME_NEUTRAL.pkl and
-        # FLAME_masks.pkl (used by SMPLFX) are mirrored on HF and auto-download
-        # via the "smplfx" model group.
-        "files": "generic_model.pkl",
+        "files": (
+            "generic_model.pkl, FLAME_masks.pkl, mediapipe_landmark_embedding.npz, "
+            "l_eyelid.npy, r_eyelid.npy, flame_static_embedding.pkl, "
+            "landmark_embedding.npy, neck_rings.json"
+        ),
         "env_var": "SLTK_FLAME_ASSETS_DIR",
         "default_path": "body_models/flame",
+        # FLAME ships its assets across several downloads: the gated FLAME2020.zip
+        # (the model itself, behind the login) plus public direct downloads — the
+        # authors' file server (masks + mediapipe landmarks, zipped) and the
+        # pixel3dmm GitHub repo (the eyelid blendshapes, raw .npy files).  An
+        # archive spec is either ``extract_map`` (a ZIP) or ``dest`` (a raw file).
+        "archives": {
+            "flame_pkl": {
+                "auth": True,
+                # FLAME2020.zip ships one neutral model (generic_model.pkl). Keep
+                # it under its own name (TEASER's flame resolver requires exactly
+                # that) and also duplicate it as FLAME_GENERIC.pkl / FLAME_NEUTRAL.pkl
+                # (the names SMPLFX and downstream loaders expect).
+                "extract_map": {
+                    "generic_model.pkl": [
+                        "body_models/flame/generic_model.pkl",
+                        "body_models/flame/FLAME_GENERIC.pkl",
+                        "body_models/flame/FLAME_NEUTRAL.pkl",
+                    ],
+                },
+            },
+            "flame_masks": {
+                "auth": False,
+                "extract_map": {"FLAME_masks.pkl": "body_models/flame/FLAME_masks.pkl"},
+            },
+            "mediapipe_landmarks": {
+                "auth": False,
+                "extract_map": {
+                    "mediapipe_landmark_embedding.npz": (
+                        "body_models/shared/mediapipe_landmark_embedding.npz"
+                    ),
+                },
+            },
+            "l_eyelid": {"auth": False, "dest": "body_models/flame/l_eyelid.npy"},
+            "r_eyelid": {"auth": False, "dest": "body_models/flame/r_eyelid.npy"},
+            # Static landmark embedding — fetched from the vltk HF repo (public
+            # resolve URL). Consumed by the FLAME body model during SMPLFX fitting,
+            # so it must land in body_models/flame alongside the rest of the FLAME
+            # assets that `download-weights flame` installs.
+            "flame_static_embedding": {
+                "auth": False,
+                "dest": "body_models/flame/flame_static_embedding.pkl",
+            },
+            # Barycentric landmark embedding — public raw .npy from the DECA repo.
+            "landmark_embedding": {
+                "auth": False,
+                "dest": "body_models/flame/landmark_embedding.npy",
+            },
+            # Neck-ring vertex indices — from the vltk HF repo (public resolve URL).
+            # Mandatory for SMPLFX construction (the neck-blending path), so it must
+            # land in body_models/flame with the other FLAME assets.
+            "neck_rings": {
+                "auth": False,
+                "dest": "body_models/flame/neck_rings.json",
+            },
+        },
     },
 }
 
@@ -77,21 +192,17 @@ MODEL_FILES: dict[str, list[str]] = {
     "nlf": [
         "nlf/nlf_l_multi_0.3.2.torchscript",
         "nlf/yolov8x.pt",
-        # Cross-model correspondence assets consumed by EHM's SMPL-X decoder.
-        # Not license-gated, so they download from HF Hub.  A single copy lives
-        # in body_models/shared/ (previously duplicated under nlf/ and
-        # teaser/flame_assets/); FLAME eyelids come from body_models/flame/.
-        "body_models/shared/MANO_SMPLX_vertex_ids.pkl",
-        "body_models/shared/SMPL-X__FLAME_vertex_ids.npy",
         # SMPLX_to_J14.pkl lives NEXT TO the SMPL-X model in the vltk repo
         # (body_models/smplx/), not in shared/ — EHM's _shared() finds it there
         # via its smplx_assets_dir fallback, and the external smplx lib resolves
         # it relative to the model dir.
         "body_models/smplx/SMPLX_to_J14.pkl",
-        "body_models/shared/mediapipe_landmark_embedding.npz",
-        "body_models/shared/smplx_vert_segmentation.json",
-        "body_models/flame/l_eyelid.npy",
-        "body_models/flame/r_eyelid.npy",
+        # NOTE: the cross-model correspondence/segmentation assets consumed by
+        # EHM's SMPL-X decoder (MANO_SMPLX_vertex_ids.pkl,
+        # SMPL-X__FLAME_vertex_ids.npy, smplx_vert_segmentation.json) are NOT
+        # mirrored here — they come via `sltk download-weights smplx` (see
+        # LICENSE_GATED_MODELS["smplx"]). Likewise the FLAME eyelids and mediapipe
+        # landmarks come via `sltk download-weights flame`.
     ],
     "signrep": [
         "signrep/ckpt.pt",
@@ -101,21 +212,19 @@ MODEL_FILES: dict[str, list[str]] = {
     ],
     "teaser": [
         "teaser/Teaser.pt",
-        # FLAME face assets (non-gated) shared with EHM. Only TEASER's
-        # generic_model.pkl is provided by the user (see
-        # LICENSE_GATED_MODELS["flame"]); FLAME_masks.pkl auto-downloads via the
-        # "smplfx" group.
-        "body_models/flame/landmark_embedding.npy",
-        # Barycentric landmark embedding consumed by the FLAME body model
-        # (smplfx_deps/smpl_fx/body_models.py) during SMPLFX face fitting.
-        "body_models/flame/flame_static_embedding.pkl",
-        # Neck-ring vertex indices required by the SMPLFX neck-blending path
-        # (body_models.py builds self.neck_vertices from these; neck_blending is
-        # False by default, so this file is mandatory for SMPLFX construction).
+        # FLAME assets mirrored (non-gated) in the vltk HF repo, needed to build
+        # the FLAME body model (TEASER / SMPLFX). TeaserConfig.__post_init__
+        # ensure_weights("teaser")s these even when Teaser.pt is already cached,
+        # so `sltk extract teaser` fetches them. They are ALSO installed by
+        # `sltk download-weights flame` (same cache paths) for the SMPLFX flow,
+        # which never triggers a teaser download.
+        #   - neck_rings.json: neck-blending vertex indices (mandatory for SMPLFX)
+        #   - flame_static_embedding.pkl: static landmark barycentrics
         "body_models/flame/neck_rings.json",
-        "body_models/flame/l_eyelid.npy",
-        "body_models/flame/r_eyelid.npy",
-        "body_models/shared/mediapipe_landmark_embedding.npz",
+        "body_models/flame/flame_static_embedding.pkl",
+        # NOTE: the portal-sourced FLAME assets (generic_model.pkl, FLAME_masks.pkl,
+        # mediapipe_landmark_embedding.npz, l/r_eyelid.npy, landmark_embedding.npy)
+        # are NOT in this group — they come via `sltk download-weights flame`.
     ],
     "ipn": [
         "ipn/ipn-b/config.json",
@@ -123,16 +232,12 @@ MODEL_FILES: dict[str, list[str]] = {
         "ipn/ipn-m/config.json",
         "ipn/ipn-m/model.safetensors",
     ],
-    "smplfx": [
-        # FLAME neutral face model + vertex masks for SMPLFX fitting. Both are
-        # mirrored (non-gated) in the vltk HF repo — unlike TEASER's
-        # generic_model.pkl, which stays gated. FLAME_masks.pkl drives the
-        # lip/eye/face region indices built in SMPLFX.__init__ (self.FLAME.mask).
-        # The SMPL-X body model and SMPL-X↔FLAME correspondence it also needs come
-        # from the "nlf" group (body_models/smplx + body_models/shared).
-        "body_models/flame/FLAME_NEUTRAL.pkl",
-        "body_models/flame/FLAME_masks.pkl",
-    ],
+    # NOTE: there is no "smplfx" HF group any more. Everything SMPLFX needs is now
+    # portal-sourced via `sltk download-weights {flame,smplx}`:
+    #   - FLAME_NEUTRAL.pkl is generated from the FLAME2020 model (a copy of
+    #     generic_model.pkl made by the flame downloader),
+    #   - FLAME_masks.pkl is a gated FLAME asset,
+    #   - the SMPL-X model + SMPL-X↔FLAME correspondence come from the smplx group.
 }
 
 # Approximate download sizes per model group (MB)
@@ -143,7 +248,6 @@ MODEL_SIZES_MB: dict[str, float] = {
     "segmenter": 180.0,
     "teaser": 520.0,
     "ipn": 60.0,
-    "smplfx": 50.0,
 }
 
 # Map weight registry names (from weights.py) to model groups
@@ -158,7 +262,6 @@ WEIGHT_TO_MODEL: dict[str, str] = {
     "wilor_selected_hand_ver": "wilor",
     "nlf_model": "nlf",
     "nlf_detector": "nlf",
-    "smplfx_segmentation": "nlf",
     "signrep_checkpoint": "signrep",
     "segmenter": "segmenter",
     "segmenter_v2": "segmenter",
@@ -167,13 +270,12 @@ WEIGHT_TO_MODEL: dict[str, str] = {
     "ipn_b_weights": "ipn",
     "ipn_m_config": "ipn",
     "ipn_m_weights": "ipn",
-    # FLAME neutral model + vertex masks for SMPLFX — mirrored (non-gated) on HF,
-    # so unlike the gated generic_model.pkl they can be auto-downloaded.
-    "smplfx_flame_model": "smplfx",
-    "smplfx_flame_masks": "smplfx",
-    # nlf_smplx and wilor_mano_dir are NOT listed here — these are license-gated
-    # models from https://smpl-x.is.tue.mpg.de and https://mano.is.tue.mpg.de
-    # and cannot be auto-downloaded from HF Hub.
+    # SMPLFX weights (smplfx_flame_model/FLAME_NEUTRAL.pkl, smplfx_flame_masks,
+    # smplfx_segmentation) are NOT listed here, nor are nlf_smplx / wilor_mano_dir
+    # — they are license-gated / portal-sourced and fetched via
+    # `sltk download-weights {smplx,mano,flame}` (see LICENSE_GATED_MODELS), not
+    # from HF Hub.  (FLAME_NEUTRAL.pkl is a local copy of the FLAME2020 model made
+    # by the flame downloader.)
 }
 
 
@@ -374,6 +476,10 @@ def print_license_model_instructions(model: str) -> None:
         f"       export {info['env_var']}=/path/to/{info['files'].split(',')[0].strip()}",
         file=sys.stderr,
     )
+    if info.get("archives"):
+        print("", file=sys.stderr)
+        print("  Already registered? Let SLTK fetch it for you:", file=sys.stderr)
+        print(f"       sltk download-weights {model}", file=sys.stderr)
     print(f"{'=' * 60}\n", file=sys.stderr)
 
 

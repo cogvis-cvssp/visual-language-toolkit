@@ -29,6 +29,7 @@ dependencies = [
     "defusedxml>=0.7.0",
     "nltk>=3.8.0",
     "huggingface_hub>=0.20.0",
+    "requests>=2.28.0",
 ]
 
 [project.optional-dependencies]
@@ -182,6 +183,8 @@ sltk = [
     "data/annotations/schema/*.json",
     # Vertex-index asset loaded at runtime by sltk/extraction/smplfx_fitting.py
     "extraction/smplfx_deps/assets/*.json",
+    # Default download links for license-gated weights (sltk download-weights)
+    "weights/gated_download_links.yaml",
 ]
 
 [tool.black]
@@ -304,6 +307,8 @@ module = [
     "sacrebleu.*",
     "rouge_score.*",
     "nltk.*",
+    "yaml",
+    "requests",
 ]
 ignore_missing_imports = true
 follow_imports = "skip"

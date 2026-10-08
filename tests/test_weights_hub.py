@@ -56,7 +56,12 @@ class TestWeightRegistries:
         # Hub registries
         assert "teaser" in MODEL_FILES
         assert "teaser/Teaser.pt" in MODEL_FILES["teaser"]
-        assert any("l_eyelid.npy" in f for f in MODEL_FILES["teaser"])
+        # HF-mirrored FLAME assets that TEASER needs are in the teaser group.
+        assert "body_models/flame/neck_rings.json" in MODEL_FILES["teaser"]
+        assert "body_models/flame/flame_static_embedding.pkl" in MODEL_FILES["teaser"]
+        # The portal-sourced FLAME assets are NOT in the teaser group.
+        assert not any("eyelid" in f for f in MODEL_FILES["teaser"])
+        assert not any("landmark_embedding" in f for f in MODEL_FILES["teaser"])
         assert "teaser" in MODEL_SIZES_MB
         assert MODEL_SIZES_MB["teaser"] == 520.0
         assert "teaser" in MODEL_ENV_VARS

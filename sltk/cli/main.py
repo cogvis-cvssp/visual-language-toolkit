@@ -30,6 +30,7 @@ from sltk.cli.commands import (
     annotation_info,
     convert,
     convert_annotations,
+    download_weights,
     evaluate,
     extract,
     formats,
@@ -118,6 +119,7 @@ main.add_command(spot)
 main.add_command(nms)
 main.add_command(smplfx)
 main.add_command(pipeline)
+main.add_command(download_weights)
 
 
 if __name__ == "__main__":

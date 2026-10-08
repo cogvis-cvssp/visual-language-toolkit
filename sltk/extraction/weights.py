@@ -124,6 +124,9 @@ WEIGHT_PATHS_RELATIVE = {
     # HF repo and can be auto-downloaded. The vendored SMPLFX loads it as
     # <model_path>/flame/FLAME_NEUTRAL.pkl, matching this cache-relative path.
     "smplfx_flame_model": "body_models/flame/FLAME_NEUTRAL.pkl",
+    # FLAME_masks.pkl is a gated FLAME asset, fetched from the FLAME portal via
+    # `sltk download-weights flame` (not mirrored on HF). It still resolves from
+    # this cache-relative path once downloaded.
     "smplfx_flame_masks": "body_models/flame/FLAME_masks.pkl",
     "smplfx_flame_corr": "body_models/shared/SMPL-X__FLAME_vertex_ids.npy",
     "smplfx_segmentation": "body_models/shared/smplx_vert_segmentation.json",

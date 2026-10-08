@@ -23,12 +23,14 @@ from sltk.cli.commands.nms import nms
 from sltk.cli.commands.pipeline import pipeline
 from sltk.cli.commands.segment import segment, spot
 from sltk.cli.commands.smplfx import smplfx
+from sltk.cli.commands.weights import download_weights
 
 __all__ = [
     "annotation_formats",
     "annotation_info",
     "convert",
     "convert_annotations",
+    "download_weights",
     "evaluate",
     "extract",
     "formats",
