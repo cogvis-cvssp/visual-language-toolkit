@@ -25,7 +25,7 @@ torch = pytest.importorskip("torch")
 
 pytest.skip("SignRep integration tests temporarily disabled", allow_module_level=True)
 
-REPO_ROOT = Path(__file__).resolve().parent.parent
+REPO_ROOT = Path(__file__).resolve().parents[2]
 SAMPLE_DIR = REPO_ROOT / "sample-data"
 
 # Bundled sample assets (overridable via env vars to point at a larger corpus).

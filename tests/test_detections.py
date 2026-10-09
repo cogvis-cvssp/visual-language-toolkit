@@ -122,6 +122,7 @@ def test_legacy_sweep_is_lossless(tmp_path):
     assert "cam" in det.params and det.params["cam"].shape == (3, 2, 3)
 
 
+@pytest.mark.gpu
 def test_canonical_resave_round_trips_consumers(tmp_path):
     """A legacy file re-saved as canonical must read back identically AND yield
     identical segmenter features — proving consumers work on canonical output."""

@@ -108,7 +108,7 @@ class TestMediaPipeExtractor:
         assert not extractor.is_initialized
 
     @pytest.mark.slow
-    @pytest.mark.skipif(not _check_mediapipe_available(), reason="MediaPipe not installed")
+    @pytest.mark.integration  # downloads MediaPipe .task models
     def test_extractor_load_model(self):
         """Test loading MediaPipe model."""
         from sltk.extraction.mediapipe import MediaPipeExtractor
@@ -120,7 +120,7 @@ class TestMediaPipeExtractor:
         extractor.close()
 
     @pytest.mark.slow
-    @pytest.mark.skipif(not _check_mediapipe_available(), reason="MediaPipe not installed")
+    @pytest.mark.integration  # downloads MediaPipe .task models
     def test_extract_from_frames(self):
         """Test extraction from numpy frames."""
         from sltk.extraction.mediapipe import MediaPipeConfig, MediaPipeExtractor
@@ -171,19 +171,40 @@ class TestWiLoRExtractor:
         assert extractor.output_format == "wilor"
         assert not extractor.is_initialized
 
-    def test_bundled_weights_resolved(self):
-        """Test that bundled weights are automatically resolved."""
-        from sltk.extraction.weights import get_weight_path
+    def test_bundled_weights_resolved(self, tmp_path):
+        """Unset checkpoint/detector paths are filled in from the weights registry.
+
+        The registry is stubbed with stub files so this runs without the real
+        (large, separately downloaded) weights and without network access.
+        """
+        from unittest.mock import patch
+
         from sltk.extraction.wilor import WiLoRConfig
 
-        bundled_checkpoint = get_weight_path("wilor_checkpoint")
-        if not bundled_checkpoint:
-            pytest.skip("WiLoR bundled weights not available")
+        ckpt, det = tmp_path / "wilor_final.ckpt", tmp_path / "detector.pt"
+        ckpt.touch()
+        det.touch()
+        registry = {"wilor_checkpoint": ckpt, "wilor_detector": det}
 
-        config = WiLoRConfig()
-        assert config.checkpoint_path is not None, "Checkpoint should be auto-resolved"
-        assert config.detector_path is not None, "Detector should be auto-resolved"
-        assert config.checkpoint_path == str(bundled_checkpoint)
+        with patch(
+            "sltk.extraction.weights.get_weight_path",
+            side_effect=lambda name, custom_path=None: registry.get(name),
+        ):
+            config = WiLoRConfig()
+
+        assert config.checkpoint_path == str(ckpt)
+        assert config.detector_path == str(det)
+
+    def test_explicit_checkpoint_path_not_overridden(self, tmp_path):
+        from unittest.mock import patch
+
+        from sltk.extraction.wilor import WiLoRConfig
+
+        mine = tmp_path / "mine.ckpt"
+        mine.touch()
+        with patch("sltk.extraction.weights.get_weight_path", return_value=tmp_path / "other"):
+            config = WiLoRConfig(checkpoint_path=str(mine))
+        assert config.checkpoint_path == str(mine)
 
     def test_merge_batch_results_empty_has_full_schema(self):
         """Empty merge must include the mano subgroup and all top-level keys."""
@@ -198,6 +219,7 @@ class TestWiLoRExtractor:
             assert sub in merged["mano"], f"missing mano/{sub}"
             assert merged["mano"][sub].shape[0] == 0
 
+    @pytest.mark.gpu
     def test_zero_detections_flagged_as_failure(self, caplog):
         """Zero-detection runs must warn and populate result.errors."""
         import logging
@@ -442,7 +464,7 @@ class TestTeaserExtractor:
         with pytest.raises(ConfigurationError, match="TEASER checkpoint"):
             extractor.load_model()
 
-    @pytest.mark.skipif(not _check_torch_available(), reason="torch not installed")
+    @pytest.mark.gpu  # needs torch (docs/testing.md)
     def test_load_model_uses_mediapipe(self):
         """Test that load_model creates processor without face_detector_path."""
         from sltk.extraction.teaser import TeaserConfig, TeaserExtractor
@@ -471,15 +493,30 @@ class TestTeaserExtractor:
             assert call_kwargs is not None
             assert "face_detector_path" not in call_kwargs.kwargs
 
-    def test_bundled_weights_resolved(self):
-        """Test that bundled/cached weights are automatically resolved."""
+    def test_bundled_weights_resolved(self, tmp_path):
+        """An unset checkpoint_path is filled in from the weights registry.
+
+        The registry and the flame-asset downloader are stubbed, so this needs
+        neither the real TEASER weights nor network access.
+        """
+        from unittest.mock import patch
+
         from sltk.extraction.teaser import TeaserConfig
-        from sltk.extraction.weights import get_weight_path
 
-        bundled_checkpoint = get_weight_path("teaser_checkpoint")
-        if not bundled_checkpoint:
-            pytest.skip("TEASER bundled weights not available")
+        ckpt = tmp_path / "teaser.pth"
+        ckpt.touch()
 
-        config = TeaserConfig()
-        assert config.checkpoint_path is not None
-        assert config.checkpoint_path == str(bundled_checkpoint)
+        with (
+            patch(
+                "sltk.extraction.weights.get_weight_path",
+                side_effect=lambda name, custom_path=None: (
+                    ckpt if name == "teaser_checkpoint" else None
+                ),
+            ),
+            patch("sltk.weights.hub.get_cache_dir", return_value=tmp_path / "cache"),
+            patch("sltk.weights.hub.ensure_weights") as ensure,
+        ):
+            config = TeaserConfig()
+
+        assert config.checkpoint_path == str(ckpt)
+        ensure.assert_called_once_with("teaser")  # flame assets fetched alongside

@@ -1,0 +1,21 @@
+{
+  "dataset": "test_dataset",
+  "version": "1.0.0",
+  "created_at": "<TIMESTAMP>",
+  "samples": [
+    {
+      "sample_id": "a",
+      "split": "train",
+      "num_segments": 2
+    },
+    {
+      "sample_id": "b",
+      "split": "test",
+      "num_segments": 1
+    }
+  ],
+  "source_format": "elan",
+  "tier_mapping": {
+    "RH-IDgloss": "gloss"
+  }
+}

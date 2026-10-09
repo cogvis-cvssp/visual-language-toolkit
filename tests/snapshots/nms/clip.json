@@ -1,0 +1,82 @@
+{
+  "blinks": [
+    {
+      "start_frame": 37,
+      "end_frame": 43,
+      "peak_frame": 40,
+      "peak_value": 0.746223,
+      "prominence": 0.332818,
+      "width_ms": 209.701,
+      "duration_ms": 280.0,
+      "confidence": 0.775764,
+      "segment_baseline": 0.296274,
+      "data_index": 40
+    },
+    {
+      "start_frame": 87,
+      "end_frame": 93,
+      "peak_frame": 90,
+      "peak_value": 0.749138,
+      "prominence": 0.331335,
+      "width_ms": 208.609,
+      "duration_ms": 280.0,
+      "confidence": 0.77659,
+      "segment_baseline": 0.296952,
+      "data_index": 90
+    },
+    {
+      "start_frame": 147,
+      "end_frame": 153,
+      "peak_frame": 150,
+      "peak_value": 0.749134,
+      "prominence": 0.3302,
+      "width_ms": 207.652,
+      "duration_ms": 280.0,
+      "confidence": 0.77732,
+      "segment_baseline": 0.296671,
+      "data_index": 150
+    }
+  ],
+  "nms_events": [
+    {
+      "tier": "MOUTH-MOVEMENT",
+      "start_frame": 51,
+      "end_frame": 54,
+      "peak_frame": 53,
+      "peak_value": 0.0611721,
+      "duration_ms": 160.0,
+      "confidence": 0.217424,
+      "label": "mouth movement"
+    },
+    {
+      "tier": "HEAD-SHAKE",
+      "start_frame": 92,
+      "end_frame": 134,
+      "peak_frame": 114,
+      "peak_value": 0.124093,
+      "duration_ms": 1720.0,
+      "confidence": 0.209373,
+      "label": "shake"
+    },
+    {
+      "tier": "HEAD-NOD",
+      "start_frame": 170,
+      "end_frame": 212,
+      "peak_frame": 176,
+      "peak_value": 0.0952045,
+      "duration_ms": 1720.0,
+      "confidence": 0.185943,
+      "label": "nod"
+    },
+    {
+      "tier": "MOUTH-MOVEMENT",
+      "start_frame": 236,
+      "end_frame": 238,
+      "peak_frame": 237,
+      "peak_value": 0.0622957,
+      "duration_ms": 120.0,
+      "confidence": 0.16912,
+      "label": "mouth movement"
+    }
+  ]
+}

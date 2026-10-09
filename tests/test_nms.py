@@ -10,25 +10,30 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-# Fixture paths
-FIXTURES_DIR = Path(__file__).parent / "fixtures" / "nms"
-H5_PATH = FIXTURES_DIR / "M28n_clip.h5"
-NLF_PATH = FIXTURES_DIR / "M28n_clip_nlf.h5"
-VIDEO_PATH = FIXTURES_DIR / "M28n_clip.mp4"
+from tests import _nms_synthetic as synth
+
+
+@pytest.fixture(scope="session")
+def nms_fixture_dir(tmp_path_factory):
+    """Synthetic TEASER + NLF H5 files with events planted at known frames.
+
+    Named like the original M28n clip so path-resolution logic is exercised.
+    """
+    pytest.importorskip("h5py")
+    d = tmp_path_factory.mktemp("nms_fixture")
+    synth.write_teaser_h5(d / "M28n_clip.h5")
+    synth.write_nlf_h5(d / "M28n_clip_nlf.h5")
+    return d
 
 
 @pytest.fixture
-def h5_path():
-    if not H5_PATH.exists():
-        pytest.skip(f"NMS fixture not found: {H5_PATH}")
-    return str(H5_PATH)
+def h5_path(nms_fixture_dir):
+    return str(nms_fixture_dir / "M28n_clip.h5")
 
 
 @pytest.fixture
-def nlf_path():
-    if not NLF_PATH.exists():
-        pytest.skip(f"NMS NLF fixture not found: {NLF_PATH}")
-    return str(NLF_PATH)
+def nlf_path(nms_fixture_dir):
+    return str(nms_fixture_dir / "M28n_clip_nlf.h5")
 
 
 # ============================================================================
@@ -170,8 +175,8 @@ class TestDetectors:
 
         blinks = detect_blinks(eyelid, successful_frames, valid, segments)
         assert isinstance(blinks, list)
-        # We expect at least some blinks in the test clip
-        assert len(blinks) > 0
+        # The synthetic clip has exactly three planted blinks.
+        assert len(blinks) == len(synth.BLINK_FRAMES)
 
         b = blinks[0]
         assert b.start_frame >= 0
@@ -260,12 +265,9 @@ class TestRunner:
         assert isinstance(nms_events, list)
         assert quality.total_data_frames > 0
 
-        # Should have detected some NMS events
-        if nms_events:
-            e = nms_events[0]
-            assert hasattr(e, "tier")
-            assert hasattr(e, "start_frame")
-            assert hasattr(e, "label")
+        # The synthetic clip has a planted nod and shake; both must be found.
+        tiers = {e.tier for e in nms_events}
+        assert {"HEAD-NOD", "HEAD-SHAKE"} <= tiers
 
     def test_detect_nms_specific_detectors(self, h5_path):
         from sltk.nms import NMSConfig, get_nms_detector
@@ -360,3 +362,88 @@ class TestExporters:
         det = get_nms_detector("teaser")
         paths = det.export(DetectionResult([], [], None), h5_path, formats=None)
         assert paths == {}
+
+
+# ============================================================================
+# Ground-truth tests on the synthetic clip (events planted at known frames)
+# ============================================================================
+
+
+def _overlap(a_start, a_end, b_start, b_end):
+    return max(0, min(a_end, b_end) - max(a_start, b_start) + 1)
+
+
+class TestPlantedEvents:
+    def _detect(self, path, detectors):
+        from sltk.nms import NMSConfig, get_nms_detector
+
+        return get_nms_detector("teaser", config=NMSConfig(detectors=detectors)).detect(path)
+
+    def test_blinks_found_at_planted_frames(self, h5_path):
+        blinks, _, _ = self._detect(h5_path, {"blink"})
+        peaks = sorted(b.peak_frame for b in blinks)
+        assert len(peaks) == len(synth.BLINK_FRAMES)
+        for found, planted in zip(peaks, synth.BLINK_FRAMES):
+            assert abs(found - planted) <= 2
+
+    def test_nod_localised_to_planted_range(self, h5_path):
+        _, events, _ = self._detect(h5_path, {"nod"})
+        nods = [e for e in events if e.tier == "HEAD-NOD"]
+        assert nods, "planted nod not detected"
+        lo, hi = synth.NOD_RANGE
+        # Every nod event must overlap the planted range, and the planted range
+        # must be mostly covered.
+        assert all(_overlap(e.start_frame, e.end_frame, lo, hi) > 0 for e in nods)
+        covered = sum(_overlap(e.start_frame, e.end_frame, lo, hi) for e in nods)
+        assert covered >= 0.7 * (hi - lo)
+
+    def test_shake_localised_to_planted_range(self, h5_path):
+        _, events, _ = self._detect(h5_path, {"shake"})
+        shakes = [e for e in events if e.tier == "HEAD-SHAKE"]
+        assert shakes, "planted shake not detected"
+        lo, hi = synth.SHAKE_RANGE
+        assert all(_overlap(e.start_frame, e.end_frame, lo, hi) > 0 for e in shakes)
+        covered = sum(_overlap(e.start_frame, e.end_frame, lo, hi) for e in shakes)
+        assert covered >= 0.7 * (hi - lo)
+
+    def test_nod_detector_does_not_report_shake(self, h5_path):
+        """Nod (pitch) and shake (yaw) are separate axes: enabling only 'nod'
+        must not emit shake events even though the clip contains a shake."""
+        _, events, _ = self._detect(h5_path, {"nod"})
+        assert {e.tier for e in events} <= {"HEAD-NOD"}
+
+    def test_flat_and_grouped_layouts_agree(self, tmp_path):
+        grouped, flat = tmp_path / "g.h5", tmp_path / "f.h5"
+        synth.write_teaser_h5(grouped, person="0")
+        synth.write_teaser_h5(flat, person=None)
+
+        def summary(path):
+            blinks, events, _ = self._detect(str(path), {"all"})
+            return (
+                [b.peak_frame for b in blinks],
+                [(e.tier, e.start_frame, e.end_frame) for e in events],
+            )
+
+        assert summary(grouped) == summary(flat)
+
+    def test_detection_is_deterministic(self, h5_path):
+        blinks1, events1, _ = self._detect(h5_path, {"all"})
+        blinks2, events2, _ = self._detect(h5_path, {"all"})
+        assert [b.peak_frame for b in blinks1] == [b.peak_frame for b in blinks2]
+        assert [(e.tier, e.start_frame) for e in events1] == [
+            (e.tier, e.start_frame) for e in events2
+        ]
+
+    def test_low_score_frames_are_excluded(self, tmp_path):
+        """Frames with a detector score below the validity threshold must not
+        yield blinks: zero out the score around the first planted blink."""
+        import h5py
+
+        path = tmp_path / "lowscore.h5"
+        synth.write_teaser_h5(path)
+        with h5py.File(path, "r+") as f:
+            f["0/boxes_scores"][30:50] = 0.1
+        blinks, _, _ = self._detect(str(path), {"blink"})
+        peaks = [b.peak_frame for b in blinks]
+        assert not any(30 <= p <= 50 for p in peaks)
+        assert len(peaks) == len(synth.BLINK_FRAMES) - 1

@@ -1,340 +1,283 @@
-"""Tests for dataset loaders with real data."""
+"""Tests for dataset loaders, run against tiny dummy datasets in the real layouts.
 
-from pathlib import Path
+The real corpora (BSLCP, BOBSL, ASLDict) are only exercised by the ``integration``
+suite in ``tests/integration/``; everything here runs anywhere and asserts exact
+values.
+"""
 
 import pytest
 
 from sltk.data.core import Sample
 from sltk.data.datasets.base import BaseDataset
-from sltk.exceptions import DatasetNotFoundError
-
-# Skip tests if data directories don't exist
-BSLCP_ROOT = Path("/vol/research/datasets/multiview/BSLCP")
-BOBSL_ROOT = Path("/vol/research/datasets/mixedmode/BOBSL/bobsl-v1-release")
-ASLDICT_ROOT = Path("/vol/research/datasets/singlevideo/asldict")
-BSLCP_FEATURES = Path("/vol/research/SignFeaturePool/features2/BSLCP2")
+from sltk.exceptions import DatasetNotFoundError, SampleNotFoundError
+from tests import _dummy_datasets as dummy
 
 
 class TestBSLCPDataset:
-    """Tests for BSLCP dataset loader."""
+    @pytest.fixture
+    def root(self, tmp_path):
+        return dummy.make_bslcp(tmp_path / "bslcp")
 
-    @pytest.mark.skipif(not BSLCP_ROOT.exists(), reason="BSLCP data not available")
-    def test_load_dataset(self):
-        """Test loading BSLCP dataset."""
+    def test_index_lists_every_eaf_session(self, root):
         from sltk.data.datasets import BSLCPDataset
 
-        dataset = BSLCPDataset(root=BSLCP_ROOT)
+        ds = BSLCPDataset(root=root)
+        assert ds.NAME == "bslcp"
+        assert ds.sample_ids == ["BF01c", "BF01n", "CM02n"]
+        assert len(ds) == 3
 
-        assert dataset.NAME == "bslcp"
-        assert len(dataset) > 0
-        print(f"BSLCP: {len(dataset)} samples found")
-
-    @pytest.mark.skipif(not BSLCP_ROOT.exists(), reason="BSLCP data not available")
-    def test_load_sample(self):
-        """Test loading a single BSLCP sample."""
+    def test_sample_contents(self, root):
         from sltk.data.datasets import BSLCPDataset
 
-        dataset = BSLCPDataset(root=BSLCP_ROOT)
+        sample = BSLCPDataset(root=root).get_by_id("BF01n")
 
-        if len(dataset) > 0:
-            sample = dataset[0]
+        assert isinstance(sample, Sample)
+        assert sample.dataset == "bslcp"
+        assert sample.signer_id == "BF"
+        assert sample.metadata["session_type"] == "narrative"
+        assert sample.metadata["eaf_parse_error"] is None
+        assert sample.glosses == ["HELLO", "WORLD", "WAVE"]
+        got = [(s.start, s.end, s.label, s.tier) for s in sample.segments]
+        assert got == [
+            (0.0, 1.0, "HELLO", "RH-IDgloss"),
+            (1.5, 2.5, "WORLD", "RH-IDgloss"),
+            (0.5, 1.2, "WAVE", "LH-IDgloss"),
+        ]
 
-            assert isinstance(sample, Sample)
-            assert sample.id is not None
-            assert sample.dataset == "bslcp"
-            assert sample.segments is not None
-
-            print(f"Sample ID: {sample.id}")
-            print(f"Signer: {sample.signer_id}")
-            print(f"Num segments: {len(sample.segments)}")
-
-            if len(sample.segments) > 0:
-                print(f"First 5 glosses: {sample.glosses[:5]}")
-
-    @pytest.mark.skipif(not BSLCP_ROOT.exists(), reason="BSLCP data not available")
-    def test_segment_content(self):
-        """Test that segments have valid content."""
+    def test_video_resolved_only_when_present(self, root):
         from sltk.data.datasets import BSLCPDataset
 
-        dataset = BSLCPDataset(root=BSLCP_ROOT)
+        ds = BSLCPDataset(root=root)
+        assert ds.get_by_id("BF01n").video_path == root / "BF01n.mov"
+        assert ds.get_by_id("BF01c").video_path is None
 
-        if len(dataset) > 0:
-            sample = dataset[0]
-
-            for seg in list(sample.segments)[:5]:
-                assert seg.start >= 0
-                assert seg.end >= seg.start
-                assert seg.tier is not None
-                print(f"  {seg.start:.2f}-{seg.end:.2f}: {seg.label} (tier: {seg.tier})")
-
-    @pytest.mark.skipif(not BSLCP_ROOT.exists(), reason="BSLCP data not available")
-    def test_get_signers(self):
-        """Test getting list of signers."""
+    def test_signers_and_filters(self, root):
         from sltk.data.datasets import BSLCPDataset
 
-        dataset = BSLCPDataset(root=BSLCP_ROOT)
-        signers = dataset.get_signers()
+        ds = BSLCPDataset(root=root)
+        assert ds.get_signers() == ["BF", "CM"]
+        assert ds.filter_by_signer("BF") == ["BF01c", "BF01n"]
+        assert BSLCPDataset(root=root, signer_filter=["CM"]).sample_ids == ["CM02n"]
 
-        assert len(signers) > 0
-        print(f"Signers: {signers}")
-
-    @pytest.mark.skipif(
-        not BSLCP_ROOT.exists() or not BSLCP_FEATURES.exists(),
-        reason="BSLCP data or features not available",
-    )
-    def test_load_with_poses(self):
-        """Test loading BSLCP with pose features."""
+    def test_vocabulary_is_sorted_union(self, root):
         from sltk.data.datasets import BSLCPDataset
 
-        dataset = BSLCPDataset(
-            root=BSLCP_ROOT,
-            feature_root=BSLCP_FEATURES,
-            load_poses=True,
-            pose_format="wilor",
-        )
+        assert BSLCPDataset(root=root).get_vocabulary() == ["GOODBYE", "HELLO", "WAVE", "WORLD"]
 
-        # Find a sample that has features
-        for i in range(min(5, len(dataset))):
-            sample = dataset[i]
-            if sample.poses is not None:
-                print(f"Sample {sample.id} has poses: {sample.poses.shape}")
-                assert sample.poses.num_frames > 0
-                break
+    def test_corrupt_eaf_is_flagged_not_silent(self, root):
+        from sltk.data.datasets import BSLCPDataset
+
+        (root / "BF01c.eaf").write_text("<not valid xml", encoding="utf-8")
+        sample = BSLCPDataset(root=root).get_by_id("BF01c")
+        assert len(sample.segments) == 0
+        assert sample.metadata["eaf_parse_error"]
+
+    def test_missing_root_raises(self, tmp_path):
+        from sltk.data.datasets import BSLCPDataset
+
+        with pytest.raises(DatasetNotFoundError):
+            BSLCPDataset(root=tmp_path / "nope")
 
 
 class TestBOBSLDataset:
-    """Tests for BOBSL dataset loader."""
+    @pytest.fixture
+    def root(self, tmp_path):
+        return dummy.make_bobsl(tmp_path / "bobsl")
 
-    @pytest.mark.skipif(not BOBSL_ROOT.exists(), reason="BOBSL data not available")
-    def test_load_dataset_mouthings(self):
-        """Test loading BOBSL with mouthings."""
+    def test_word_index(self, root):
         from sltk.data.datasets import BOBSLDataset
 
-        dataset = BOBSLDataset(
-            root=BOBSL_ROOT,
-            split="train",
-            annotation_type="mouthings",
-        )
+        ds = BOBSLDataset(root=root, split="train", annotation_type="mouthings")
+        assert ds.NAME == "bobsl"
+        assert ds.sample_ids == ["hello", "world"]
 
-        assert dataset.NAME == "bobsl"
-        assert len(dataset) > 0
-        print(f"BOBSL train: {len(dataset)} videos")
-
-    @pytest.mark.skipif(not BOBSL_ROOT.exists(), reason="BOBSL data not available")
-    def test_load_sample_mouthings(self):
-        """Test loading a BOBSL sample with mouthings."""
+    def test_word_sample_centres_segments_on_spotted_time(self, root):
         from sltk.data.datasets import BOBSLDataset
 
-        dataset = BOBSLDataset(
-            root=BOBSL_ROOT,
-            split="train",
-            annotation_type="mouthings",
-        )
+        ds = BOBSLDataset(root=root, split="train", annotation_type="mouthings")
+        sample = ds.get_by_id("hello")
+        half = ds.MOUTHING_DURATION / 2
+        assert [(s.start, s.end, s.confidence) for s in sample.segments] == [
+            (10.0 - half, 10.0 + half, 0.9),
+            (20.0 - half, 20.0 + half, 0.5),
+            (30.0 - half, 30.0 + half, 0.2),
+        ]
+        assert sample.metadata["num_occurrences"] == 3
+        assert sorted(sample.metadata["videos"]) == ["v1", "v2"]
 
-        if len(dataset) > 0:
-            sample = dataset[0]
-
-            assert isinstance(sample, Sample)
-            assert sample.dataset == "bobsl"
-            assert sample.segments is not None
-
-            print(f"Sample ID: {sample.id}")
-            print(f"Num mouthings: {len(sample.segments)}")
-
-            if len(sample.segments) > 0:
-                print("First 5 mouthings:")
-                for seg in list(sample.segments)[:5]:
-                    print(
-                        f"  {seg.start:.2f}-{seg.end:.2f}: {seg.label} (conf: {seg.confidence:.2f})"
-                    )
-
-    @pytest.mark.skipif(not BOBSL_ROOT.exists(), reason="BOBSL data not available")
-    def test_load_subtitles(self):
-        """Test loading BOBSL with subtitles."""
+    def test_video_index_groups_and_sorts_mouthings(self, root):
         from sltk.data.datasets import BOBSLDataset
 
-        dataset = BOBSLDataset(
-            root=BOBSL_ROOT,
-            split="train",
-            annotation_type="subtitles",
-        )
+        ds = BOBSLDataset(root=root, split="train", annotation_type="mouthings", index_by="video")
+        assert ds.sample_ids == ["v1", "v2"]
+        sample = ds.get_by_id("v2")
+        assert [(s.label, s.confidence) for s in sample.segments] == [
+            ("world", 0.8),
+            ("hello", 0.5),
+        ]
+        assert [s.start for s in sample.segments] == sorted(s.start for s in sample.segments)
+        assert sample.glosses == ["hello", "world"]
 
-        # Subtitle datasets must produce a non-negative video count
-        assert len(dataset) >= 0
-        print(f"BOBSL subtitles: {len(dataset)} videos")
-
-        if len(dataset) > 0:
-            sample = dataset[0]
-            # A loaded sample must be a Sample with iterable segments
-            assert isinstance(sample, Sample)
-            assert sample.dataset == "bobsl"
-            assert sample.segments is not None
-            for seg in sample.segments:
-                assert seg.start >= 0
-                assert seg.end >= seg.start
-            print(f"Sample {sample.id} has {len(sample.segments)} subtitle segments")
-
-    @pytest.mark.skipif(not BOBSL_ROOT.exists(), reason="BOBSL data not available")
-    def test_vocabulary(self):
-        """Test getting vocabulary from mouthings."""
+    def test_min_probability_filters_occurrences(self, root):
         from sltk.data.datasets import BOBSLDataset
 
-        dataset = BOBSLDataset(
-            root=BOBSL_ROOT,
-            split="train",
-            annotation_type="mouthings",
+        ds = BOBSLDataset(
+            root=root, split="train", annotation_type="mouthings", min_probability=0.6
         )
+        assert len(ds.get_by_id("hello").segments) == 1  # only the 0.9 occurrence
+        assert ds.get_split_stats()["total_occurrences"] == 2
 
-        vocab = dataset.get_vocabulary(min_count=10)
-        # Vocabulary must be a collection of string words
-        assert vocab is not None
-        assert all(isinstance(w, str) for w in vocab)
-        print(f"Vocabulary (min_count=10): {len(vocab)} words")
-        if vocab:
-            print(f"Sample words: {vocab[:10]}")
-
-    @pytest.mark.skipif(not BOBSL_ROOT.exists(), reason="BOBSL data not available")
-    def test_split_stats(self):
-        """Test getting split statistics."""
+    def test_min_probability_drops_words_with_no_occurrence(self, root):
         from sltk.data.datasets import BOBSLDataset
 
-        dataset = BOBSLDataset(
-            root=BOBSL_ROOT,
-            split="train",
-            annotation_type="mouthings",
+        ds = BOBSLDataset(
+            root=root, split="train", annotation_type="mouthings", min_probability=0.85
         )
+        assert ds.sample_ids == ["hello"]
 
-        stats = dataset.get_split_stats()
-        # Split stats must be a dict reporting the sample count
-        assert isinstance(stats, dict)
-        assert "num_samples" in stats
-        assert stats["num_samples"] == len(dataset)
-        print(f"BOBSL train stats: {stats}")
+    def test_splits_are_separate(self, root):
+        from sltk.data.datasets import BOBSLDataset
+
+        assert BOBSLDataset(root=root, split="val").sample_ids == ["hello"]
+
+    def test_vocabulary_min_count(self, root):
+        from sltk.data.datasets import BOBSLDataset
+
+        ds = BOBSLDataset(root=root, split="train", annotation_type="mouthings")
+        assert ds.get_vocabulary() == ["hello", "world"]
+        assert ds.get_vocabulary(min_count=2) == ["hello"]
+
+    def test_split_stats(self, root):
+        from sltk.data.datasets import BOBSLDataset
+
+        ds = BOBSLDataset(root=root, split="train", annotation_type="mouthings")
+        assert ds.get_split_stats() == {
+            "num_words": 2,
+            "num_videos": 2,
+            "total_occurrences": 4,
+            "index_by": "word",
+            "num_samples": 2,
+        }
+
+    def test_subtitles_parsed_with_multiline_cues(self, root):
+        from sltk.data.datasets import BOBSLDataset
+
+        ds = BOBSLDataset(root=root, split="train", annotation_type="subtitles")
+        assert ds.sample_ids == ["v1", "v2"]
+        sample = ds.get_by_id("v1")
+        assert [(s.start, s.end, s.label) for s in sample.segments] == [
+            (1.0, 3.5, "Good evening"),
+            (60.25, 62.0, "Welcome to the programme"),
+        ]
+        assert sample.video_path == root / "videos" / "v1.mp4"
+        assert ds.get_by_id("v2").video_path is None
 
 
 class TestASLDictDataset:
-    """Tests for ASLDict dataset loader."""
+    @pytest.fixture
+    def root(self, tmp_path):
+        return dummy.make_asldict(tmp_path / "asldict")
 
-    @pytest.mark.skipif(not ASLDICT_ROOT.exists(), reason="ASLDict data not available")
-    def test_load_dataset(self):
-        """Test loading ASLDict dataset."""
+    def test_every_entry_is_a_sample(self, root):
         from sltk.data.datasets import ASLDictDataset
 
-        dataset = ASLDictDataset(root=ASLDICT_ROOT)
+        ds = ASLDictDataset(root=root)
+        assert ds.NAME == "asldict"
+        assert len(ds) == sum(len(v) for v in dummy.ASLDICT_WORDS.values())
 
-        assert dataset.NAME == "asldict"
-        assert len(dataset) > 0
-        print(f"ASLDict: {len(dataset)} entries")
-
-    @pytest.mark.skipif(not ASLDICT_ROOT.exists(), reason="ASLDict data not available")
-    def test_load_sample(self):
-        """Test loading a single ASLDict sample."""
+    def test_sample_fields(self, root):
         from sltk.data.datasets import ASLDictDataset
 
-        dataset = ASLDictDataset(root=ASLDICT_ROOT)
+        ds = ASLDictDataset(root=root)
+        sample = ds.get_by_id(ds.filter_by_word("book")[0])
+        assert sample.dataset == "asldict"
+        assert sample.glosses == ["book"]
+        assert sample.metadata["source"] == "aslpro"
+        assert sample.metadata["entry_id"] == "1"
 
-        if len(dataset) > 0:
-            sample = dataset[0]
-
-            assert isinstance(sample, Sample)
-            assert sample.dataset == "asldict"
-            assert sample.glosses is not None
-            assert len(sample.glosses) > 0
-
-            print(f"Sample ID: {sample.id}")
-            print(f"Word: {sample.glosses[0]}")
-            print(f"Source: {sample.metadata.get('source')}")
-
-    @pytest.mark.skipif(not ASLDICT_ROOT.exists(), reason="ASLDict data not available")
-    def test_vocabulary(self):
-        """Test getting vocabulary."""
+    def test_ids_are_unique_and_stable(self, root):
         from sltk.data.datasets import ASLDictDataset
 
-        dataset = ASLDictDataset(root=ASLDICT_ROOT)
-        vocab = dataset.get_vocabulary()
+        a = ASLDictDataset(root=root).sample_ids
+        b = ASLDictDataset(root=root).sample_ids
+        assert a == b
+        assert len(set(a)) == len(a)
 
-        assert len(vocab) > 0
-        print(f"ASLDict vocabulary: {len(vocab)} words")
-        print(f"Sample words: {vocab[:10]}")
-
-    @pytest.mark.skipif(not ASLDICT_ROOT.exists(), reason="ASLDict data not available")
-    def test_sources(self):
-        """Test getting data sources."""
+    def test_vocabulary_sources_and_counts(self, root):
         from sltk.data.datasets import ASLDictDataset
 
-        dataset = ASLDictDataset(root=ASLDICT_ROOT)
-        sources = dataset.get_sources()
+        ds = ASLDictDataset(root=root)
+        assert ds.get_vocabulary() == ["apple", "book", "car"]
+        assert ds.get_sources() == ["aslpro", "handspeak", "signingsavvy"]
+        assert ds.get_word_counts() == {"apple": 2, "book": 1, "car": 3}
 
-        # Sources must be a list of string identifiers
-        assert isinstance(sources, list)
-        assert all(isinstance(s, str) for s in sources)
-        print(f"ASLDict sources: {sources}")
-
-    @pytest.mark.skipif(not ASLDICT_ROOT.exists(), reason="ASLDict data not available")
-    def test_filter_by_word(self):
-        """Test filtering by word."""
+    def test_filter_by_word_matches_counts(self, root):
         from sltk.data.datasets import ASLDictDataset
 
-        dataset = ASLDictDataset(root=ASLDICT_ROOT)
+        ds = ASLDictDataset(root=root)
+        for word, n in ds.get_word_counts().items():
+            assert len(ds.filter_by_word(word)) == n
+        assert len(ds.filter_by_word("CAR")) == 3  # case-insensitive
+        assert ds.filter_by_word("missing") == []
 
-        # Find a common word
-        word_counts = dataset.get_word_counts()
-        assert isinstance(word_counts, dict)
-        if word_counts:
-            # Get a word with multiple entries
-            multi_entry_words = [w for w, c in word_counts.items() if c > 1]
-            if multi_entry_words:
-                word = multi_entry_words[0]
-                entries = dataset.filter_by_word(word)
-                # filter_by_word must return exactly the entries counted for that word
-                assert isinstance(entries, list)
-                assert len(entries) == word_counts[word]
-                print(f"Word '{word}' has {len(entries)} entries")
+    def test_filter_by_source(self, root):
+        from sltk.data.datasets import ASLDictDataset
+
+        assert len(ASLDictDataset(root=root).filter_by_source("aslpro")) == 3
+
+    def test_constructor_filters(self, root):
+        from sltk.data.datasets import ASLDictDataset
+
+        assert len(ASLDictDataset(root=root, source_filter=["handspeak"])) == 1
+        assert len(ASLDictDataset(root=root, word_filter=["Apple", "book"])) == 3
+
+    def test_video_resolved_only_when_file_exists(self, root):
+        from sltk.data.datasets import ASLDictDataset
+
+        ds = ASLDictDataset(root=root)
+        apple = ds.get_by_id(ds.filter_by_word("apple")[0])
+        assert apple.video_path == root / "videos" / "apple_1.mp4"
+        assert ds.get_by_id(ds.filter_by_word("book")[0]).video_path is None
+
+    def test_unknown_id_raises(self, root):
+        from sltk.data.datasets import ASLDictDataset
+
+        with pytest.raises(SampleNotFoundError):
+            ASLDictDataset(root=root).get_by_id("nope")
 
 
-class TestDatasetIntegration:
-    """Integration tests across datasets."""
-
+class TestDatasetInterface:
     def test_base_dataset_interface(self):
-        """Test that all datasets implement base interface."""
         from sltk.data.datasets import ASLDictDataset, BOBSLDataset, BSLCPDataset
 
-        datasets = [BSLCPDataset, BOBSLDataset, ASLDictDataset]
-
-        for ds_class in datasets:
+        for ds_class in (BSLCPDataset, BOBSLDataset, ASLDictDataset):
             assert hasattr(ds_class, "NAME")
             assert hasattr(ds_class, "TASKS")
             assert hasattr(ds_class, "LANGUAGES")
             assert issubclass(ds_class, BaseDataset)
 
-    def test_sample_unified_format(self):
-        """Test that all samples follow unified format."""
+    def test_samples_follow_unified_format(self, tmp_path):
         from sltk.data.datasets import ASLDictDataset, BOBSLDataset, BSLCPDataset
 
-        # Test with each dataset that's available
-        datasets_to_test = []
+        datasets = [
+            BSLCPDataset(root=dummy.make_bslcp(tmp_path / "c")),
+            BOBSLDataset(root=dummy.make_bobsl(tmp_path / "b"), split="train"),
+            ASLDictDataset(root=dummy.make_asldict(tmp_path / "a")),
+        ]
+        attrs = ("id", "video_path", "poses", "segments", "glosses", "dataset", "metadata")
+        for ds in datasets:
+            sample = ds[0]
+            assert isinstance(sample, Sample)
+            assert sample.dataset == ds.NAME
+            for attr in attrs:
+                assert hasattr(sample, attr), f"{ds.NAME} sample missing {attr}"
 
-        if BSLCP_ROOT.exists():
-            datasets_to_test.append(BSLCPDataset(root=BSLCP_ROOT))
-        if BOBSL_ROOT.exists():
-            datasets_to_test.append(BOBSLDataset(root=BOBSL_ROOT, split="train"))
-        if ASLDICT_ROOT.exists():
-            datasets_to_test.append(ASLDictDataset(root=ASLDICT_ROOT))
+    def test_index_out_of_range(self, tmp_path):
+        from sltk.data.datasets import ASLDictDataset
 
-        for dataset in datasets_to_test:
-            if len(dataset) > 0:
-                sample = dataset[0]
-
-                # All samples should have these attributes
-                assert hasattr(sample, "id")
-                assert hasattr(sample, "video_path")
-                assert hasattr(sample, "poses")
-                assert hasattr(sample, "segments")
-                assert hasattr(sample, "glosses")
-                assert hasattr(sample, "dataset")
-                assert hasattr(sample, "metadata")
-
-                print(f"{dataset.NAME}: Sample format OK")
+        ds = ASLDictDataset(root=dummy.make_asldict(tmp_path / "a"))
+        with pytest.raises(IndexError):
+            ds[len(ds)]
 
 
 # =============================================================================

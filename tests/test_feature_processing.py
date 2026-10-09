@@ -337,6 +337,7 @@ class TestLoadFeaturesFromH5:
 class TestSaveFeatures:
     """Tests for save_features function."""
 
+    @pytest.mark.gpu
     def test_save_features_pt_format(self, tmp_path):
         """Test saving angle features as .pt file."""
         pytest.importorskip("torch")
@@ -355,6 +356,7 @@ class TestSaveFeatures:
         assert angles_path.exists()
         assert hamer_path.exists()
 
+    @pytest.mark.gpu
     def test_save_features_npy_format(self, tmp_path):
         """Test saving features as .npy files."""
         pytest.importorskip("torch")
@@ -375,6 +377,7 @@ class TestSaveFeatures:
         loaded = np.load(angles_path)
         assert loaded.shape == (100, 104)
 
+    @pytest.mark.gpu
     def test_save_features_creates_directories(self, tmp_path):
         """Test that save_features creates parent directories."""
         pytest.importorskip("torch")

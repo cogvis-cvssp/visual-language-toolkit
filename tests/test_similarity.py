@@ -356,7 +356,7 @@ class TestSignRepIntegration:
         """Check if SignRep is available."""
         return _signrep_available()
 
-    @pytest.mark.skipif(not _signrep_available(), reason="SignRep not available")
+    @pytest.mark.gpu  # needs torch and the SignRep checkpoint
     def test_signrep_config(self):
         """Test SignRepConfig creation."""
         from sltk.embedding import SignRepConfig
@@ -366,7 +366,7 @@ class TestSignRepIntegration:
         assert config.stride == 2
         assert config.out_dim == 768
 
-    @pytest.mark.skipif(not _signrep_available(), reason="SignRep not available")
+    @pytest.mark.gpu  # needs torch and the SignRep checkpoint
     def test_signrep_lazy_load(self):
         """Test SignRepVideoEmbedder with lazy loading (not loaded until .load())."""
         from sltk.embedding import SignRepVideoEmbedder

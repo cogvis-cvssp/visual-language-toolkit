@@ -1,6 +1,7 @@
 """Tests for research utilities."""
 
 import json
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -473,35 +474,116 @@ class TestComputeDatasetStatistics:
 class TestBatchExtractPoses:
     """Tests for batch_extract_poses function."""
 
-    def test_skip_existing(self, tmp_path):
-        """Test that existing files are skipped."""
-        from sltk.utils.research import batch_extract_poses
+    @pytest.fixture
+    def fake_extractor(self, monkeypatch):
+        """Replace the MediaPipe extractor at the boundary (no model download, no
+        native libraries) so the batching logic itself is what gets tested.
 
-        # Create some video files
-        videos = [tmp_path / f"video_{i}.mp4" for i in range(3)]
+        Videos whose name contains "bad" fail, "boom" raises, anything else succeeds.
+        """
+        from types import SimpleNamespace
+
+        import sltk.extraction
+
+        calls = SimpleNamespace(loaded=False, closed=False, extracted=[])
+
+        class FakeExtractor:
+            def __init__(self, config):
+                self.config = config
+
+            def load_model(self):
+                calls.loaded = True
+
+            def extract_from_video(self, video_path, output_path):
+                calls.extracted.append(Path(video_path).name)
+                if "boom" in Path(video_path).name:
+                    raise RuntimeError("decoder crashed")
+                ok = "bad" not in Path(video_path).name
+                return SimpleNamespace(success=ok, errors=[] if ok else ["no frames"])
+
+            def close(self):
+                calls.closed = True
+
+        monkeypatch.setattr(sltk.extraction, "MediaPipeExtractor", FakeExtractor, raising=False)
+        monkeypatch.setattr(
+            sltk.extraction, "MediaPipeConfig", lambda **kw: SimpleNamespace(**kw), raising=False
+        )
+        return calls
+
+    @staticmethod
+    def _videos(tmp_path, names):
+        videos = [tmp_path / name for name in names]
         for v in videos:
             v.touch()
+        return videos
 
-        # Create existing output file
+    def test_skip_existing(self, tmp_path, fake_extractor):
+        """Videos whose output file already exists are skipped, not re-extracted."""
+        from sltk.utils.research import batch_extract_poses
+
+        videos = self._videos(tmp_path, ["video_0.mp4", "video_1.mp4", "video_2.mp4"])
         output_dir = tmp_path / "output"
         output_dir.mkdir()
-        existing = output_dir / "video_0_mediapipe.h5"
-        existing.touch()
+        (output_dir / "video_0_mediapipe.h5").touch()
 
-        # batch_extract_poses requires actual extractor setup
-        # We can at least test the interface
-        try:
-            result = batch_extract_poses(
-                video_paths=videos,
-                output_dir=output_dir,
-                extractor="mediapipe",
-                skip_existing=True,
-            )
-            # If successful, check skipped count
-            assert "skipped" in result
-        except (ImportError, RuntimeError):
-            # Expected if mediapipe not installed
-            pass
+        result = batch_extract_poses(video_paths=videos, output_dir=output_dir)
+
+        assert result["skipped"] == [str(videos[0])]
+        assert result["successful"] == [str(videos[1]), str(videos[2])]
+        assert result["failed"] == []
+        assert result["total"] == 3
+        assert result["success_rate"] == pytest.approx(2 / 3)
+        assert fake_extractor.extracted == ["video_1.mp4", "video_2.mp4"]
+        assert fake_extractor.loaded and fake_extractor.closed
+
+    def test_skip_existing_false_reextracts(self, tmp_path, fake_extractor):
+        from sltk.utils.research import batch_extract_poses
+
+        videos = self._videos(tmp_path, ["video_0.mp4", "video_1.mp4"])
+        output_dir = tmp_path / "output"
+        output_dir.mkdir()
+        (output_dir / "video_0_mediapipe.h5").touch()
+
+        result = batch_extract_poses(video_paths=videos, output_dir=output_dir, skip_existing=False)
+
+        assert result["skipped"] == []
+        assert fake_extractor.extracted == ["video_0.mp4", "video_1.mp4"]
+
+    def test_failures_are_recorded_and_batch_continues(self, tmp_path, fake_extractor):
+        """A failed result and a raised exception are both recorded, and the
+        remaining videos are still processed."""
+        from sltk.utils.research import batch_extract_poses
+
+        videos = self._videos(tmp_path, ["bad.mp4", "boom.mp4", "good.mp4"])
+        result = batch_extract_poses(video_paths=videos, output_dir=tmp_path / "out")
+
+        assert result["successful"] == [str(videos[2])]
+        assert result["failed"] == [
+            {"path": str(videos[0]), "errors": ["no frames"]},
+            {"path": str(videos[1]), "errors": ["decoder crashed"]},
+        ]
+        assert result["success_rate"] == pytest.approx(1 / 3)
+        assert fake_extractor.closed  # closed even though extraction failed
+
+    def test_extractor_kwargs_reach_config(self, tmp_path, fake_extractor, monkeypatch):
+        import sltk.extraction
+        from sltk.utils.research import batch_extract_poses
+
+        seen = {}
+
+        class Recorder:
+            def __init__(self, config):
+                seen["config"] = config
+
+            def load_model(self):
+                pass
+
+            def close(self):
+                pass
+
+        monkeypatch.setattr(sltk.extraction, "MediaPipeExtractor", Recorder, raising=False)
+        batch_extract_poses(video_paths=[], output_dir=tmp_path / "out", enable_hands=False)
+        assert seen["config"].enable_hands is False
 
     def test_unknown_extractor_raises(self, tmp_path):
         """Test that unknown extractor raises ConfigurationError."""
