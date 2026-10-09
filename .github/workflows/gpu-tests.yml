@@ -5,11 +5,10 @@
 # queue the job but it never starts (and so never reports a status) without a
 # matching runner. The hosted ubuntu-latest runners have no GPU, no torch+CUDA,
 # and none of the downloaded model weights these tests need, so they cannot run
-# here. See test.yml for the CPU suite, which runs `-m "not gpu"`.
+# here. See test.yml for the default tier.
 #
-# Skipped tests fail (tests/conftest.py), and a missing dataset or CUDA device is a
-# failure in these suites, never a skip: set the SLTK_TEST_*_ROOT variables (see
-# tests/integration/conftest.py) on the runner to point at the corpora.
+# Set the SLTK_TEST_*_ROOT variables on the runner to point at the datasets
+# (see tests/integration/conftest.py).
 #
 # To enable: register a self-hosted runner with labels [self-hosted, gpu] that
 # has a CUDA-capable GPU, then trigger via the weekly schedule or manually from

@@ -371,10 +371,7 @@ class TestResolveWeightPaths:
         """The registry only provides the neutral model (see sltk.extraction.body_models:
         other genders need an explicit model_path). The resolver must not silently
         rewrite the requested gender; asking for a non-neutral gender with only the
-        neutral model is the caller's responsibility to resolve via model_path.
-
-        Replaces the pre-#46 test that expected a neutral fallback, which the
-        refactor removed deliberately."""
+        neutral model is the caller's responsibility to resolve via model_path."""
         monkeypatch.delenv("SLTK_SMPLFX_MODEL", raising=False)
         fake, _ = self._registry_with_stub_model(tmp_path)
 

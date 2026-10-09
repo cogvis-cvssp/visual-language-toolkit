@@ -85,8 +85,8 @@ segmentation on real video).
 
 - **Mocking.** Mock at the boundary (network, weight registry, filesystem
   roots, clocks), never the unit under test. Stub `get_weight_path` with stub
-  files in `tmp_path`, not with `None`. Patching away the code being tested is
-  how the SMPLX resolver tests went stale.
+  files in `tmp_path`, not with `None`: patching out the code under test leaves
+  nothing tested.
 - **CLI tests.** Run the real command on synthetic fixtures and assert on the
   output files. Use mocks only for argument parsing and error paths.
 - **Determinism.** Use `np.random.default_rng(seed)`, never the global

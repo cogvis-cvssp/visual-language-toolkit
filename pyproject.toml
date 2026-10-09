@@ -142,9 +142,7 @@ dev = [
     "mypy>=1.0.0",
 ]
 
-# Everything the default (CI) tier imports; no torch. Skipped tests are failures
-# (see tests/conftest.py), so a missing dependency here fails CI instead of
-# silently hiding tests.
+# Everything the default (CI) test tier needs; no torch. See docs/testing.md.
 test = [
     "signlangtk[dev,metrics,analysis,validation,tables,mediapipe,mesh-viz]",
     "scikit-image>=0.21.0",

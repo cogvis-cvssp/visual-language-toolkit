@@ -17,10 +17,8 @@ def pytest_addoption(parser):
         "--allow-skips",
         action="store_true",
         default=False,
-        help="Let skipped tests stay skipped. By default a skip is a FAILURE: a test "
-        "that cannot run is not a passing test, and silent skips hide regressions. "
-        "Install the missing dependency, or mark the test `integration`/`gpu` so it "
-        "is excluded from the default run and fails if its requirements are absent.",
+        help="Report skipped tests as skipped instead of failed (local triage only). "
+        "See docs/testing.md.",
     )
     parser.addoption(
         "--update-snapshots",

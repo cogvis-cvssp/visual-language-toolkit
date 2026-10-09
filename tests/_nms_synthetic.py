@@ -1,9 +1,8 @@
 """Synthetic TEASER / NLF H5 writers for the NMS tests (no models, no GPU).
 
-The real ``M28n_clip*.h5`` fixtures are not committed, so the NMS integration
-tests used to skip everywhere. These writers produce legacy-schema files with
-*known* events planted at known frames, so tests can assert ground truth
-(e.g. "a blink peaks within 2 frames of frame 40") instead of "len(blinks) > 0".
+These writers produce legacy-schema files with *known* events planted at known
+frames, so tests can assert ground truth (e.g. "a blink peaks within 2 frames of
+frame 40").
 """
 
 from __future__ import annotations

@@ -57,20 +57,14 @@ jobs:
           cache: pip
           cache-dependency-path: pyproject.toml
       - name: Install dependencies
-        # The `test` extra lists everything the default tier imports (no torch:
-        # torch-dependent tests are the gpu tier).
+        # The `test` extra lists everything the default tier needs.
         run: |
           sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg libgl1
           pip install -e ".[test]"
           python -m nltk.downloader wordnet omw-1.4
       - name: Run tests
-        # Skipped tests FAIL (tests/conftest.py): a test that cannot run is not a
-        # passing test, and silent skips hide regressions. A missing dependency
-        # therefore breaks this job instead of quietly shrinking the suite.
-        # A plain `pytest` is the default tier: `integration` (real datasets/weights)
-        # and `gpu` (torch/CUDA) tests are deselected; they run in gpu-tests.yml,
-        # where a missing dataset or CUDA device is also a failure. See docs/testing.md.
-        # Floor: 66.6% measured on CI (no torch); raise it as coverage grows, never lower.
+        # Default tier; the integration and gpu tiers run in gpu-tests.yml.
+        # See docs/testing.md. Raise the coverage floor as coverage grows.
         run: pytest --cov=sltk --cov-report=xml --cov-fail-under=65
       - name: Upload coverage
         uses: codecov/codecov-action@v4

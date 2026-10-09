@@ -2,7 +2,7 @@
 
 The real corpora (BSLCP, BOBSL, ASLDict) are only exercised by the ``integration``
 suite in ``tests/integration/``; everything here runs anywhere and asserts exact
-values, so a parsing regression fails loudly instead of "len(dataset) > 0".
+values.
 """
 
 import pytest

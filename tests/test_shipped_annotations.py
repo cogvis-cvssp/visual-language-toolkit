@@ -9,9 +9,8 @@ import json
 import os
 from pathlib import Path
 
+import jsonschema
 import pytest
-
-jsonschema = pytest.importorskip("jsonschema")  # in the `test` extra; a skip fails
 
 ANNOTATIONS = Path(__file__).parents[1] / "sltk" / "data" / "annotations"
 SCHEMA_DIR = ANNOTATIONS / "schema"
@@ -45,10 +44,9 @@ def _sample_files(dataset_dir: Path, n: int) -> list[Path]:
     return [dataset_dir / names[int(i * step)] for i in range(n)]
 
 
-# Known defect, tracked by test_timestamps_are_valid_iso8601 below: the corpus was
-# written with "...+00:00Z" timestamps (fixed in sltk/io/annotations.py, but the
-# shipped files were not regenerated). Excluded here so the rest of the schema is
-# still enforced; the xfail test fails loudly once the corpus is fixed.
+# Known defect, tracked by test_timestamps_are_valid_iso8601 below: timestamps are
+# written as "...+00:00Z" (invalid ISO 8601). Excluded here so the rest of the
+# schema is still enforced.
 TIMESTAMP_FIELDS = {"converted_at", "created_at"}
 
 
@@ -106,9 +104,8 @@ def test_sampled_annotations_belong_to_their_dataset(dataset):
 
 @pytest.mark.xfail(
     strict=True,
-    reason="Known defect: shipped corpus timestamps are '...+00:00Z' (invalid ISO 8601). "
-    "The writer is fixed; the corpus has not been regenerated. When this starts "
-    "passing, remove this xfail and the TIMESTAMP_FIELDS exclusion above.",
+    reason="Known defect: timestamps are written as '...+00:00Z' (invalid ISO 8601). "
+    "When this passes, remove this xfail and the TIMESTAMP_FIELDS exclusion above.",
 )
 @pytest.mark.parametrize("dataset", DATASETS)
 def test_timestamps_are_valid_iso8601(dataset):
