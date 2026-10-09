@@ -11,11 +11,14 @@ pip install -e ".[dev]"
 ## Running Tests
 
 ```bash
-pytest                      # all tests
-pytest -m "not slow"        # skip slow tests
-pytest -m "not gpu"         # skip GPU-dependent tests
-pytest --cov=sltk           # with coverage
+pip install -e ".[test]"
+pytest                         # default tier, same as CI (skips count as failures)
+pytest -m integration          # real datasets/weights; set SLTK_TEST_*_ROOT first
+pip install -e ".[test-gpu]"   # on a CUDA machine
+pytest -m gpu                  # torch/CUDA tests; include the result in PRs touching them
 ```
+
+See [testing.md](testing.md) for the test tiers and the rules every test follows.
 
 ## Code Style
 

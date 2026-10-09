@@ -35,7 +35,7 @@ def require_dataset(name: str) -> Path:
     if not path.exists():
         pytest.fail(
             f"Integration dataset '{name}' not found at {path}. "
-            f"Set {env} to a local copy, or deselect with -m 'not integration'.",
+            f"Set {env} to a local copy; a plain `pytest` does not run this tier.",
             pytrace=False,
         )
     return path
