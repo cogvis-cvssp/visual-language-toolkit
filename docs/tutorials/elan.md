@@ -59,7 +59,9 @@ for seg in spotted_result.segments:
         doc.add_segment("Gloss-Rank2", start_sec, end_sec, seg.top_glosses[1]["gloss"])
 
 # ── NMS tiers ──────────────────────────────────────────────────
-# Create one tier per NMS type that was actually detected
+# Create one tier per NMS type that was actually detected.
+# Possible tiers: BLINK, HEAD-NOD, HEAD-SHAKE, HEAD-TILT, MOUTH-MOVEMENT,
+# EYEBROW-RAISE, EYEBROW-FURROW, EYE-GAZE, EYE-SQUINT (see "Available Detectors" in the NMS tutorial)
 for tier_name in dict.fromkeys(["BLINK"] + [ev.tier for ev in nms_events]):
     doc.add_tier(tier_name)
 
