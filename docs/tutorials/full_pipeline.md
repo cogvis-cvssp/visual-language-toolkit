@@ -192,12 +192,8 @@ for seg in spotted.segments:
         doc.add_segment("Gloss-Score1", start_sec, end_sec, f"{best['similarity']:.3f}")
 
 # ── NMS tiers ──────────────────────────────────────────────────
-nms_tier_names = [
-    "BLINK", "HEAD-NOD", "HEAD-SHAKE", "HEAD-TILT",
-    "MOUTH-MOVEMENT", "EYEBROW-RAISE", "EYEBROW-FURROW",
-    "EYE-GAZE", "EYE-SQUINT",
-]
-for tier_name in nms_tier_names:
+# Create one tier per NMS type that was actually detected
+for tier_name in dict.fromkeys(["BLINK"] + [ev.tier for ev in nms_events]):
     doc.add_tier(tier_name)
 
 # Add blink annotations (convert frames to seconds)
