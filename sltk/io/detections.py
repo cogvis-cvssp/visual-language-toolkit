@@ -371,11 +371,7 @@ class DetectionSequence:
         """Build a canonical DetectionSequence from an extractor's in-memory
         results dict (legacy-keyed flat arrays + nested model-param groups),
         reusing the same densification as the legacy file reader."""
-        det = _load_legacy(_MappingH5(results, attrs), None)
-        # Keep the caller's attrs (resolution, ...) even if a legacy branch
-        # does not carry them through, so save() writes them to the file.
-        det.attrs = {**det.attrs, **attrs}
-        return det
+        return _load_legacy(_MappingH5(results, attrs), None)
 
     def save(
         self,
