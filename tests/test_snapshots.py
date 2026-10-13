@@ -13,7 +13,14 @@ import pytest
 
 from sltk.data.core import Segment, SegmentList
 from tests import _nms_synthetic as synth
-from tests._snapshot import EAF_DATE, JSON_TIMESTAMP, MEDIA_URL, replace_path, round_floats
+from tests._snapshot import (
+    EAF_DATE,
+    JSON_TIMESTAMP,
+    MEDIA_URL,
+    h5_header,
+    replace_path,
+    round_floats,
+)
 
 SEGMENTS = SegmentList(
     [
@@ -23,6 +30,68 @@ SEGMENTS = SegmentList(
         Segment(start=0.0, end=3.0, label="Hello there", tier="translation"),
     ]
 )
+
+
+def _extractor_results(name: str) -> dict:
+    """Minimal in-memory results dict in each extractor's real (pre-save) layout:
+    4 frames, with frame 2 empty and frame 0 holding two detections."""
+    import numpy as np
+
+    img_idx = np.array([0, 0, 1, 3], dtype=np.int32)
+    M = len(img_idx)
+    if name == "wilor":
+        return {
+            "num_detections": M,
+            "img_idx": img_idx,
+            "right": np.array([True, False, True, True]),
+            "cam": np.zeros((M, 3), dtype=np.float16),
+            "mano": {
+                "global_orient": np.zeros((M, 1, 3, 3), dtype=np.float16),
+                "hand_pose": np.zeros((M, 15, 3, 3), dtype=np.float16),
+                "betas": np.zeros((M, 10), dtype=np.float16),
+            },
+            "kpts_2d": np.zeros((M, 21, 2), dtype=np.float32),
+            "kpts_3d": np.zeros((M, 21, 3), dtype=np.float16),
+            "bboxes": np.zeros((M, 2, 2), dtype=np.float32),
+            "confidence": np.ones(M, dtype=np.float32),
+        }
+    if name == "nlf":
+        return {
+            "img_idx": img_idx,
+            "joints3d": np.zeros((M, 55, 3), dtype=np.float32),
+            "boxes": np.zeros((M, 5), dtype=np.float32),
+            "smplx": {"betas": np.zeros((M, 10), dtype=np.float32)},
+        }
+    return {  # teaser
+        "successful_frames": img_idx,
+        "flame": {
+            "jaw_pose": np.zeros((M, 3), dtype=np.float32),
+            "expression": np.zeros((M, 50), dtype=np.float32),
+        },
+        "pose_params": np.zeros((M, 3), dtype=np.float16),
+        "boxes": np.zeros((M, 4), dtype=np.float16),
+        "boxes_scores": np.ones(M, dtype=np.float16),
+    }
+
+
+class TestExtractorH5Writers:
+    """Snapshot the H5 header each extractor writes. Pins the root attrs —
+    ``resolution`` in particular, which v0.2.0-v0.3.1 silently dropped — and
+    the dataset layout of the canonical schema."""
+
+    @pytest.mark.parametrize("name", ["wilor", "nlf", "teaser"])
+    def test_save_results(self, snapshot, tmp_path, name):
+        import importlib
+
+        module = importlib.import_module(f"sltk.extraction.{name}")
+        cls = {"wilor": "WiLoRExtractor", "nlf": "NLFExtractor", "teaser": "TeaserExtractor"}
+        extractor = getattr(module, cls[name])()  # no weights loaded
+        video_info = {"fps": 25.0, "num_frames": 4, "width": 1920, "height": 1080}
+        out = tmp_path / f"{name}.h5"
+        getattr(extractor, f"_save_{name}_results")(
+            _extractor_results(name), out, video_info, video_path="clip.mp4"
+        )
+        snapshot.check(h5_header(out), f"extraction/{name}_header.txt")
 
 
 class TestElanWriters:

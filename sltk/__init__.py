@@ -12,7 +12,7 @@ Quick Start:
     from sltk.utils import compute_dataset_statistics, export_segments_for_training
 """
 
-__version__ = "0.1.12"
+__version__ = "0.3.2"
 
 # Attach a NullHandler as a floor so SLTK never errors on a missing handler
 # (https://docs.python.org/3/howto/logging.html#library-config).
