@@ -15,10 +15,10 @@ CLI.
 | `shake` | `HEAD-SHAKE` | Horizontal head oscillation | TEASER head yaw |
 | `tilt` | `HEAD-TILT` | Side-to-side head tilt | TEASER head roll |
 | `mouth` | `MOUTH-MOVEMENT` | Lip/mouth activity | FLAME expression |
-| `eyebrow` | `EYEBROW-RAISE` | Eyebrow raise or furrow | FLAME expression |
+| `eyebrow` | `EYEBROW-RAISE` / `EYEBROW-FURROW` | Eyebrow raise or furrow | FLAME expression |
 | `gaze` | `EYE-GAZE` | Gaze direction | NLF SMPL-X eye pose |
 | `squint` | `EYE-SQUINT` | Partial eye closure | TEASER eyelid params |
-| `lips` | `LIP-ACTIVITY` | Lip activity | FLAME expression |
+| `lips` | `MOUTH-MOVEMENT` | Lip activity (only when `mouth` is not also run) | FLAME expression |
 
 !!! note "Prerequisites"
     NMS detection requires a TEASER H5 file. Gaze detection additionally

@@ -109,6 +109,9 @@ doc.add_tier("Segmentation")
 for s, e in segments:
     doc.add_segment("Segmentation", s / FPS, e / FPS, "SIGN")
 
+# One tier per detected NMS type.
+# Possible tiers: BLINK, HEAD-NOD, HEAD-SHAKE, HEAD-TILT, MOUTH-MOVEMENT,
+# EYEBROW-RAISE, EYEBROW-FURROW, EYE-GAZE, EYE-SQUINT (see docs/tutorials/nms.md)
 for tier in dict.fromkeys(["BLINK"] + [ev.tier for ev in nms_events]):
     doc.add_tier(tier)
 for b in blinks:
@@ -306,7 +309,8 @@ print(f"Tracking quality: {quality.detection_rate:.0%}")
 | **Shake** | `HEAD-SHAKE` | Horizontal head oscillation | TEASER head yaw |
 | **Tilt** | `HEAD-TILT` | Side-to-side tilt | TEASER head roll |
 | **Mouth** | `MOUTH-MOVEMENT` | Lip and mouth movement | FLAME expression |
-| **Eyebrow** | `EYEBROW-RAISE` | Eyebrow raise or furrow | FLAME expression |
+| **Eyebrow** | `EYEBROW-RAISE` | Eyebrow raise | FLAME expression |
+| **Eyebrow** | `EYEBROW-FURROW` | Eyebrow furrow | FLAME expression |
 | **Gaze** | `EYE-GAZE` | Gaze direction | NLF eye pose |
 | **Squint** | `EYE-SQUINT` | Partial eye closure | TEASER eyelid |
 

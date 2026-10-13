@@ -111,6 +111,9 @@ doc.add_tier("Segmentation")
 for s, e in segments:
     doc.add_segment("Segmentation", s / FPS, e / FPS, "SIGN")
 
+# One tier per detected NMS type.
+# Possible tiers: BLINK, HEAD-NOD, HEAD-SHAKE, HEAD-TILT, MOUTH-MOVEMENT,
+# EYEBROW-RAISE, EYEBROW-FURROW, EYE-GAZE, EYE-SQUINT (see "Available Detectors" in the NMS tutorial)
 for tier in dict.fromkeys(["BLINK"] + [ev.tier for ev in nms_events]):
     doc.add_tier(tier)
 for b in blinks:
@@ -136,7 +139,8 @@ Running the full pipeline on a video generates an ELAN file with these tiers:
 | `HEAD-SHAKE` | TEASER head yaw | Horizontal head oscillation |
 | `HEAD-TILT` | TEASER head roll | Side-to-side tilt |
 | `MOUTH-MOVEMENT` | FLAME expression | Lip and mouth movement |
-| `EYEBROW-RAISE` | FLAME expression | Eyebrow raise or furrow |
+| `EYEBROW-RAISE` | FLAME expression | Eyebrow raise |
+| `EYEBROW-FURROW` | FLAME expression | Eyebrow furrow |
 | `EYE-GAZE` | NLF eye pose | Gaze direction |
 | `EYE-SQUINT` | TEASER eyelid | Partial eye closure |
 

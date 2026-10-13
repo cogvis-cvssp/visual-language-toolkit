@@ -15,8 +15,10 @@ Starting from a single video, you'll produce an ELAN file with these tiers:
 | `HEAD-SHAKE` | TEASER | Horizontal head oscillation |
 | `HEAD-TILT` | TEASER | Side-to-side tilt |
 | `MOUTH-MOVEMENT` | TEASER (FLAME) | Lip/mouth movement |
-| `EYEBROW-RAISE` | TEASER (FLAME) | Eyebrow raise or furrow |
+| `EYEBROW-RAISE` | TEASER (FLAME) | Eyebrow raise |
+| `EYEBROW-FURROW` | TEASER (FLAME) | Eyebrow furrow |
 | `EYE-GAZE` | NLF + TEASER | Gaze direction |
+| `EYE-SQUINT` | TEASER | Partial eye closure |
 
 ## Prerequisites
 
@@ -192,12 +194,10 @@ for seg in spotted.segments:
         doc.add_segment("Gloss-Score1", start_sec, end_sec, f"{best['similarity']:.3f}")
 
 # ── NMS tiers ──────────────────────────────────────────────────
-nms_tier_names = [
-    "BLINK", "HEAD-NOD", "HEAD-SHAKE", "HEAD-TILT",
-    "MOUTH-MOVEMENT", "EYEBROW-RAISE", "EYEBROW-FURROW",
-    "EYE-GAZE", "EYE-SQUINT",
-]
-for tier_name in nms_tier_names:
+# Create one tier per NMS type that was actually detected.
+# Possible tiers: BLINK, HEAD-NOD, HEAD-SHAKE, HEAD-TILT, MOUTH-MOVEMENT,
+# EYEBROW-RAISE, EYEBROW-FURROW, EYE-GAZE, EYE-SQUINT (see "Available Detectors" in the NMS tutorial)
+for tier_name in dict.fromkeys(["BLINK"] + [ev.tier for ev in nms_events]):
     doc.add_tier(tier_name)
 
 # Add blink annotations (convert frames to seconds)

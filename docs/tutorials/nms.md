@@ -267,9 +267,13 @@ blinks, nms_events, quality = det.detect("video_teaser.h5")
 doc = ElanDocument.open("video_segments.eaf")
 fps = 25.0
 
-# Add NMS tiers
-for tier_name in ["BLINK", "HEAD-NOD", "HEAD-SHAKE", "HEAD-TILT", "MOUTH-MOVEMENT"]:
-    doc.add_tier(tier_name)
+# Add a tier for each detected NMS type, skipping any the file already has.
+# Possible tiers: BLINK, HEAD-NOD, HEAD-SHAKE, HEAD-TILT, MOUTH-MOVEMENT,
+# EYEBROW-RAISE, EYEBROW-FURROW, EYE-GAZE, EYE-SQUINT (see "Available Detectors" above)
+existing = {t.name for t in doc.get_tiers()}
+for tier_name in dict.fromkeys(["BLINK"] + [ev.tier for ev in nms_events]):
+    if tier_name not in existing:
+        doc.add_tier(tier_name)
 
 for b in blinks:
     doc.add_segment("BLINK", b.start_frame / fps, b.end_frame / fps, "blink")
