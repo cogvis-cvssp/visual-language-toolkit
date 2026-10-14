@@ -678,7 +678,7 @@ def _load_legacy(f: h5py.File, path: Path | None = None) -> DetectionSequence:
             keypoints_3d=np.nan_to_num(kp3d, nan=0.0),
             keypoint_scores=np.nan_to_num(kp_scores, nan=0.0) if kp_scores is not None else None,
             boxes=boxes_rtm,
-            attrs={"legacy": True, "resolution": res.tolist() if hasattr(res, "tolist") else res},
+            attrs=dict(common["attrs"]),
         )
 
     # ---- MediaPipe: dense (T, 75, 3) "poses" + confidence -----------------
@@ -699,7 +699,7 @@ def _load_legacy(f: h5py.File, path: Path | None = None) -> DetectionSequence:
             keypoint_format="mediapipe_holistic_75",
             keypoints_3d=kp.astype(np.float32),
             keypoint_scores=ks,
-            attrs={"legacy": True},
+            attrs=dict(common["attrs"]),
         )
 
     kp3 = _key(f, "kpts_3d", "joints3d")
@@ -792,7 +792,7 @@ def _load_legacy(f: h5py.File, path: Path | None = None) -> DetectionSequence:
         box_scores=box_scores,
         handedness=handedness,
         params=params,
-        attrs={"legacy": True},
+        attrs=dict(common["attrs"]),
     )
 
 

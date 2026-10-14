@@ -1,0 +1,21 @@
+[attrs]
+extractor = 'wilor'
+fps = 25.0
+is_horizontal = True
+keypoint_format = 'mano_21'
+num_detections = 2
+num_frames = 4
+resolution = [1080, 1920]
+schema_version = 2
+video_path = 'clip.mp4'
+[datasets]
+box_scores (4, 2) float32
+boxes (4, 2, 4) float32
+handedness (4, 2) int8
+keypoints_2d (4, 2, 21, 2) float32
+keypoints_3d (4, 2, 21, 3) float32
+params/cam (4, 2, 3) float32
+params/mano/betas (4, 2, 10) float32
+params/mano/global_orient (4, 2, 1, 3, 3) float32
+params/mano/hand_pose (4, 2, 15, 3, 3) float32
+valid (4, 2) bool

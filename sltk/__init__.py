@@ -12,7 +12,13 @@ Quick Start:
     from sltk.utils import compute_dataset_statistics, export_segments_for_training
 """
 
-__version__ = "0.1.12"
+# The version lives only in pyproject.toml; read it from the installed metadata.
+from importlib.metadata import PackageNotFoundError, version
+
+try:
+    __version__ = version("signlangtk")
+except PackageNotFoundError:  # running from a source tree that isn't installed
+    __version__ = "0+unknown"
 
 # Attach a NullHandler as a floor so SLTK never errors on a missing handler
 # (https://docs.python.org/3/howto/logging.html#library-config).

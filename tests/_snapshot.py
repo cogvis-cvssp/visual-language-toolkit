@@ -63,6 +63,29 @@ def replace_path(path: str | Path, token: str = "<TMP>") -> Normalizer:
     return _replace
 
 
+def h5_header(path: str | Path) -> str:
+    """Text dump of an H5 file's root attrs and dataset layout (name, shape,
+    dtype), without array values: pins the schema a writer produces."""
+    import h5py
+
+    def _fmt(v) -> str:
+        v = v.tolist() if hasattr(v, "tolist") else v
+        return repr(v.decode() if isinstance(v, bytes) else v)
+
+    lines = ["[attrs]"]
+    with h5py.File(path, "r") as f:
+        lines += [f"{k} = {_fmt(f.attrs[k])}" for k in sorted(f.attrs)]
+        lines.append("[datasets]")
+        f.visititems(
+            lambda name, obj: (
+                lines.append(f"{name} {obj.shape} {obj.dtype}")
+                if isinstance(obj, h5py.Dataset)
+                else None
+            )
+        )
+    return "\n".join(lines) + "\n"
+
+
 class Snapshot:
     def __init__(self, update: bool = False):
         self.update = update

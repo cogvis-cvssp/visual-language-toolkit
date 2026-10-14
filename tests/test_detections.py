@@ -122,6 +122,18 @@ def test_legacy_sweep_is_lossless(tmp_path):
     assert "cam" in det.params and det.params["cam"].shape == (3, 2, 3)
 
 
+def test_legacy_resave_keeps_resolution(tmp_path):
+    """Re-saving a legacy file as canonical must keep its resolution attr."""
+    legacy = tmp_path / "legacy_wilor.h5"
+    _write_legacy_img_idx(legacy)
+    with h5py.File(legacy, "a") as f:
+        f.attrs["resolution"] = [1080, 1920]
+    canonical = tmp_path / "canonical_wilor.h5"
+    load_detections(legacy).save(canonical)
+    with h5py.File(canonical, "r") as f:
+        assert list(f.attrs["resolution"]) == [1080, 1920]
+
+
 @pytest.mark.gpu
 def test_canonical_resave_round_trips_consumers(tmp_path):
     """A legacy file re-saved as canonical must read back identically AND yield
