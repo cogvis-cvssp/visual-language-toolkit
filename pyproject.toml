@@ -69,6 +69,11 @@ indexing = [
     "torch>=2.9",
     "safetensors>=0.4",
 ]
+# SignSeek pose embedder (sltk.embedding.signseek); huggingface_hub is a core dependency.
+signseek = [
+    "signlangtk[torch-base]",
+    "safetensors>=0.4",
+]
 smplfx = [
     "signlangtk[torch-base]",
     "smplx>=0.1.28",
@@ -153,7 +158,7 @@ test = [
 # Adds what the `gpu` tier needs (torch and the model stacks). Used by the GPU
 # runner and by contributors running `pytest -m gpu` on a CUDA machine.
 test-gpu = [
-    "signlangtk[test,torch,indexing]",
+    "signlangtk[test,torch,indexing,signseek]",
     "smplx>=0.1.28",
     # smplfx_deps/utils.py imports matplotlib and pykeops at module load.
     "matplotlib>=3.5.0",
@@ -173,7 +178,7 @@ docs = [
 # special mim-based install (`mim install mmcv mmdet`) that pip cannot resolve.
 # Install those backends separately, e.g. `pip install signlangtk[rtmpose]` then
 # `mim install mmcv mmdet mmpose`.
-all = ["signlangtk[mediapipe,torch,metrics,metrics-neural,metrics-video,analysis,validation,tables,vis,mesh-viz,teaser,wilor,nlf,indexing]"]
+all = ["signlangtk[mediapipe,torch,metrics,metrics-neural,metrics-video,analysis,validation,tables,vis,mesh-viz,teaser,wilor,nlf,indexing,signseek]"]
 
 [project.scripts]
 sltk = "sltk.cli.main:main"
@@ -398,6 +403,10 @@ omit = [
     "sltk/indexing/slgcn.py",
     "sltk/indexing/detector.py",
     "sltk/indexing/preprocessing.py",
+    # SignSeek pose embedder (torch + weights). preprocessing.py, h5_loader.py,
+    # retrieval.py, weights.py and sltk/metrics/retrieval.py stay covered (torch-free).
+    "sltk/embedding/signseek/model.py",
+    "sltk/embedding/signseek/embedder.py",
     # Mesh / skeleton overlay rendering (torch + trimesh/opencv)
     "sltk/visualization/frames/*",
     "sltk/visualization/mesh.py",
@@ -458,6 +467,10 @@ omit = [
     "sltk/indexing/slgcn.py",
     "sltk/indexing/detector.py",
     "sltk/indexing/preprocessing.py",
+    # SignSeek pose embedder (torch + weights). preprocessing.py, h5_loader.py,
+    # retrieval.py, weights.py and sltk/metrics/retrieval.py stay covered (torch-free).
+    "sltk/embedding/signseek/model.py",
+    "sltk/embedding/signseek/embedder.py",
     # Mesh / skeleton overlay rendering (torch + trimesh/opencv)
     "sltk/visualization/frames/*",
     "sltk/visualization/mesh.py",

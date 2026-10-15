@@ -21,6 +21,7 @@ export SLTK_NLF_MODEL="/path/to/nlf_model.torchscript"
 export SLTK_SIGNREP_CHECKPOINT="/path/to/signrep.pt"
 export SLTK_SEGMENTOR_CHECKPOINT="/path/to/segmentor.ckpt"
 export SLTK_IPN_DIR="/path/to/ipn"   # index detection: folder with ipn-b/ and ipn-m/
+export SLTK_SIGNSEEK_DIR="/path/to/signseek-agcn-rtm"   # sign retrieval: config.json + model.safetensors
 ```
 
 ### Dataset Paths

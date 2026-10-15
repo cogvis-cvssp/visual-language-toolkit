@@ -211,6 +211,67 @@ warning. A hand that is missing for a whole segment is filled with zeros.
 
 ---
 
+## retrieve
+
+Look up isolated sign clips in a dictionary with SignSeek: each query is embedded
+and the closest **glosses** are returned (a gloss scores its best-matching clip).
+With `--segments`, gloss each segment of a continuous video instead.
+Needs `pip install "signlangtk[signseek]"` and the SignSeek weights
+(`SLTK_SIGNSEEK_DIR`; see the [SignSeek reference](signseek.md#weights)).
+
+```bash
+sltk retrieve query.h5 -D dictionary/ -k 5
+sltk retrieve queries/ -D dictionary/ --store dict_embeddings.h5 -o results.json
+sltk retrieve query.h5 -D dict_embeddings.h5      # reuse a saved store
+sltk retrieve video_rtmpose.h5 -D dict_embeddings.h5 -s video_segments.json --eaf-out video.eaf
+```
+
+**Arguments:** `QUERIES`, one or more pose H5 files or directories (searched
+recursively): RTMPose files from `sltk extract rtmpose --kpt-thr 0.3`, or
+SignSeek-format H5 files. One sign per file.
+
+**Options:**
+
+| Option | Description |
+|--------|-------------|
+| `-D, --dictionary` | Dictionary: pose H5 files or directories (repeatable), or a single saved store `.h5` (required) |
+| `--gloss-csv` | `stem,gloss` CSV labelling the dictionary clips (default: the file stem without its numeric suffix, `HOUSE-12` → `HOUSE`) |
+| `-k, --top-k` | Glosses per query (default: `5`) |
+| `--store` | Save the dictionary embeddings here and reuse them next time. Entries are re-embedded when a file or the weights change; the file is rewritten to match the dictionary |
+| `--weights-dir` | Folder with `config.json` + `model.safetensors` (default: `$SLTK_SIGNSEEK_DIR`) |
+| `-d, --device` | Torch device (default: `auto`) |
+| `-b, --batch-size` | Max clips per forward pass (default: `1`). Only clips of identical length are batched, because padding changes SignSeek embeddings |
+| `--person` | Person slot to embed in query files (default: the slot with the most valid frames); dictionary files always use their default slot |
+| `-s, --segments` | Gloss the segments of a continuous video: a `sltk segment -f json` file (or a bare list of `{start_frame, end_frame}`). `QUERIES` must then be the video's single pose file |
+| `--video-key` | Which video's segments to use when the `--segments` file holds several |
+| `--segments-person` | Which person's segments to use when the `--segments` file holds several. These ids are not the pose file's slots; choose the slot with `--person` |
+| `--eaf-out` | With `--segments`, also write **Gloss** (best gloss) and **Gloss candidates** (top-k with scores) tiers to this `.eaf`; an existing file is updated in place |
+| `-o, --output` | Write the results JSON here (default: print it to stdout; status messages go to stderr) |
+
+**Output:** a JSON list with one entry per query. A query's own clip (the same file)
+is left out of the dictionary search.
+
+```json
+[{"query": "query.h5",
+  "results": [{"gloss": "HOUSE", "score": 0.83, "stem": "HOUSE-12"}]}]
+```
+
+Files that cannot be read or embedded are skipped with a warning naming them. A
+warning is also printed for files extracted with `kpt_thr` above 0.3.
+
+**Output with `--segments`:** one JSON object for the video. Segment frames are those of
+the segments file; `frame_offset` places them in the pose file (`sltk segment --start`).
+Segments that cannot be glossed are listed under `skipped` with a reason.
+
+```json
+{"query": "video_rtmpose.h5", "person": 0, "fps": 25.0, "frame_offset": 0,
+ "segments": [{"start_frame": 120, "end_frame": 151, "start_sec": 4.8, "end_sec": 6.08,
+               "results": [{"gloss": "HOUSE", "score": 0.83, "stem": "HOUSE-2"}]}],
+ "skipped": []}
+```
+
+---
+
 ## spot
 
 Match detected segments to a dictionary of known signs using SignRep embeddings.

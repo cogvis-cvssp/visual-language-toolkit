@@ -17,6 +17,7 @@ from sltk.metrics.production import (
     ssim_video,
 )
 from sltk.metrics.registry import get_metric, list_metrics
+from sltk.metrics.retrieval import class_ranks, class_retrieval_metrics
 from sltk.metrics.segmentation import (
     SegmentationResult,
     SegmentMatch,
@@ -47,6 +48,9 @@ from sltk.metrics.translation import (
 )
 
 __all__ = [
+    # Retrieval metrics
+    "class_retrieval_metrics",
+    "class_ranks",
     # Translation metrics
     "translation_metrics",
     "bleu_score",

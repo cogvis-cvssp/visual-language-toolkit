@@ -134,6 +134,31 @@ def pytest_runtest_setup(item):
         pytest.fail("gpu test requires a CUDA device; none is available", pytrace=False)
 
 
+@pytest.fixture(autouse=True)
+def _isolated_weights_cache(request, monkeypatch):
+    """Give every test an empty, throwaway weights cache.
+
+    The weight resolver falls back to ``~/.cache/sltk/weights`` and honours the
+    per-weight ``SLTK_*`` overrides, so without this a test's outcome depends on
+    what the developer has downloaded or exported. The directory is deleted when
+    the test ends, and auto-download is off so tests never touch the network.
+    Tests marked ``gpu`` / ``integration`` need the real weights and are left alone.
+    """
+    if request.node.get_closest_marker("gpu") or request.node.get_closest_marker("integration"):
+        yield
+        return
+
+    from sltk.extraction.weights import ENV_OVERRIDES
+
+    for env_var in set(ENV_OVERRIDES.values()):
+        monkeypatch.delenv(env_var, raising=False)
+    with tempfile.TemporaryDirectory(prefix="sltk-test-weights-") as cache:
+        monkeypatch.setenv("SLTK_WEIGHTS_DIR", cache)
+        monkeypatch.setenv("SLTK_AUTO_DOWNLOAD", "0")
+        monkeypatch.setattr("sltk.weights.hub._DEFAULT_CACHE_DIR", Path(cache))
+        yield
+
+
 @pytest.fixture
 def sample_poses():
     """Generate random pose data for testing (T, N, C format)."""

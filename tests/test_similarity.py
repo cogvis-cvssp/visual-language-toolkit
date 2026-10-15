@@ -12,6 +12,7 @@ from sltk.embedding.similarity import (
     compute_cosine_distance_matrix,
     compute_cosine_similarity,
 )
+from sltk.exceptions import ValidationError
 
 
 class TestCosineSimilarity:
@@ -282,6 +283,61 @@ class TestEmbeddingStore:
             assert result is not None
             emb, meta = result
             assert meta["gloss"] == "HELLO"
+
+    def test_save_writes_one_dataset_per_field(self, populated_store, tmp_path):
+        """Entries are saved as ids / embeddings matrix / metadata rows, in insertion order."""
+        import h5py
+
+        save_path = tmp_path / "embeddings.h5"
+        populated_store.save(save_path)
+        with h5py.File(save_path, "r") as f:
+            assert f.attrs["format_version"] == 2
+            assert f["embeddings"].shape == (len(populated_store), 3)
+            ids = [x.decode() for x in f["ids"][()]]
+        assert ids == populated_store.ids()
+
+        loaded = EmbeddingStore(save_path)
+        assert loaded.ids() == populated_store.ids()
+        for vid in ids:
+            np.testing.assert_array_equal(loaded.get(vid)[0], populated_store.get(vid)[0])
+            assert loaded.get(vid)[1] == populated_store.get(vid)[1]
+        query = populated_store.get(ids[0])[0]
+        assert [m.video_id for m in loaded.search(query, top_k=3)] == [
+            m.video_id for m in populated_store.search(query, top_k=3)
+        ]
+
+    def test_loads_old_one_dataset_per_entry_format(self, populated_store, tmp_path):
+        """Stores saved before the matrix format still load."""
+        import json
+
+        import h5py
+
+        save_path = tmp_path / "old.h5"
+        with h5py.File(save_path, "w") as f:
+            emb_group = f.create_group("embeddings")
+            meta_group = f.create_group("metadata")
+            for vid in populated_store.ids():
+                emb, meta = populated_store.get(vid)
+                emb_group.create_dataset(vid, data=emb)
+                meta_group.attrs[vid] = json.dumps(meta)
+
+        loaded = EmbeddingStore(save_path)
+        assert sorted(loaded.ids()) == sorted(populated_store.ids())
+        assert loaded.get("wlasl_001")[1]["gloss"] == "HELLO"
+
+    def test_save_and_load_empty_store(self, tmp_path):
+        save_path = tmp_path / "empty.h5"
+        EmbeddingStore().save(save_path)
+        loaded = EmbeddingStore(save_path)
+        assert len(loaded) == 0
+        assert loaded.search(np.ones(3), top_k=3) == []
+
+    def test_save_rejects_mixed_embedding_shapes(self, tmp_path):
+        store = EmbeddingStore()
+        store.add("a", np.ones(3), dataset="d")
+        store.add("b", np.ones(4), dataset="d")
+        with pytest.raises(ValidationError, match="different shapes"):
+            store.save(tmp_path / "mixed.h5")
 
 
 class TestEmbeddingStoreSearchQuality:

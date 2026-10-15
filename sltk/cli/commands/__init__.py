@@ -21,6 +21,7 @@ from sltk.cli.commands.index import index
 from sltk.cli.commands.inspect import convert, formats, info
 from sltk.cli.commands.nms import nms
 from sltk.cli.commands.pipeline import pipeline
+from sltk.cli.commands.retrieve import retrieve
 from sltk.cli.commands.segment import segment, spot
 from sltk.cli.commands.smplfx import smplfx
 from sltk.cli.commands.weights import download_weights
@@ -40,6 +41,7 @@ __all__ = [
     "info",
     "nms",
     "pipeline",
+    "retrieve",
     "segment",
     "smplfx",
     "spot",

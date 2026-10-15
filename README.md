@@ -255,6 +255,35 @@ for details.
 
 ---
 
+## Sign Retrieval (SignSeek)
+
+Embed an isolated sign clip of 2D RTMPose whole-body keypoints into a 128-d vector with
+[SignSeek](https://github.com/sobhanasasi/SignSeek) and look it up in a dictionary of
+embedded clips: a gloss scores its best-matching clip (cosine similarity).
+
+```bash
+# SignSeek expects RTMPose poses extracted with its own 0.3 confidence threshold
+sltk extract rtmpose clip.mp4 -o clip_rtmpose.h5 --kpt-thr 0.3
+
+# Top-5 glosses per query clip; --store saves the dictionary embeddings for reuse
+sltk retrieve clip_rtmpose.h5 -D dictionary/ --store dict_embeddings.h5 -k 5 -o results.json
+```
+
+```python
+from sltk.embedding import get_embedder
+
+embedder = get_embedder("signseek")    # cached; loads the model once
+vec = embedder.embed_poses(keypoints)   # (T, 133, 3) x, y, confidence -> (128,), unit length
+```
+
+Notes: clips are embedded one at a time (batches only group clips of equal length, since
+padding changes SignSeek embeddings); clips over 256 frames are subsampled deterministically
+(the original samples randomly). Install with `pip install "signlangtk[signseek]"`. Weights come from the HF Hub cache, or
+from a folder made with `scripts/convert_signseek_checkpoint.py` and set as `SLTK_SIGNSEEK_DIR`. See the
+[SignSeek API reference](https://sign-language-toolkit.readthedocs.io/en/latest/api/signseek/).
+
+---
+
 ## Gloss Spotting
 
 Match detected segments to a dictionary of known signs using SignRep embeddings (768-dim ViT features).
@@ -406,6 +435,9 @@ sltk nms face.h5 -o nms_output/
 # Index (pointing) vs lexical classification
 sltk index body.h5 hands.h5 -s segments.json -l bsl -o index.json
 
+# Sign retrieval: top glosses for isolated sign clips (SignSeek)
+sltk retrieve clip_rtmpose.h5 -D dictionary/ -k 5
+
 # Gloss spotting
 sltk spot video.mp4 --segments segments.json --dictionary dict/
 
@@ -452,6 +484,7 @@ All weights auto-download from [HuggingFace Hub](https://huggingface.co/cogvis-c
 | SignRep (embedding) | ~350 MB | HF Hub (auto) | `SLTK_SIGNREP_CHECKPOINT` |
 | Segmenter | ~180 MB | HF Hub (auto) | `SLTK_SEGMENTOR_V2_CHECKPOINT` |
 | IPN (index detection, B + M models) | ~60 MB | HF Hub (auto) | `SLTK_IPN_DIR` |
+| SignSeek (sign retrieval) | ~40 MB | HF Hub (auto) | `SLTK_SIGNSEEK_DIR` |
 | **MANO** (hand model) | ~6 MB | [mano.is.tue.mpg.de](https://mano.is.tue.mpg.de) ⚠️ | `SLTK_MANO_DIR` |
 | **SMPL-X** (body model, NLF) | ~300 MB | [smpl-x.is.tue.mpg.de](https://smpl-x.is.tue.mpg.de) ⚠️ | `SLTK_SMPLX_MODEL` |
 | **FLAME** (face model, TEASER) | ~150 MB | [flame.is.tue.mpg.de](https://flame.is.tue.mpg.de) ⚠️ | `SLTK_FLAME_ASSETS_DIR` |

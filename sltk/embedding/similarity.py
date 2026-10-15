@@ -22,6 +22,9 @@ from sltk.exceptions import ValidationError
 
 logger = logging.getLogger(__name__)
 
+#: ``format_version`` attribute of stores written by :meth:`EmbeddingStore.save`.
+_STORE_FORMAT_VERSION = 2
+
 
 def compute_cosine_similarity(a: np.ndarray, b: np.ndarray) -> float:
     """
@@ -160,6 +163,10 @@ class EmbeddingStore:
         if video_id not in self._embeddings:
             return None
         return self._embeddings[video_id], self._metadata[video_id]
+
+    def ids(self) -> list[str]:
+        """IDs of all stored embeddings, in insertion order."""
+        return list(self._embeddings)
 
     def remove(self, video_id: str) -> bool:
         """Remove a video from the store."""
@@ -311,6 +318,11 @@ class EmbeddingStore:
         """
         Save store to HDF5 file.
 
+        The file holds three datasets, one row per entry in insertion order:
+        ``ids`` (strings), ``embeddings`` (an ``(N, D)`` matrix) and
+        ``metadata`` (JSON strings), so saving and loading take a few array
+        reads and writes however many entries there are.
+
         Args:
             path: Save path (uses store_path if not provided)
         """
@@ -320,32 +332,60 @@ class EmbeddingStore:
 
         save_path.parent.mkdir(parents=True, exist_ok=True)
 
+        ids = list(self._embeddings)
+        dims = {np.shape(self._embeddings[vid]) for vid in ids}
+        if len(dims) > 1:
+            raise ValidationError(f"Cannot save embeddings of different shapes: {sorted(dims)}")
+        matrix = (
+            np.stack([self._embeddings[vid] for vid in ids])
+            if ids
+            else np.zeros((0, 0), dtype=np.float32)
+        )
+        text = h5py.string_dtype()
+
         with h5py.File(save_path, "w") as f:
-            # Create groups
-            emb_group = f.create_group("embeddings")
-            meta_group = f.create_group("metadata")
-
-            for video_id, embedding in self._embeddings.items():
-                emb_group.create_dataset(video_id, data=embedding)
-
-            for video_id, meta in self._metadata.items():
-                meta_group.attrs[video_id] = json.dumps(meta)
+            f.attrs["format_version"] = _STORE_FORMAT_VERSION
+            f.create_dataset("ids", data=np.array(ids, dtype=object), dtype=text)
+            f.create_dataset("embeddings", data=matrix)
+            f.create_dataset(
+                "metadata",
+                data=np.array([json.dumps(self._metadata[vid]) for vid in ids], dtype=object),
+                dtype=text,
+            )
 
         logger.info(f"Saved {len(self._embeddings)} embeddings to {save_path}")
 
     def _load_from_file(self):
-        """Load store from HDF5 file."""
+        """Load store from HDF5 file (this format, or the older one-dataset-per-entry one)."""
         if not self.store_path or not self.store_path.exists():
             return
 
         with h5py.File(self.store_path, "r") as f:
-            if "embeddings" in f:
-                for video_id in f["embeddings"].keys():
-                    self._embeddings[video_id] = f["embeddings"][video_id][()]
+            if isinstance(f.get("embeddings"), h5py.Dataset):
+                ids = [x.decode() if isinstance(x, bytes) else str(x) for x in f["ids"][()]]
+                matrix = f["embeddings"][()]
+                metadata = [json.loads(m) for m in f["metadata"][()]]
+                if not (len(ids) == len(matrix) == len(metadata)):
+                    raise ValidationError(
+                        f"{self.store_path}: ids, embeddings and metadata differ in length"
+                    )
+                self._embeddings = dict(zip(ids, matrix))
+                self._metadata = dict(zip(ids, metadata))
+                if ids:  # the saved matrix is already the search index
+                    self._embedding_matrix = matrix
+                    self._id_list = ids
+            else:
+                # older stores: an "embeddings" group with one dataset per entry, and
+                # the metadata as one JSON attribute per entry
+                if "embeddings" in f:
+                    group = f["embeddings"]
+                    for video_id in group.keys():
+                        self._embeddings[video_id] = group[video_id][()]
 
-            if "metadata" in f:
-                for video_id in f["metadata"].attrs.keys():
-                    self._metadata[video_id] = json.loads(f["metadata"].attrs[video_id])
+                if "metadata" in f:
+                    attrs = f["metadata"].attrs
+                    for video_id in attrs.keys():
+                        self._metadata[video_id] = json.loads(attrs[video_id])
 
         logger.info(f"Loaded {len(self._embeddings)} embeddings from {self.store_path}")
 

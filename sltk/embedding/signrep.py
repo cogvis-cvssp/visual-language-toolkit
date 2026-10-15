@@ -18,26 +18,14 @@ from sltk.exceptions import ValidationError
 logger = logging.getLogger(__name__)
 
 
-def _get_default_checkpoint() -> Path:
-    """Get default SignRep checkpoint from weight system or bundled location."""
-    from sltk.extraction.weights import get_weight_path
-
-    path = get_weight_path("signrep_checkpoint")
-    if path:
-        return path
-
-    bundled = Path(__file__).parent.parent / "weights" / "signrep" / "ckpt.pt"
-    return bundled
-
-
-DEFAULT_CHECKPOINT = _get_default_checkpoint()
-
-
 @dataclass
 class SignRepConfig:
     """Configuration for SignRep model."""
 
-    checkpoint_path: str | Path = field(default_factory=lambda: DEFAULT_CHECKPOINT)
+    # None -> resolved lazily in SignRepVideoEmbedder.load() via get_weight_path
+    # ("signrep_checkpoint": env override, bundled dir, HF cache, download). Never
+    # resolve at import/construction time: that can trigger a weights download.
+    checkpoint_path: str | Path | None = None
     device: str = "auto"
     segment_length: int = 16  # Number of frames per segment
     stride: int = 2  # Stride between segments

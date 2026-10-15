@@ -238,6 +238,10 @@ MODEL_FILES: dict[str, list[str]] = {
     #     generic_model.pkl made by the flame downloader),
     #   - FLAME_masks.pkl is a gated FLAME asset,
     #   - the SMPL-X model + SMPL-X↔FLAME correspondence come from the smplx group.
+    "signseek": [
+        "signseek/signseek-agcn-rtm/config.json",
+        "signseek/signseek-agcn-rtm/model.safetensors",
+    ],
 }
 
 # Approximate download sizes per model group (MB)
@@ -248,6 +252,7 @@ MODEL_SIZES_MB: dict[str, float] = {
     "segmenter": 180.0,
     "teaser": 520.0,
     "ipn": 60.0,
+    "signseek": 40.0,
 }
 
 # Map weight registry names (from weights.py) to model groups
@@ -276,6 +281,8 @@ WEIGHT_TO_MODEL: dict[str, str] = {
     # `sltk download-weights {smplx,mano,flame}` (see LICENSE_GATED_MODELS), not
     # from HF Hub.  (FLAME_NEUTRAL.pkl is a local copy of the FLAME2020 model made
     # by the flame downloader.)
+    "signseek_config": "signseek",
+    "signseek_weights": "signseek",
 }
 
 

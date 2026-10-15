@@ -541,6 +541,14 @@ embedder owns the heavy model and exposes both the duck-typed contract
 `embedding_dim`) and the windowed contract a spotter consumes (`embed_windows` /
 `embed_segment_crops`).
 
+An embedder of **pose clips** rather than video subclasses
+`sltk.embedding.base.BasePoseEmbedder` instead (torch-free base; implement `load`,
+`is_loaded`, `embedding_dim`, `device` and `embed_poses`; `embed_batch`, `embed_h5` and
+the `embed_video` alias that `SimilaritySearch` calls come with it). Register it the same
+way; the reference is `"signseek"` (`SignSeekEmbedder`, see the
+[SignSeek API reference](api/signseek.md)). A spotter needs a `BaseVideoEmbedder`:
+`get_spotter` rejects a pose embedder with a `TypeError`.
+
 ```python
 # sltk/embedding/myembedder.py
 from dataclasses import dataclass

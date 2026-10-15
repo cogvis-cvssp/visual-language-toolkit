@@ -36,6 +36,7 @@ ENV/
 *.npy
 *.npz
 !tests/fixtures/ipn_reference.npz
+!tests/fixtures/signseek_reference.npz
 *.pkl
 *.h5
 *.hdf5
