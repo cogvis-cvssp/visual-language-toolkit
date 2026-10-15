@@ -152,6 +152,23 @@ class TestH5Loader:
         with pytest.raises(ValueError, match=r"No valid body detections in frames \[0, 5\]"):
             load_segment(nlf, wilor, 0, 5)
 
+    def test_nlf_file_with_no_detections_raises_a_clear_error(self, tmp_path):
+        """An empty NLF extraction writes only ``valid`` (no ``keypoints_3d``), as when
+        inference failed on every frame; the loader must say so, not crash."""
+        from sltk.indexing.h5_loader import load_segment
+
+        nlf = tmp_path / "v_nlf.h5"
+        wilor = tmp_path / "v_wilor.h5"
+        with h5py.File(nlf, "w") as f:
+            f.create_dataset("valid", data=np.zeros((10, 1), dtype=bool))
+            f.attrs.update(
+                schema_version=2, extractor="nlf", fps=25.0, num_frames=10, num_detections=1
+            )
+        write_wilor_h5(wilor, num_frames=10)
+
+        with pytest.raises(ValueError, match="nlf_h5 has no body detections at all"):
+            load_segment(nlf, wilor, 0, 5)
+
     def test_video_poses_reads_each_file_once(self, tmp_path, monkeypatch):
         import sltk.io.detections as detections
         from sltk.indexing.h5_loader import VideoPoses, load_segment

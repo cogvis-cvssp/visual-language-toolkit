@@ -27,6 +27,7 @@ logger = logging.getLogger(__name__)
 # WiLoR handedness slot convention used throughout SLTK (see
 # sltk.segmentation.h5_loader._fill_hand_features): 0 = left, 1 = right.
 _LEFT, _RIGHT = 0, 1
+_BODY_JOINTS = 55  # smplx_55, the NLF layout
 
 
 class VideoPoses:
@@ -144,6 +145,11 @@ class VideoPoses:
         left, left_valid = _select_hand(self.wilor, clamped_start, clamped_end, pid, _LEFT)
 
         if not body_valid.any():
+            if self.nlf.keypoints_3d is None:
+                raise ValueError(
+                    "nlf_h5 has no body detections at all; re-run NLF extraction "
+                    "(an empty result usually means NLF inference failed)."
+                )
             raise ValueError(f"No valid body detections in frames [{start}, {end}].")
         body = _hold_fill(body, body_valid)
         for name, hand, valid in (("right", right, right_valid), ("left", left, left_valid)):
@@ -250,8 +256,16 @@ def resolve_segment_frames(
 
 
 def _select_body(det, start: int, end: int, person_id: int | None):
-    """First valid body detection per frame, optionally filtered by person id."""
+    """First valid body detection per frame, optionally filtered by person id.
+
+    An NLF H5 with no detections at all has no ``keypoints_3d``: every frame is then
+    invalid, and :meth:`segment` reports that no body was found.
+    """
     num_frames = end - start + 1
+    if det.keypoints_3d is None:
+        return np.zeros((num_frames, _BODY_JOINTS, 3), dtype=np.float32), np.zeros(
+            num_frames, dtype=bool
+        )
     num_joints = det.keypoints_3d.shape[2]
     out = np.zeros((num_frames, num_joints, 3), dtype=np.float32)
     valid = np.zeros(num_frames, dtype=bool)
