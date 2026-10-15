@@ -5,9 +5,13 @@ FROM python:3.11-slim
 
 WORKDIR /app
 
-# Install system dependencies (ffmpeg for video I/O, libgl for OpenCV)
+# Install system dependencies (ffmpeg for video I/O, libgl for OpenCV, and a C
+# compiler for Triton: recent torch builds a small C helper the first time a Triton
+# kernel runs, e.g. in NLF inference, and fails without gcc)
 RUN apt-get update && apt-get install -y --no-install-recommends \
     ffmpeg \
+    gcc \
+    libc6-dev \
     libgl1 \
     libglib2.0-0 \
     && rm -rf /var/lib/apt/lists/*

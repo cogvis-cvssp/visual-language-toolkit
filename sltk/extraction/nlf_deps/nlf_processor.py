@@ -418,15 +418,13 @@ class NLFProcessorOptimized:
                     else:
                         preds = self.nlf_model.detect_smpl_batched(batch_imgs, model_name="smplx")
                 except Exception as e:
-                    logger.error(
-                        "NLF inference failed on batch %d-%d: %s: %s",
-                        batch_start,
-                        batch_end,
-                        type(e).__name__,
-                        e,
-                        exc_info=True,
-                    )
-                    return None
+                    # Raise rather than return None: None means "no persons detected", and a
+                    # broken environment (e.g. Triton with no C compiler) would otherwise
+                    # produce an empty but successful extraction.
+                    raise RuntimeError(
+                        f"NLF inference failed on detections {batch_start}-{batch_end}: "
+                        f"{type(e).__name__}: {e}"
+                    ) from e
 
             # Wait for inference to complete
             if self.inference_stream:
@@ -521,6 +519,11 @@ class NLFProcessorOptimized:
 
         Returns:
             Dictionary with all SMPLX estimation results, or None if no persons detected.
+
+        Raises:
+            RuntimeError: NLF inference failed on every batch. A batch that fails while
+                others succeed is logged and skipped; when none succeed, the failure is an
+                environment or model problem, not an absence of people.
         """
         # Output accumulators
         raw_outputs = {
@@ -554,6 +557,8 @@ class NLFProcessorOptimized:
         else:
             batch_iter = range(0, num_frames, nlf_batch_size)
 
+        failed_batches = 0
+        first_failure: Exception | None = None
         for batch_start in batch_iter:
             batch_end = min(batch_start + nlf_batch_size, num_frames)
             if progress is not None:
@@ -576,6 +581,8 @@ class NLFProcessorOptimized:
                         type(e).__name__,
                         e,
                     )
+                    failed_batches += 1
+                    first_failure = first_failure or e
                     continue
 
             # Process results for each frame in the batch
@@ -614,6 +621,18 @@ class NLFProcessorOptimized:
                 # Add frame indices for each detection
                 for j in range(num_detections):
                     raw_outputs["img_idx"].append(base_frame_idx + frame_idx)
+
+        if first_failure is not None:
+            if failed_batches == n_batches:
+                raise RuntimeError(
+                    f"NLF inference failed on all {n_batches} batches: "
+                    f"{type(first_failure).__name__}: {first_failure}"
+                ) from first_failure
+            logger.warning(
+                "NLF inference failed on %d of %d batches; their frames have no detections",
+                failed_batches,
+                n_batches,
+            )
 
         # Handle case of no detections
         if len(raw_outputs["boxes"]) == 0:
