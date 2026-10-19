@@ -5,14 +5,20 @@ on:
     branches:
       - main
 
+# Publishing to PyPI only happens from the public repo. Each repo sets the
+# IS_PUBLIC repository variable (Settings > Secrets and variables > Actions >
+# Variables): "true" on the public repo, "false" on vlt-internal. If it is
+# unset, nothing publishes.
 jobs:
   # Gate: run the full lint + typecheck + test suite before building/publishing.
   # Reuses test.yml via workflow_call so the release path can never skip CI.
   test:
+    if: vars.IS_PUBLIC == 'true'
     uses: ./.github/workflows/test.yml
 
   build:
     needs: test
+    if: vars.IS_PUBLIC == 'true'
     runs-on: ubuntu-latest
     outputs:
       version: ${{ steps.get_version.outputs.VERSION }}
@@ -41,6 +47,7 @@ jobs:
 
   publish:
     needs: build
+    if: vars.IS_PUBLIC == 'true'
     runs-on: ubuntu-latest
     environment: pypi
     permissions:

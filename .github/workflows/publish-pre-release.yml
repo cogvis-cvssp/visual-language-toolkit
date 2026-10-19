@@ -3,8 +3,11 @@ name: Publish Pre-Release to GitLab
 on:
   workflow_dispatch:
 
+# Pre-releases go to the internal GitLab registry and only run from the
+# internal repo, where the IS_PUBLIC repository variable is "false".
 jobs:
   publish:
+    if: vars.IS_PUBLIC == 'false'
     runs-on: ubuntu-latest
     permissions:
       contents: write  # push the pre-release tag
