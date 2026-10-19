@@ -5,9 +5,10 @@ name: Sync main to public repo
 # internal. The push lands on the public repo's main, which triggers
 # publish.yml there.
 #
-# Setup:
-#   - Sign-Language-Toolkit: add a deploy key with write access.
-#   - vlt-internal: store its private half as the PUBLIC_DEPLOY_KEY secret.
+# Setup: a fine-grained personal access token scoped to Sign-Language-Toolkit
+# with Contents: read and write, stored on vlt-internal as the
+# PUBLIC_REPO_TOKEN secret. (The built-in GITHUB_TOKEN can't push to another
+# repo, and its pushes wouldn't trigger publish.yml there anyway.)
 #
 # The push is a normal (non-force) push, so if public main has commits that
 # aren't on internal main the job fails rather than overwriting them.
@@ -35,13 +36,11 @@ jobs:
           ref: main
           # Full history, so the push to the public repo isn't shallow.
           fetch-depth: 0
+          # Don't leave GITHUB_TOKEN credentials configured; they would
+          # override the token used for the push below.
+          persist-credentials: false
 
       - name: Push main to public repo
         env:
-          DEPLOY_KEY: ${{ secrets.PUBLIC_DEPLOY_KEY }}
-        run: |
-          mkdir -p ~/.ssh
-          echo "$DEPLOY_KEY" > ~/.ssh/id_ed25519
-          chmod 600 ~/.ssh/id_ed25519
-          ssh-keyscan github.com >> ~/.ssh/known_hosts
-          git push git@github.com:cogvis-cvssp/Sign-Language-Toolkit.git HEAD:refs/heads/main
+          TOKEN: ${{ secrets.PUBLIC_REPO_TOKEN }}
+        run: git push "https://x-access-token:${TOKEN}@github.com/cogvis-cvssp/Sign-Language-Toolkit.git" HEAD:refs/heads/main
