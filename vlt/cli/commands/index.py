@@ -6,63 +6,6 @@ from pathlib import Path
 import click
 
 
-def _segments_from_json(
-    path: Path, video_key: str | None, person_id: int | None, default_person_id: int | None
-) -> tuple[list[tuple[int, int]], int | None]:
-    """Read ``(start_frame, end_frame)`` tuples from a ``vlt segment`` JSON output.
-
-    Accepts either the full ``{video_name: {"segments": [...]}}`` (or
-    ``{"persons": {...}}``) document written by ``vlt segment -f json``, or a
-    bare ``[{"start_frame": ..., "end_frame": ...}, ...]`` list.
-
-    In a multi-person document the ``persons`` keys are person ids, so one id
-    picks both the segments and the H5 detections: ``person_id`` if given,
-    else ``default_person_id`` (the H5 files' primary signer), else the only
-    person. Returns the segments and the person id to load poses for.
-    """
-    data = json.loads(path.read_text())
-
-    if isinstance(data, list):
-        entries = data
-    else:
-        if video_key is None:
-            if len(data) != 1:
-                raise click.ClickException(
-                    f"--segments JSON has multiple videos ({', '.join(data)}); "
-                    "pass --video-key to pick one."
-                )
-            video_key = next(iter(data))
-        elif video_key not in data:
-            raise click.ClickException(
-                f"--video-key {video_key!r} not found in {path}; available: {', '.join(data)}"
-            )
-        video_entry = data[video_key]
-
-        if "persons" in video_entry:
-            persons = video_entry["persons"]
-            if person_id is not None:
-                key = str(person_id)
-            elif default_person_id is not None and str(default_person_id) in persons:
-                key = str(default_person_id)
-            elif len(persons) == 1:
-                key = next(iter(persons))
-            else:
-                raise click.ClickException(
-                    f"{path} has segments for several people ({', '.join(persons)}); "
-                    "pass --person-id to pick one."
-                )
-            if key not in persons:
-                raise click.ClickException(
-                    f"--person-id {key} not found in {path}; available: {', '.join(persons)}"
-                )
-            entries = persons[key]["segments"]
-            person_id = int(key)
-        else:
-            entries = video_entry["segments"]
-
-    return [(int(e["start_frame"]), int(e["end_frame"])) for e in entries], person_id
-
-
 def _segments_from_eaf(path: Path, tier: str | None):
     """Read segments from an ELAN tier as ``vlt.io.elan_roundtrip.SegmentInfo``
     objects (seconds); :meth:`IndexDetector.predict_segments` converts these to
@@ -180,9 +123,14 @@ def index(
         poses = VideoPoses(nlf_h5, wilor_h5)  # read each H5 once for the whole video
 
         if segments_json is not None:
-            segments, person_id = _segments_from_json(
-                Path(segments_json), video_key, person_id, poses.default_person_id()
+            from vlt.segmentation.segments_json import read_segments_json
+
+            # In a multi-person file the persons keys are person ids, so one id picks
+            # both the segments and the H5 detections (default: the primary signer).
+            read = read_segments_json(
+                segments_json, video_key, person_id, poses.default_person_id()
             )
+            segments, person_id = read.spans, read.person_id
         else:
             segments = _segments_from_eaf(Path(eaf_path), tier)
         frame_segments = resolve_segment_frames(segments, fps=poses.fps)

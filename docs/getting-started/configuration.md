@@ -22,6 +22,7 @@ export VLT_SIGNREP_CHECKPOINT="/path/to/signrep.pt"
 export VLT_SIGNMATCH_CHECKPOINT="/path/to/signmatch_rgb_v1.pt"
 export VLT_SEGMENTOR_CHECKPOINT="/path/to/segmentor.ckpt"
 export VLT_IPN_DIR="/path/to/ipn"   # index detection: folder with ipn-b/ and ipn-m/
+export VLT_SIGNSEEK_DIR="/path/to/signseek-agcn-rtm"   # sign retrieval: config.json + model.safetensors
 ```
 
 ### Dataset Paths

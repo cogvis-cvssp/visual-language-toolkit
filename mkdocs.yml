@@ -74,6 +74,7 @@ nav:
     - Index Detection: tutorials/indexing.md
     - Gloss Spotting: tutorials/similarity.md
     - Dictionary Matching (SignMatch): tutorials/signmatch.md
+    - Sign Retrieval (SignSeek): tutorials/signseek.md
     - Non-Manual Signals: tutorials/nms.md
     - Feature Processing: tutorials/processing.md
     - ELAN Annotation Files: tutorials/elan.md
@@ -88,6 +89,7 @@ nav:
     - Indexing (IPN): api/indexing.md
     - Non-Manual Signals: api/nms.md
     - Embedding: api/embedding.md
+    - SignSeek (retrieval): api/signseek.md
     - Processing: api/processing.md
     - Visualization: api/visualization.md
     - I/O: api/io.md

@@ -1,6 +1,6 @@
 [project]
 name = "visual-language-toolkit"
-version = "1.0.0"
+version = "1.1.0"
 description = "Visual Language Toolkit for sign language research"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -78,6 +78,11 @@ indexing = [
     # The IPN forward pass uses the per-op fp32_precision API (torch >= 2.9),
     # exactly as the original ipn package does; see vlt.indexing.detector.
     "torch>=2.9",
+    "safetensors>=0.4",
+]
+# SignSeek pose embedder (vlt.embedding.signseek); huggingface_hub is a core dependency.
+signseek = [
+    "visual-language-toolkit[torch-base]",
     "safetensors>=0.4",
 ]
 smplfx = [
@@ -172,7 +177,7 @@ test = [
 # Adds what the `gpu` tier needs (torch and the model stacks). Used by the GPU
 # runner and by contributors running `pytest -m gpu` on a CUDA machine.
 test-gpu = [
-    "visual-language-toolkit[test,torch,indexing]",
+    "visual-language-toolkit[test,torch,indexing,signseek]",
     "smplx==0.1.28",  # as the smplfx extra: smplfx_deps/smpl_fx subclasses its model classes
     # smplfx_deps/utils.py imports matplotlib and pykeops at module load.
     "matplotlib>=3.5.0",
@@ -192,7 +197,7 @@ docs = [
 # special mim-based install (`mim install mmcv mmdet`) that pip cannot resolve.
 # Install those backends separately, e.g. `pip install "visual-language-toolkit[rtmpose]"` then
 # `mim install mmcv mmdet mmpose`.
-all = ["visual-language-toolkit[mediapipe,torch,metrics,metrics-neural,metrics-video,analysis,signmatch,validation,tables,vis,mesh-viz,teaser,wilor,nlf,indexing]"]
+all = ["visual-language-toolkit[mediapipe,torch,metrics,metrics-neural,metrics-video,analysis,signmatch,validation,tables,vis,mesh-viz,teaser,wilor,nlf,indexing,signseek]"]
 
 [project.scripts]
 vlt = "vlt.cli.main:main"
@@ -425,6 +430,10 @@ omit = [
     "vlt/indexing/slgcn.py",
     "vlt/indexing/detector.py",
     "vlt/indexing/preprocessing.py",
+    # SignSeek pose embedder (torch + weights). preprocessing.py, h5_loader.py,
+    # retrieval.py, weights.py and vlt/metrics/retrieval.py stay covered (torch-free).
+    "vlt/embedding/signseek/model.py",
+    "vlt/embedding/signseek/embedder.py",
     # Mesh / skeleton overlay rendering (torch + trimesh/opencv)
     "vlt/visualization/frames/*",
     "vlt/visualization/mesh.py",
@@ -485,6 +494,10 @@ omit = [
     "vlt/indexing/slgcn.py",
     "vlt/indexing/detector.py",
     "vlt/indexing/preprocessing.py",
+    # SignSeek pose embedder (torch + weights). preprocessing.py, h5_loader.py,
+    # retrieval.py, weights.py and vlt/metrics/retrieval.py stay covered (torch-free).
+    "vlt/embedding/signseek/model.py",
+    "vlt/embedding/signseek/embedder.py",
     # Mesh / skeleton overlay rendering (torch + trimesh/opencv)
     "vlt/visualization/frames/*",
     "vlt/visualization/mesh.py",

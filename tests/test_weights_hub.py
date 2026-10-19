@@ -168,6 +168,111 @@ class TestWeightRegistries:
         (tmp_path / "model.safetensors").write_bytes(b"")
         assert resolve_index_weights_dir("bsl", weights_dir=tmp_path) == tmp_path
 
+    def test_signseek_in_all_registries(self):
+        """Verify the SignSeek pose embedder is fully registered."""
+        from vlt.extraction.weights import (
+            ENV_OVERRIDES,
+            WEIGHT_DESCRIPTIONS,
+            WEIGHT_PATHS_RELATIVE,
+        )
+        from vlt.weights.hub import (
+            MODEL_ENV_VARS,
+            MODEL_FILES,
+            MODEL_SIZES_MB,
+            WEIGHT_TO_MODEL,
+        )
+
+        folder = "signseek/signseek-agcn-rtm"
+        assert MODEL_FILES["signseek"] == [f"{folder}/config.json", f"{folder}/model.safetensors"]
+        assert MODEL_SIZES_MB["signseek"] == 40.0
+        assert MODEL_ENV_VARS["signseek"] == "VLT_SIGNSEEK_DIR"
+        for name in ("signseek_config", "signseek_weights"):
+            assert WEIGHT_TO_MODEL[name] == "signseek"
+            assert name in WEIGHT_DESCRIPTIONS
+        assert WEIGHT_PATHS_RELATIVE["signseek_config"] == f"{folder}/config.json"
+        assert WEIGHT_PATHS_RELATIVE["signseek_weights"] == f"{folder}/model.safetensors"
+        # One folder-level override; no per-file ones (a model is a config + weights pair).
+        assert ENV_OVERRIDES["signseek"] == "VLT_SIGNSEEK_DIR"
+        assert not any(k.startswith("signseek_") for k in ENV_OVERRIDES)
+
+    def test_resolve_signseek_weights_dir_via_vlt_signseek_dir(self, tmp_path, monkeypatch):
+        from vlt.embedding.signseek.weights import resolve_signseek_weights_dir
+
+        (tmp_path / "config.json").write_text("{}")
+        (tmp_path / "model.safetensors").write_bytes(b"")
+        monkeypatch.setenv("VLT_SIGNSEEK_DIR", str(tmp_path))
+
+        assert resolve_signseek_weights_dir() == tmp_path
+
+    def test_resolve_signseek_weights_dir_incomplete_folder_raises(self, tmp_path, monkeypatch):
+        from vlt.embedding.signseek.weights import resolve_signseek_weights_dir
+
+        (tmp_path / "config.json").write_text("{}")
+        monkeypatch.setenv("VLT_SIGNSEEK_DIR", str(tmp_path))
+        with pytest.raises(FileNotFoundError, match="missing model.safetensors"):
+            resolve_signseek_weights_dir()
+
+    def test_resolve_signseek_weights_dir_explicit_override_wins(self, tmp_path, monkeypatch):
+        from vlt.embedding.signseek.weights import resolve_signseek_weights_dir
+
+        monkeypatch.setenv("VLT_SIGNSEEK_DIR", str(tmp_path / "env"))  # would be incomplete
+        (tmp_path / "config.json").write_text("{}")
+        (tmp_path / "model.safetensors").write_bytes(b"")
+        assert resolve_signseek_weights_dir(tmp_path) == tmp_path
+        with pytest.raises(FileNotFoundError, match="weights_dir"):
+            resolve_signseek_weights_dir(tmp_path / "elsewhere")
+
+    def test_resolve_signseek_weights_dir_repairs_partial_cache(self, tmp_path, monkeypatch):
+        """A cache holding only config.json (interrupted download) fetches the weights file."""
+        from vlt.embedding.signseek.weights import resolve_signseek_weights_dir
+        from vlt.weights import hub
+
+        monkeypatch.delenv("VLT_SIGNSEEK_DIR", raising=False)
+        monkeypatch.setenv("VLT_WEIGHTS_DIR", str(tmp_path))
+        monkeypatch.setattr(hub, "_DEFAULT_CACHE_DIR", tmp_path)
+        folder = tmp_path / "signseek" / "signseek-agcn-rtm"
+        folder.mkdir(parents=True)
+        (folder / "config.json").write_text("{}")
+
+        downloaded = []
+
+        def fake_ensure_weights(model):
+            downloaded.append(model)
+            (folder / "model.safetensors").write_bytes(b"")
+            return {
+                "signseek/signseek-agcn-rtm/config.json": folder / "config.json",
+                "signseek/signseek-agcn-rtm/model.safetensors": folder / "model.safetensors",
+            }
+
+        monkeypatch.setattr(hub, "ensure_weights", fake_ensure_weights)
+
+        assert resolve_signseek_weights_dir() == folder
+        assert downloaded == ["signseek"]
+
+    def test_resolve_signseek_weights_dir_not_found_advertises_working_overrides(
+        self, tmp_path, monkeypatch
+    ):
+        """The error names VLT_SIGNSEEK_DIR, weights_dir and VLT_AUTO_DOWNLOAD, all of
+        which are honoured."""
+        from vlt.embedding.signseek.weights import resolve_signseek_weights_dir
+        from vlt.weights import hub
+
+        monkeypatch.delenv("VLT_SIGNSEEK_DIR", raising=False)
+        monkeypatch.setenv("VLT_WEIGHTS_DIR", str(tmp_path))
+        monkeypatch.setattr(hub, "_DEFAULT_CACHE_DIR", tmp_path)
+
+        def declined(model):
+            raise RuntimeError("declined")
+
+        monkeypatch.setattr(hub, "ensure_weights", declined)
+
+        with pytest.raises(FileNotFoundError) as err:
+            resolve_signseek_weights_dir()
+        message = str(err.value)
+        assert "VLT_SIGNSEEK_DIR" in message and "weights_dir" in message
+        assert "convert_signseek_checkpoint.py" in message
+        assert "VLT_AUTO_DOWNLOAD" in message
+
 
 class TestGetWeightPath:
     """Tests for the get_weight_path resolution chain."""

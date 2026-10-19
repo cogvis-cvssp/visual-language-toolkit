@@ -193,10 +193,15 @@ def save_as_json(
     """Save as structured JSON with segments and timestamps.
 
     Single-person videos:
-        ``{"video_foo": {"fps": …, "num_frames": …, "segments": […]}}``
+        ``{"video_foo": {"fps": …, "num_frames": …, "start_frame_offset": …, "segments": […]}}``
 
     Multi-person videos:
-        ``{"video_foo": {"fps": …, "num_frames": …, "persons": {"0": {"segments": […]}, …}}}``
+        ``{"video_foo": {"fps": …, "num_frames": …, "start_frame_offset": …,
+        "persons": {"0": {"segments": […]}, …}}}``
+
+    Segment frames count from the first segmented frame; ``start_frame_offset``
+    is that frame's index in the whole video (read back by
+    :func:`~vlt.segmentation.segments_json.read_segments_json`).
     """
     output_path = Path(output_path)
     result: dict = {}
@@ -214,6 +219,7 @@ def save_as_json(
             result[stem] = {
                 "fps": fps,
                 "num_frames": len(any_labels),
+                "start_frame_offset": start_frame_offset,
                 "persons": persons_out,
             }
         else:
@@ -223,6 +229,7 @@ def save_as_json(
             result[stem] = {
                 "fps": fps,
                 "num_frames": len(labels),
+                "start_frame_offset": start_frame_offset,
                 "segments": segs,
             }
 
