@@ -193,9 +193,9 @@ include = ["sltk*"]
 
 # Ship only small, runtime-loaded non-.py assets in the wheel.
 # Explicit globs are used (NOT include-package-data) on purpose: the v1.0
-# annotation corpus under sltk/data/annotations/v1.0/ is ~527MB (81k JSON files)
-# and is INTENTIONALLY EXCLUDED from the wheel. Obtain it separately and point
-# the toolkit at it via the SLTK_ANNOTATION_ROOT environment variable.
+# annotation corpus (sltk/data/annotations/v1.0/, generated locally by
+# scripts/convert_all_annotations.py) is derived from licence-restricted data and
+# must never be packaged. Point the toolkit at it via SLTK_ANNOTATION_ROOT.
 [tool.setuptools.package-data]
 sltk = [
     "py.typed",

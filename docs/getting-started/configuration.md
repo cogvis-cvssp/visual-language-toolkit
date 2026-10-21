@@ -29,7 +29,7 @@ export SLTK_IPN_DIR="/path/to/ipn"   # index detection: folder with ipn-b/ and i
 # Feature and dataset roots
 export SLTK_FEATURE_ROOT="/path/to/features"
 export SLTK_DATASET_ROOT="/path/to/datasets"
-export SLTK_ANNOTATION_ROOT="/path/to/annotations"
+export SLTK_ANNOTATION_ROOT="/path/to/annotations"   # locally generated; not distributed (see below)
 export SLTK_VIDEO_ROOT="/path/to/videos"
 
 # Research infrastructure paths
@@ -37,6 +37,12 @@ export SLTK_RESEARCH_DATA_ROOT="/vol/research"
 export SLTK_FEATURE_POOL_ROOT="/vol/research/SignFeaturePool"
 export SLTK_DATASETS_ROOT="/vol/research/datasets"
 ```
+
+The unified annotation corpus is not distributed with the repository or the pip
+wheel: parts of it are derived from licence-restricted data (e.g. BSLCP, whose
+licence does not allow redistribution by third parties). Generate it locally from
+datasets you are licensed to use with `scripts/convert_all_annotations.py`, and
+point `SLTK_ANNOTATION_ROOT` at the output.
 
 ## Extractor Configuration
 

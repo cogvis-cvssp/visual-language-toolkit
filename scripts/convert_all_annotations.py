@@ -256,7 +256,7 @@ def main():
         "--output", "-o",
         type=Path,
         default=None,
-        help="Output directory (default: sltk/data/annotations/v1.0)"
+        help="Output directory (default: sltk/data/annotations/v1.0, git-ignored)"
     )
     parser.add_argument(
         "--dataset", "-d",

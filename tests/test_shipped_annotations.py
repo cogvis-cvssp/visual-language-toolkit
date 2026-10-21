@@ -1,8 +1,10 @@
-"""The annotation corpus shipped inside the package must match its own schemas.
+"""The generated annotation corpus must match the schemas shipped in the package.
 
-``sltk/data/annotations/v1.0`` holds ~82k converted annotation files. Every
-manifest is validated, plus a deterministic sample of annotation files from each
-dataset (validating all of them on every run is too slow for the default tier).
+The corpus is not distributed (it is derived from licence-restricted data), so these
+tests run in the ``integration`` tier against a locally generated copy: the directory
+named by ``SLTK_ANNOTATION_ROOT``, else the in-package ``sltk/data/annotations/v1.0``.
+Every manifest is validated, plus a deterministic sample of annotation files from each
+dataset (validating all of them on every run is too slow).
 """
 
 import json
@@ -14,7 +16,7 @@ import pytest
 
 ANNOTATIONS = Path(__file__).parents[1] / "sltk" / "data" / "annotations"
 SCHEMA_DIR = ANNOTATIONS / "schema"
-CORPUS = ANNOTATIONS / "v1.0"
+CORPUS = Path(os.environ.get("SLTK_ANNOTATION_ROOT") or ANNOTATIONS / "v1.0")
 SAMPLE_PER_DATASET = 40
 
 
@@ -28,7 +30,9 @@ def _validator(name):
 ANNOTATION_VALIDATOR = _validator("sltk_annotation_v1.0.schema.json")
 MANIFEST_VALIDATOR = _validator("manifest.schema.json")
 
-DATASETS = sorted(p.name for p in CORPUS.iterdir() if p.is_dir())
+DATASETS = sorted(p.name for p in CORPUS.iterdir() if p.is_dir()) if CORPUS.is_dir() else []
+
+integration = pytest.mark.integration
 
 
 def _sample_files(dataset_dir: Path, n: int) -> list[Path]:
@@ -75,10 +79,15 @@ def test_date_time_format_is_actually_checked():
         )
 
 
+@integration
 def test_corpus_has_datasets():
-    assert DATASETS, f"no datasets under {CORPUS}"
+    assert DATASETS, (
+        f"no datasets under {CORPUS}; generate them with scripts/convert_all_annotations.py "
+        "or set SLTK_ANNOTATION_ROOT"
+    )
 
 
+@integration
 @pytest.mark.parametrize("dataset", DATASETS)
 def test_manifest_matches_schema(dataset):
     manifest = CORPUS / dataset / "manifest.json"
@@ -87,6 +96,7 @@ def test_manifest_matches_schema(dataset):
     assert not errors, "\n".join(errors)
 
 
+@integration
 @pytest.mark.parametrize("dataset", DATASETS)
 def test_sampled_annotations_match_schema(dataset):
     files = _sample_files(CORPUS / dataset, SAMPLE_PER_DATASET)
@@ -95,6 +105,7 @@ def test_sampled_annotations_match_schema(dataset):
     assert not errors, f"{len(errors)} schema violations:\n" + "\n".join(errors[:20])
 
 
+@integration
 @pytest.mark.parametrize("dataset", DATASETS)
 def test_sampled_annotations_belong_to_their_dataset(dataset):
     for f in _sample_files(CORPUS / dataset, SAMPLE_PER_DATASET):
@@ -102,6 +113,7 @@ def test_sampled_annotations_belong_to_their_dataset(dataset):
         assert data["dataset"].replace("-", "_") == dataset.replace("-", "_"), f
 
 
+@integration
 @pytest.mark.xfail(
     strict=True,
     reason="Known defect: timestamps are written as '...+00:00Z' (invalid ISO 8601). "

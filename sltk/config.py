@@ -268,9 +268,9 @@ class SLTKConfig:
         PosixPath('/custom/path')
     """
 
-    # Default annotation root is in the SLTK package (works for editable/repo
-    # checkouts). NOTE: this corpus is NOT bundled into pip wheels, so for
-    # pip-installed deployments set SLTK_ANNOTATION_ROOT to an external copy.
+    # Default annotation root is in the SLTK package. The corpus is neither in the
+    # repo nor in pip wheels (it is derived from licence-restricted data), so
+    # generate it locally and set SLTK_ANNOTATION_ROOT unless it was written here.
     _default_annotation_root: Path = field(
         default_factory=lambda: Path(__file__).parent / "data" / "annotations" / "v1.0"
     )
@@ -280,9 +280,9 @@ class SLTKConfig:
         """Root directory for unified annotation files.
 
         Override with ``SLTK_ANNOTATION_ROOT``. The default resolves to the
-        in-package ``data/annotations/v1.0`` directory, which only exists for
-        editable/repo installs; pip wheels must point the env var at an
-        external copy of the corpus.
+        in-package ``data/annotations/v1.0`` directory, which is not distributed;
+        it only exists if the corpus was generated there. Otherwise point the
+        env var at a locally generated copy.
         """
         env_path = os.environ.get(ENV_ANNOTATION_ROOT)
         if env_path:

@@ -27,6 +27,8 @@ venv/
 ENV/
 
 # Data (never commit)
+# Generated annotation corpus: derived from licence-restricted data (e.g. BSLCP)
+/sltk/data/annotations/v1.0/
 *.mp4
 !examples/example.mp4
 *.avi
