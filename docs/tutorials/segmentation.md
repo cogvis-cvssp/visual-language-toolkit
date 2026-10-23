@@ -136,7 +136,7 @@ doc.add_tier("Segmentation")
 
 fps = 25.0
 for start_frame, end_frame in segments:
-    doc.add_segment("Segmentation", start_frame / fps, end_frame / fps, "SIGN")
+    doc.add_segment("Segmentation", start_frame / fps, (end_frame + 1) / fps, "SIGN")
 
 doc.save("video_segments.eaf")
 ```

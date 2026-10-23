@@ -48,13 +48,21 @@ point `SLTK_ANNOTATION_ROOT` at the output.
 
 Each extractor has its own config dataclass. Pass it when constructing the extractor:
 
+!!! tip "Leave `device` unset for the default"
+    `device` defaults to `"auto"`: CUDA if available, otherwise MPS (only if
+    `SLTK_ENABLE_MPS=1` is set, see [Installation](installation.md#device-auto-detection)),
+    otherwise CPU. The `device="auto"` lines below only spell this out; omit
+    them to get the same behaviour. Set `device` explicitly (`"cpu"`, `"cuda:1"`,
+    `"mps"`) only to override the choice. An explicit `device` always wins over
+    `SLTK_ENABLE_MPS`.
+
 ### WiLoR (Hands)
 
 ```python
 from sltk.extraction.wilor import WiLoRExtractor, WiLoRConfig
 
 config = WiLoRConfig(
-    device="cuda:0",
+    device="auto",            # default; or "cpu", "cuda:0", "mps"
     checkpoint_path=None,         # auto-resolved if None
     img_batch_size=128,           # frames per GPU batch
     det_batch_size=256,           # detections per batch
@@ -76,7 +84,7 @@ with WiLoRExtractor(config) as ext:
 from sltk.extraction.nlf import NLFExtractor, NLFConfig
 
 config = NLFConfig(
-    device="cuda:0",
+    device="auto",            # default; or "cpu", "cuda:0", "mps"
     img_batch_size=64,
     detection_confidence=0.05,
     num_betas=10,
@@ -91,7 +99,7 @@ config = NLFConfig(
 from sltk.extraction.teaser import TeaserExtractor, TeaserConfig
 
 config = TeaserConfig(
-    device="cuda:0",
+    device="auto",            # default; or "cpu", "cuda:0", "mps"
     input_image_size=224,
     crop_scale=1.4,
     img_batch_size=32,

@@ -92,6 +92,16 @@ seg.to_frames(fps=25.0)              # (37, 57)
 Segment.from_frames(37, 57, fps=25.0)
 ```
 
+!!! note "Seconds vs. frame indices"
+    Times are right-open: a segment covers `[start, end)`. Frame ranges
+    (`start_frame`, `end_frame` on segmentation tuples, `BlinkEvent`, `NMSEvent`,
+    spotting results) are **inclusive** of the last frame. Convert with
+    `start = start_frame / fps` and `end = (end_frame + 1) / fps`, so a one-frame
+    event at frame 10 spans `10/fps` to `11/fps`. This is what the segmentation
+    JSON/ELAN output (`end_sec`, `end_ms`) does. Note that `Segment.from_frames`
+    and `Segment.to_frames` do plain `frame / fps` and `int(t * fps)`, so pass
+    them `end_frame + 1` for an inclusive frame range.
+
 `end` may be `inf` ("until end of video"); `start`/`end`/`confidence` are
 validated in `__post_init__`.
 

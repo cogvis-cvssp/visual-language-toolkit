@@ -45,7 +45,7 @@ This installs:
 pip install "signlangtk[wilor]"
 ```
 
-Adds: PyTorch, MANO hand model dependencies. Requires CUDA GPU.
+Adds: PyTorch, MANO hand model dependencies. Runs on CPU, CUDA or MPS (a GPU is much faster).
 
 ### With Body Extraction (NLF)
 

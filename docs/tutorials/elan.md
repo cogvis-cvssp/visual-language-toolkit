@@ -41,7 +41,7 @@ fps = 25.0
 doc.add_tier("Segmentation")
 segments = [(12, 45), (50, 82), (90, 120)]  # from extract_segments()
 for start_frame, end_frame in segments:
-    doc.add_segment("Segmentation", start_frame / fps, end_frame / fps, "SIGN")
+    doc.add_segment("Segmentation", start_frame / fps, (end_frame + 1) / fps, "SIGN")
 
 # ── Spotted gloss tiers ────────────────────────────────────────
 doc.add_tier("Gloss-Rank1")
@@ -68,11 +68,11 @@ for tier_name in dict.fromkeys(["BLINK"] + [ev.tier for ev in nms_events]):
 # blinks and nms_events come from get_nms_detector("teaser").detect()
 # BlinkEvent has start_frame/end_frame (convert to seconds)
 for b in blinks:
-    doc.add_segment("BLINK", b.start_frame / fps, b.end_frame / fps, "blink")
+    doc.add_segment("BLINK", b.start_frame / fps, (b.end_frame + 1) / fps, "blink")
 
 # NMSEvent has start_frame/end_frame and tier/label
 for ev in nms_events:
-    doc.add_segment(ev.tier, ev.start_frame / fps, ev.end_frame / fps, ev.label)
+    doc.add_segment(ev.tier, ev.start_frame / fps, (ev.end_frame + 1) / fps, ev.label)
 
 doc.save("video_full.eaf")
 ```
@@ -134,7 +134,7 @@ doc = ElanDocument.open("manual_annotations.eaf")
 # Add automatic segmentation alongside manual annotations
 doc.add_tier("AutoSegmentation")
 for start_frame, end_frame in auto_segments:
-    doc.add_segment("AutoSegmentation", start_frame / fps, end_frame / fps, "SIGN")
+    doc.add_segment("AutoSegmentation", start_frame / fps, (end_frame + 1) / fps, "SIGN")
 
 doc.save()  # overwrites in place, preserving all original XML
 ```

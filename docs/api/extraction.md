@@ -6,12 +6,12 @@ Pose extraction from video using various models.
 
 SLTK provides wrappers for multiple pose estimation models:
 
-| Extractor | Output | GPU Required | Description |
+| Extractor | Output | GPU | Description |
 |-----------|--------|--------------|-------------|
 | `MediaPipeExtractor` | 2D/3D landmarks | No (CPU) | Body, hands, and face |
-| `WiLoRExtractor` | 3D hand mesh | Yes | MANO parameters |
-| `NLFExtractor` | 3D body mesh | Yes | SMPL-X parameters |
-| `TeaserExtractor` | 3D face params | Yes | FLAME parameters |
+| `WiLoRExtractor` | 3D hand mesh | Recommended | MANO parameters |
+| `NLFExtractor` | 3D body mesh | Recommended | SMPL-X parameters |
+| `TeaserExtractor` | 3D face params | Recommended | FLAME parameters |
 | `RTMPoseExtractor` | 133 whole-body kpts | Optional (ONNX) | Multi-person, COCO-WholeBody |
 | `SMPLFXFitter` | Optimised SMPL-X | Yes | Multi-modal fusion post-processor |
 | `PoseUplifter` | 3D from 2D | Optional | Depth estimation |

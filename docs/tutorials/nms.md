@@ -276,10 +276,10 @@ for tier_name in dict.fromkeys(["BLINK"] + [ev.tier for ev in nms_events]):
         doc.add_tier(tier_name)
 
 for b in blinks:
-    doc.add_segment("BLINK", b.start_frame / fps, b.end_frame / fps, "blink")
+    doc.add_segment("BLINK", b.start_frame / fps, (b.end_frame + 1) / fps, "blink")
 
 for ev in nms_events:
-    doc.add_segment(ev.tier, ev.start_frame / fps, ev.end_frame / fps, ev.label)
+    doc.add_segment(ev.tier, ev.start_frame / fps, (ev.end_frame + 1) / fps, ev.label)
 
 doc.save()  # preserves all original tiers and XML structure
 ```

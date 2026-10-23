@@ -26,7 +26,7 @@ Starting from a single video, you'll produce an ELAN file with these tiers:
 pip install "signlangtk[wilor,nlf,teaser]"
 ```
 
-You need a CUDA GPU for the extraction models. Model weights are downloaded from HuggingFace Hub on first use (with confirmation prompt). Set `SLTK_AUTO_DOWNLOAD=1` to skip prompts.
+A GPU (CUDA, or Apple MPS with `SLTK_ENABLE_MPS=1`) makes the extraction models much faster, but they also run on CPU. Model weights are downloaded from HuggingFace Hub on first use (with confirmation prompt). Set `SLTK_AUTO_DOWNLOAD=1` to skip prompts.
 
 ## Step 1: Extract Poses
 
@@ -180,7 +180,7 @@ doc = ElanDocument.new(video_path=VIDEO)
 # ── Segmentation tier ──────────────────────────────────────────
 doc.add_tier("Segmentation")
 for start_frame, end_frame in segments:
-    doc.add_segment("Segmentation", start_frame / fps, end_frame / fps, "SIGN")
+    doc.add_segment("Segmentation", start_frame / fps, (end_frame + 1) / fps, "SIGN")
 
 # ── Spotted gloss tiers ────────────────────────────────────────
 doc.add_tier("Gloss-Rank1")
@@ -202,11 +202,11 @@ for tier_name in dict.fromkeys(["BLINK"] + [ev.tier for ev in nms_events]):
 
 # Add blink annotations (convert frames to seconds)
 for b in blinks:
-    doc.add_segment("BLINK", b.start_frame / fps, b.end_frame / fps, "blink")
+    doc.add_segment("BLINK", b.start_frame / fps, (b.end_frame + 1) / fps, "blink")
 
 # Add other NMS annotations
 for ev in nms_events:
-    doc.add_segment(ev.tier, ev.start_frame / fps, ev.end_frame / fps, ev.label)
+    doc.add_segment(ev.tier, ev.start_frame / fps, (ev.end_frame + 1) / fps, ev.label)
 
 # Save
 output_eaf = f"data/{stem}_full.eaf"
@@ -301,9 +301,9 @@ for video_path in sorted(video_dir.glob("*.mp4")):
         doc.add_tier(tier)
 
     for b in blinks:
-        doc.add_segment("BLINK", b.start_frame / fps, b.end_frame / fps, "blink")
+        doc.add_segment("BLINK", b.start_frame / fps, (b.end_frame + 1) / fps, "blink")
     for ev in nms_events:
-        doc.add_segment(ev.tier, ev.start_frame / fps, ev.end_frame / fps, ev.label)
+        doc.add_segment(ev.tier, ev.start_frame / fps, (ev.end_frame + 1) / fps, ev.label)
 
     doc.save(str(output_dir / f"{stem}.eaf"))
     print(f"  {len(segments)} segments, {len(blinks)} blinks, {len(nms_events)} NMS events")
