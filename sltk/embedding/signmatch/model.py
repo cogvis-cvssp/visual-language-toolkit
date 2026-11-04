@@ -1,7 +1,7 @@
 """The SignMatch model, built on SLTK's vendored Hiera.
 
-SignMatch uses the same Hiera-B backbone as SignRep, starting from SignRep's
-weights, with one change: the patch embedding reads 32-frame windows (kernel
+SignMatch uses a Hiera-B backbone initialised from SignRep's weights and then
+trained further (so its vectors are not SignRep's), with one architecture change: the patch embedding reads 32-frame windows (kernel
 ``(5, 7, 7)``, stride ``(4, 4, 4)``) instead of 16. Two heads share the 512-d
 space:
 

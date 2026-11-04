@@ -116,7 +116,7 @@ metrics-video = [
 # Embedding model augmentation (albumentations for SignRep)
 analysis = ["albumentations>=1.3.0"]
 
-# SignMatch dictionary-to-video matching (Hiera backbone shared with SignRep)
+# SignMatch dictionary-to-video matching (same Hiera code as SignRep)
 signmatch = [
     "signlangtk[torch-base]",
     "timm>=0.9.0",
@@ -213,6 +213,8 @@ sltk = [
     "extraction/smplfx_deps/assets/*.json",
     # Default download links for license-gated weights (sltk download-weights)
     "weights/gated_download_links.yaml",
+    # SignMatch Non-Commercial License; must travel with the SignMatch code
+    "embedding/signmatch/LICENSE",
 ]
 
 [tool.black]

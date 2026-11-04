@@ -2,8 +2,11 @@
 
 SignMatch (Wong et al., BMVC 2026) embeds isolated dictionary clips and windows
 of continuous signing into one 512-d space, so a dictionary sign can be ranked
-against a clip, a segment, or every window of a video. It shares SignRep's
-Hiera-B backbone with a 32-frame patch embedding.
+against a clip, a segment, or every window of a video. Its Hiera-B backbone
+started from SignRep's weights, with a 32-frame patch embedding, and was trained
+further, so its vectors are not comparable with SignRep's.
+
+Licence: the SignMatch Non-Commercial License, in ``LICENSE`` next to this file.
 
 The quickest way in is :class:`SignMatcher`:
 

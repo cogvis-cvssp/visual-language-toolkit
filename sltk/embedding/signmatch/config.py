@@ -1,4 +1,7 @@
-"""SignMatch configuration and constants. Torch-free."""
+"""SignMatch configuration and constants.
+
+Importable without torch (a test checks this); the model itself needs PyTorch.
+"""
 
 from __future__ import annotations
 
@@ -6,9 +9,13 @@ from dataclasses import dataclass
 from pathlib import Path
 
 #: Frames per window. The inflated patch embedding (temporal stride 4) maps 32
-#: frames to the same 8-step token grid SignRep gets from 16.
+#: frames to the same 8-step token grid SignRep gets from 16 (SignMatch's backbone
+#: started from SignRep's weights but is trained further, so its vectors are not
+#: SignRep's).
 WINDOW = 32
-#: Frames between consecutive windows, for both branches.
+#: Frames between consecutive windows, for both branches. The paper's retrieval
+#: used a stride of 2 for continuous video; 16 is much faster for inference.
+#: Dictionary windows should stay at 16.
 STRIDE = 16
 #: Dictionary clips keep every second frame, at most this many.
 MAX_DICTIONARY_FRAMES = 80

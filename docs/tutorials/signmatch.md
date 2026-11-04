@@ -11,10 +11,11 @@ video, given a dictionary of isolated sign clips:
 
 ## How SignMatch Works
 
-SignMatch ([Wong et al., BMVC 2026](https://arxiv.org/abs/2609.01886)) is built on
-the same Hiera backbone as SignRep, starting from SignRep's weights, but reads
-32-frame windows instead of 16. It has two heads that output vectors in one 512-d
-space:
+SignMatch ([Wong et al., BMVC 2026](https://arxiv.org/abs/2609.01886)) uses a Hiera
+backbone that was initialised from SignRep's weights and then trained further, and
+it reads 32-frame windows instead of 16. SignRep was only the starting point: the
+trained model is a different embedding space, so SignMatch vectors cannot be
+compared with SignRep's. It has two heads that output vectors in one 512-d space:
 
 ```
 Dictionary clip → every 2nd frame (≤ 80) → 32-frame windows → Hiera → LSTM head ──► one 512-d vector
@@ -25,9 +26,9 @@ Continuous video → 32-frame windows, stride 16 → Hiera → clip head ──�
 ```
 
 The dictionary head reads all of a clip's windows together, so a dictionary
-sign gets one vector instead of an average of its windows. That is the main
-difference from [SignRep spotting](similarity.md), which embeds both sides the
-same way.
+sign gets one vector instead of an average of its windows. [SignRep
+spotting](similarity.md) embeds both sides the same way, and its vectors are not
+interchangeable with SignMatch's.
 
 ## Prerequisites
 
@@ -80,11 +81,19 @@ in memory each time.
 matcher = SignMatcher.from_videos(
     ["dictionary/", "more_signs/"],
     cache_dir="dictionary_cache/",   # dictionary_cache/dictionary/, dictionary_cache/more_signs/
-    deduplicate=True,                # one entry per gloss (the first)
+    deduplicate=True,                # one entry per gloss (see below)
     device="cuda",
 )
 print(len(matcher), matcher.glosses[:10])
 ```
+
+**Deduplication.** An entry's gloss is its file name without the extension and
+without a trailing `-<digits>` ID, so `CAT-12.mp4` and `CAT-87.mp4` are both
+`CAT`. With `deduplicate=True` (the default) only the first entry for each gloss
+is kept: files in sorted name order within a folder, and folders in the order you
+list them. The rest are dropped, including other signers' clips of the same sign.
+Pass `deduplicate=False` to keep every clip as its own entry; `find` and
+`gloss_segments` then report which entry matched.
 
 Reopen an embedded dictionary without the videos:
 
@@ -93,8 +102,8 @@ matcher = SignMatcher.from_dictionary(["dictionary_cache/dictionary/"])
 ```
 
 Each `.npz` file records the model that made it. Loading SignMatch files into the
-SignRep spotter (or the reverse) raises an error, since their vectors are not
-comparable.
+SignRep spotter (or the reverse) raises an error, since the two models'
+embedding spaces are unrelated.
 
 ### Trimming dictionary clips
 
@@ -140,8 +149,16 @@ segment JSON.
 
 `gloss_segments` takes the segments JSON that `sltk segment` writes, or a list
 of `{"start_frame", "end_frame"}` dicts, and ranks the dictionary for each one.
-A segment's score for a sign is the best score of the windows that overlap it
-(`pooling="max"`; `"mean"` and `"softmax_weighted"` are also available).
+A segment overlaps several windows, and each window has its own similarity to a
+dictionary entry. `pooling` sets how those window scores combine into the
+segment's one score for that entry (it does not affect how dictionary clips are
+embedded):
+
+| `pooling` | Segment score for an entry |
+|-----------|----------------------------|
+| `"max"` (default) | The best window's score |
+| `"mean"` | The average over the overlapping windows |
+| `"softmax_weighted"` | A weighted average where better windows count more (softmax with temperature 0.1) |
 
 ```python
 result = matcher.gloss_segments(
@@ -199,6 +216,12 @@ arguments to `get_embedder`, `get_spotter` or `SignMatcher.from_videos`:
 The frames between windows (default 16) is a per-call `stride`: pass it to `find`,
 `gloss_segments`, `embed_windows` or `sltk spot --stride`.
 
+!!! note "Stride"
+    The paper's retrieval used a stride of 2 for continuous video. SLTK defaults
+    to 16, which is much faster and usually close in practice; lower `stride` for
+    finer hit boundaries at a higher cost. Dictionary windows always use a
+    stride of 16, whatever `stride` is.
+
 ## Citation
 
 ```bibtex
@@ -210,4 +233,6 @@ The frames between windows (default 16) is a per-call `stride`: pass it to `find
 }
 ```
 
-SignMatch's weights are for non-commercial use only.
+SignMatch and its weights are for non-commercial use only, under the
+[SignMatch Non-Commercial License](https://github.com/ryanwongsa/signmatch/blob/master/LICENSE),
+a copy of which ships with SLTK in `sltk/embedding/signmatch/LICENSE`.
