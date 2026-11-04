@@ -8,6 +8,9 @@ Two registry-driven extension points (mirroring pose extraction):
 * **Spotters** match segments against a dictionary — ``BaseSpotter`` +
   ``register_spotter``; the reference backend is ``"signrep"`` (``SignRepSpotter``).
 
+``"signmatch"`` registers both too; its :class:`~sltk.embedding.signmatch.SignMatcher`
+is the high-level way to match dictionary clips to continuous video.
+
 Example:
     from sltk.embedding import get_spotter, get_embedder
 
@@ -34,6 +37,7 @@ from sltk.embedding.registry import (
     reset_embedders,
     reset_spotters,
 )
+from sltk.embedding.signmatch.config import SignMatchConfig
 from sltk.embedding.signrep import SignRepConfig
 
 __all__ = [
@@ -55,9 +59,13 @@ __all__ = [
     "SPOTTERS",
     # Config
     "SignRepConfig",
+    "SignMatchConfig",
     # Default backends (lazy — pull torch)
     "SignRepVideoEmbedder",
     "SignRepSpotter",
+    "SignMatchVideoEmbedder",
+    "SignMatchSpotter",
+    "SignMatcher",
     # Spotting primitives (lazy)
     "DictionaryResult",
     "ContinuousResult",
@@ -86,6 +94,11 @@ def __getattr__(name):
         from sltk.embedding.pipeline import SignRepSpotter, SignRepVideoEmbedder
 
         return locals()[name]
+
+    if name in ("SignMatchVideoEmbedder", "SignMatchSpotter", "SignMatcher"):
+        import sltk.embedding.signmatch as signmatch
+
+        return getattr(signmatch, name)
 
     if name in (
         "POOLING_METHODS",

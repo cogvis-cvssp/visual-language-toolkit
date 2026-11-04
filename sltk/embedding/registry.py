@@ -146,14 +146,21 @@ def get_embedder(
 def get_spotter(
     name: str = "signrep",
     *,
-    embedder: str | BaseVideoEmbedder = "signrep",
+    embedder: str | BaseVideoEmbedder | None = None,
     device: str = "auto",
     **config_kwargs,
 ) -> BaseSpotter:
-    """Get or create a cached spotter, wiring in an embedder (shared cached model)."""
+    """Get or create a cached spotter, wiring in an embedder (shared cached model).
+
+    ``embedder`` defaults to the embedder registered under the spotter's own name,
+    so ``get_spotter("signmatch")`` uses the SignMatch model. A spotter with no
+    same-named embedder falls back to ``"signrep"``.
+    """
     from sltk.embedding.base import BaseVideoEmbedder, SpotterConfig
 
     spotter_cls = get_spotter_class(name)
+    if embedder is None:
+        embedder = name if name in EMBEDDERS else "signrep"
 
     # Partition kwargs explicitly: spotter-config fields configure the spotter,
     # everything else is forwarded to the embedder (which filters to its own
@@ -221,4 +228,15 @@ register_spotter(
     "signrep",
     module="sltk.embedding.pipeline",
     spotter_class="SignRepSpotter",
+)
+register_embedder(
+    "signmatch",
+    module="sltk.embedding.signmatch.embedder",
+    embedder_class="SignMatchVideoEmbedder",
+    config_class="SignMatchConfig",
+)
+register_spotter(
+    "signmatch",
+    module="sltk.embedding.signmatch.embedder",
+    spotter_class="SignMatchSpotter",
 )

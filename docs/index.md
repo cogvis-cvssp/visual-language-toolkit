@@ -205,6 +205,7 @@ Step-by-step guides for every part of the toolkit:
 - **[Sign Segmentation](tutorials/segmentation.md)** — Automatic sign boundary detection with BIO labels
 - **[Index Detection](tutorials/indexing.md)** — Classify segments as index (pointing) or lexical signs
 - **[Gloss Spotting](tutorials/similarity.md)** — Dictionary matching with SignRep embeddings
+- **[Dictionary Matching](tutorials/signmatch.md)** — Find dictionary signs in continuous video with SignMatch
 - **[Non-Manual Signals](tutorials/nms.md)** — Blinks, nods, shakes, mouth, gaze detection
 - **[Feature Processing](tutorials/processing.md)** — Pose features and normalization
 - **[ELAN Files](tutorials/elan.md)** — Reading, writing, and merging annotation files
@@ -228,7 +229,7 @@ Step-by-step guides for every part of the toolkit:
 - [Extraction](api/extraction.md) — All extractor classes and configs
 - [Segmentation](api/segmentation.md) — Segmenter runner and post-processing
 - [Indexing](api/indexing.md) — Index Proposal Network (IPN) detector and H5 adapter
-- [Embedding](api/embedding.md) — SignRep pipeline and similarity search
+- [Embedding](api/embedding.md) — SignRep and SignMatch pipelines and similarity search
 - [Processing](api/processing.md) — Feature computation and normalization
 - [I/O](api/io.md) — ELAN and H5 file handling
 - [Metrics](api/metrics.md) — Evaluation metrics

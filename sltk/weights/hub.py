@@ -207,6 +207,9 @@ MODEL_FILES: dict[str, list[str]] = {
     "signrep": [
         "signrep/ckpt.pt",
     ],
+    "signmatch": [
+        "signmatch/signmatch_rgb_v1.pt",
+    ],
     "segmenter": [
         "segmenter/segmentor_v2.ckpt",
     ],
@@ -245,6 +248,7 @@ MODEL_SIZES_MB: dict[str, float] = {
     "wilor": 2500.0,
     "nlf": 540.0,
     "signrep": 350.0,
+    "signmatch": 250.0,
     "segmenter": 180.0,
     "teaser": 520.0,
     "ipn": 60.0,
@@ -263,6 +267,7 @@ WEIGHT_TO_MODEL: dict[str, str] = {
     "nlf_model": "nlf",
     "nlf_detector": "nlf",
     "signrep_checkpoint": "signrep",
+    "signmatch_checkpoint": "signmatch",
     "segmenter": "segmenter",
     "segmenter_v2": "segmenter",
     "teaser_checkpoint": "teaser",
@@ -372,7 +377,7 @@ def ensure_weights(model: str, *, confirm: bool = True) -> dict[str, Path]:
     downloading unless ``confirm=False`` or ``SLTK_AUTO_DOWNLOAD=1``.
 
     Args:
-        model: Model name — one of "wilor", "nlf", "signrep", "segmenter", "teaser"
+        model: Model name — one of "wilor", "nlf", "signrep", "signmatch", "segmenter", "teaser"
         confirm: If True (default), prompt user before downloading.
                  Set to False to download without prompting.
 

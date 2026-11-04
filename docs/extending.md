@@ -606,8 +606,17 @@ SEGMENT_POOLING["my_seg"] = lambda sims: sims.median(dim=0).values
 `sltk/embedding/spotting_core.py` for new pooling; `sltk/embedding/__init__.py`
 `__all__`/`__getattr__` if public.
 
+`get_spotter(name)` uses the embedder registered under the same name unless
+`embedder=` says otherwise, so register both under one name when they belong
+together. Give the embedder a `name` class attribute: saved dictionaries record
+it, and loading another model's dictionary raises an error. `SignRepSpotter`
+reads the window length and vector size from its embedder, so a new model can
+often reuse it and override only `extract_dictionary`, as `SignMatchSpotter`
+does.
+
 **Canonical example:** `sltk/embedding/pipeline.py:SignRepVideoEmbedder` /
-`SignRepSpotter` (reference backends, registered in `registry.py`),
+`SignRepSpotter` (reference backends, registered in `registry.py`);
+`sltk/embedding/signmatch/` (a second backend with its own dictionary head),
 `sltk/embedding/similarity.py:SimilaritySearch` (consumes any
 `BaseVideoEmbedder`), and the `pool_*` / `segment_pool_*` functions. **Hands-on:**
 `notebooks/10_extending_sltk.ipynb` §2.

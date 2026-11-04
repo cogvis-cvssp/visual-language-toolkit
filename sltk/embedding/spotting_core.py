@@ -49,6 +49,8 @@ class DictionaryResult:
     total_frames: int
     pooling_method: str
     source_path: str
+    segment_length: int = SEGMENT_LENGTH
+    embedder: str = ""
 
     def save_npz(self, path: str | Path):
         """Save in backward-compatible .npz format."""
@@ -61,9 +63,10 @@ class DictionaryResult:
             frame_indices=self.frame_indices,
             fps=np.float32(self.fps),
             total_frames=np.int32(self.total_frames),
-            segment_length=np.int32(SEGMENT_LENGTH),
+            segment_length=np.int32(self.segment_length),
             mode="dictionary",
             pooling_method=self.pooling_method,
+            embedder=self.embedder,
         )
 
 
@@ -77,6 +80,8 @@ class ContinuousResult:
     fps: float
     total_frames: int
     stride: int
+    segment_length: int = SEGMENT_LENGTH
+    embedder: str = ""
 
     def save_npz(self, path: str | Path):
         """Save in backward-compatible .npz format."""
@@ -89,8 +94,9 @@ class ContinuousResult:
             fps=np.float32(self.fps),
             total_frames=np.int32(self.total_frames),
             stride=np.int32(self.stride),
-            segment_length=np.int32(SEGMENT_LENGTH),
+            segment_length=np.int32(self.segment_length),
             mode="continuous",
+            embedder=self.embedder,
         )
 
 
@@ -317,3 +323,72 @@ def load_segments(json_path):
         video_segments[vid].sort(key=lambda s: s["segment_id"])
 
     return video_segments
+
+
+def segments_for_video(segments_json, video_path):
+    """The segments of ``video_path`` from a segments JSON.
+
+    Picks the entry keyed by the video's stem; a JSON without one is taken to
+    describe this video alone, and all its segments are returned.
+    """
+    all_video_segments = load_segments(segments_json)
+    video_stem = Path(video_path).stem
+    if video_stem in all_video_segments:
+        return all_video_segments[video_stem]
+    return [seg for segs in all_video_segments.values() for seg in segs]
+
+
+def locate_entries(scores, window_starts, top_k, per_entry=1, gap=32, floor=-1.0):
+    """Greedily pick the best ``(window, entry, score)`` triples from a score matrix.
+
+    The search behind :meth:`~sltk.embedding.signmatch.SignMatcher.find`, ported
+    from SignMatch: walk the highest window-to-entry scores in order, keeping at
+    most ``per_entry`` hits per dictionary entry, and never two hits of one entry
+    whose windows start fewer than ``gap`` frames apart.
+
+    Args:
+        scores: ``(N_windows, N_entries)`` similarity tensor.
+        window_starts: Start frame of each window, ``(N_windows,)``.
+        top_k: Most hits to return.
+        per_entry: Most hits per dictionary entry.
+        gap: Minimum frames between the starts of two hits of one entry.
+        floor: Stop once scores drop below this.
+
+    Returns:
+        A list of ``(window_index, entry_index, score)``, best first.
+    """
+    import torch
+
+    if top_k <= 0:
+        return []
+    flat = scores.flatten()
+    num_entries = scores.shape[1]
+    # Only the best scores can be chosen, so start with a slice of them. If the
+    # per-entry and gap rules skip the whole slice (a few entries dominating many
+    # neighbouring windows), widen it until top_k hits are found or the scores run out.
+    depth = min(flat.numel(), max(top_k * 200, 10_000))
+    while True:
+        values, order = torch.topk(flat, depth)
+        chosen: list[tuple[int, int, float]] = []
+        counts: dict[int, int] = {}
+        finished = False
+        for score, k in zip(values.tolist(), order.tolist()):
+            if score < floor:
+                finished = True
+                break
+            window, entry = divmod(k, num_entries)
+            if counts.get(entry, 0) >= per_entry:
+                continue
+            if any(
+                taken_entry == entry and abs(window_starts[window] - window_starts[taken]) < gap
+                for taken, taken_entry, _ in chosen
+            ):
+                continue
+            chosen.append((window, entry, score))
+            counts[entry] = counts.get(entry, 0) + 1
+            if len(chosen) == top_k:
+                finished = True
+                break
+        if finished or depth == flat.numel():
+            return chosen
+        depth = min(flat.numel(), depth * 4)

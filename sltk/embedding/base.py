@@ -33,6 +33,10 @@ class BaseVideoEmbedder(ABC):
       :attr:`supports_active_probs`.
     """
 
+    #: Registry name, recorded in saved dictionaries so stores from different
+    #: models are never mixed.
+    name: str = "custom"
+
     @property
     @abstractmethod
     def embedding_dim(self) -> int:

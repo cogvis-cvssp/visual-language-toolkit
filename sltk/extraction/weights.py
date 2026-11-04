@@ -48,6 +48,7 @@ ENV_OVERRIDES = {
     "wilor_mano_dir": "SLTK_MANO_DIR",
     "nlf_detector": "SLTK_NLF_DETECTOR",
     "signrep_checkpoint": "SLTK_SIGNREP_CHECKPOINT",
+    "signmatch_checkpoint": "SLTK_SIGNMATCH_CHECKPOINT",
     "segmenter": "SLTK_SEGMENTER_CHECKPOINT",
     "segmenter_v2": "SLTK_SEGMENTER_V2_CHECKPOINT",
     "teaser_checkpoint": "SLTK_TEASER_CHECKPOINT",
@@ -77,7 +78,7 @@ ENV_OVERRIDES = {
 #
 # Layout contract (mirrors the cogvis-cvssp/vltk HF repo):
 #   - Task checkpoints live in per-model dirs: wilor/, nlf/, teaser/,
-#     segmenter/, signrep/.
+#     segmenter/, signrep/, signmatch/.
 #   - Parametric human models and their shared assets live under body_models/:
 #       body_models/smplx/  — SMPL-X neutral model            (license-gated)
 #       body_models/mano/   — MANO L/R models + WiLoR extras  (models gated)
@@ -100,6 +101,7 @@ WEIGHT_PATHS_RELATIVE = {
     "wilor_selected_hand_ver": "body_models/mano/selected_hand_ver.npy",
     "nlf_detector": "nlf/yolov8x.pt",
     "signrep_checkpoint": "signrep/ckpt.pt",
+    "signmatch_checkpoint": "signmatch/signmatch_rgb_v1.pt",
     "segmenter": "segmenter/segmentor_v2.ckpt",
     "segmenter_v2": "segmenter/segmentor_v2.ckpt",
     "teaser_checkpoint": "teaser/Teaser.pt",
@@ -253,6 +255,7 @@ WEIGHT_DESCRIPTIONS = {
     "wilor_selected_hand_ver": "WiLoR selected hand vertex indices (non-gated, auto-downloaded)",
     "nlf_detector": "YOLOv8 body detector for NLF",
     "signrep_checkpoint": "SignRep video embedding model checkpoint",
+    "signmatch_checkpoint": "SignMatch dictionary-to-video matching weights",
     "segmenter": "Sign segmentation model checkpoint",
     "segmenter_v2": "Sign segmentation model v2 (WiLoR-only)",
     "teaser_checkpoint": "TEASER FLAME face encoder checkpoint",

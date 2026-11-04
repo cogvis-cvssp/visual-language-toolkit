@@ -97,6 +97,15 @@ pip install "signlangtk[analysis]"
 
 Adds: scikit-learn, albumentations (required by the SignRep embedding model).
 
+### With SignMatch Dictionary Matching
+
+```bash
+pip install "signlangtk[signmatch]"
+```
+
+Adds: torch, timm, albumentations and OpenCV for
+[SignMatch](../tutorials/signmatch.md).
+
 ### Full Installation
 
 ```bash
@@ -251,6 +260,7 @@ Model weights are downloaded from [HuggingFace Hub](https://huggingface.co/cogvi
 | WiLoR (hands) | ~2.5 GB | `~/.cache/sltk/weights/wilor/` |
 | NLF (body) | ~540 MB | `~/.cache/sltk/weights/nlf/` |
 | SignRep (embedding) | ~350 MB | `~/.cache/sltk/weights/signrep/` |
+| SignMatch (dictionary matching) | ~250 MB | `~/.cache/sltk/weights/signmatch/` |
 | Segmenter | ~180 MB | `~/.cache/sltk/weights/segmentor/` |
 
 !!! tip "Offline / Air-gapped machines"
@@ -273,6 +283,7 @@ Or point to individual model weights directly:
 export SLTK_WILOR_CHECKPOINT=/path/to/wilor_final.ckpt
 export SLTK_NLF_MODEL=/path/to/nlf_model.torchscript
 export SLTK_SIGNREP_CHECKPOINT=/path/to/signrep.pt
+export SLTK_SIGNMATCH_CHECKPOINT=/path/to/signmatch_rgb_v1.pt
 export SLTK_SEGMENTOR_V2_CHECKPOINT=/path/to/segmentor.ckpt
 ```
 
