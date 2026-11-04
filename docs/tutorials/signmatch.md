@@ -81,19 +81,18 @@ in memory each time.
 matcher = SignMatcher.from_videos(
     ["dictionary/", "more_signs/"],
     cache_dir="dictionary_cache/",   # dictionary_cache/dictionary/, dictionary_cache/more_signs/
-    deduplicate=True,                # one entry per gloss (see below)
     device="cuda",
 )
 print(len(matcher), matcher.glosses[:10])
 ```
 
-**Deduplication.** An entry's gloss is its file name without the extension and
-without a trailing `-<digits>` ID, so `CAT-12.mp4` and `CAT-87.mp4` are both
-`CAT`. With `deduplicate=True` (the default) only the first entry for each gloss
-is kept: files in sorted name order within a folder, and folders in the order you
-list them. The rest are dropped, including other signers' clips of the same sign.
-Pass `deduplicate=False` to keep every clip as its own entry; `find` and
-`gloss_segments` then report which entry matched.
+**Several clips per gloss.** Every dictionary clip is its own entry, so different
+variants of a sign can all match. An entry's gloss is its file name without the
+extension and without a trailing `-<digits>` ID, so `CAT-12.mp4` and `CAT-87.mp4`
+are both `CAT`. `find` and `gloss_segments` report which entry matched, and a
+gloss with several clips can appear more than once in a segment's top-k. Pass
+`deduplicate=True` to keep only the first clip of each gloss (files in sorted
+name order within a folder, folders in the order you list them).
 
 Reopen an embedded dictionary without the videos:
 

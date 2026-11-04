@@ -362,6 +362,24 @@ class TestSignMatcher:
         with pytest.raises(ValidationError, match="768-dim"):
             matcher.spotter.spot_batch(features, videos[2], [videos[0]], tmp_path / "out.json")
 
+    def test_clips_of_one_gloss_are_kept_unless_deduplicated(self, matcher, tmp_path):
+        from sltk.embedding.signmatch import SignMatcher
+
+        folder = tmp_path / "variants"
+        folder.mkdir()
+        _write_video(folder / "CAT-1.mp4", 60, 21)
+        _write_video(folder / "CAT-2.mp4", 60, 22)
+        checkpoint = matcher.spotter.embedder.config.checkpoint_path
+
+        kept = SignMatcher.from_videos([folder], checkpoint_path=checkpoint)
+        assert kept.dictionary.filenames == ["CAT-1", "CAT-2"]
+        deduplicated = SignMatcher.from_videos(
+            [folder], deduplicate=True, checkpoint_path=checkpoint
+        )
+        assert deduplicated.dictionary.filenames == ["CAT-1"]
+        # The spotter, which `sltk spot --spotter signmatch` uses, keeps them too.
+        assert matcher.spotter.load_dictionary([folder]).filenames == ["CAT-1", "CAT-2"]
+
     def test_get_spotter_uses_the_matching_embedder(self, matcher):
         from sltk.embedding import get_spotter
         from sltk.embedding.signmatch import SignMatchVideoEmbedder

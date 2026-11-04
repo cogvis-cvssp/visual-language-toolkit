@@ -307,6 +307,14 @@ class SignMatchSpotter(SignRepSpotter):
             embedder=self.embedder.name,
         )
 
+    def load_dictionary(self, paths, feature_key="best_latent", deduplicate=False):
+        """Load a dictionary, keeping every clip unless ``deduplicate`` is set.
+
+        Unlike SignRep's, the default keeps all clips of a gloss, so different
+        variants of a sign can match.
+        """
+        return super().load_dictionary(paths, feature_key=feature_key, deduplicate=deduplicate)
+
     def extract_dictionary_batch(
         self, input_dir, output_dir=None, method="dictionary", stride=1, resume=False
     ):

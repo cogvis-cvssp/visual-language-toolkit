@@ -79,7 +79,7 @@ class SignMatcher:
         dictionary_dirs: Sequence[str | Path],
         *,
         cache_dir: str | Path | None = None,
-        deduplicate: bool = True,
+        deduplicate: bool = False,
         device: str = "auto",
         **config,
     ) -> SignMatcher:
@@ -90,7 +90,9 @@ class SignMatcher:
             cache_dir: Save each clip's embedding as ``.npz`` under
                 ``<cache_dir>/<folder name>/`` and reuse it next time. Without it
                 the clips are embedded in memory on every call.
-            deduplicate: Keep one entry per gloss (the first).
+            deduplicate: Keep only the first clip of each gloss. Off by default, so
+                every clip stays its own entry and different variants of a sign can
+                all match.
             device: Torch device, or ``"auto"``.
             **config: :class:`SignMatchConfig` fields, e.g. ``trim_dictionary=True``
                 or ``checkpoint_path=...``.
@@ -110,7 +112,7 @@ class SignMatcher:
         cls,
         paths: Sequence[str | Path],
         *,
-        deduplicate: bool = True,
+        deduplicate: bool = False,
         device: str = "auto",
         **config,
     ) -> SignMatcher:
