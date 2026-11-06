@@ -71,7 +71,7 @@ indexing = [
 ]
 smplfx = [
     "signlangtk[torch-base]",
-    "smplx>=0.1.28",
+    "smplx==0.1.28",  # smplfx_deps/smpl_fx subclasses its model classes
     "h5py>=3.10.0",
     "hdf5plugin>=4.0.0",
     "decord>=0.6.0",
@@ -154,7 +154,7 @@ test = [
 # runner and by contributors running `pytest -m gpu` on a CUDA machine.
 test-gpu = [
     "signlangtk[test,torch,indexing]",
-    "smplx>=0.1.28",
+    "smplx==0.1.28",  # as the smplfx extra: smplfx_deps/smpl_fx subclasses its model classes
     # smplfx_deps/utils.py imports matplotlib and pykeops at module load.
     "matplotlib>=3.5.0",
     "pykeops>=2.1",
