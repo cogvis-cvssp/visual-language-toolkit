@@ -11,13 +11,20 @@ not load torch until used.
 
 Two registry-driven backends (mirroring extraction): an **embedder** turns video
 into vectors; a **spotter** matches segments against a dictionary using an
-embedder. The reference backend is `"signrep"` for both.
+embedder. The reference backend is `"signrep"` for both; `"signmatch"` is the
+second.
 
 | Use case | Entry point |
 |----------|-------------|
 | Embed a clip into one vector | `get_embedder("signrep").embed_video(...)` |
 | Dictionary extraction + gloss spotting | `get_spotter("signrep")` |
+| Match dictionary clips to continuous video | `SignMatcher` ([tutorial](../tutorials/signmatch.md)) |
 | Similarity search / nearest neighbours | `SimilaritySearch`, `EmbeddingStore` |
+
+| Backend | Window | Dim | Dictionary clip vector | Activity probs |
+|---------|--------|-----|------------------------|----------------|
+| `signrep` | 16 frames | 768 | Pooled windows (`middle`, `mean_pool`, `max_pool`) | Yes |
+| `signmatch` | 32 frames | 512 | Learned LSTM dictionary head | No |
 
 ```python
 from sltk.embedding import get_embedder, get_spotter, SimilaritySearch
@@ -73,6 +80,32 @@ and extraction; `SignRepSpotter` does dictionary build + matching.
       members:
         - SignRepVideoEmbedder
         - SignRepSpotter
+
+---
+
+## SignMatch backend
+
+`SignMatcher` is the high-level accessor; `SignMatchVideoEmbedder` owns the model
+and both branches; `SignMatchSpotter` reuses `SignRepSpotter`'s matching with
+SignMatch's dictionary head. See the [SignMatch tutorial](../tutorials/signmatch.md).
+
+::: sltk.embedding.signmatch.matcher
+    options:
+      members:
+        - SignMatcher
+        - GlossMatch
+        - SignHit
+
+::: sltk.embedding.signmatch.config
+    options:
+      members:
+        - SignMatchConfig
+
+::: sltk.embedding.signmatch.embedder
+    options:
+      members:
+        - SignMatchVideoEmbedder
+        - SignMatchSpotter
 
 ---
 

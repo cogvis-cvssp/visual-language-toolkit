@@ -19,6 +19,7 @@ export SLTK_WEIGHTS_DIR="/path/to/weights"
 export SLTK_WILOR_CHECKPOINT="/path/to/wilor_final.ckpt"
 export SLTK_NLF_MODEL="/path/to/nlf_model.torchscript"
 export SLTK_SIGNREP_CHECKPOINT="/path/to/signrep.pt"
+export SLTK_SIGNMATCH_CHECKPOINT="/path/to/signmatch_rgb_v1.pt"
 export SLTK_SEGMENTOR_CHECKPOINT="/path/to/segmentor.ckpt"
 export SLTK_IPN_DIR="/path/to/ipn"   # index detection: folder with ipn-b/ and ipn-m/
 ```

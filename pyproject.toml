@@ -1,6 +1,6 @@
 [project]
 name = "signlangtk"
-version = "0.3.2"
+version = "0.3.4"
 description = "Sign Language Toolkit for sign language research"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -116,6 +116,14 @@ metrics-video = [
 # Embedding model augmentation (albumentations for SignRep)
 analysis = ["albumentations>=1.3.0"]
 
+# SignMatch dictionary-to-video matching (same Hiera code as SignRep)
+signmatch = [
+    "signlangtk[torch-base]",
+    "timm>=0.9.0",
+    "albumentations>=1.3.0",
+    "opencv-python>=4.8.0",
+]
+
 # Unified-annotation schema validation
 validation = ["jsonschema>=4.0"]
 
@@ -173,7 +181,7 @@ docs = [
 # special mim-based install (`mim install mmcv mmdet`) that pip cannot resolve.
 # Install those backends separately, e.g. `pip install signlangtk[rtmpose]` then
 # `mim install mmcv mmdet mmpose`.
-all = ["signlangtk[mediapipe,torch,metrics,metrics-neural,metrics-video,analysis,validation,tables,vis,mesh-viz,teaser,wilor,nlf,indexing]"]
+all = ["signlangtk[mediapipe,torch,metrics,metrics-neural,metrics-video,analysis,signmatch,validation,tables,vis,mesh-viz,teaser,wilor,nlf,indexing]"]
 
 [project.scripts]
 sltk = "sltk.cli.main:main"
@@ -205,6 +213,8 @@ sltk = [
     "extraction/smplfx_deps/assets/*.json",
     # Default download links for license-gated weights (sltk download-weights)
     "weights/gated_download_links.yaml",
+    # SignMatch Non-Commercial License; must travel with the SignMatch code
+    "embedding/signmatch/LICENSE",
 ]
 
 [tool.black]

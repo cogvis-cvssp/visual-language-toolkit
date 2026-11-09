@@ -52,6 +52,7 @@ from sltk.embedding.spotting_core import (
     frame_to_ms,
     load_segments,
     parse_gloss_name,
+    segments_for_video,
 )
 from sltk.exceptions import ValidationError
 
@@ -413,6 +414,8 @@ def load_model(checkpoint_path, device):
 class SignRepVideoEmbedder(BaseVideoEmbedder):
     """SignRep video embedder: owns the model and all video -> feature extraction."""
 
+    name = "signrep"
+
     def __init__(self, config: SignRepConfig | None = None):
         self.config = config or SignRepConfig()
         self.model: Any = None
@@ -650,6 +653,9 @@ class SignRepSpotter(BaseSpotter):
         self, embedder: BaseVideoEmbedder | None = None, config: SpotterConfig | None = None
     ):
         super().__init__(embedder or SignRepVideoEmbedder(), config)
+        # Embedded dictionary-video directories, so a repeat load_dictionary in one
+        # process does not re-embed them. Keyed by the videos' paths, sizes and mtimes.
+        self._video_dictionary_cache: dict[tuple, tuple] = {}
 
     @property
     def name(self) -> str:
@@ -707,6 +713,8 @@ class SignRepSpotter(BaseSpotter):
             total_frames=total_frames,
             pooling_method=method,
             source_path=str(video_path),
+            segment_length=self.embedder.segment_length,
+            embedder=self.embedder.name,
         )
 
     def extract_dictionary_batch(
@@ -795,6 +803,8 @@ class SignRepSpotter(BaseSpotter):
             fps=fps,
             total_frames=total_frames,
             stride=stride,
+            segment_length=self.embedder.segment_length,
+            embedder=self.embedder.name,
         )
 
     # ----- Dictionary loading -----
@@ -809,7 +819,9 @@ class SignRepSpotter(BaseSpotter):
 
         Auto-detects format per path:
           - File ending in .pt  -> consolidated tensor (fast)
-          - Directory            -> walks for .npz files (flexible)
+          - Directory            -> walks for .npz files (flexible); a directory
+            with no .npz files but with videos is embedded in memory with
+            :meth:`extract_dictionary`
 
         Multiple paths are merged into a single index.
 
@@ -833,6 +845,7 @@ class SignRepSpotter(BaseSpotter):
 
             if p.is_file() and p.suffix == ".pt":
                 data = torch.load(p, map_location="cpu", weights_only=True)
+                self._check_dictionary_model(data, p)
                 feats = data["features"].float()
                 names = data["filenames"]
                 src = data.get("source_dir", p.stem)
@@ -849,7 +862,17 @@ class SignRepSpotter(BaseSpotter):
             elif p.is_dir():
                 npz_files = sorted(p.rglob("*.npz"))
                 if len(npz_files) == 0:
-                    logger.warning("No .npz files found in %s", p)
+                    video_features = self._embed_dictionary_videos(p)
+                    if video_features is None:
+                        logger.warning("No .npz files or videos found in %s", p)
+                        continue
+                    feats, names, video_paths = video_features
+                    all_features.append(feats)
+                    for name, video_path in zip(names, video_paths):
+                        filenames.append(name)
+                        glosses.append(parse_gloss_name(name))
+                        source_dirs.append(p.name)
+                        file_paths.append(str(video_path))
                     continue
 
                 dir_features = []
@@ -858,6 +881,7 @@ class SignRepSpotter(BaseSpotter):
                     # plain ndarray data and may be shared between researchers, so
                     # object pickling must stay off (pickle in .npz is an RCE vector).
                     data = np.load(npz_path)
+                    self._check_dictionary_model(data, npz_path)
 
                     feat = None
                     for key in [
@@ -932,6 +956,48 @@ class SignRepSpotter(BaseSpotter):
             file_paths=file_paths,
         )
 
+    def _embed_dictionary_videos(self, directory: Path):
+        """Embed every video under ``directory``; ``None`` if it holds none."""
+        video_paths = sorted(
+            v for v in directory.rglob("*") if v.suffix.lower() in VIDEO_EXTENSIONS and v.is_file()
+        )
+        if not video_paths:
+            return None
+        signature = tuple((str(v), v.stat().st_size, v.stat().st_mtime_ns) for v in video_paths)
+        cached = self._video_dictionary_cache.get(signature)
+        if cached is not None:
+            return cached
+        logger.info(
+            "Embedding %d dictionary videos from %s on the fly; embed them once with "
+            "extract_dictionary_batch to reuse them across runs.",
+            len(video_paths),
+            directory,
+        )
+        features, names, kept = [], [], []
+        for video_path in tqdm(video_paths, desc=f"Embedding dictionary ({directory.name})"):
+            try:
+                result = self.extract_dictionary(video_path)
+            except Exception as e:
+                logger.warning("Failed to embed %s: %s", video_path.name, e)
+                continue
+            features.append(result.feature)
+            names.append(video_path.stem)
+            kept.append(video_path)
+        if not features:
+            return None
+        embedded = torch.from_numpy(np.stack(features)).float(), names, kept
+        self._video_dictionary_cache[signature] = embedded
+        return embedded
+
+    def _check_dictionary_model(self, data, path) -> None:
+        """Reject a dictionary entry saved by a different embedding model."""
+        saved = str(data["embedder"]) if "embedder" in data else ""
+        if saved and saved != self.embedder.name:
+            raise ValidationError(
+                f"{path} was embedded with {saved!r}, but this spotter uses "
+                f"{self.embedder.name!r}. Rebuild the dictionary with the same model."
+            )
+
     # ----- Mode 3: spotting -----
 
     def _match_segments(
@@ -951,7 +1017,9 @@ class SignRepSpotter(BaseSpotter):
             seg_start = seg["start_frame"]
             seg_end = seg["end_frame"]
 
-            win_idx = find_overlapping_windows(frame_indices_np, SEGMENT_LENGTH, seg_start, seg_end)
+            win_idx = find_overlapping_windows(
+                frame_indices_np, self.embedder.segment_length, seg_start, seg_end
+            )
 
             if len(win_idx) == 0:
                 results.append(
@@ -1017,7 +1085,7 @@ class SignRepSpotter(BaseSpotter):
             "dictionary_dirs": list(dict.fromkeys(dictionary.source_dirs)),
             "top_k": top_k,
             "segment_pooling": segment_pooling,
-            "feature_dim": FEATURE_DIM,
+            "feature_dim": int(dictionary.features.shape[1]),
         }
 
     def spot(
@@ -1050,16 +1118,17 @@ class SignRepSpotter(BaseSpotter):
         elif isinstance(features, (str, Path)):
             # allow_pickle stays False (default): only ndarray data is read.
             data = np.load(str(features))
-            feats_np = None
+            loaded: np.ndarray | None = None
             for key in ["latents", "features"]:
                 if key in data:
-                    feats_np = data[key].astype(np.float32)
+                    loaded = data[key].astype(np.float32)
                     break
-            if feats_np is None:
+            if loaded is None:
                 raise KeyError(
                     f"No feature array found in {features}: expected one of "
                     f"'latents'/'features', got {list(data.keys())}"
                 )
+            feats_np = loaded
             frame_indices_np = data["frame_indices"].astype(np.int64)
             fps = float(data.get("fps", 25.0))
         elif isinstance(features, np.ndarray):
@@ -1076,6 +1145,12 @@ class SignRepSpotter(BaseSpotter):
             fps = 25.0
         else:
             raise TypeError(f"Unsupported features type: {type(features)}")
+
+        if feats_np.shape[1] != dictionary.features.shape[1]:
+            raise ValidationError(
+                f"Continuous features are {feats_np.shape[1]}-dim but the dictionary is "
+                f"{dictionary.features.shape[1]}-dim: they come from different models."
+            )
 
         # Move features to GPU, ensure fp32, and L2-normalize
         feats_gpu = torch.from_numpy(feats_np).float().to(self.embedder.device)
@@ -1196,7 +1271,7 @@ class SignRepSpotter(BaseSpotter):
 
         metadata = self._build_metadata(dictionary, top_k, "segment_middle")
         metadata["extraction_method"] = "middle_frames"
-        metadata["segment_length"] = SEGMENT_LENGTH
+        metadata["segment_length"] = self.embedder.segment_length
         return SpottingResult(segments=result_segments, metadata=metadata)
 
     def spot_from_video(
@@ -1228,15 +1303,7 @@ class SignRepSpotter(BaseSpotter):
         dictionary = self.load_dictionary(dictionary_dirs, feature_key=dict_feature_key)
         continuous = self.extract_continuous(video_path, stride=stride)
 
-        all_video_segments = load_segments(segments_json)
-        video_stem = Path(video_path).stem
-        if video_stem in all_video_segments:
-            segments = all_video_segments[video_stem]
-        else:
-            all_segs = []
-            for segs in all_video_segments.values():
-                all_segs.extend(segs)
-            segments = all_segs
+        segments = segments_for_video(segments_json, video_path)
 
         return self.spot(
             features=continuous,
@@ -1294,6 +1361,12 @@ class SignRepSpotter(BaseSpotter):
                 raise KeyError(
                     f"No feature array found in {npz_path}: expected one of "
                     f"{[feature_key, 'latents', 'features']}, got {list(data.keys())}"
+                )
+            self._check_dictionary_model(data, npz_path)
+            if feats_np.shape[1] != dictionary.features.shape[1]:
+                raise ValidationError(
+                    f"{npz_path} features are {feats_np.shape[1]}-dim but the dictionary is "
+                    f"{dictionary.features.shape[1]}-dim: they come from different models."
                 )
             frame_indices_np = data["frame_indices"].astype(np.int64)
             fps = float(data.get("fps", 25.0))

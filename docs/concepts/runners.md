@@ -288,6 +288,12 @@ of the matching logic. See the
 [Gloss Spotting tutorial](../tutorials/similarity.md) and
 [Extending SLTK › New spotter / embedding backend](../extending.md#new-spotter-embedding-backend).
 
+`"signmatch"` is a second backend pair. Its embedder owns how a dictionary clip
+becomes one vector (a learned head rather than pooled windows), so
+`get_spotter("signmatch")` picks the matching embedder by default. Most code
+uses its high-level `SignMatcher` instead; see
+[Matching Dictionary Signs with SignMatch](../tutorials/signmatch.md).
+
 ---
 
 ## Putting the runners together

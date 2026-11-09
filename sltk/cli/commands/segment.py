@@ -292,12 +292,21 @@ def segment(
 )
 @click.option("--output", "-o", type=click.Path(), default=None, help="Output .eaf path")
 @click.option("--top-k", "-k", type=int, default=10, help="Top-K glosses per segment")
-@click.option("--stride", type=int, default=4, help="Frame stride for feature extraction")
+@click.option(
+    "--stride",
+    type=int,
+    default=None,
+    help="Frames between windows (default: the spotter's; 4 for signrep, 16 for signmatch)",
+)
 @click.option(
     "--pooling", type=click.Choice(["max", "mean"]), default="max", help="Segment pooling strategy"
 )
 @click.option("--spotter", default="signrep", help="Spotter backend (see list_spotters())")
-@click.option("--embedder", default="signrep", help="Embedder backend (see list_embedders())")
+@click.option(
+    "--embedder",
+    default=None,
+    help="Embedder backend (see list_embedders()); defaults to the spotter's own",
+)
 @click.option("--device", "-d", default="auto", help="Torch device")
 def spot(video, segments, dictionary, output, top_k, stride, pooling, spotter, embedder, device):
     """Spot glosses in video segments.
@@ -309,6 +318,10 @@ def spot(video, segments, dictionary, output, top_k, stride, pooling, spotter, e
     Examples:
       sltk spot video.mp4 -s segments.json -D dict/ -o spotted.eaf
       sltk spot video.mp4 -s segments.json -D dict1/ -D dict2/ -k 5
+      sltk spot video.mp4 -s segments.json -D dictionary_videos/ --spotter signmatch
+
+    A dictionary directory holds embedded .npz files, or dictionary videos,
+    which are embedded on the fly.
     """
     from sltk.embedding import get_spotter
 
@@ -320,13 +333,14 @@ def spot(video, segments, dictionary, output, top_k, stride, pooling, spotter, e
 
     try:
         sp = get_spotter(spotter, embedder=embedder, device=device)
+        stride_kwargs = {} if stride is None else {"stride": stride}
         result = sp.spot_from_video(
             video_path=str(video),
             segments_json=segments,
             dictionary_dirs=[str(d) for d in dictionary],
             top_k=top_k,
-            stride=stride,
             segment_pooling=pooling,
+            **stride_kwargs,
         )
 
         click.echo(f"  Segments matched: {len(result.segments)}")

@@ -213,7 +213,8 @@ warning. A hand that is missing for a whole segment is filled with zeros.
 
 ## spot
 
-Match detected segments to a dictionary of known signs using SignRep embeddings.
+Match detected segments to a dictionary of known signs using SignRep or
+SignMatch embeddings.
 
 ```bash
 sltk spot video.mp4 \
@@ -227,9 +228,18 @@ sltk spot video.mp4 \
 | Option | Description |
 |--------|-------------|
 | `--segments` | JSON file with segment boundaries |
-| `--dictionary` | Directory of .npz dictionary files |
+| `--dictionary` | Directory of .npz dictionary files, or of dictionary videos (embedded on the fly) |
 | `-o, --output` | Output ELAN file |
-| `--top-k` | Number of top matches per segment (default: 5) |
+| `--top-k` | Number of top matches per segment (default: 10) |
+| `--spotter` | Spotter backend: `signrep` (default) or `signmatch` |
+| `--embedder` | Embedder backend (default: the spotter's own) |
+| `--stride` | Frames between windows (default: 4 for signrep, 16 for signmatch) |
+
+```bash
+sltk spot video.mp4 -s segments.json -D dictionary_videos/ --spotter signmatch
+```
+
+See [Matching Dictionary Signs with SignMatch](../tutorials/signmatch.md).
 
 ---
 
