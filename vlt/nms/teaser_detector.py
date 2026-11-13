@@ -11,6 +11,7 @@ import logging
 from dataclasses import dataclass
 from pathlib import Path
 
+from vlt._stability import experimental
 from vlt.nms.base import BaseNMSDetector, DetectionResult, NMSConfig
 from vlt.nms.constants import ALL_DETECTORS, FPS, THRESHOLD_DEFAULTS
 from vlt.nms.detectors.blinks import detect_blinks
@@ -40,6 +41,7 @@ def _read_fps(h5_path: str) -> float | None:
         return None
 
 
+@experimental
 class NonManualSignalDetector(BaseNMSDetector):
     """Detect blinks + non-manual signals from a TEASER FLAME H5."""
 

@@ -23,6 +23,8 @@ from typing import TYPE_CHECKING
 
 import numpy as np
 
+from vlt._stability import experimental
+
 if TYPE_CHECKING:  # avoid circular at runtime
     from vlt.io.detections import DetectionSequence
 
@@ -90,6 +92,7 @@ class PersonTrackingResult:
 # ---------------------------------------------------------------------------
 
 
+@experimental
 def track_persons(
     nlf_det: DetectionSequence,
     frame_width: int | None = None,
@@ -266,6 +269,7 @@ def _find_person_for_hand(
 # ---------------------------------------------------------------------------
 
 
+@experimental
 def match_wilor_hands(
     wilor_det: DetectionSequence,
     nlf_det: DetectionSequence,
@@ -330,6 +334,7 @@ def match_wilor_hands(
 # ---------------------------------------------------------------------------
 
 
+@experimental
 def write_person_ids(
     h5_path: Path,
     person_id: np.ndarray,

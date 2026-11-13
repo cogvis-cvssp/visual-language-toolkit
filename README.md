@@ -490,6 +490,19 @@ Full documentation at **[visual-language-toolkit.readthedocs.io](https://visual-
 
 #
 
+## Stability
+
+Each part of the toolkit is labelled **Stable** or **Experimental**. Experimental code is tested less thoroughly, may change or break between releases, and prints an `ExperimentalWarning` the first time you use it.
+
+| Label | Modules |
+|-------|---------|
+| **Stable** | `extraction`, `segmentation`, `embedding`, `indexing`, `io`, `data`, `metrics`, `processing`, `cropping`, `visualization`, `weights`, `cli` |
+| **Experimental** | `nms` (non-manual signal detection), `tracking` (person tracking) |
+
+Silence the warning with `warnings.filterwarnings("ignore", category=vlt.ExperimentalWarning)`. Some stable modules depend on third-party models with their own licences; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+#
+
 ## Community
 
 Join the development community on **[Discord](https://discord.gg/naTCFCaf8V)** to ask questions, share what you are building, and discuss the toolkit with the developers and other users. Bug reports and feature requests belong in the GitHub issue tracker so they are not lost.

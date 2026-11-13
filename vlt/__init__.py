@@ -33,6 +33,8 @@ from vlt.logging_utils import configure_from_env, setup_logging
 
 configure_from_env()
 
+from vlt._stability import ExperimentalWarning
+
 # Core data structures
 from vlt.data.core import PoseSequence, Sample, Segment, SegmentList
 
@@ -91,6 +93,7 @@ __all__ = [
     "normalize",
     "setup_logging",
     # Exceptions
+    "ExperimentalWarning",
     "VLTError",
     "ConfigurationError",
     "DatasetError",
