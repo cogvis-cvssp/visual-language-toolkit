@@ -16,7 +16,7 @@ The subcommand reference below is hand-maintained because the CLI is built with
 The `vlt` command is installed automatically:
 
 ```bash
-pip install --pre visual-language-toolkit
+pip install visual-language-toolkit==1.0.0b1
 vlt --version
 ```
 
@@ -167,7 +167,7 @@ nms_output/
 ## index
 
 Classify sign segments as index (pointing) or lexical signs with the Index
-Proposal Network (IPN). Needs `pip install --pre "visual-language-toolkit[indexing]"` (torch >= 2.9).
+Proposal Network (IPN). Needs `pip install "visual-language-toolkit[indexing]==1.0.0b1"` (torch >= 2.9).
 See the [Index Detection tutorial](../tutorials/indexing.md).
 
 ```bash

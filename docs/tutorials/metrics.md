@@ -6,7 +6,7 @@ This tutorial shows how to evaluate sign language translation, production, and s
 
 ```bash
 # Lightweight text metrics (no model downloads)
-pip install --pre "visual-language-toolkit[metrics]"
+pip install "visual-language-toolkit[metrics]==1.0.0b1"
 
 # Pose metrics need only numpy/scipy (already installed with core)
 ```
@@ -14,8 +14,8 @@ pip install --pre "visual-language-toolkit[metrics]"
 Optional extras for neural/video metrics:
 
 ```bash
-pip install --pre "visual-language-toolkit[metrics-neural]"   # BLEURT, BERTScore
-pip install --pre "visual-language-toolkit[metrics-video]"    # SSIM, PSNR, FID
+pip install "visual-language-toolkit[metrics-neural]==1.0.0b1"   # BLEURT, BERTScore
+pip install "visual-language-toolkit[metrics-video]==1.0.0b1"    # SSIM, PSNR, FID
 ```
 
 ---

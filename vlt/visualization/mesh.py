@@ -1,6 +1,6 @@
 """Optional 3D mesh rendering for MANO hands and FLAME faces.
 
-Requires ``pyrender`` and ``trimesh`` (install via ``pip install vlt[mesh-viz]``).
+Requires ``pyrender`` and ``trimesh`` (install via ``pip install visual-language-toolkit[mesh-viz]``).
 Falls back to 2D skeleton drawing when these are not available.
 """
 

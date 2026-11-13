@@ -14,10 +14,13 @@ restrictions apply to you as well.
 | FLAME PyTorch layer | `vlt/extraction/teaser_deps/flame/`, `vlt/extraction/ehm_deps/flame/` | MIT ([soubhiksanyal/FLAME_PyTorch](https://github.com/soubhiksanyal/FLAME_PyTorch)); file headers also carry the Max-Planck-Gesellschaft (MPG) non-commercial notice |
 | SMPL-X / ExPose code | `vlt/extraction/ehm_deps/smplx/` | MPG licence (non-commercial research; [smplx](https://github.com/vchoutas/smplx), [ExPose](https://github.com/vchoutas/expose)) |
 | pytorch3d rotation code | `vlt/extraction/smplfx_deps/rotation_conversions.py` | BSD-style, Meta Platforms, Inc. |
+| rtmlib | `vlt/extraction/rtmpose_deps/rtmlib/` | Apache-2.0 ([Tau-J/rtmlib](https://github.com/Tau-J/rtmlib)) |
+| GaussianAvatars | `vlt/extraction/smplfx_deps/smpl_fx/teeth.py` | CC BY-NC-SA 4.0 ([GaussianAvatars](https://github.com/ShenhanQian/GaussianAvatars)). Modified; this file is under that licence (see `NOTICE.md` and `LICENSE_GaussianAvatars.md` in its directory). |
+| EHM assembler | `vlt/extraction/ehm_deps/` | Adapted from EHM-Tracker and GUAVA ([Pixel-Talk/EHM-Tracker](https://github.com/Pixel-Talk/EHM-Tracker), [Pixel-Talk/GUAVA](https://github.com/Pixel-Talk/GUAVA)), Apache-2.0; its SMPL-X, FLAME and MANO submodules carry the MPG notices described above. |
+| diffusers-derived attention code | `vlt/extraction/depth_anything_deps/.../motion_module/` | Apache-2.0 ([huggingface/diffusers](https://github.com/huggingface/diffusers)) |
 | MMPose / RTMPose | `vlt/extraction/rtmpose_deps/` | Apache-2.0 ([open-mmlab/mmpose](https://github.com/open-mmlab/mmpose)) |
 | DWPose / ControlNet annotator | `vlt/extraction/rtmpose_deps/` | Apache-2.0 ([IDEA-Research/DWPose](https://github.com/IDEA-Research/DWPose), [lllyasviel/ControlNet](https://github.com/lllyasviel/ControlNet)) |
 | Video Depth Anything | `vlt/extraction/depth_anything_deps/` | Apache-2.0 (code); model checkpoints may differ |
-| DINOv2 layers | `vlt/extraction/depth_anything_deps/.../dinov2_layers/`, `vlt/embedding/` | Apache-2.0 ([facebookresearch/dinov2](https://github.com/facebookresearch/dinov2)) |
 | Hiera | `vlt/embedding/signrep_models/backbones/hiera*.py` | Apache-2.0 ([facebookresearch/hiera](https://github.com/facebookresearch/hiera)) |
 | MAE-derived code | `vlt/embedding/signrep_models/backbones/` | CC BY-NC 4.0 ([facebookresearch/mae](https://github.com/facebookresearch/mae)) |
 | SlowFast-derived code | `vlt/embedding/signrep_models/backbones/` | Apache-2.0 ([facebookresearch/SlowFast](https://github.com/facebookresearch/SlowFast)) |
@@ -26,11 +29,20 @@ restrictions apply to you as well.
 | Index Proposal Network ("ipn") | `vlt/indexing/` | Ported from an internal repository of the same research group |
 | Sign segmenter ("segmenterv2") | `vlt/segmentation/` | Ported from an internal repository; method from He et al., FG 2025 |
 
+## Licence texts
+
+Several bundled files carry headers such as "licensed under the LICENSE file in the root directory
+of this source tree". Those refer to the upstream project's licence, not to this repository's
+[LICENSE](LICENSE). The standard texts are in [LICENSES/](LICENSES/): `Apache-2.0.txt`, `MIT.txt` and
+`BSD-3-Clause.txt`. The MIT text carries the copyright line of FLAME_PyTorch (Soubhik Sanyal) and the BSD text that of the pytorch3d code (Meta Platforms, Inc.). Copyright in every other bundled file stays with the authors of the project linked in the table above; where a file header names a holder (for example Meta Platforms, Inc., OpenMMLab, ByteDance Ltd. or the Max-Planck-Gesellschaft) it is kept unchanged, and many files carry no header, so the upstream project is the authority. Licences that differ
+(CC BY-NC-ND for WiLoR, CC BY-NC-SA for the GaussianAvatars-derived file, the SignMatch licence) sit
+next to the code they cover.
+
 ## Dependencies installed separately (not bundled)
 
 | Component | Used by | Licence | Note |
 |---|---|---|---|
-| Ultralytics (YOLO) | `wilor` extra; NLF and WiLoR person and hand detectors | **AGPL-3.0** ([ultralytics/ultralytics](https://github.com/ultralytics/ultralytics)) | Installed by you, not shipped with this repository, and imported only when those extractors run. AGPL terms apply to your use of it; Ultralytics sells a separate commercial licence. |
+| Ultralytics (YOLO) | `wilor` and `nlf` extras; NLF and WiLoR person and hand detectors | **AGPL-3.0** ([ultralytics/ultralytics](https://github.com/ultralytics/ultralytics)) | Not shipped with this repository: the `wilor`, `nlf` and `all` extras install it, and it is imported only when the WiLoR and NLF extractors run. AGPL terms apply to your use of it; Ultralytics sells a separate commercial licence. |
 | MediaPipe | `mediapipe`, `teaser` extras | Apache-2.0 |
 | PyTorch, timm, h5py, numpy, scipy and others | core and extras | Permissive (BSD, MIT, Apache-2.0) | Standard; see each package. |
 
@@ -49,3 +61,9 @@ Model weights that the toolkit downloads are covered by their own upstream terms
 may be more restrictive than this repository's licence. Datasets used to train or evaluate
 models (for example BOBSL, How2Sign, WLASL, BSLCP, Phoenix-2014T) have their own licences
 and access agreements.
+
+## Sample data
+
+`sample-data/example.mp4` is a short clip from the How2Sign dataset (Duarte et al., CVPR 2021,
+<https://how2sign.github.io/>), included for demonstration under the dataset's non-commercial
+terms. See `sample-data/README.md`.

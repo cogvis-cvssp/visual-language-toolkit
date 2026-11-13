@@ -203,7 +203,7 @@ with MediaPipeExtractor(config) as ext:
 !!! warning "Not currently registered"
     `RTMPoseExtractor` ships in-tree but is **not registered** with
     `vlt.extraction.registry`. Import directly as shown below. Install with
-    `pip install --pre "visual-language-toolkit[rtmpose]"` which pulls in `onnxruntime` (CPU) or
+    `pip install "visual-language-toolkit[rtmpose]==1.0.0b1"` which pulls in `onnxruntime` (CPU) or
     use `onnxruntime-gpu` for CUDA. No `mmpose`/`mmdet` required — inference
     runs through `rtmlib` (vendored) via ONNX.
 
@@ -288,7 +288,7 @@ SMPL-X body parameters across all frames using a differentiable multi-loss
 fitting pipeline. The result is a temporally-smooth 3D body reconstruction that
 is more accurate than any single extractor alone.
 
-Install: `pip install --pre "visual-language-toolkit[smplfx]"`
+Install: `pip install "visual-language-toolkit[smplfx]==1.0.0b1"`
 
 !!! warning "SMPL-X model files required"
     `SMPLFXFitter` needs `SMPLX_FEMALE.npz` from

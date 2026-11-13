@@ -39,13 +39,13 @@ vlt pipeline video.mp4 -o output/
 
 ```bash
 # Core library (ELAN I/O, datasets, analysis, CLI) — no GPU needed
-pip install --pre visual-language-toolkit
+pip install visual-language-toolkit==1.0.0b1
 
 # With GPU extraction backends
-pip install --pre "visual-language-toolkit[wilor,nlf,teaser]"
+pip install "visual-language-toolkit[wilor,nlf,teaser]==1.0.0b1"
 
 # Everything
-pip install --pre "visual-language-toolkit[all]"
+pip install "visual-language-toolkit[all]==1.0.0b1"
 ```
 
 > **Package name:** `visual-language-toolkit` on PyPI, `vlt` for Python imports.

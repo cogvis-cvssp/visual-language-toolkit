@@ -17,7 +17,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 # Copy source and install the package
-COPY pyproject.toml .
+COPY pyproject.toml README.md LICENSE THIRD_PARTY_NOTICES.md ./
+COPY LICENSES ./LICENSES
 COPY vlt ./vlt
 
 # Install with extras so the advertised CLI commands (extract/pipeline/segment/

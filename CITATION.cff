@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below, and cite the papers of the models you use (see the README)."
+title: "Visual Language Toolkit (VLT)"
+type: software
+version: 1.0.0b1
+license: PolyForm-Noncommercial-1.0.0
+repository-code: "https://github.com/cogvis-cvssp/visual-language-toolkit"
+url: "https://visual-language-toolkit.readthedocs.io/"
+keywords:
+  - sign language
+  - computer vision
+  - pose estimation
+  - ELAN
+authors:
+  - name: "Visual Language Toolkit contributors"
+abstract: "A Python toolkit for sign language research: pose extraction, sign segmentation, gloss spotting, non-manual signal detection and evaluation."

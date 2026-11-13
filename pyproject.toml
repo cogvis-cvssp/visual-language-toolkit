@@ -5,7 +5,14 @@ description = "Visual Language Toolkit for sign language research"
 readme = "README.md"
 requires-python = ">=3.10"
 license = "PolyForm-Noncommercial-1.0.0"
-license-files = ["LICENSE", "vlt/embedding/signmatch/LICENSE"]
+license-files = [
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
+    "vlt/embedding/signmatch/LICENSE",
+    "vlt/extraction/wilor_deps/LICENSE",
+    "vlt/extraction/smplfx_deps/smpl_fx/LICENSE_GaussianAvatars.md",
+    "LICENSES/*.txt",
+]
 authors = [
     {name = "Sign Language Research Team"}
 ]
@@ -49,7 +56,10 @@ wilor = [
     "timm>=0.9.0",
     "dill>=0.3.0",
 ]
-nlf = ["visual-language-toolkit[torch-base]"]
+nlf = [
+    "visual-language-toolkit[torch-base]",
+    "ultralytics>=8.0.0",
+]
 teaser = [
     "visual-language-toolkit[torch-base]",
     "mediapipe>=0.10.20",
@@ -180,7 +190,7 @@ docs = [
 # All pip-installable optional deps (except dev/docs).
 # NOTE: rtmpose and smplfx are intentionally OMITTED here because they require a
 # special mim-based install (`mim install mmcv mmdet`) that pip cannot resolve.
-# Install those backends separately, e.g. `pip install --pre visual-language-toolkit[rtmpose]` then
+# Install those backends separately, e.g. `pip install "visual-language-toolkit[rtmpose]==1.0.0b1"` then
 # `mim install mmcv mmdet mmpose`.
 all = ["visual-language-toolkit[mediapipe,torch,metrics,metrics-neural,metrics-video,analysis,signmatch,validation,tables,vis,mesh-viz,teaser,wilor,nlf,indexing]"]
 
@@ -216,6 +226,12 @@ vlt = [
     "weights/gated_download_links.yaml",
     # SignMatch Non-Commercial License; must travel with the SignMatch code
     "embedding/signmatch/LICENSE",
+    # Upstream licence and notices for the bundled, modified WiLoR and TEASER code
+    "extraction/wilor_deps/LICENSE",
+    "extraction/wilor_deps/NOTICE.md",
+    "extraction/teaser_deps/NOTICE.md",
+    "extraction/smplfx_deps/smpl_fx/NOTICE.md",
+    "extraction/smplfx_deps/smpl_fx/LICENSE_GaussianAvatars.md",
 ]
 
 [tool.black]

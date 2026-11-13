@@ -364,7 +364,9 @@ def ssim(image1: np.ndarray, image2: np.ndarray) -> float:
     try:
         from skimage.metrics import structural_similarity
     except ImportError:
-        raise ImportError("scikit-image required: pip install vlt[metrics-video]")
+        raise ImportError(
+            "scikit-image required: pip install visual-language-toolkit[metrics-video]"
+        )
 
     _check_ssim_window(image1)
     multichannel = image1.ndim == 3
@@ -398,7 +400,9 @@ def ssim_video(frames1: np.ndarray, frames2: np.ndarray) -> float:
     try:
         from skimage.metrics import structural_similarity
     except ImportError:
-        raise ImportError("scikit-image required: pip install vlt[metrics-video]")
+        raise ImportError(
+            "scikit-image required: pip install visual-language-toolkit[metrics-video]"
+        )
 
     if frames1.shape[0] != frames2.shape[0]:
         raise MetricsError(f"Frame count mismatch: {frames1.shape[0]} vs {frames2.shape[0]}")
@@ -438,7 +442,9 @@ def psnr(image1: np.ndarray, image2: np.ndarray, data_range: float | None = None
     try:
         from skimage.metrics import peak_signal_noise_ratio
     except ImportError:
-        raise ImportError("scikit-image required: pip install vlt[metrics-video]")
+        raise ImportError(
+            "scikit-image required: pip install visual-language-toolkit[metrics-video]"
+        )
 
     if data_range is None:
         data_range = _infer_data_range(image1, image2)
@@ -499,7 +505,9 @@ def fid(
     try:
         from pytorch_fid import fid_score
     except ImportError:
-        raise ImportError("pytorch-fid required: pip install vlt[metrics-video]")
+        raise ImportError(
+            "pytorch-fid required: pip install visual-language-toolkit[metrics-video]"
+        )
 
     import glob
     import os

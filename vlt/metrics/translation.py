@@ -261,7 +261,7 @@ def bleu_score(
     try:
         from sacrebleu.metrics import BLEU
     except ImportError:
-        raise ImportError("sacrebleu required: pip install vlt[metrics]")
+        raise ImportError("sacrebleu required: pip install visual-language-toolkit[metrics]")
 
     if not 1 <= n <= 4:
         raise MetricsError(f"Invalid n-gram order: {n}")
@@ -317,7 +317,7 @@ def rouge_score(
     try:
         from rouge_score import rouge_scorer
     except ImportError:
-        raise ImportError("rouge-score required: pip install vlt[metrics]")
+        raise ImportError("rouge-score required: pip install visual-language-toolkit[metrics]")
 
     if not predictions:
         return 0.0
@@ -371,7 +371,9 @@ def bleurt_score(
         from bleurt_pytorch import BleurtForSequenceClassification, BleurtTokenizer
     except ImportError:
         # bleurt-pytorch is declared in the metrics-neural extra, not metrics.
-        raise ImportError("bleurt-pytorch required: pip install vlt[metrics-neural]")
+        raise ImportError(
+            "bleurt-pytorch required: pip install visual-language-toolkit[metrics-neural]"
+        )
 
     if not predictions:
         return 0.0
@@ -426,7 +428,7 @@ def chrf_score(
     try:
         import sacrebleu
     except ImportError:
-        raise ImportError("sacrebleu required: pip install vlt[metrics]")
+        raise ImportError("sacrebleu required: pip install visual-language-toolkit[metrics]")
 
     if not predictions:
         return 0.0
@@ -472,7 +474,7 @@ def ter_score(
     try:
         import sacrebleu
     except ImportError:
-        raise ImportError("sacrebleu required: pip install vlt[metrics]")
+        raise ImportError("sacrebleu required: pip install visual-language-toolkit[metrics]")
 
     if not predictions:
         return 0.0
@@ -588,7 +590,9 @@ def bert_score_metric(
     try:
         from bert_score import score as bert_score_fn
     except ImportError:
-        raise ImportError("bert-score required: pip install vlt[metrics-neural]")
+        raise ImportError(
+            "bert-score required: pip install visual-language-toolkit[metrics-neural]"
+        )
 
     if not predictions:
         return 0.0
@@ -641,7 +645,7 @@ def _compute_bleu(
     try:
         from sacrebleu.metrics import BLEU
     except ImportError:
-        raise ImportError("sacrebleu required: pip install vlt[metrics]")
+        raise ImportError("sacrebleu required: pip install visual-language-toolkit[metrics]")
 
     if not predictions:
         return {f"bleu{n}": 0.0 for n in range(1, 5)}

@@ -33,7 +33,7 @@ to combine them (e.g. `"wilor+teaser"`).
 
 !!! note "Optional Dependencies"
     3D mesh rendering requires `pyrender` and `trimesh`. Install with
-    `pip install --pre "visual-language-toolkit[mesh-viz]"` and check `has_mesh_deps()`.
+    `pip install "visual-language-toolkit[mesh-viz]==1.0.0b1"` and check `has_mesh_deps()`.
 
 ```bash
 # CLI

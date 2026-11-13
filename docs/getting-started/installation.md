@@ -12,7 +12,7 @@ This guide covers how to install VLT and its dependencies.
 ### From PyPI
 
 ```bash
-pip install --pre visual-language-toolkit
+pip install visual-language-toolkit==1.0.0b1
 ```
 
 ### From Source
@@ -30,7 +30,7 @@ VLT supports optional dependencies for different use cases:
 ### Core Only (Minimal)
 
 ```bash
-pip install --pre visual-language-toolkit
+pip install visual-language-toolkit==1.0.0b1
 ```
 
 This installs:
@@ -42,7 +42,7 @@ This installs:
 ### With Hand Extraction (WiLoR)
 
 ```bash
-pip install --pre "visual-language-toolkit[wilor]"
+pip install "visual-language-toolkit[wilor]==1.0.0b1"
 ```
 
 Adds: PyTorch, MANO hand model dependencies. Runs on CPU, CUDA or MPS (a GPU is much faster).
@@ -50,7 +50,7 @@ Adds: PyTorch, MANO hand model dependencies. Runs on CPU, CUDA or MPS (a GPU is 
 ### With Body Extraction (NLF)
 
 ```bash
-pip install --pre "visual-language-toolkit[nlf]"
+pip install "visual-language-toolkit[nlf]==1.0.0b1"
 ```
 
 Adds: PyTorch, SMPL-X body model.
@@ -58,7 +58,7 @@ Adds: PyTorch, SMPL-X body model.
 ### With Face Extraction (TEASER)
 
 ```bash
-pip install --pre "visual-language-toolkit[teaser]"
+pip install "visual-language-toolkit[teaser]==1.0.0b1"
 ```
 
 Adds: PyTorch, FLAME face model, MediaPipe face detection, timm.
@@ -66,7 +66,7 @@ Adds: PyTorch, FLAME face model, MediaPipe face detection, timm.
 ### With Index Detection (IPN)
 
 ```bash
-pip install --pre "visual-language-toolkit[indexing]"
+pip install "visual-language-toolkit[indexing]==1.0.0b1"
 ```
 
 Adds: PyTorch (**>= 2.9**), safetensors. Classifies sign segments as index
@@ -78,13 +78,13 @@ Adds: PyTorch (**>= 2.9**), safetensors. Classifies sign segments as index
 
 ```bash
 # Lightweight text metrics (sacrebleu, rouge-score) — no model downloads
-pip install --pre "visual-language-toolkit[metrics]"
+pip install "visual-language-toolkit[metrics]==1.0.0b1"
 
 # Neural metrics (BLEURT, BERTScore) — requires model downloads
-pip install --pre "visual-language-toolkit[metrics-neural]"
+pip install "visual-language-toolkit[metrics-neural]==1.0.0b1"
 
 # Video quality metrics (SSIM, PSNR, FID)
-pip install --pre "visual-language-toolkit[metrics-video]"
+pip install "visual-language-toolkit[metrics-video]==1.0.0b1"
 ```
 
 Pose production metrics (MPJPE, PA-MPJPE, PCK, etc.) use only numpy/scipy and need no extra install.
@@ -92,7 +92,7 @@ Pose production metrics (MPJPE, PA-MPJPE, PCK, etc.) use only numpy/scipy and ne
 ### With Embedding Model Support
 
 ```bash
-pip install --pre "visual-language-toolkit[analysis]"
+pip install "visual-language-toolkit[analysis]==1.0.0b1"
 ```
 
 Adds: scikit-learn, albumentations (required by the SignRep embedding model).
@@ -100,7 +100,7 @@ Adds: scikit-learn, albumentations (required by the SignRep embedding model).
 ### With SignMatch Dictionary Matching
 
 ```bash
-pip install --pre "visual-language-toolkit[signmatch]"
+pip install "visual-language-toolkit[signmatch]==1.0.0b1"
 ```
 
 Adds: torch, timm, albumentations and OpenCV for
@@ -109,7 +109,7 @@ Adds: torch, timm, albumentations and OpenCV for
 ### Full Installation
 
 ```bash
-pip install --pre "visual-language-toolkit[all]"
+pip install "visual-language-toolkit[all]==1.0.0b1"
 ```
 
 Installs everything except `rtmpose` and `smplfx` (which require mmcv, installed separately via `mim install mmcv mmdet`). Note that the `rtmpose` backend is currently experimental and not registered — see the [Extraction API](../api/extraction.md#rtmpose-extractor).
@@ -117,7 +117,7 @@ Installs everything except `rtmpose` and `smplfx` (which require mmcv, installed
 ### Development Installation
 
 ```bash
-pip install --pre "visual-language-toolkit[dev]"
+pip install "visual-language-toolkit[dev]==1.0.0b1"
 ```
 
 Adds: pytest, black, ruff, mypy.
@@ -128,7 +128,7 @@ Adds: pytest, black, ruff, mypy.
 
 ```bash
 pip install torch torchvision --index-url https://download.pytorch.org/whl/cu118
-pip install --pre "visual-language-toolkit[all]"
+pip install "visual-language-toolkit[all]==1.0.0b1"
 ```
 
 Extraction commands auto-detect the GPU — no `--device` flag needed.
@@ -136,7 +136,7 @@ Extraction commands auto-detect the GPU — no `--device` flag needed.
 ### macOS (Intel or Apple Silicon)
 
 ```bash
-pip install --pre "visual-language-toolkit[all]"
+pip install "visual-language-toolkit[all]==1.0.0b1"
 ```
 
 PyTorch installs CPU-only on macOS by default. Extraction backends (WiLoR, NLF, TEASER) will run on CPU, which is slower but functional.
@@ -150,7 +150,7 @@ export VLT_ENABLE_MPS=1
 ### Windows
 
 ```bash
-pip install --pre "visual-language-toolkit[all]"
+pip install "visual-language-toolkit[all]==1.0.0b1"
 ```
 
 If `vlt` is not recognized after install, the Scripts directory isn't on your PATH.
@@ -165,21 +165,21 @@ For a smaller download (CPU-only PyTorch, no CUDA):
 
 ```bash
 pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
-pip install --pre "visual-language-toolkit[all]"
+pip install "visual-language-toolkit[all]==1.0.0b1"
 ```
 
 If you have an NVIDIA GPU, install the CUDA version of PyTorch first:
 
 ```bash
 pip install torch torchvision --index-url https://download.pytorch.org/whl/cu118
-pip install --pre "visual-language-toolkit[all]"
+pip install "visual-language-toolkit[all]==1.0.0b1"
 ```
 
 ### ROCm (AMD GPU, Linux only)
 
 ```bash
 pip install torch torchvision --index-url https://download.pytorch.org/whl/rocm5.4.2
-pip install --pre "visual-language-toolkit[all]"
+pip install "visual-language-toolkit[all]==1.0.0b1"
 ```
 
 ### External Dependencies
@@ -227,7 +227,7 @@ try:
     from vlt.extraction.wilor import WiLoRExtractor
     print("WiLoR extraction: Available")
 except ImportError:
-    print("WiLoR extraction: Not installed (pip install --pre visual-language-toolkit[wilor])")
+    print("WiLoR extraction: Not installed (pip install "visual-language-toolkit[wilor]==1.0.0b1")")
 ```
 
 ### Verify GPU Setup

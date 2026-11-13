@@ -30,14 +30,11 @@ def _get_default_checkpoint() -> Path:
     return bundled
 
 
-DEFAULT_CHECKPOINT = _get_default_checkpoint()
-
-
 @dataclass
 class SignRepConfig:
     """Configuration for SignRep model."""
 
-    checkpoint_path: str | Path = field(default_factory=lambda: DEFAULT_CHECKPOINT)
+    checkpoint_path: str | Path = field(default_factory=_get_default_checkpoint)
     device: str = "auto"
     segment_length: int = 16  # Number of frames per segment
     stride: int = 2  # Stride between segments

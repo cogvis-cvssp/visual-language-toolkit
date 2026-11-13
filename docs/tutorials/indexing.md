@@ -28,7 +28,7 @@ probability is at or above the decision threshold (0.5 by default).
 Install the indexing extra (it is also included in `visual-language-toolkit[all]`):
 
 ```bash
-pip install --pre "visual-language-toolkit[indexing]"
+pip install "visual-language-toolkit[indexing]==1.0.0b1"
 ```
 
 !!! warning "torch >= 2.9"

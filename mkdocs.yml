@@ -31,11 +31,6 @@ theme:
   icon:
     repo: fontawesome/brands/github
 
-# Internal audit/planning records live under docs/internal/ for the repo but are
-# not part of the published site (they reference pre-refactor APIs by design).
-exclude_docs: |
-  internal/
-
 plugins:
   - search
   - mkdocstrings:

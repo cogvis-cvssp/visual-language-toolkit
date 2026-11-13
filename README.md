@@ -2,8 +2,7 @@
   <img src="https://img.shields.io/pypi/v/visual-language-toolkit?color=blue&label=PyPI" alt="PyPI">
   <img src="https://img.shields.io/pypi/pyversions/visual-language-toolkit" alt="Python">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-orange" alt="License"></a>
-  <img src="https://img.shields.io/badge/tests-947%20passed-brightgreen" alt="Tests">
-  <a href="https://visual-language-toolkit.readthedocs.io/"><img src="https://readthedocs.org/projects/visual-language-toolkit/badge/?version=latest" alt="Docs"></a>
+    <a href="https://visual-language-toolkit.readthedocs.io/"><img src="https://readthedocs.org/projects/visual-language-toolkit/badge/?version=latest" alt="Docs"></a>
   <a href="https://discord.gg/naTCFCaf8V"><img src="https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white" alt="Discord"></a>
 </p>
 
@@ -35,16 +34,16 @@
 
 ```bash
 # Core library (ELAN I/O, CLI, dataset loaders) — no GPU needed
-pip install --pre visual-language-toolkit
+pip install visual-language-toolkit==1.0.0b1
 
 # With GPU extraction backends
-pip install --pre "visual-language-toolkit[wilor,nlf,teaser]"
+pip install "visual-language-toolkit[wilor,nlf,teaser]==1.0.0b1"
 
 # Everything
-pip install --pre "visual-language-toolkit[all]"
+pip install "visual-language-toolkit[all]==1.0.0b1"
 ```
 
-> **Package name:** `visual-language-toolkit` on PyPI, `vlt` for Python imports and the command line. Releases before 1.0.0 are pre-releases, so pip needs `--pre`.
+> **Package name:** `visual-language-toolkit` on PyPI, `vlt` for Python imports and the command line. Until 1.0.0 the releases are pre-releases, so the commands here pin the exact version. Avoid `pip install --pre`, which also pulls pre-release versions of dependencies. Do not run `pip install vlt`: that is an unrelated project.
 
 <details>
 <summary><b>Development install</b></summary>
@@ -53,31 +52,32 @@ pip install --pre "visual-language-toolkit[all]"
 git clone https://github.com/cogvis-cvssp/visual-language-toolkit.git
 cd visual-language-toolkit
 pip install -e ".[dev,wilor,nlf,teaser]"
-pytest  # ~947 tests
+pytest
 ```
 </details>
 
 ### One-Command Pipeline
 
-Example sample data ships in `sample-data/`: a 7s How2Sign continuous clip
-(`sample-data/example.mp4`) and 59 isolated ASL Citizen sign clips for the
-gloss-spotting demo (`sample-data/spotting_dictionary/`). See
-`sample-data/README.md`.
+A 7s example clip ships in `sample-data/example.mp4` (taken from the How2Sign dataset; see
+`sample-data/README.md` for its source and terms).
 
 ```bash
-vlt pipeline video.mp4 -o output/
-# → output/video.eaf  (10+ tiers: segmentation, blinks, head nods, mouth, gaze, ...)
+vlt pipeline sample-data/example.mp4 -o output/
+# → output/example.eaf  (10+ tiers: segmentation, blinks, head nods, mouth, gaze, ...)
 ```
+
+The full pipeline needs a CUDA GPU and the MANO, SMPL-X and FLAME models, which you download yourself
+after registering with their authors (see [Model Weights](#model-weights)). For a CPU-only first run,
+use the MediaPipe extractor in the [quick start](https://visual-language-toolkit.readthedocs.io/en/latest/getting-started/quickstart/).
 
 ### Python API
 
 ```python
 from vlt.extraction.wilor import WiLoRExtractor
 from vlt.extraction.teaser import TeaserExtractor
-from vlt.segmentation.runner import get_runner
-from vlt.segmentation.h5_loader import h5_to_features
+from vlt.segmentation import get_segmenter
 from vlt.segmentation.postprocess import extract_segments
-from vlt.nms.runner import detect_nms
+from vlt.nms import NMSConfig, get_nms_detector
 from vlt.io.elan_roundtrip import ElanDocument
 
 VIDEO, FPS = "recording.mp4", 25.0
@@ -94,14 +94,13 @@ with TeaserExtractor() as ext:
     ext.extract_from_video(VIDEO, "recording_teaser.h5")
 
 # ── Step 3: Segment signs ─────────────────────────────────────────
-features = h5_to_features("recording_wilor.h5")  # (T, 192) MANO features
-labels = get_runner().predict(features)            # 0=OUT, 1=IN, 2=BEGIN
+predictions = get_segmenter("transformer").run_h5("recording_wilor.h5")  # {name: (T,) BIO tensor}
+labels = next(iter(predictions.values()))          # 0=OUT, 1=IN, 2=BEGIN
 segments = extract_segments(labels)                # [(start, end), ...]
 
 # ── Step 4: Detect non-manual signals ─────────────────────────────
-blinks, nms_events, quality = detect_nms(
-    "recording_teaser.h5", detectors={"all"}
-)
+detector = get_nms_detector("teaser", config=NMSConfig(detectors={"all"}))
+blinks, nms_events, quality = detector.detect("recording_teaser.h5")
 
 # ── Step 5: Assemble multi-tier ELAN file ─────────────────────────
 doc = ElanDocument.new(video_path=VIDEO)
@@ -217,11 +216,10 @@ vlt segment video.mp4 -o segments.eaf -f elan
 
 ```python
 # Python
-from vlt.segmentation.runner import segment_h5
-from vlt.segmentation.output import OutputFormat
+from vlt.segmentation import OutputFormat, get_segmenter, save_predictions
 
-segment_h5("video_wilor.h5", output_path="segments.eaf",
-           output_format=OutputFormat.ELAN, fps=25.0, media_path="video.mp4")
+predictions = get_segmenter("transformer").run_h5("video_wilor.h5")
+save_predictions(predictions, "segments.eaf", OutputFormat.ELAN, fps=25.0, media_path="video.mp4")
 ```
 
 
@@ -250,7 +248,7 @@ pred.label, pred.probability                      # ("index", 0.97)
 preds = detector.predict_segments("video_nlf.h5", "video_wilor.h5", segments=[(10, 34)])
 ```
 
-Install with `pip install --pre "visual-language-toolkit[indexing]"` (requires torch >= 2.9). See the
+Install with `pip install "visual-language-toolkit[indexing]==1.0.0b1"` (requires torch >= 2.9). See the
 [Indexing API reference](https://visual-language-toolkit.readthedocs.io/en/latest/api/indexing/)
 for details.
 
@@ -261,16 +259,13 @@ for details.
 Match detected segments to a dictionary of known signs using SignRep embeddings (768-dim ViT features).
 
 ```python
-from vlt.embedding.pipeline import SignRepPipeline
+from vlt.embedding import get_spotter
 
-pipeline = SignRepPipeline()
-continuous = pipeline.extract_continuous("video.mp4", stride=4)
-dictionary = pipeline.load_dictionary(["/data/dictionaries/bsldict/signrep/"])
-
-result = pipeline.spot(
-    features=continuous,
-    segments=[{"segment_id": 0, "start_frame": 12, "end_frame": 45}],
-    dictionary=dictionary,
+spotter = get_spotter("signrep")            # cached; loads the model once
+result = spotter.spot_from_video(
+    "video.mp4",
+    "segments.json",                         # from `vlt segment ... -f json`
+    ["/data/dictionaries/bsldict/signrep/"],
     top_k=5,
 )
 
@@ -292,13 +287,13 @@ vlt nms video_teaser.h5 -o nms_output/
 ```
 
 ```python
-from vlt.nms.runner import detect_nms
+from vlt.nms import NMSConfig, get_nms_detector
 
-blinks, nms_events, quality = detect_nms(
-    "video_teaser.h5",
+config = NMSConfig(
     detectors={"all"},
     smpl_path="video_nlf.h5",  # optional: enables gaze detection
 )
+blinks, nms_events, quality = get_nms_detector("teaser", config=config).detect("video_teaser.h5")
 print(f"{len(blinks)} blinks, {len(nms_events)} NMS events")
 print(f"Tracking quality: {quality.detection_rate:.0%}")
 ```
@@ -467,7 +462,7 @@ Set `VLT_AUTO_DOWNLOAD=1` to skip the confirmation prompt for HF models. Set `VL
 ## Testing
 
 ```bash
-pytest                       # Full suite (~947 tests)
+pytest                       # Default (CPU) test tier
 pytest -m "not slow"         # Skip slow GPU/neural tests
 pytest tests/test_metrics.py # Single module
 ```
@@ -499,7 +494,7 @@ Each part of the toolkit is labelled **Stable** or **Experimental**. Experimenta
 | **Stable** | `extraction`, `segmentation`, `embedding`, `indexing`, `io`, `data`, `metrics`, `processing`, `cropping`, `visualization`, `weights`, `cli` |
 | **Experimental** | `nms` (non-manual signal detection), `tracking` (person tracking) |
 
-Silence the warning with `warnings.filterwarnings("ignore", category=vlt.ExperimentalWarning)`. Some stable modules depend on third-party models with their own licences; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Tracking is also used internally by segmentation, indexing and `vlt pipeline`, so you may see its warning there. Silence the warning with `warnings.filterwarnings("ignore", category=vlt.ExperimentalWarning)`. Some stable modules depend on third-party models with their own licences; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 #
 
@@ -513,13 +508,13 @@ Join the development community on **[Discord](https://discord.gg/naTCFCaf8V)** t
 
 **[PolyForm Noncommercial License 1.0.0](LICENSE)**: free to use, modify and share for non-commercial purposes (personal use, research, teaching, charities, educational and public research institutions). Commercial use is not permitted. This is a source-available licence, not an OSI open-source one.
 
-Contributions are accepted under the same licence and need a DCO sign-off (`git commit -s`); see [CONTRIBUTING.md](CONTRIBUTING.md).
+Contributions are accepted under the same licence; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 The SignMatch code in `vlt/embedding/signmatch/` keeps its own [non-commercial licence](vlt/embedding/signmatch/LICENSE).
 
 ### Third-Party Licenses
 
-VLT bundles or depends on models with their own license terms. The full list, including bundled code and open issues, is in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+VLT bundles or depends on models with their own license terms. The full list of bundled and separately installed components is in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 | Component | License | Link |
 |-----------|---------|------|
@@ -529,6 +524,7 @@ VLT bundles or depends on models with their own license terms. The full list, in
 | **WiLoR** | CC BY-NC-ND 4.0 | [Potamias et al., CVPR 2025](https://github.com/rolpotamias/WiLoR) |
 | **TEASER** | No licence published upstream | [Liu et al., ICLR 2025](https://github.com/Pixel-Talk/TEASER) |
 | **NLF** | MIT (code); check the model weights' terms | [Sárándi & Pons-Moll, NeurIPS 2024](https://github.com/isarandi/nlf) |
+| **Ultralytics YOLO** (person and hand detectors for NLF and WiLoR) | AGPL-3.0; not bundled, installed separately by the `wilor`, `nlf` and `all` extras | [ultralytics/ultralytics](https://github.com/ultralytics/ultralytics) |
 
 #
 
@@ -570,7 +566,7 @@ SignRep provides self-supervised sign language representations used for dictiona
 TEASER provides FLAME-based face parameter extraction (jaw pose, expression, eyelid) used for non-manual signal detection.
 
 ```bibtex
-@article{liu2025teaser,
+@inproceedings{liu2025teaser,
   title={TEASER: Token Enhanced Spatial Modeling for Expressions Reconstruction},
   author={Liu, Yunfei and Zhu, Lei and Lin, Lijian and Zhu, Ye and Zhang, Ailing and Li, Yu},
   booktitle={International Conference on Learning Representations (ICLR)},
@@ -614,5 +610,211 @@ RTMPose provides real-time multi-person whole-body keypoint detection (133 COCO-
   author={Jiang, Tao and Lu, Peng and Zhang, Li and Ma, Ningsheng and Han, Rui and Lyu, Chengqi and Li, Yining and Chen, Kai},
   journal={arXiv preprint arXiv:2303.07399},
   year={2023}
+}
+```
+
+### Parametric Body, Hand and Face Models — SMPL-X, MANO, FLAME
+
+The body, hand and face extractors fit these parametric models; you must obtain the model files yourself from their authors (see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).
+
+```bibtex
+@inproceedings{SMPL-X:2019,
+  title={Expressive Body Capture: 3D Hands, Face, and Body from a Single Image},
+  author={Pavlakos, Georgios and Choutas, Vasileios and Ghorbani, Nima and Bolkart, Timo and Osman, Ahmed A. A. and Tzionas, Dimitrios and Black, Michael J.},
+  booktitle={Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  pages={10975--10985},
+  year={2019}
+}
+
+@article{MANO:SIGGRAPHASIA:2017,
+  title={Embodied Hands: Modeling and Capturing Hands and Bodies Together},
+  author={Romero, Javier and Tzionas, Dimitrios and Black, Michael J.},
+  journal={ACM Transactions on Graphics (Proc. SIGGRAPH Asia)},
+  volume={36},
+  number={6},
+  pages={245:1--245:17},
+  year={2017}
+}
+
+@article{FLAME:2017,
+  title={Learning a model of facial shape and expression from {4D} scans},
+  author={Li, Tianye and Bolkart, Timo and Black, Michael J. and Li, Hao and Romero, Javier},
+  journal={ACM Transactions on Graphics},
+  volume={36},
+  number={6},
+  pages={194:1--194:17},
+  year={2017}
+}
+```
+
+### Face Refinement — [Qian et al., CVPR 2024](https://arxiv.org/abs/2312.02069)
+
+GaussianAvatars' teeth model is used to refine the face mesh produced by the face extractor.
+
+```bibtex
+@InProceedings{Qian_2024_CVPR,
+  author    = {Qian, Shenhan and Kirschstein, Tobias and Schoneveld, Liam and Davoli, Davide and Giebenhain, Simon and Nie{\ss}ner, Matthias},
+  title     = {GaussianAvatars: Photorealistic Head Avatars with Rigged 3D Gaussians},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year      = {2024},
+  pages     = {20299--20309}
+}
+```
+
+### Depth Estimation — [Chen et al., 2025](https://arxiv.org/abs/2501.12375)
+
+Video Depth Anything provides temporally consistent monocular depth estimation. It builds on Depth Anything V2 and uses a motion module adapted from AnimateDiff.
+
+```bibtex
+@misc{chen2025videodepthanything,
+  title={Video Depth Anything: Consistent Depth Estimation for Super-Long Videos},
+  author={Chen, Sili and Guo, Hengkai and Zhu, Shengnan and Zhang, Feihu and Huang, Zilong and Feng, Jiashi and Kang, Bingyi},
+  year={2025},
+  eprint={2501.12375},
+  archivePrefix={arXiv}
+}
+
+@inproceedings{yang2024depthanythingv2,
+  title={Depth Anything V2},
+  author={Yang, Lihe and Kang, Bingyi and Huang, Zilong and Zhao, Zhen and Xu, Xiaogang and Feng, Jiashi and Zhao, Hengshuang},
+  booktitle={Advances in Neural Information Processing Systems (NeurIPS)},
+  year={2024}
+}
+
+@inproceedings{guo2024animatediff,
+  title={AnimateDiff: Animate Your Personalized Text-to-Image Diffusion Models without Specific Tuning},
+  author={Guo, Yuwei and Yang, Ceyuan and Rao, Anyi and Liang, Zhengyang and Wang, Yaohui and Qiao, Yu and Agrawala, Maneesh and Lin, Dahua and Dai, Bo},
+  booktitle={International Conference on Learning Representations (ICLR)},
+  year={2024}
+}
+```
+
+### Vision Backbones — Hiera, MAE, SlowFast
+
+The gloss-spotting backbones build on these architectures.
+
+```bibtex
+@inproceedings{ryali2023hiera,
+  title={Hiera: A Hierarchical Vision Transformer without the Bells-and-Whistles},
+  author={Ryali, Chaitanya and Hu, Yuan-Ting and Bolya, Daniel and Wei, Chen and Fan, Haoqi and Huang, Po-Yao and Aggarwal, Vaibhav and Chowdhury, Arkabandhu and Poursaeed, Omid and Hoffman, Judy and Malik, Jitendra and Li, Yanghao and Feichtenhofer, Christoph},
+  booktitle={Proceedings of the 40th International Conference on Machine Learning (ICML)},
+  year={2023}
+}
+
+@InProceedings{He_2022_CVPR,
+  author    = {He, Kaiming and Chen, Xinlei and Xie, Saining and Li, Yanghao and Doll\'ar, Piotr and Girshick, Ross},
+  title     = {Masked Autoencoders Are Scalable Vision Learners},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year      = {2022},
+  pages     = {16000--16009}
+}
+
+@InProceedings{Feichtenhofer_2019_ICCV,
+  author    = {Feichtenhofer, Christoph and Fan, Haoqi and Malik, Jitendra and He, Kaiming},
+  title     = {SlowFast Networks for Video Recognition},
+  booktitle = {Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)},
+  year      = {2019}
+}
+```
+
+### Sign Matching — [Wong et al., BMVC 2026](https://github.com/ryanwongsa/signmatch)
+
+SignMatch matches dictionary signs to continuous sign language video. It is bundled under its own non-commercial licence.
+
+```bibtex
+@inproceedings{wong2026signmatch,
+  title={SignMatch: Matching Dictionary Signs to Continuous Sign Language Video},
+  author={Wong, Ryan and Jang, Youngjoon and Momeni, Liliane and Varol, G{\"u}l and Zisserman, Andrew},
+  booktitle={British Machine Vision Conference (BMVC)},
+  year={2026}
+}
+```
+
+### Index Detection — [Jiang et al., CVPRW 2021](https://arxiv.org/abs/2103.08833)
+
+The Index Proposal Network (IPN) uses an SL-GCN encoder over body and hand keypoints. IPN itself was developed within our research group and has no separate paper.
+
+```bibtex
+@inproceedings{jiang2021skeleton,
+  title={Skeleton Aware Multi-modal Sign Language Recognition},
+  author={Jiang, Songyao and Sun, Bin and Wang, Lichen and Bai, Yue and Li, Kunpeng and Fu, Yun},
+  booktitle={Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) Workshops},
+  pages={3413--3423},
+  year={2021}
+}
+```
+
+### Face and Person Detection — MediaPipe, Ultralytics YOLO
+
+MediaPipe is used for face detection in the TEASER extractor. Ultralytics YOLO provides the person and hand detectors for NLF and WiLoR; it is AGPL-3.0 and is installed separately.
+
+```bibtex
+@article{lugaresi2019mediapipe,
+  title={MediaPipe: A Framework for Building Perception Pipelines},
+  author={Lugaresi, Camillo and Tang, Jiuqiang and Nash, Hadon and McClanahan, Chris and Uboweja, Esha and Hays, Michael and Zhang, Fan and Chang, Chuo-Ling and Yong, Ming Guang and Lee, Juhyun and Chang, Wan-Teh and Hua, Wei and Georg, Manfred and Grundmann, Matthias},
+  journal={arXiv preprint arXiv:1906.08172},
+  year={2019}
+}
+
+@software{jocher2023ultralytics,
+  title={Ultralytics YOLO},
+  author={Jocher, Glenn and Qiu, Jing and Chaurasia, Ayush},
+  version={8.0.0},
+  year={2023},
+  url={https://github.com/ultralytics/ultralytics},
+  license={AGPL-3.0}
+}
+```
+
+### Other Bundled Code — DWPose, ExPose, GUAVA, PyTorch3D
+
+DWPose is the basis of the whole-body pose annotator, ExPose and smplx supply the SMPL-X code in `ehm_deps/`, the EHM assembler is adapted from EHM-Tracker and GUAVA, and the rotation conversions come from PyTorch3D.
+
+```bibtex
+@inproceedings{yang2023dwpose,
+  title={Effective Whole-body Pose Estimation with Two-stages Distillation},
+  author={Yang, Zhendong and Zeng, Ailing and Yuan, Chun and Li, Yu},
+  booktitle={Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV) Workshops},
+  pages={4212--4222},
+  year={2023}
+}
+
+@inproceedings{ExPose:2020,
+  title={Monocular Expressive Body Regression through Body-Driven Attention},
+  author={Choutas, Vasileios and Pavlakos, Georgios and Bolkart, Timo and Tzionas, Dimitrios and Black, Michael J.},
+  booktitle={Computer Vision -- ECCV 2020},
+  pages={20--40},
+  year={2020}
+}
+
+@article{zhang2025guava,
+  title={GUAVA: Generalizable Upper Body 3D Gaussian Avatar},
+  author={Zhang, Dongbin and Liu, Yunfei and Lin, Lijian and Zhu, Ye and Li, Yang and Qin, Minghan and Li, Yu and Wang, Haoqian},
+  journal={arXiv preprint arXiv:2505.03351},
+  year={2025}
+}
+
+@article{ravi2020pytorch3d,
+  title={Accelerating 3D Deep Learning with PyTorch3D},
+  author={Ravi, Nikhila and Reizenstein, Jeremy and Novotny, David and Gordon, Taylor and Lo, Wan-Yen and Johnson, Justin and Gkioxari, Georgia},
+  journal={arXiv preprint arXiv:2007.08501},
+  year={2020}
+}
+```
+
+### SMPL-FX and SMPL optim
+
+The SMPL-FX body model (SMPL-X with the full FLAME head) is by Alexandre Symeonidis-Herzig. The mouth interior, neck anchor, linear neck and the 6D and per-call regressor inputs come from Maxim Ivashechkin's SMPL optim. Neither has a separate paper.
+
+### Sample Data — [Duarte et al., CVPR 2021](https://how2sign.github.io/)
+
+The example clip in `sample-data/` is taken from the How2Sign dataset.
+
+```bibtex
+@inproceedings{Duarte_CVPR2021,
+  title={{How2Sign: A Large-scale Multimodal Dataset for Continuous American Sign Language}},
+  author={Duarte, Amanda and Palaskar, Shruti and Ventura, Lucas and Ghadiyaram, Deepti and DeHaan, Kenneth and Metze, Florian and Torres, Jordi and Giro-i-Nieto, Xavier},
+  booktitle={Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year={2021}
 }
 ```

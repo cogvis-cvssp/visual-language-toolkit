@@ -29,7 +29,7 @@ Interactive tutorials for the Visual Language Toolkit — from raw video to mult
 ## Prerequisites
 
 ```bash
-pip install --pre "visual-language-toolkit[wilor,nlf,teaser]"
+pip install "visual-language-toolkit[wilor,nlf,teaser]==1.0.0b1"
 pip install jupyter
 ```
 

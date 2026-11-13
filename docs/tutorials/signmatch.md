@@ -33,7 +33,7 @@ interchangeable with SignMatch's.
 ## Prerequisites
 
 ```bash
-pip install --pre "visual-language-toolkit[signmatch]"
+pip install "visual-language-toolkit[signmatch]==1.0.0b1"
 ```
 
 The weights (about 250 MB) download on first use. To use a local copy, set
