@@ -506,16 +506,16 @@ The SignMatch code in `sltk/embedding/signmatch/` keeps its own [non-commercial 
 
 ### Third-Party Licenses
 
-SLTK bundles or depends on models with their own license terms:
+SLTK bundles or depends on models with their own license terms. The full list, including bundled code and open issues, is in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 | Component | License | Link |
 |-----------|---------|------|
 | **MANO** (hand model) | Non-commercial | [mano.is.tue.mpg.de](https://mano.is.tue.mpg.de/license.html) |
 | **SMPL-X** (body model) | Non-commercial | [smpl-x.is.tue.mpg.de](https://smpl-x.is.tue.mpg.de/modellicense.html) |
 | **FLAME** (face model) | Non-commercial / CC-BY-4.0 (2023+) | [flame.is.tue.mpg.de](https://flame.is.tue.mpg.de) |
-| **WiLoR** | Apache 2.0 | [Potamias et al., CVPR 2025](https://github.com/rolpotamias/WiLoR) |
-| **TEASER** | See repository | [Liu et al., ICLR 2025](https://github.com/Pixel-Talk/TEASER) |
-| **NLF** | MIT (non-commercial) | [Sárándi & Pons-Moll, NeurIPS 2024](https://github.com/isarandi/nlf) |
+| **WiLoR** | CC BY-NC-ND 4.0 | [Potamias et al., CVPR 2025](https://github.com/rolpotamias/WiLoR) |
+| **TEASER** | No licence published upstream | [Liu et al., ICLR 2025](https://github.com/Pixel-Talk/TEASER) |
+| **NLF** | MIT (code); check the model weights' terms | [Sárándi & Pons-Moll, NeurIPS 2024](https://github.com/isarandi/nlf) |
 
 #
 
