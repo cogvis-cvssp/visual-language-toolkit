@@ -1,5 +1,5 @@
 # =============================================================================
-# SLTK command-line toolkit image
+# VLT command-line toolkit image
 # =============================================================================
 FROM python:3.11-slim
 
@@ -18,7 +18,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 # Copy source and install the package
 COPY pyproject.toml .
-COPY sltk ./sltk
+COPY vlt ./vlt
 
 # Install with extras so the advertised CLI commands (extract/pipeline/segment/
 # nms/spot) actually run: torch (wilor/nlf), mediapipe (teaser), and
@@ -27,11 +27,11 @@ COPY sltk ./sltk
 RUN pip install --no-cache-dir -e ".[wilor,nlf,teaser,vis]"
 
 # Create non-root user and ensure config dir is writable
-RUN useradd --create-home --shell /bin/bash sltk \
-    && mkdir -p /home/sltk/.sltk \
-    && chown -R sltk:sltk /home/sltk/.sltk
+RUN useradd --create-home --shell /bin/bash vlt \
+    && mkdir -p /home/vlt/.vlt \
+    && chown -R vlt:vlt /home/vlt/.vlt
 
-USER sltk
+USER vlt
 
-ENTRYPOINT ["sltk"]
+ENTRYPOINT ["vlt"]
 CMD ["--help"]

@@ -29,7 +29,7 @@ if TYPE_CHECKING:
 else:
     torch = pytest.importorskip("torch")
 
-from sltk.extraction.smplfx_fitting import (
+from vlt.extraction.smplfx_fitting import (
     FittingResult,
     SMPLFXFitter,
     SMPLFXFittingConfig,
@@ -286,14 +286,14 @@ class TestAppendH5Datasets:
 # SMPLFXFitter._resolve_weight_paths
 # ---------------------------------------------------------------------------
 
-_GWP_TARGET = "sltk.extraction.weights.get_weight_path"
-_WEIGHTS_DIR_TARGET = "sltk.extraction.weights.WEIGHTS_DIR"
-_CACHE_DIR_TARGET = "sltk.weights.hub.get_cache_dir"
+_GWP_TARGET = "vlt.extraction.weights.get_weight_path"
+_WEIGHTS_DIR_TARGET = "vlt.extraction.weights.WEIGHTS_DIR"
+_CACHE_DIR_TARGET = "vlt.weights.hub.get_cache_dir"
 # _resolve_weight_paths also searches the real default cache dir as a final
 # fallback (independent of get_cache_dir), so tests asserting "nothing found"
 # must redirect it too — otherwise a model in the developer's real
-# ~/.cache/sltk/weights makes the search succeed unexpectedly.
-_DEFAULT_CACHE_DIR_TARGET = "sltk.weights.hub._DEFAULT_CACHE_DIR"
+# ~/.cache/vlt/weights makes the search succeed unexpectedly.
+_DEFAULT_CACHE_DIR_TARGET = "vlt.weights.hub._DEFAULT_CACHE_DIR"
 
 
 def _empty_fitter_cfg(**overrides):
@@ -313,7 +313,7 @@ def _empty_fitter_cfg(**overrides):
 class TestResolveWeightPaths:
     def test_model_path_set_explicitly_not_overridden(self, tmp_path, monkeypatch):
         """When model_path is already set the filesystem search is skipped."""
-        monkeypatch.delenv("SLTK_SMPLFX_MODEL", raising=False)
+        monkeypatch.delenv("VLT_SMPLFX_MODEL", raising=False)
         cfg = _empty_fitter_cfg(model_path="/preset/path/")
         fitter = SMPLFXFitter.__new__(SMPLFXFitter)
         fitter.config = cfg
@@ -323,8 +323,8 @@ class TestResolveWeightPaths:
         assert fitter.config.model_path == "/preset/path/"
 
     def test_env_var_overrides_filesystem_search(self, tmp_path, monkeypatch):
-        """SLTK_SMPLFX_MODEL env var is used directly, no filesystem scan."""
-        monkeypatch.setenv("SLTK_SMPLFX_MODEL", str(tmp_path))
+        """VLT_SMPLFX_MODEL env var is used directly, no filesystem scan."""
+        monkeypatch.setenv("VLT_SMPLFX_MODEL", str(tmp_path))
         cfg = _empty_fitter_cfg()
         fitter = SMPLFXFitter.__new__(SMPLFXFitter)
         fitter.config = cfg
@@ -355,7 +355,7 @@ class TestResolveWeightPaths:
     def test_neutral_model_resolved_via_registry(self, tmp_path, monkeypatch):
         """model_path is the dir *above* the resolved smplx/ folder, with a trailing
         slash (the vendored SMPLX appends 'smplx/'), and FLAME is fetched too."""
-        monkeypatch.delenv("SLTK_SMPLFX_MODEL", raising=False)
+        monkeypatch.delenv("VLT_SMPLFX_MODEL", raising=False)
         fake, calls = self._registry_with_stub_model(tmp_path)
 
         fitter = SMPLFXFitter.__new__(SMPLFXFitter)
@@ -368,11 +368,11 @@ class TestResolveWeightPaths:
         assert "smplfx_flame_model" in calls
 
     def test_registry_model_is_neutral_only_gender_not_rewritten(self, tmp_path, monkeypatch):
-        """The registry only provides the neutral model (see sltk.extraction.body_models:
+        """The registry only provides the neutral model (see vlt.extraction.body_models:
         other genders need an explicit model_path). The resolver must not silently
         rewrite the requested gender; asking for a non-neutral gender with only the
         neutral model is the caller's responsibility to resolve via model_path."""
-        monkeypatch.delenv("SLTK_SMPLFX_MODEL", raising=False)
+        monkeypatch.delenv("VLT_SMPLFX_MODEL", raising=False)
         fake, _ = self._registry_with_stub_model(tmp_path)
 
         fitter = SMPLFXFitter.__new__(SMPLFXFitter)
@@ -388,7 +388,7 @@ class TestResolveWeightPaths:
         monkeypatch.setattr(_WEIGHTS_DIR_TARGET, tmp_path)
         monkeypatch.setattr(_CACHE_DIR_TARGET, lambda: tmp_path / "_empty_cache")
         monkeypatch.setattr(_DEFAULT_CACHE_DIR_TARGET, tmp_path / "_empty_default_cache")
-        monkeypatch.delenv("SLTK_SMPLFX_MODEL", raising=False)
+        monkeypatch.delenv("VLT_SMPLFX_MODEL", raising=False)
 
         cfg = _empty_fitter_cfg(
             segmentation_path="/seg", flame_masks_path="/m", flame_corr_path="/c"
@@ -429,7 +429,7 @@ class TestResolveWeightPaths:
         monkeypatch.setattr(_WEIGHTS_DIR_TARGET, tmp_path)
         monkeypatch.setattr(_CACHE_DIR_TARGET, lambda: tmp_path / "_empty_cache")
         monkeypatch.setattr(_DEFAULT_CACHE_DIR_TARGET, tmp_path / "_empty_default_cache")
-        monkeypatch.delenv("SLTK_SMPLFX_MODEL", raising=False)
+        monkeypatch.delenv("VLT_SMPLFX_MODEL", raising=False)
         with pytest.raises(FileNotFoundError, match="SMPLX model not found"):
             SMPLFXFitter(SMPLFXFittingConfig(model_path=None))
 
@@ -440,7 +440,7 @@ class TestResolveWeightPaths:
 
 
 def _rtmp_mapper():
-    from sltk.extraction.smplfx_deps.utils_smplx import SMPLX2DJointMapper
+    from vlt.extraction.smplfx_deps.utils_smplx import SMPLX2DJointMapper
 
     return SMPLX2DJointMapper(
         with_hips=False,
@@ -463,7 +463,7 @@ class TestInterpolateTensors:
     """
 
     def test_rotation_matrix_slice_shape(self):
-        from sltk.extraction.smplfx_deps.utils import interpolateTensors
+        from vlt.extraction.smplfx_deps.utils import interpolateTensors
 
         a = torch.eye(3).view(1, 3, 3)
         b = torch.eye(3).view(1, 3, 3)
@@ -473,7 +473,7 @@ class TestInterpolateTensors:
         assert torch.allclose(out, torch.eye(3).expand(4, 1, 3, 3), atol=1e-5)
 
     def test_vector_interpolation(self):
-        from sltk.extraction.smplfx_deps.utils import interpolateTensors
+        from vlt.extraction.smplfx_deps.utils import interpolateTensors
 
         out = interpolateTensors(torch.zeros(5), torch.ones(5), 3, is_rotation_mat=False)
         assert tuple(out.shape) == (3, 5)
@@ -483,7 +483,7 @@ class TestInterpolateTensors:
 
 class TestPreserveAnatomicalWrist:
     def test_roll_axis_clamped_euler(self):
-        from sltk.extraction.smplfx_deps.utils_smplx import preserveAnatomicalWrist
+        from vlt.extraction.smplfx_deps.utils_smplx import preserveAnatomicalWrist
 
         euler = torch.tensor([[0.1, 0.2, 3.0]])  # ZYX -> X(roll) at index 2
         out = preserveAnatomicalWrist(euler.clone(), "ZYX")
@@ -493,7 +493,7 @@ class TestPreserveAnatomicalWrist:
         assert float(out[0, 1]) == pytest.approx(0.2)
 
     def test_matrix_in_matrix_out(self):
-        from sltk.extraction.smplfx_deps.utils_smplx import (
+        from vlt.extraction.smplfx_deps.utils_smplx import (
             euler_angles_to_matrix,
             preserveAnatomicalWrist,
         )
@@ -505,7 +505,7 @@ class TestPreserveAnatomicalWrist:
 
 class TestCorrectBodyArms:
     def test_shape_and_finiteness_euler(self):
-        from sltk.extraction.smplfx_deps.out_of_frame_arm_correction import (
+        from vlt.extraction.smplfx_deps.out_of_frame_arm_correction import (
             correctBodyArms,
         )
 
@@ -536,7 +536,7 @@ class TestCorrectBodyArms:
         assert not torch.allclose(out[5], body_pose[5], atol=1e-5)
 
     def test_6d_representation_roundtrip(self):
-        from sltk.extraction.smplfx_deps.out_of_frame_arm_correction import (
+        from vlt.extraction.smplfx_deps.out_of_frame_arm_correction import (
             correctBodyArms,
         )
 
@@ -561,7 +561,7 @@ class TestCorrectBodyArms:
         assert bool(torch.isfinite(out).all())
 
     def test_no_failures_is_noop(self):
-        from sltk.extraction.smplfx_deps.out_of_frame_arm_correction import (
+        from vlt.extraction.smplfx_deps.out_of_frame_arm_correction import (
             correctBodyArms,
         )
 
@@ -586,7 +586,7 @@ class TestCorrectBodyArms:
         assert torch.allclose(out, body_pose, atol=1e-4)
 
     def test_invalid_shape_raises(self):
-        from sltk.extraction.smplfx_deps.out_of_frame_arm_correction import (
+        from vlt.extraction.smplfx_deps.out_of_frame_arm_correction import (
             correctBodyArms,
         )
 
@@ -606,7 +606,7 @@ class TestCorrectBodyArms:
 
 class TestFovIntrinsicsHelpers:
     def test_fov_intrinsics_roundtrip(self):
-        from sltk.extraction.smplfx_deps.vision3d import (
+        from vlt.extraction.smplfx_deps.vision3d import (
             batched_fov_from_intrinsics,
             batched_intrinsics_from_fov,
             intrinsic_matrix_from_field_of_view,
@@ -623,7 +623,7 @@ class TestTriangulateOneCamera:
     """Geometry checks with a mocked SMPL-X depth prior."""
 
     def _setup(self):
-        from sltk.extraction.smplfx_deps.vision3d import (
+        from vlt.extraction.smplfx_deps.vision3d import (
             intrinsic_matrix_from_field_of_view,
         )
 
@@ -635,7 +635,7 @@ class TestTriangulateOneCamera:
         return P, prior, cx, cy
 
     def test_confident_point_uses_ray_depth_prior(self):
-        from sltk.extraction.smplfx_deps import triangulation
+        from vlt.extraction.smplfx_deps import triangulation
 
         P, prior, cx, cy = self._setup()
         # A confident 2D detection at the principal point back-projects along the
@@ -657,7 +657,7 @@ class TestTriangulateOneCamera:
         assert torch.allclose(out[0, 0], torch.tensor([0.0, 0.0, 2.0]), atol=1e-3)
 
     def test_low_confidence_keeps_prior(self):
-        from sltk.extraction.smplfx_deps import triangulation
+        from vlt.extraction.smplfx_deps import triangulation
 
         P, prior, cx, cy = self._setup()
         pts_2d = torch.tensor([[[[cx, cy]]]])
@@ -684,8 +684,8 @@ class TestMatrixToEulerAllConventions:
 
     @pytest.mark.parametrize("conv", ["ZYX", "XYZ", "ZXY", "YXZ", "XZY", "YZX"])
     def test_roundtrip_and_cross_impl(self, conv):
-        import sltk.extraction.smplfx_deps.utils as U
-        import sltk.extraction.smplfx_deps.utils_smplx as USX
+        import vlt.extraction.smplfx_deps.utils as U
+        import vlt.extraction.smplfx_deps.utils_smplx as USX
 
         torch.manual_seed(0)
         e = (torch.rand(64, 3) - 0.5) * 6.0  # wide range, includes |angle| > pi/2
@@ -701,7 +701,7 @@ class TestMatrixToEulerAllConventions:
 
 class TestFilterWrist:
     def test_orthonormal_and_smoother(self):
-        from sltk.extraction.smplfx_deps.utils_smplx import (
+        from vlt.extraction.smplfx_deps.utils_smplx import (
             euler_angles_to_matrix,
             filterWrist,
         )
@@ -724,7 +724,7 @@ class TestFilterWrist:
         assert d_out < d_in
 
     def test_short_sequence_passthrough(self):
-        from sltk.extraction.smplfx_deps.utils_smplx import (
+        from vlt.extraction.smplfx_deps.utils_smplx import (
             euler_angles_to_matrix,
             filterWrist,
         )
@@ -741,7 +741,7 @@ class TestHandConstraints:
     @pytest.mark.parametrize("flat_hand_mean", [True, False])
     @pytest.mark.parametrize("relaxed", [True, False])
     def test_shapes_and_validity(self, flat_hand_mean, relaxed):
-        from sltk.extraction.smplfx_deps.utils_smplx import getSMPLXhandsConstraints
+        from vlt.extraction.smplfx_deps.utils_smplx import getSMPLXhandsConstraints
 
         cr, cl = getSMPLXhandsConstraints(
             flat_hand_mean=flat_hand_mean, relaxed=relaxed, device="cpu"
@@ -752,7 +752,7 @@ class TestHandConstraints:
         assert bool((cl[:, 0] <= cl[:, 1]).all())
 
     def test_left_is_flipped_from_right(self):
-        from sltk.extraction.smplfx_deps.utils_smplx import getSMPLXhandsConstraints
+        from vlt.extraction.smplfx_deps.utils_smplx import getSMPLXhandsConstraints
 
         cr, cl = getSMPLXhandsConstraints(flat_hand_mean=True, relaxed=True, device="cpu")
         # The up/down axis (every 3rd, index 0,3,6,...) is mirrored for the left hand.
@@ -772,8 +772,8 @@ class TestBodyPoseToEuler:
         assert torch.allclose(out, bp)
 
     def test_6d_converts_and_preserves_large_rotation(self):
-        from sltk.extraction.smplfx_deps.maths_utils import euler_to_6d_pytorch3d
-        from sltk.extraction.smplfx_deps.utils_smplx import euler_angles_to_matrix
+        from vlt.extraction.smplfx_deps.maths_utils import euler_to_6d_pytorch3d
+        from vlt.extraction.smplfx_deps.utils_smplx import euler_angles_to_matrix
 
         # Left wrist (joint 19) rotated well past 90° on the Z and X axes.
         bp_euler = torch.zeros(1, 63)

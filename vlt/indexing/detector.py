@@ -1,0 +1,264 @@
+"""Inference API: sign segments in, index/lexical labels out.
+
+Ported from the ``ipn`` package (index-model repo) unchanged apart from
+imports and formatting, plus one VLT-specific addition:
+:meth:`IndexDetector.predict_segments` reads segments directly out of VLT's
+per-video NLF/WiLoR H5 files via :mod:`vlt.indexing.h5_loader`.
+
+Requires torch >= 2.9 (the per-op ``fp32_precision`` API, see
+:func:`_full_fp32`), checked at import time.
+
+The forward pass runs in full FP32 (TF32 off for its duration), so a segment
+gets the same result alone or in a batch, on CPU or GPU (to ~1e-5).
+"""
+
+from __future__ import annotations
+
+import threading
+from collections.abc import Iterable, Iterator, Mapping, Sequence
+from contextlib import contextmanager
+from dataclasses import dataclass
+from pathlib import Path
+from typing import TYPE_CHECKING
+
+import torch
+
+if not hasattr(torch.backends.cudnn, "conv") or not hasattr(
+    torch.backends.cuda.matmul, "fp32_precision"
+):
+    raise ImportError(
+        f"vlt.indexing needs torch >= 2.9 (found {torch.__version__}); "
+        "run `pip install 'visual-language-toolkit[indexing]'` to upgrade."
+    )
+
+# Re-exported so vlt.indexing.registry.IndexDetectorSpec.resolve() can find
+# both the detector and its config class in this module (see registry.py).
+from vlt.indexing.base import IndexDetectorConfig
+from vlt.indexing.graph import BODY_JOINTS, HAND_JOINTS
+from vlt.indexing.model import IndexProposalNetwork
+from vlt.indexing.preprocessing import preprocess_segment
+
+if TYPE_CHECKING:  # pragma: no cover - typing only
+    from vlt.data.core import Segment as VltSegment
+
+INDEX = "index"
+LEXICAL = "lexical"
+
+Segment = Sequence | Mapping  # (body, right, left) or {"body": ..., "right": ..., "left": ...}
+
+
+@dataclass(frozen=True)
+class IndexPrediction:
+    label: str  # "index" or "lexical"
+    probability: float  # p(index)
+    threshold: float
+
+    @property
+    def is_index(self) -> bool:
+        return self.label == INDEX
+
+
+class IndexDetector:
+    """Classifies gloss-level sign segments as index (pointing) or lexical.
+
+    >>> detector = IndexDetector.from_pretrained("<hf-repo-id or local folder>")
+    >>> detector.predict(body, right, left).label          # one segment
+    >>> detector.predict_batch(segments, batch_size=64)     # many segments
+    """
+
+    def __init__(
+        self,
+        model: IndexProposalNetwork,
+        device: str | torch.device | None = None,
+        threshold: float | None = None,
+    ) -> None:
+        self.device = (
+            torch.device(device) if device is not None else next(model.parameters()).device
+        )
+        self.model = model.to(self.device).eval()
+        self.threshold = float(model.config.threshold if threshold is None else threshold)
+
+    @classmethod
+    def from_pretrained(
+        cls,
+        name_or_path: str | Path,
+        *,
+        device: str | torch.device | None = None,
+        threshold: float | None = None,
+        revision: str | None = None,
+        cache_dir: str | Path | None = None,
+    ) -> IndexDetector:
+        """Load from a local folder or Hub repo id. ``device`` defaults to CUDA
+        if available, ``threshold`` to the value stored with the weights (0.5)."""
+        if device is None:
+            device = "cuda" if torch.cuda.is_available() else "cpu"
+        model = IndexProposalNetwork.from_pretrained(
+            name_or_path, revision=revision, cache_dir=cache_dir, map_location=device
+        )
+        return cls(model, device=device, threshold=threshold)
+
+    @property
+    def trained_on(self) -> str:
+        """Training corpus of the loaded weights."""
+        return self.model.config.trained_on
+
+    def predict(self, body, right, left, threshold: float | None = None) -> IndexPrediction:
+        """Label one segment: body (T, 55, 3) SMPL-X joints3d, right/left
+        (T, 21, 3) WiLoR keypoints (numpy or torch)."""
+        return self._label(self.predict_proba(body, right, left), threshold)
+
+    def predict_proba(self, body, right, left) -> float:
+        """Index probability of one segment."""
+        return self.predict_proba_batch([(body, right, left)])[0]
+
+    def predict_batch(
+        self, segments: Iterable[Segment], batch_size: int = 1, threshold: float | None = None
+    ) -> list[IndexPrediction]:
+        """Label many segments (tuples or dicts, list or generator), in input order."""
+        return [self._label(p, threshold) for p in self.predict_proba_batch(segments, batch_size)]
+
+    def predict_proba_batch(self, segments: Iterable[Segment], batch_size: int = 1) -> list[float]:
+        """Index probabilities of many segments, run ``batch_size`` at a time."""
+        if batch_size < 1:
+            raise ValueError("batch_size must be >= 1")
+        probs: list[float] = []
+        for chunk in _chunks((self.preprocess(*_unpack(s)) for s in segments), batch_size):
+            probs.extend(self._forward(torch.stack(chunk)).tolist())
+        return probs
+
+    def preprocess(self, body, right, left) -> torch.Tensor:
+        """Validate one segment and return its normalised ``(12, 50, 3)`` pose."""
+        _validate(body, right, left)
+        pose = preprocess_segment(body, right, left, num_frames=self.model.config.num_frames)
+        if not torch.isfinite(pose).all():
+            raise ValueError("Non-finite values after preprocessing; check the input keypoints.")
+        return pose
+
+    def predict_segments(
+        self,
+        nlf_h5: str | Path,
+        wilor_h5: str | Path,
+        segments: Iterable[tuple[int, int] | VltSegment],
+        *,
+        person_id: int | None = None,
+        batch_size: int = 1,
+        threshold: float | None = None,
+    ) -> list[IndexPrediction]:
+        """Label segments read directly from VLT's per-video H5 files.
+
+        Args:
+            nlf_h5: NLF body H5 path (``keypoints_3d`` in the SMPL-X 55-joint
+                layout).
+            wilor_h5: WiLoR hand H5 path (``keypoints_3d`` in the 21-point
+                WiLoR/MANO layout, per-detection ``handedness``).
+            segments: Each item is either an ``(start_frame, end_frame)`` tuple
+                with an **inclusive** end (matching
+                :func:`vlt.segmentation.postprocess.extract_segments` and the
+                ``start_frame``/``end_frame`` fields of the JSON written by
+                ``vlt segment``), or a :class:`vlt.data.core.Segment`
+                (time in seconds; converted to an inclusive frame range using
+                the NLF file's ``fps`` attribute).
+            person_id: Forwarded to :meth:`vlt.indexing.h5_loader.VideoPoses.segment`
+                to select a specific signer in a multi-person recording.
+            batch_size: Forwarded to :meth:`predict_batch`.
+            threshold: Forwarded to :meth:`predict_batch`.
+
+        Returns:
+            One :class:`IndexPrediction` per segment, in input order.
+        """
+        from vlt.indexing.h5_loader import VideoPoses, resolve_segment_frames
+
+        poses = VideoPoses(nlf_h5, wilor_h5)  # read each file once, not once per segment
+        frame_segments = resolve_segment_frames(segments, fps=poses.fps)
+        triples = (poses.segment(start, end, person_id=person_id) for start, end in frame_segments)
+        return self.predict_batch(triples, batch_size=batch_size, threshold=threshold)
+
+    @torch.no_grad()
+    def _forward(self, poses: torch.Tensor) -> torch.Tensor:
+        with _full_fp32():
+            logits = self.model(poses.to(self.device))
+        return torch.softmax(logits.float(), dim=-1)[:, self.model.config.index_class].cpu()
+
+    def _label(self, p: float, threshold: float | None) -> IndexPrediction:
+        t = self.threshold if threshold is None else float(threshold)
+        return IndexPrediction(
+            label=INDEX if p >= t else LEXICAL, probability=float(p), threshold=t
+        )
+
+
+def _validate(body, right, left) -> None:
+    min_body = max(BODY_JOINTS) + 1
+    for name, arr, joints in (
+        ("body", body, None),
+        ("right", right, HAND_JOINTS),
+        ("left", left, HAND_JOINTS),
+    ):
+        s = tuple(arr.shape)
+        if (
+            len(s) != 3
+            or s[0] < 1
+            or s[2] != 3
+            or (joints and s[1] != joints)
+            or (not joints and s[1] < min_body)
+        ):
+            raise ValueError(f"{name}: expected shape (T, {joints or 55}, 3) with T >= 1, got {s}")
+    if min(len(right), len(left)) < len(body):
+        raise ValueError(
+            f"hand streams ({len(right)}, {len(left)} frames) are shorter than the body stream "
+            f"({len(body)} frames)"
+        )
+
+
+def _unpack(segment: Segment):
+    if isinstance(segment, Mapping):
+        return segment["body"], segment["right"], segment["left"]
+    if len(segment) != 3:
+        raise ValueError("A segment is (body, right, left) or a dict with those keys.")
+    return segment
+
+
+def _chunks(items: Iterable, size: int) -> Iterator[list]:
+    chunk = []
+    for item in items:
+        chunk.append(item)
+        if len(chunk) == size:
+            yield chunk
+            chunk = []
+    if chunk:
+        yield chunk
+
+
+@contextmanager
+def _full_fp32():
+    """Disable TF32 for cuDNN and CUDA matmuls, restoring the caller's settings.
+
+    Uses the per-op ``fp32_precision`` API (torch >= 2.9); op-level "ieee"
+    overrides any backend- or global-level TF32 setting. The legacy
+    ``allow_tf32`` flags are deliberately not touched: 2.9 deprecates them and
+    reading ``cudnn.allow_tf32`` raises once conv and RNN precision differ.
+    """
+    ops = (torch.backends.cuda.matmul, torch.backends.cudnn.conv, torch.backends.cudnn.rnn)
+    saved = [op.fp32_precision for op in ops]
+    try:
+        for op in ops:
+            op.fp32_precision = "ieee"
+        yield
+    finally:
+        for op, precision in zip(ops, saved):
+            op.fp32_precision = precision
+
+
+# VLT addition: _full_fp32 saves/restores process-wide torch settings, so two
+# threads sharing a cached detector could interleave and leave the caller's
+# setting changed. Serialise it; _forward looks the name up at call time.
+_fp32_lock = threading.Lock()
+_unlocked_full_fp32 = _full_fp32
+
+
+@contextmanager  # type: ignore[no-redef]
+def _full_fp32():  # noqa: F811
+    with _fp32_lock, _unlocked_full_fp32():
+        yield
+
+
+__all__ = ["IndexDetector", "IndexDetectorConfig", "IndexPrediction", "INDEX", "LEXICAL"]

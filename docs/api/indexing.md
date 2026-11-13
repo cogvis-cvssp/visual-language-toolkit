@@ -4,7 +4,7 @@ Classify sign segments as **index** (pointing) or **lexical** signs.
 
 ## Overview
 
-The `sltk.indexing` package integrates the **Index Proposal Network (IPN)**: a
+The `vlt.indexing` package integrates the **Index Proposal Network (IPN)**: a
 pose-based classifier that labels one gloss-level sign segment as *index*
 (pointing) or *lexical*, from 3D body (SMPL-X) and hand (WiLoR) keypoints,
 using an SL-GCN encoder. It is ported from the standalone `ipn` package with
@@ -24,7 +24,7 @@ Each model transfers poorly to the other sign language.
 ### Quick start
 
 ```python
-from sltk.indexing import get_index_detector
+from vlt.indexing import get_index_detector
 
 detector = get_index_detector(language="bsl")   # cached; loads the model once
 pred = detector.predict(body, right, left)       # body (T,55,3), right/left (T,21,3)
@@ -33,7 +33,7 @@ pred.label, pred.probability, pred.is_index      # ("index", 0.97, True)
 preds = detector.predict_batch(segments, batch_size=64)  # many segments
 ```
 
-Straight from SLTK's per-video H5 files (NLF body + WiLoR hands):
+Straight from VLT's per-video H5 files (NLF body + WiLoR hands):
 
 ```python
 preds = detector.predict_segments(
@@ -43,7 +43,7 @@ preds = detector.predict_segments(
 ```
 
 Add a new backend via `register_index_detector` + the `BaseIndexDetector`
-contract -- see [Extending SLTK](../extending.md).
+contract -- see [Extending VLT](../extending.md).
 
 ---
 
@@ -54,19 +54,19 @@ dataclass + a registry, resolved through a cached
 `get_index_detector(name, language=..., ...)` accessor. The default (and only
 built-in) backend is `"ipn"` (`IndexDetector`).
 
-::: sltk.indexing.base
+::: vlt.indexing.base
     options:
       members:
         - BaseIndexDetector
         - IndexDetectorConfig
         - resolve_index_weights_dir
 
-::: sltk.indexing.cache
+::: vlt.indexing.cache
     options:
       members:
         - get_index_detector
 
-::: sltk.indexing.registry
+::: vlt.indexing.registry
     options:
       members:
         - register_index_detector
@@ -77,7 +77,7 @@ built-in) backend is `"ipn"` (`IndexDetector`).
 
 ## The `ipn` backend
 
-::: sltk.indexing.detector
+::: vlt.indexing.detector
     options:
       members:
         - IndexDetector
@@ -85,13 +85,13 @@ built-in) backend is `"ipn"` (`IndexDetector`).
         - INDEX
         - LEXICAL
 
-::: sltk.indexing.model
+::: vlt.indexing.model
     options:
       members:
         - IndexProposalNetwork
         - IPNConfig
 
-::: sltk.indexing.preprocessing
+::: vlt.indexing.preprocessing
     options:
       members:
         - preprocess_segment
@@ -100,7 +100,7 @@ built-in) backend is `"ipn"` (`IndexDetector`).
 
 ## H5 adapter
 
-Reads a segment's raw keypoints straight out of SLTK's per-video H5 files
+Reads a segment's raw keypoints straight out of VLT's per-video H5 files
 (NLF body + WiLoR hands), matching hands by `handedness` and filling missing
 per-frame detections by nearest-valid-frame hold. A hand with no detection in
 the whole segment (a one-handed sign, or a resting hand out of frame) is
@@ -108,10 +108,10 @@ filled with zeros and a warning is logged. `VideoPoses` reads each file once,
 so use it (or `predict_segments`, which does) when loading many segments of
 one video. Frame ranges are
 **inclusive** on both ends, matching
-`sltk.segmentation.postprocess.extract_segments` and the
-`start_frame`/`end_frame` fields written by `sltk segment`.
+`vlt.segmentation.postprocess.extract_segments` and the
+`start_frame`/`end_frame` fields written by `vlt segment`.
 
-::: sltk.indexing.h5_loader
+::: vlt.indexing.h5_loader
     options:
       members:
         - VideoPoses
@@ -124,18 +124,18 @@ one video. Frame ranges are
 ## Weights
 
 Weight folders (`config.json` + `model.safetensors`) are resolved through the
-SLTK weights hub, same as the other backends:
+VLT weights hub, same as the other backends:
 
 1. An explicit `weights_dir` (or `IndexDetectorConfig.weights_dir`).
-2. `SLTK_IPN_DIR` -- a folder containing `ipn-b/` and `ipn-m/` subfolders.
-3. HF-cached / auto-downloaded weights (`sltk.extraction.weights`,
-   `sltk.weights.hub`), under the `"ipn"` model group. A missing file (e.g.
+2. `VLT_IPN_DIR` -- a folder containing `ipn-b/` and `ipn-m/` subfolders.
+3. HF-cached / auto-downloaded weights (`vlt.extraction.weights`,
+   `vlt.weights.hub`), under the `"ipn"` model group. A missing file (e.g.
    from an interrupted download) is downloaded on the next call.
 
 Install the extra dependencies with:
 
 ```bash
-pip install "signlangtk[indexing]"
+pip install --pre "visual-language-toolkit[indexing]"
 ```
 
 The `ipn` backend needs **torch >= 2.9**: its forward pass disables TF32 with
@@ -146,7 +146,7 @@ the per-op `fp32_precision` API, exactly as the original `ipn` package does.
 ## CLI
 
 ```bash
-sltk index video_nlf.h5 video_wilor.h5 -s segments.json -l bsl -o index.json
+vlt index video_nlf.h5 video_wilor.h5 -s segments.json -l bsl -o index.json
 ```
 
 See the [CLI reference](cli.md#index) for all options and the

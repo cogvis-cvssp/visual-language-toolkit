@@ -1,4 +1,4 @@
-"""Tests for sltk.indexing that need torch (Index Proposal Network port + SLTK
+"""Tests for vlt.indexing that need torch (Index Proposal Network port + VLT
 integration). The torch-free tests live in tests/test_indexing_loader.py.
 
 Run with:
@@ -16,7 +16,7 @@ import pytest
 torch = pytest.importorskip("torch")
 pytest.importorskip("safetensors")
 if not hasattr(torch.backends.cuda.matmul, "fp32_precision"):
-    pytest.skip("sltk.indexing needs torch >= 2.9", allow_module_level=True)
+    pytest.skip("vlt.indexing needs torch >= 2.9", allow_module_level=True)
 
 from tests._indexing_h5 import write_nlf_h5, write_wilor_h5  # noqa: E402
 
@@ -33,7 +33,7 @@ class TestReferenceParity:
 
     ``scripts/make_ipn_reference.py`` generated the fixture using the ORIGINAL
     package. Here we rebuild the same architecture through the port
-    (``sltk.indexing``) with the same ``torch.manual_seed(0)`` construction and
+    (``vlt.indexing``) with the same ``torch.manual_seed(0)`` construction and
     check it reproduces the saved probabilities / preprocessed tensors.
     """
 
@@ -45,8 +45,8 @@ class TestReferenceParity:
 
     @pytest.fixture()
     def detector(self):
-        from sltk.indexing.detector import IndexDetector
-        from sltk.indexing.model import IndexProposalNetwork, IPNConfig
+        from vlt.indexing.detector import IndexDetector
+        from vlt.indexing.model import IndexProposalNetwork, IPNConfig
 
         torch.manual_seed(int(np.load(FIXTURE_PATH)["torch_seed"]))
         model = IndexProposalNetwork(IPNConfig())
@@ -89,7 +89,7 @@ class TestReferenceParity:
         on CPU (verified once by comparing against the original package when
         the fixture was generated; this checks the port alone is at least
         internally deterministic)."""
-        from sltk.indexing.model import IndexProposalNetwork, IPNConfig
+        from vlt.indexing.model import IndexProposalNetwork, IPNConfig
 
         torch.manual_seed(0)
         sd1 = IndexProposalNetwork(IPNConfig()).state_dict()
@@ -108,8 +108,8 @@ class TestReferenceParity:
 @pytest.fixture
 def tiny_detector():
     """A random-init detector; fast enough for behaviour tests."""
-    from sltk.indexing.detector import IndexDetector
-    from sltk.indexing.model import IndexProposalNetwork, IPNConfig
+    from vlt.indexing.detector import IndexDetector
+    from vlt.indexing.model import IndexProposalNetwork, IPNConfig
 
     torch.manual_seed(0)
     model = IndexProposalNetwork(IPNConfig(trained_on="unit-test"))
@@ -193,7 +193,7 @@ class TestThreshold:
 
 class TestSaveLoadRoundTrip:
     def test_save_pretrained_from_pretrained(self, tmp_path, tiny_detector):
-        from sltk.indexing.detector import IndexDetector
+        from vlt.indexing.detector import IndexDetector
 
         tiny_detector.model.save_pretrained(tmp_path)
         assert (tmp_path / "config.json").exists()
@@ -208,7 +208,7 @@ class TestSaveLoadRoundTrip:
         assert p1 == pytest.approx(p2, abs=1e-6)
 
     def test_trained_on_roundtrips(self, tmp_path):
-        from sltk.indexing.model import IndexProposalNetwork, IPNConfig
+        from vlt.indexing.model import IndexProposalNetwork, IPNConfig
 
         torch.manual_seed(1)
         net = IndexProposalNetwork(IPNConfig(trained_on="MDGS (German Sign Language)"))
@@ -258,7 +258,7 @@ class TestPredictSegmentsEndToEnd:
         write_nlf_h5(nlf, num_frames=40)
         write_wilor_h5(wilor, num_frames=40)
 
-        from sltk.indexing.h5_loader import load_segment
+        from vlt.indexing.h5_loader import load_segment
 
         segments = [(0, 10), (15, 39)]
         preds = tiny_detector.predict_segments(nlf, wilor, segments)
@@ -267,7 +267,7 @@ class TestPredictSegmentsEndToEnd:
         assert preds == expected
 
     def test_segment_objects_convert_via_fps(self, tmp_path, tiny_detector):
-        from sltk.data.core import Segment
+        from vlt.data.core import Segment
 
         nlf = tmp_path / "v_nlf.h5"
         wilor = tmp_path / "v_wilor.h5"
@@ -281,7 +281,7 @@ class TestPredictSegmentsEndToEnd:
 
 
 # ===========================================================================
-# CLI (sltk index) end to end with a real model (more CLI tests in
+# CLI (vlt index) end to end with a real model (more CLI tests in
 # tests/test_indexing_loader.py)
 # ===========================================================================
 
@@ -290,8 +290,8 @@ class TestIndexCLI:
     def test_index_command_json_and_eaf(self, tmp_path, monkeypatch):
         from click.testing import CliRunner
 
-        from sltk.cli.commands.index import index
-        from sltk.indexing.model import IndexProposalNetwork, IPNConfig
+        from vlt.cli.commands.index import index
+        from vlt.indexing.model import IndexProposalNetwork, IPNConfig
 
         nlf = tmp_path / "v_nlf.h5"
         wilor = tmp_path / "v_wilor.h5"
@@ -301,7 +301,7 @@ class TestIndexCLI:
         weights_root = tmp_path / "weights"
         torch.manual_seed(0)
         IndexProposalNetwork(IPNConfig(trained_on="BSLCP")).save_pretrained(weights_root / "ipn-b")
-        monkeypatch.setenv("SLTK_IPN_DIR", str(weights_root))
+        monkeypatch.setenv("VLT_IPN_DIR", str(weights_root))
 
         segments_json = tmp_path / "segments.json"
         segments_json.write_text(json.dumps([{"start_frame": 0, "end_frame": 10}]))

@@ -1,10 +1,10 @@
 # Working with Datasets
 
-This tutorial covers loading and analyzing sign language datasets with SLTK.
+This tutorial covers loading and analyzing sign language datasets with VLT.
 
 ## Supported Datasets
 
-SLTK provides loaders for common sign language datasets:
+VLT provides loaders for common sign language datasets:
 
 | Dataset | Languages | Tasks |
 |---------|-----------|-------|
@@ -21,7 +21,7 @@ SLTK provides loaders for common sign language datasets:
 ### Basic Loading
 
 ```python
-from sltk.data.datasets import WLASLDataset
+from vlt.data.datasets import WLASLDataset
 
 # Load training split
 dataset = WLASLDataset(
@@ -51,7 +51,7 @@ test = WLASLDataset(root="/path/to/wlasl", split="test")
 ### Using the Dataset Registry
 
 ```python
-from sltk.data.datasets import get_dataset, list_datasets
+from vlt.data.datasets import get_dataset, list_datasets
 
 # List available datasets
 print(list_datasets())
@@ -188,7 +188,7 @@ if sample.poses is not None:
 ### Manual Pose Loading
 
 ```python
-from sltk.io import load_poses_h5
+from vlt.io import load_poses_h5
 from pathlib import Path
 
 pose_root = Path("/path/to/poses")

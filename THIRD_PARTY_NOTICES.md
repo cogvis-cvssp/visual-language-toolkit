@@ -9,22 +9,22 @@ restrictions apply to you as well.
 
 | Component | Where | Upstream licence |
 |---|---|---|
-| WiLoR | `sltk/extraction/wilor_deps/` | CC BY-NC-ND 4.0 ([rolpotamias/WiLoR](https://github.com/rolpotamias/WiLoR)). Modified copy; the upstream licence applies to this directory (see its `LICENSE` and `NOTICE.md`). |
-| TEASER | `sltk/extraction/teaser_deps/` | No licence file upstream ([Pixel-Talk/TEASER](https://github.com/Pixel-Talk/TEASER)); the authors keep their rights. Modified copy; see `NOTICE.md`. |
-| FLAME PyTorch layer | `sltk/extraction/teaser_deps/flame/`, `sltk/extraction/ehm_deps/flame/` | MIT ([soubhiksanyal/FLAME_PyTorch](https://github.com/soubhiksanyal/FLAME_PyTorch)); file headers also carry the Max-Planck-Gesellschaft (MPG) non-commercial notice |
-| SMPL-X / ExPose code | `sltk/extraction/ehm_deps/smplx/` | MPG licence (non-commercial research; [smplx](https://github.com/vchoutas/smplx), [ExPose](https://github.com/vchoutas/expose)) |
-| pytorch3d rotation code | `sltk/extraction/smplfx_deps/rotation_conversions.py` | BSD-style, Meta Platforms, Inc. |
-| MMPose / RTMPose | `sltk/extraction/rtmpose_deps/` | Apache-2.0 ([open-mmlab/mmpose](https://github.com/open-mmlab/mmpose)) |
-| DWPose / ControlNet annotator | `sltk/extraction/rtmpose_deps/` | Apache-2.0 ([IDEA-Research/DWPose](https://github.com/IDEA-Research/DWPose), [lllyasviel/ControlNet](https://github.com/lllyasviel/ControlNet)) |
-| Video Depth Anything | `sltk/extraction/depth_anything_deps/` | Apache-2.0 (code); model checkpoints may differ |
-| DINOv2 layers | `sltk/extraction/depth_anything_deps/.../dinov2_layers/`, `sltk/embedding/` | Apache-2.0 ([facebookresearch/dinov2](https://github.com/facebookresearch/dinov2)) |
-| Hiera | `sltk/embedding/signrep_models/backbones/hiera*.py` | Apache-2.0 ([facebookresearch/hiera](https://github.com/facebookresearch/hiera)) |
-| MAE-derived code | `sltk/embedding/signrep_models/backbones/` | CC BY-NC 4.0 ([facebookresearch/mae](https://github.com/facebookresearch/mae)) |
-| SlowFast-derived code | `sltk/embedding/signrep_models/backbones/` | Apache-2.0 ([facebookresearch/SlowFast](https://github.com/facebookresearch/SlowFast)) |
-| timm-derived code | `sltk/extraction/depth_anything_deps/`, backbones | Apache-2.0 ([huggingface/pytorch-image-models](https://github.com/huggingface/pytorch-image-models)) |
-| SignMatch | `sltk/embedding/signmatch/` | SignMatch Non-Commercial License (see `sltk/embedding/signmatch/LICENSE`) |
-| Index Proposal Network ("ipn") | `sltk/indexing/` | Ported from an internal repository of the same research group |
-| Sign segmenter ("segmenterv2") | `sltk/segmentation/` | Ported from an internal repository; method from He et al., FG 2025 |
+| WiLoR | `vlt/extraction/wilor_deps/` | CC BY-NC-ND 4.0 ([rolpotamias/WiLoR](https://github.com/rolpotamias/WiLoR)). Modified copy; the upstream licence applies to this directory (see its `LICENSE` and `NOTICE.md`). |
+| TEASER | `vlt/extraction/teaser_deps/` | No licence file upstream ([Pixel-Talk/TEASER](https://github.com/Pixel-Talk/TEASER)); the authors keep their rights. Modified copy; see `NOTICE.md`. |
+| FLAME PyTorch layer | `vlt/extraction/teaser_deps/flame/`, `vlt/extraction/ehm_deps/flame/` | MIT ([soubhiksanyal/FLAME_PyTorch](https://github.com/soubhiksanyal/FLAME_PyTorch)); file headers also carry the Max-Planck-Gesellschaft (MPG) non-commercial notice |
+| SMPL-X / ExPose code | `vlt/extraction/ehm_deps/smplx/` | MPG licence (non-commercial research; [smplx](https://github.com/vchoutas/smplx), [ExPose](https://github.com/vchoutas/expose)) |
+| pytorch3d rotation code | `vlt/extraction/smplfx_deps/rotation_conversions.py` | BSD-style, Meta Platforms, Inc. |
+| MMPose / RTMPose | `vlt/extraction/rtmpose_deps/` | Apache-2.0 ([open-mmlab/mmpose](https://github.com/open-mmlab/mmpose)) |
+| DWPose / ControlNet annotator | `vlt/extraction/rtmpose_deps/` | Apache-2.0 ([IDEA-Research/DWPose](https://github.com/IDEA-Research/DWPose), [lllyasviel/ControlNet](https://github.com/lllyasviel/ControlNet)) |
+| Video Depth Anything | `vlt/extraction/depth_anything_deps/` | Apache-2.0 (code); model checkpoints may differ |
+| DINOv2 layers | `vlt/extraction/depth_anything_deps/.../dinov2_layers/`, `vlt/embedding/` | Apache-2.0 ([facebookresearch/dinov2](https://github.com/facebookresearch/dinov2)) |
+| Hiera | `vlt/embedding/signrep_models/backbones/hiera*.py` | Apache-2.0 ([facebookresearch/hiera](https://github.com/facebookresearch/hiera)) |
+| MAE-derived code | `vlt/embedding/signrep_models/backbones/` | CC BY-NC 4.0 ([facebookresearch/mae](https://github.com/facebookresearch/mae)) |
+| SlowFast-derived code | `vlt/embedding/signrep_models/backbones/` | Apache-2.0 ([facebookresearch/SlowFast](https://github.com/facebookresearch/SlowFast)) |
+| timm-derived code | `vlt/extraction/depth_anything_deps/`, backbones | Apache-2.0 ([huggingface/pytorch-image-models](https://github.com/huggingface/pytorch-image-models)) |
+| SignMatch | `vlt/embedding/signmatch/` | SignMatch Non-Commercial License (see `vlt/embedding/signmatch/LICENSE`) |
+| Index Proposal Network ("ipn") | `vlt/indexing/` | Ported from an internal repository of the same research group |
+| Sign segmenter ("segmenterv2") | `vlt/segmentation/` | Ported from an internal repository; method from He et al., FG 2025 |
 
 ## Dependencies installed separately (not bundled)
 

@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-from sltk.data.rotations import (
+from vlt.data.rotations import (
     RotationConverter,
     axis_angle_to_matrix,
     matrix_to_6d,

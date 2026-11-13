@@ -44,7 +44,7 @@ def nlf_path(nms_fixture_dir):
 class TestModels:
     def test_import_models(self):
         pytest.importorskip("hdf5plugin")
-        from sltk.nms.models import BlinkEvent, FrameState, NMSEvent, TrackingQuality
+        from vlt.nms.models import BlinkEvent, FrameState, NMSEvent, TrackingQuality
 
         assert TrackingQuality is not None
         assert BlinkEvent is not None
@@ -52,7 +52,7 @@ class TestModels:
         assert FrameState is not None
 
     def test_constants(self):
-        from sltk.nms.constants import ALL_DETECTORS, FPS, THRESHOLD_DEFAULTS
+        from vlt.nms.constants import ALL_DETECTORS, FPS, THRESHOLD_DEFAULTS
 
         assert FPS == 25
         assert "nod" in ALL_DETECTORS
@@ -61,7 +61,7 @@ class TestModels:
 
     def test_package_exports(self):
         pytest.importorskip("hdf5plugin")
-        from sltk.nms import ALL_DETECTORS, get_nms_detector, list_nms_detectors
+        from vlt.nms import ALL_DETECTORS, get_nms_detector, list_nms_detectors
 
         assert callable(get_nms_detector)
         assert "teaser" in list_nms_detectors()
@@ -70,7 +70,7 @@ class TestModels:
 
 class TestLoaders:
     def test_load_teaser_data(self, h5_path):
-        from sltk.nms.io.loaders import load_teaser_data
+        from vlt.nms.io.loaders import load_teaser_data
 
         result = load_teaser_data(h5_path, person="0", load_nms=True)
         assert len(result) == 8
@@ -84,13 +84,13 @@ class TestLoaders:
         assert quality.total_video_frames > 0
 
     def test_load_teaser_data_invalid_person(self, h5_path):
-        from sltk.nms.io.loaders import load_teaser_data
+        from vlt.nms.io.loaders import load_teaser_data
 
         with pytest.raises(KeyError, match="Person"):
             load_teaser_data(h5_path, person="999")
 
     def test_resolve_smpl_path(self, h5_path):
-        from sltk.nms.io.loaders import resolve_smpl_path
+        from vlt.nms.io.loaders import resolve_smpl_path
 
         # Should find NLF file in same directory
         result = resolve_smpl_path(h5_path)
@@ -99,7 +99,7 @@ class TestLoaders:
         assert result.name == "M28n_clip_nlf.h5"
 
     def test_load_smpl_eye_data(self, h5_path, nlf_path):
-        from sltk.nms.io.loaders import load_smpl_eye_data, load_teaser_data
+        from vlt.nms.io.loaders import load_smpl_eye_data, load_teaser_data
 
         _, successful_frames, boxes, *_ = load_teaser_data(h5_path, "0")
 
@@ -112,8 +112,8 @@ class TestLoaders:
 
 class TestProcessing:
     def test_validity_mask(self, h5_path):
-        from sltk.nms.io.loaders import load_teaser_data
-        from sltk.nms.processing.validity import compute_validity_mask
+        from vlt.nms.io.loaders import load_teaser_data
+        from vlt.nms.processing.validity import compute_validity_mask
 
         eyelid, _, _, pose, scores, *_ = load_teaser_data(h5_path, "0")
 
@@ -124,7 +124,7 @@ class TestProcessing:
         assert valid.sum() > 0
 
     def test_segment_valid_regions(self):
-        from sltk.nms.processing.validity import segment_valid_regions
+        from vlt.nms.processing.validity import segment_valid_regions
 
         valid = np.array([False, True, True, True, False, False, True, True, False])
         segments = segment_valid_regions(valid, min_segment=2)
@@ -134,23 +134,23 @@ class TestProcessing:
             assert end - start >= 2
 
     def test_mask_to_regions(self):
-        from sltk.nms.processing.utils import mask_to_regions
+        from vlt.nms.processing.utils import mask_to_regions
 
         mask = np.array([False, True, True, False, True])
         regions = mask_to_regions(mask)
         assert regions == [(1, 3), (4, 5)]
 
     def test_merge_regions(self):
-        from sltk.nms.processing.utils import merge_regions
+        from vlt.nms.processing.utils import merge_regions
 
         regions = [(0, 5), (7, 10), (20, 25)]
         merged = merge_regions(regions, gap=3)
         assert merged == [(0, 10), (20, 25)]
 
     def test_adaptive_thresholds(self, h5_path):
-        from sltk.nms.io.loaders import load_teaser_data
-        from sltk.nms.processing.adaptive import compute_adaptive_thresholds
-        from sltk.nms.processing.validity import compute_validity_mask
+        from vlt.nms.io.loaders import load_teaser_data
+        from vlt.nms.processing.adaptive import compute_adaptive_thresholds
+        from vlt.nms.processing.validity import compute_validity_mask
 
         eyelid, _, _, pose, scores, expression, jaw_pose, _ = load_teaser_data(
             h5_path, "0", load_nms=True
@@ -165,9 +165,9 @@ class TestProcessing:
 
 class TestDetectors:
     def test_detect_blinks(self, h5_path):
-        from sltk.nms.detectors.blinks import detect_blinks
-        from sltk.nms.io.loaders import load_teaser_data
-        from sltk.nms.processing.validity import compute_validity_mask, segment_valid_regions
+        from vlt.nms.detectors.blinks import detect_blinks
+        from vlt.nms.io.loaders import load_teaser_data
+        from vlt.nms.processing.validity import compute_validity_mask, segment_valid_regions
 
         eyelid, successful_frames, _, pose, scores, *_ = load_teaser_data(h5_path, "0")
         valid = compute_validity_mask(eyelid, scores, pose)
@@ -191,7 +191,7 @@ class TestDetectors:
         For the same frame indices, doubling fps (25 -> 50) must halve the
         reported millisecond durations (nms-2 regression).
         """
-        from sltk.nms.detectors.head import detect_head_tilts
+        from vlt.nms.detectors.head import detect_head_tilts
 
         # Build a roll signal with a clear sustained tilt away from baseline so
         # the detector emits at least one event.
@@ -216,9 +216,9 @@ class TestDetectors:
             assert e50.duration_ms == pytest.approx(e25.duration_ms / 2.0)
 
     def test_detect_all_nms(self, h5_path):
-        from sltk.nms.detectors.pipeline import detect_all_nms
-        from sltk.nms.io.loaders import load_teaser_data
-        from sltk.nms.processing.validity import compute_validity_mask, segment_valid_regions
+        from vlt.nms.detectors.pipeline import detect_all_nms
+        from vlt.nms.io.loaders import load_teaser_data
+        from vlt.nms.processing.validity import compute_validity_mask, segment_valid_regions
 
         eyelid, successful_frames, _, pose, scores, expression, jaw_pose, _ = load_teaser_data(
             h5_path, "0", load_nms=True
@@ -248,7 +248,7 @@ class TestDetectors:
 
 class TestRunner:
     def test_detect_nms_blinks_only(self, h5_path):
-        from sltk.nms import get_nms_detector
+        from vlt.nms import get_nms_detector
 
         blinks, nms_events, quality = get_nms_detector("teaser").detect(h5_path)
         assert isinstance(blinks, list)
@@ -257,7 +257,7 @@ class TestRunner:
         assert quality.total_data_frames > 0
 
     def test_detect_nms_all(self, h5_path):
-        from sltk.nms import NMSConfig, get_nms_detector
+        from vlt.nms import NMSConfig, get_nms_detector
 
         det = get_nms_detector("teaser", config=NMSConfig(detectors={"all"}))
         blinks, nms_events, quality = det.detect(h5_path)
@@ -270,7 +270,7 @@ class TestRunner:
         assert {"HEAD-NOD", "HEAD-SHAKE"} <= tiers
 
     def test_detect_nms_specific_detectors(self, h5_path):
-        from sltk.nms import NMSConfig, get_nms_detector
+        from vlt.nms import NMSConfig, get_nms_detector
 
         det = get_nms_detector("teaser", config=NMSConfig(detectors={"blink", "nod"}))
         blinks, nms_events, quality = det.detect(h5_path)
@@ -281,7 +281,7 @@ class TestRunner:
 
     def test_detect_nms_file_not_found(self):
         pytest.importorskip("hdf5plugin")
-        from sltk.nms import get_nms_detector
+        from vlt.nms import get_nms_detector
 
         with pytest.raises(FileNotFoundError):
             get_nms_detector("teaser").detect("/nonexistent/file.h5")
@@ -289,7 +289,7 @@ class TestRunner:
 
 class TestExporters:
     def test_export_json(self, h5_path, tmp_path):
-        from sltk.nms import NMSConfig, get_nms_detector
+        from vlt.nms import NMSConfig, get_nms_detector
 
         det = get_nms_detector("teaser", config=NMSConfig(detectors={"all"}))
         result = det.detect(h5_path)
@@ -310,7 +310,7 @@ class TestExporters:
         assert isinstance(data["blinks"], list)
 
     def test_export_csv(self, h5_path, tmp_path):
-        from sltk.nms import NMSConfig, get_nms_detector
+        from vlt.nms import NMSConfig, get_nms_detector
 
         det = get_nms_detector("teaser", config=NMSConfig(detectors={"all"}))
         result = det.detect(h5_path)
@@ -327,7 +327,7 @@ class TestExporters:
         assert "start_frame" in content
 
     def test_export_elan(self, h5_path, tmp_path):
-        from sltk.nms import NMSConfig, get_nms_detector
+        from vlt.nms import NMSConfig, get_nms_detector
 
         det = get_nms_detector("teaser", config=NMSConfig(detectors={"all"}))
         result = det.detect(h5_path)
@@ -357,7 +357,7 @@ class TestExporters:
             assert any("M28_" in tid for tid in tier_ids)
 
     def test_export_no_formats(self, h5_path):
-        from sltk.nms import DetectionResult, get_nms_detector
+        from vlt.nms import DetectionResult, get_nms_detector
 
         det = get_nms_detector("teaser")
         paths = det.export(DetectionResult([], [], None), h5_path, formats=None)
@@ -375,7 +375,7 @@ def _overlap(a_start, a_end, b_start, b_end):
 
 class TestPlantedEvents:
     def _detect(self, path, detectors):
-        from sltk.nms import NMSConfig, get_nms_detector
+        from vlt.nms import NMSConfig, get_nms_detector
 
         return get_nms_detector("teaser", config=NMSConfig(detectors=detectors)).detect(path)
 

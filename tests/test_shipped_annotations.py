@@ -2,7 +2,7 @@
 
 The corpus is not distributed (it is derived from licence-restricted data), so these
 tests run in the ``integration`` tier against a locally generated copy: the directory
-named by ``SLTK_ANNOTATION_ROOT``, else the in-package ``sltk/data/annotations/v1.0``.
+named by ``VLT_ANNOTATION_ROOT``, else the in-package ``vlt/data/annotations/v1.0``.
 Every manifest is validated, plus a deterministic sample of annotation files from each
 dataset (validating all of them on every run is too slow).
 """
@@ -14,9 +14,9 @@ from pathlib import Path
 import jsonschema
 import pytest
 
-ANNOTATIONS = Path(__file__).parents[1] / "sltk" / "data" / "annotations"
+ANNOTATIONS = Path(__file__).parents[1] / "vlt" / "data" / "annotations"
 SCHEMA_DIR = ANNOTATIONS / "schema"
-CORPUS = Path(os.environ.get("SLTK_ANNOTATION_ROOT") or ANNOTATIONS / "v1.0")
+CORPUS = Path(os.environ.get("VLT_ANNOTATION_ROOT") or ANNOTATIONS / "v1.0")
 SAMPLE_PER_DATASET = 40
 
 
@@ -27,7 +27,7 @@ def _validator(name):
     return cls(schema, format_checker=cls.FORMAT_CHECKER)
 
 
-ANNOTATION_VALIDATOR = _validator("sltk_annotation_v1.0.schema.json")
+ANNOTATION_VALIDATOR = _validator("vlt_annotation_v1.0.schema.json")
 MANIFEST_VALIDATOR = _validator("manifest.schema.json")
 
 DATASETS = sorted(p.name for p in CORPUS.iterdir() if p.is_dir()) if CORPUS.is_dir() else []
@@ -83,7 +83,7 @@ def test_date_time_format_is_actually_checked():
 def test_corpus_has_datasets():
     assert DATASETS, (
         f"no datasets under {CORPUS}; generate them with scripts/convert_all_annotations.py "
-        "or set SLTK_ANNOTATION_ROOT"
+        "or set VLT_ANNOTATION_ROOT"
     )
 
 

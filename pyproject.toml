@@ -1,17 +1,17 @@
 [project]
-name = "signlangtk"
-version = "0.3.4"
-description = "Sign Language Toolkit for sign language research"
+name = "visual-language-toolkit"
+version = "1.0.0b1"
+description = "Visual Language Toolkit for sign language research"
 readme = "README.md"
 requires-python = ">=3.10"
 license = "PolyForm-Noncommercial-1.0.0"
-license-files = ["LICENSE", "sltk/embedding/signmatch/LICENSE"]
+license-files = ["LICENSE", "vlt/embedding/signmatch/LICENSE"]
 authors = [
     {name = "Sign Language Research Team"}
 ]
 keywords = ["sign language", "computer vision", "machine learning", "linguistics", "ELAN"]
 classifiers = [
-    "Development Status :: 3 - Alpha",
+    "Development Status :: 4 - Beta",
     "Intended Audience :: Science/Research",
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
     "Programming Language :: Python :: 3.10",
@@ -35,13 +35,13 @@ dependencies = [
 
 [project.optional-dependencies]
 # Private base extra so the torch pin lives in one place. Backend extras below
-# reference signlangtk[torch-base] (mirroring the metrics-neural -> metrics pattern).
+# reference visual-language-toolkit[torch-base] (mirroring the metrics-neural -> metrics pattern).
 torch-base = ["torch>=2.0.0"]
 
 # Pose extraction backends
 mediapipe = ["mediapipe>=0.10.20"]
 wilor = [
-    "signlangtk[torch-base]",
+    "visual-language-toolkit[torch-base]",
     "smplx>=0.1.28",
     "pytorch-lightning>=2.0.0",
     "yacs>=0.1.8",
@@ -49,14 +49,14 @@ wilor = [
     "timm>=0.9.0",
     "dill>=0.3.0",
 ]
-nlf = ["signlangtk[torch-base]"]
+nlf = ["visual-language-toolkit[torch-base]"]
 teaser = [
-    "signlangtk[torch-base]",
+    "visual-language-toolkit[torch-base]",
     "mediapipe>=0.10.20",
     "timm>=0.9.0",
 ]
 rtmpose = [
-    "signlangtk[torch-base]",
+    "visual-language-toolkit[torch-base]",
     "mmpose>=1.1.0",
     "mmdet>=3.0.0",
     "mmengine>=0.7.0",
@@ -66,12 +66,12 @@ rtmpose = [
 ]
 indexing = [
     # The IPN forward pass uses the per-op fp32_precision API (torch >= 2.9),
-    # exactly as the original ipn package does; see sltk.indexing.detector.
+    # exactly as the original ipn package does; see vlt.indexing.detector.
     "torch>=2.9",
     "safetensors>=0.4",
 ]
 smplfx = [
-    "signlangtk[torch-base]",
+    "visual-language-toolkit[torch-base]",
     "smplx==0.1.28",  # smplfx_deps/smpl_fx subclasses its model classes
     "h5py>=3.10.0",
     "hdf5plugin>=4.0.0",
@@ -87,7 +87,7 @@ smplfx = [
 ]
 
 # Deep learning (torch + torchvision)
-torch = ["signlangtk[torch-base]", "torchvision>=0.15.0"]
+torch = ["visual-language-toolkit[torch-base]", "torchvision>=0.15.0"]
 
 # Metrics (lightweight text metrics, no model downloads)
 # sacrebleu ships built-in 'zh' (Chinese) and 'char' tokenizers, so Chinese
@@ -103,7 +103,7 @@ metrics-cjk = ["sacrebleu[ja]>=2.3.0", "sacrebleu[ko]>=2.3.0"]
 
 # Neural metrics requiring model downloads
 metrics-neural = [
-    "signlangtk[metrics]",
+    "visual-language-toolkit[metrics]",
     "bleurt-pytorch>=0.0.1",
     "bert-score>=0.3.13",
 ]
@@ -119,7 +119,7 @@ analysis = ["albumentations>=1.3.0"]
 
 # SignMatch dictionary-to-video matching (same Hiera code as SignRep)
 signmatch = [
-    "signlangtk[torch-base]",
+    "visual-language-toolkit[torch-base]",
     "timm>=0.9.0",
     "albumentations>=1.3.0",
     "opencv-python>=4.8.0",
@@ -153,7 +153,7 @@ dev = [
 
 # Everything the default (CI) test tier needs; no torch. See docs/testing.md.
 test = [
-    "signlangtk[dev,metrics,analysis,validation,tables,mediapipe,mesh-viz]",
+    "visual-language-toolkit[dev,metrics,analysis,validation,tables,mediapipe,mesh-viz]",
     "scikit-image>=0.21.0",
     # Without it jsonschema silently ignores "format": "date-time".
     "rfc3339-validator>=0.1.4",
@@ -162,7 +162,7 @@ test = [
 # Adds what the `gpu` tier needs (torch and the model stacks). Used by the GPU
 # runner and by contributors running `pytest -m gpu` on a CUDA machine.
 test-gpu = [
-    "signlangtk[test,torch,indexing]",
+    "visual-language-toolkit[test,torch,indexing]",
     "smplx==0.1.28",  # as the smplfx extra: smplfx_deps/smpl_fx subclasses its model classes
     # smplfx_deps/utils.py imports matplotlib and pykeops at module load.
     "matplotlib>=3.5.0",
@@ -180,39 +180,39 @@ docs = [
 # All pip-installable optional deps (except dev/docs).
 # NOTE: rtmpose and smplfx are intentionally OMITTED here because they require a
 # special mim-based install (`mim install mmcv mmdet`) that pip cannot resolve.
-# Install those backends separately, e.g. `pip install signlangtk[rtmpose]` then
+# Install those backends separately, e.g. `pip install --pre visual-language-toolkit[rtmpose]` then
 # `mim install mmcv mmdet mmpose`.
-all = ["signlangtk[mediapipe,torch,metrics,metrics-neural,metrics-video,analysis,signmatch,validation,tables,vis,mesh-viz,teaser,wilor,nlf,indexing]"]
+all = ["visual-language-toolkit[mediapipe,torch,metrics,metrics-neural,metrics-video,analysis,signmatch,validation,tables,vis,mesh-viz,teaser,wilor,nlf,indexing]"]
 
 [project.scripts]
-sltk = "sltk.cli.main:main"
+vlt = "vlt.cli.main:main"
 
 [project.urls]
-Repository = "https://github.com/cogvis-cvssp/Sign-Language-Toolkit"
-Documentation = "https://sign-language-toolkit.readthedocs.io/"
-Issues = "https://github.com/cogvis-cvssp/Sign-Language-Toolkit/issues"
-Changelog = "https://github.com/cogvis-cvssp/Sign-Language-Toolkit/releases"
+Repository = "https://github.com/cogvis-cvssp/visual-language-toolkit"
+Documentation = "https://visual-language-toolkit.readthedocs.io/"
+Issues = "https://github.com/cogvis-cvssp/visual-language-toolkit/issues"
+Changelog = "https://github.com/cogvis-cvssp/visual-language-toolkit/releases"
 
 [build-system]
 requires = ["setuptools>=77.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
-include = ["sltk*"]
+include = ["vlt*"]
 
 # Ship only small, runtime-loaded non-.py assets in the wheel.
 # Explicit globs are used (NOT include-package-data) on purpose: the v1.0
-# annotation corpus (sltk/data/annotations/v1.0/, generated locally by
+# annotation corpus (vlt/data/annotations/v1.0/, generated locally by
 # scripts/convert_all_annotations.py) is derived from licence-restricted data and
-# must never be packaged. Point the toolkit at it via SLTK_ANNOTATION_ROOT.
+# must never be packaged. Point the toolkit at it via VLT_ANNOTATION_ROOT.
 [tool.setuptools.package-data]
-sltk = [
+vlt = [
     "py.typed",
-    # JSON schemas used by sltk/io/annotations.py for strict validation
+    # JSON schemas used by vlt/io/annotations.py for strict validation
     "data/annotations/schema/*.json",
-    # Vertex-index asset loaded at runtime by sltk/extraction/smplfx_fitting.py
+    # Vertex-index asset loaded at runtime by vlt/extraction/smplfx_fitting.py
     "extraction/smplfx_deps/assets/*.json",
-    # Default download links for license-gated weights (sltk download-weights)
+    # Default download links for license-gated weights (vlt download-weights)
     "weights/gated_download_links.yaml",
     # SignMatch Non-Commercial License; must travel with the SignMatch code
     "embedding/signmatch/LICENSE",
@@ -238,14 +238,14 @@ extend-exclude = '''
 line-length = 100
 # Exclude external vendored code
 exclude = [
-    "sltk/extraction/wilor_deps",
-    "sltk/extraction/smplfx_deps",
-    "sltk/extraction/depth_anything_deps",
-    "sltk/extraction/nlf_deps",
-    "sltk/extraction/rtmpose_deps",
-    "sltk/extraction/teaser_deps",
-    "sltk/extraction/ehm_deps",
-    "sltk/embedding/signrep_models/backbones",
+    "vlt/extraction/wilor_deps",
+    "vlt/extraction/smplfx_deps",
+    "vlt/extraction/depth_anything_deps",
+    "vlt/extraction/nlf_deps",
+    "vlt/extraction/rtmpose_deps",
+    "vlt/extraction/teaser_deps",
+    "vlt/extraction/ehm_deps",
+    "vlt/embedding/signrep_models/backbones",
 ]
 
 [tool.ruff.lint]
@@ -269,9 +269,9 @@ ignore = [
 # Allow unused imports in test files for availability checks
 "tests/*.py" = ["F401"]
 # Allow unused imports for feature detection
-"sltk/data/formats.py" = ["F401"]
+"vlt/data/formats.py" = ["F401"]
 # Allow long lines for citation strings in dataset loaders
-"sltk/data/datasets/*.py" = ["E501"]
+"vlt/data/datasets/*.py" = ["E501"]
 
 [tool.mypy]
 python_version = "3.12"
@@ -280,29 +280,29 @@ warn_unused_ignores = false
 ignore_missing_imports = true
 # Exclude external vendored code from file discovery
 exclude = [
-    "sltk/extraction/wilor_deps",
-    "sltk/extraction/smplfx_deps",
-    "sltk/extraction/depth_anything_deps",
-    "sltk/extraction/nlf_deps",
-    "sltk/extraction/rtmpose_deps",
-    "sltk/extraction/teaser_deps",
-    "sltk/extraction/ehm_deps",
-    "sltk/embedding/signrep_models/backbones",
-    "sltk/segmentation/transformer",
+    "vlt/extraction/wilor_deps",
+    "vlt/extraction/smplfx_deps",
+    "vlt/extraction/depth_anything_deps",
+    "vlt/extraction/nlf_deps",
+    "vlt/extraction/rtmpose_deps",
+    "vlt/extraction/teaser_deps",
+    "vlt/extraction/ehm_deps",
+    "vlt/embedding/signrep_models/backbones",
+    "vlt/segmentation/transformer",
 ]
 
 # Per-module overrides to skip vendored code even when imported
 [[tool.mypy.overrides]]
 module = [
-    "sltk.extraction.wilor_deps.*",
-    "sltk.extraction.smplfx_deps.*",
-    "sltk.extraction.depth_anything_deps.*",
-    "sltk.extraction.nlf_deps.*",
-    "sltk.extraction.rtmpose_deps.*",
-    "sltk.extraction.teaser_deps.*",
-    "sltk.extraction.ehm_deps.*",
-    "sltk.embedding.signrep_models.backbones.*",
-    "sltk.segmentation.transformer.*",
+    "vlt.extraction.wilor_deps.*",
+    "vlt.extraction.smplfx_deps.*",
+    "vlt.extraction.depth_anything_deps.*",
+    "vlt.extraction.nlf_deps.*",
+    "vlt.extraction.rtmpose_deps.*",
+    "vlt.extraction.teaser_deps.*",
+    "vlt.extraction.ehm_deps.*",
+    "vlt.embedding.signrep_models.backbones.*",
+    "vlt.segmentation.transformer.*",
 ]
 follow_imports = "skip"
 
@@ -312,7 +312,7 @@ follow_imports = "skip"
 # that fails to parse under python_version = "3.10", aborting the whole run
 # with "errors prevented further checking" (exit 2). These packages ship no
 # usable stubs for our purposes, so skipping their bodies is both correct and
-# lets `mypy sltk` actually type-check our first-party code. This is what makes
+# lets `mypy vlt` actually type-check our first-party code. This is what makes
 # the test.yml typecheck job blocking instead of advisory.
 [[tool.mypy.overrides]]
 module = [
@@ -346,7 +346,7 @@ follow_imports = "skip"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-v --cov=sltk --cov-config=pyproject.toml"
+addopts = "-v --cov=vlt --cov-config=pyproject.toml"
 markers = [
     "slow: marks tests as slow (deselect with '-m \"not slow\"')",
     "api: marks tests that test API endpoints",
@@ -364,55 +364,55 @@ markers = [
 [tool.coverage.run]
 omit = [
     # Vendored third-party model code
-    "sltk/extraction/wilor_deps/*",
-    "sltk/extraction/wilor_deps/**/*",
-    "sltk/extraction/smplfx_deps/*",
-    "sltk/extraction/smplfx_deps/**/*",
-    "sltk/extraction/depth_anything_deps/*",
-    "sltk/extraction/depth_anything_deps/**/*",
-    "sltk/extraction/nlf_deps/*",
-    "sltk/extraction/nlf_deps/**/*",
-    "sltk/extraction/teaser_deps/*",
-    "sltk/extraction/teaser_deps/**/*",
-    "sltk/extraction/rtmpose_deps/*",
-    "sltk/extraction/rtmpose_deps/**/*",
-    "sltk/extraction/ehm_deps/*",
-    "sltk/extraction/ehm_deps/**/*",
+    "vlt/extraction/wilor_deps/*",
+    "vlt/extraction/wilor_deps/**/*",
+    "vlt/extraction/smplfx_deps/*",
+    "vlt/extraction/smplfx_deps/**/*",
+    "vlt/extraction/depth_anything_deps/*",
+    "vlt/extraction/depth_anything_deps/**/*",
+    "vlt/extraction/nlf_deps/*",
+    "vlt/extraction/nlf_deps/**/*",
+    "vlt/extraction/teaser_deps/*",
+    "vlt/extraction/teaser_deps/**/*",
+    "vlt/extraction/rtmpose_deps/*",
+    "vlt/extraction/rtmpose_deps/**/*",
+    "vlt/extraction/ehm_deps/*",
+    "vlt/extraction/ehm_deps/**/*",
     # Pose-extraction backends (torch + model weights)
-    "sltk/extraction/wilor.py",
-    "sltk/extraction/nlf.py",
-    "sltk/extraction/teaser.py",
-    "sltk/extraction/mediapipe.py",
-    "sltk/extraction/rtmpose.py",
-    "sltk/extraction/ehm.py",
-    "sltk/extraction/depth_extraction.py",
-    "sltk/extraction/uplift.py",
-    "sltk/extraction/smplfx_fitting.py",
+    "vlt/extraction/wilor.py",
+    "vlt/extraction/nlf.py",
+    "vlt/extraction/teaser.py",
+    "vlt/extraction/mediapipe.py",
+    "vlt/extraction/rtmpose.py",
+    "vlt/extraction/ehm.py",
+    "vlt/extraction/depth_extraction.py",
+    "vlt/extraction/uplift.py",
+    "vlt/extraction/smplfx_fitting.py",
     # SignRep embedding model (torch + weights)
-    "sltk/embedding/pipeline.py",
-    "sltk/embedding/signrep.py",
-    "sltk/embedding/signrep_models/*",
-    "sltk/embedding/signrep_models/**/*",
+    "vlt/embedding/pipeline.py",
+    "vlt/embedding/signrep.py",
+    "vlt/embedding/signrep_models/*",
+    "vlt/embedding/signrep_models/**/*",
     # Sign segmentation neural model (torch + weights)
-    "sltk/segmentation/model.py",
-    "sltk/segmentation/transformer_segmenter.py",
-    "sltk/segmentation/h5_loader.py",
-    "sltk/segmentation/output.py",
+    "vlt/segmentation/model.py",
+    "vlt/segmentation/transformer_segmenter.py",
+    "vlt/segmentation/h5_loader.py",
+    "vlt/segmentation/output.py",
     # postprocess.py imports torch at module top level and is eagerly imported by
-    # sltk/segmentation/__init__.py, so it cannot be imported (or covered) on a CPU CI runner.
-    "sltk/segmentation/postprocess.py",
-    "sltk/segmentation/transformer/*",
-    "sltk/segmentation/transformer/**/*",
+    # vlt/segmentation/__init__.py, so it cannot be imported (or covered) on a CPU CI runner.
+    "vlt/segmentation/postprocess.py",
+    "vlt/segmentation/transformer/*",
+    "vlt/segmentation/transformer/**/*",
     # Index Proposal Network (torch + weights); mirrors segmentation above.
-    # sltk/indexing/{base,registry,cache,graph,h5_loader}.py stay covered (torch-free).
-    "sltk/indexing/model.py",
-    "sltk/indexing/slgcn.py",
-    "sltk/indexing/detector.py",
-    "sltk/indexing/preprocessing.py",
+    # vlt/indexing/{base,registry,cache,graph,h5_loader}.py stay covered (torch-free).
+    "vlt/indexing/model.py",
+    "vlt/indexing/slgcn.py",
+    "vlt/indexing/detector.py",
+    "vlt/indexing/preprocessing.py",
     # Mesh / skeleton overlay rendering (torch + trimesh/opencv)
-    "sltk/visualization/frames/*",
-    "sltk/visualization/mesh.py",
-    "sltk/visualization/pipeline.py",
+    "vlt/visualization/frames/*",
+    "vlt/visualization/mesh.py",
+    "vlt/visualization/pipeline.py",
 ]
 
 [tool.coverage.report]
@@ -424,53 +424,53 @@ exclude_lines = [
 ]
 omit = [
     # Vendored third-party model code
-    "sltk/extraction/wilor_deps/*",
-    "sltk/extraction/wilor_deps/**/*",
-    "sltk/extraction/smplfx_deps/*",
-    "sltk/extraction/smplfx_deps/**/*",
-    "sltk/extraction/depth_anything_deps/*",
-    "sltk/extraction/depth_anything_deps/**/*",
-    "sltk/extraction/nlf_deps/*",
-    "sltk/extraction/nlf_deps/**/*",
-    "sltk/extraction/teaser_deps/*",
-    "sltk/extraction/teaser_deps/**/*",
-    "sltk/extraction/rtmpose_deps/*",
-    "sltk/extraction/rtmpose_deps/**/*",
-    "sltk/extraction/ehm_deps/*",
-    "sltk/extraction/ehm_deps/**/*",
+    "vlt/extraction/wilor_deps/*",
+    "vlt/extraction/wilor_deps/**/*",
+    "vlt/extraction/smplfx_deps/*",
+    "vlt/extraction/smplfx_deps/**/*",
+    "vlt/extraction/depth_anything_deps/*",
+    "vlt/extraction/depth_anything_deps/**/*",
+    "vlt/extraction/nlf_deps/*",
+    "vlt/extraction/nlf_deps/**/*",
+    "vlt/extraction/teaser_deps/*",
+    "vlt/extraction/teaser_deps/**/*",
+    "vlt/extraction/rtmpose_deps/*",
+    "vlt/extraction/rtmpose_deps/**/*",
+    "vlt/extraction/ehm_deps/*",
+    "vlt/extraction/ehm_deps/**/*",
     # Pose-extraction backends (torch + model weights)
-    "sltk/extraction/wilor.py",
-    "sltk/extraction/nlf.py",
-    "sltk/extraction/teaser.py",
-    "sltk/extraction/mediapipe.py",
-    "sltk/extraction/rtmpose.py",
-    "sltk/extraction/ehm.py",
-    "sltk/extraction/depth_extraction.py",
-    "sltk/extraction/uplift.py",
-    "sltk/extraction/smplfx_fitting.py",
+    "vlt/extraction/wilor.py",
+    "vlt/extraction/nlf.py",
+    "vlt/extraction/teaser.py",
+    "vlt/extraction/mediapipe.py",
+    "vlt/extraction/rtmpose.py",
+    "vlt/extraction/ehm.py",
+    "vlt/extraction/depth_extraction.py",
+    "vlt/extraction/uplift.py",
+    "vlt/extraction/smplfx_fitting.py",
     # SignRep embedding model (torch + weights)
-    "sltk/embedding/pipeline.py",
-    "sltk/embedding/signrep.py",
-    "sltk/embedding/signrep_models/*",
-    "sltk/embedding/signrep_models/**/*",
+    "vlt/embedding/pipeline.py",
+    "vlt/embedding/signrep.py",
+    "vlt/embedding/signrep_models/*",
+    "vlt/embedding/signrep_models/**/*",
     # Sign segmentation neural model (torch + weights)
-    "sltk/segmentation/model.py",
-    "sltk/segmentation/transformer_segmenter.py",
-    "sltk/segmentation/h5_loader.py",
-    "sltk/segmentation/output.py",
+    "vlt/segmentation/model.py",
+    "vlt/segmentation/transformer_segmenter.py",
+    "vlt/segmentation/h5_loader.py",
+    "vlt/segmentation/output.py",
     # postprocess.py imports torch at module top level and is eagerly imported by
-    # sltk/segmentation/__init__.py, so it cannot be imported (or covered) on a CPU CI runner.
-    "sltk/segmentation/postprocess.py",
-    "sltk/segmentation/transformer/*",
-    "sltk/segmentation/transformer/**/*",
+    # vlt/segmentation/__init__.py, so it cannot be imported (or covered) on a CPU CI runner.
+    "vlt/segmentation/postprocess.py",
+    "vlt/segmentation/transformer/*",
+    "vlt/segmentation/transformer/**/*",
     # Index Proposal Network (torch + weights); mirrors segmentation above.
-    # sltk/indexing/{base,registry,cache,graph,h5_loader}.py stay covered (torch-free).
-    "sltk/indexing/model.py",
-    "sltk/indexing/slgcn.py",
-    "sltk/indexing/detector.py",
-    "sltk/indexing/preprocessing.py",
+    # vlt/indexing/{base,registry,cache,graph,h5_loader}.py stay covered (torch-free).
+    "vlt/indexing/model.py",
+    "vlt/indexing/slgcn.py",
+    "vlt/indexing/detector.py",
+    "vlt/indexing/preprocessing.py",
     # Mesh / skeleton overlay rendering (torch + trimesh/opencv)
-    "sltk/visualization/frames/*",
-    "sltk/visualization/mesh.py",
-    "sltk/visualization/pipeline.py",
+    "vlt/visualization/frames/*",
+    "vlt/visualization/mesh.py",
+    "vlt/visualization/pipeline.py",
 ]

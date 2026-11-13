@@ -1,6 +1,6 @@
-# Extending SLTK
+# Extending VLT
 
-SLTK is built around a small set of extension points so you can add a new
+VLT is built around a small set of extension points so you can add a new
 extraction backend, dataset, metric, pose format, NMS detector, or annotation
 converter without touching unrelated code. Each recipe below lists the exact
 files to touch, the base class / registry / decorator to use, and a link to the
@@ -10,7 +10,7 @@ For the bigger picture (subsystem map, dependency direction, data contracts,
 H5 schemas) read the [Architecture](architecture.md) page.
 
 !!! note "How registration works"
-    SLTK has **four flavours of extension point** — match the recipe to the flavour:
+    VLT has **four flavours of extension point** — match the recipe to the flavour:
 
     | Flavour | Mechanism | Points |
     |---------|-----------|--------|
@@ -28,7 +28,7 @@ H5 schemas) read the [Architecture](architecture.md) page.
     (`@register_format`, `@register_converter`, `@register_metric`,
     `@register_detector`) are live too. For a runnable, CPU-only walkthrough of
     every recipe below (including a worked new segmenter and new spotter), see
-    **`notebooks/10_extending_sltk.ipynb`**.
+    **`notebooks/10_extending_vlt.ipynb`**.
 
 All public functions and classes follow the **Google docstring style** with
 `Args:` / `Returns:` / `Raises:` sections (see [CONTRIBUTING.md](contributing.md)).
@@ -42,21 +42,21 @@ Add a pose-extraction backend (a new model that turns video into a
 
 **Files to touch**
 
-1. `sltk/extraction/<name>_deps/` — vendor the upstream model code here (excluded
+1. `vlt/extraction/<name>_deps/` — vendor the upstream model code here (excluded
    from linting; see [CONTRIBUTING.md](contributing.md)).
-2. `sltk/extraction/<name>.py` — the thin SLTK wrapper: a config dataclass plus a
+2. `vlt/extraction/<name>.py` — the thin VLT wrapper: a config dataclass plus a
    `PoseExtractor` subclass.
-3. `sltk/extraction/registry.py` — add a `register_extractor(...)` call (see below)
+3. `vlt/extraction/registry.py` — add a `register_extractor(...)` call (see below)
    so `get_extractor()` / `list_extractors()` can resolve your backend lazily.
-4. `sltk/extraction/__init__.py` — add the lazy `__getattr__` branch and the
+4. `vlt/extraction/__init__.py` — add the lazy `__getattr__` branch and the
    `__all__` entries so the class imports without pulling torch at package import.
-5. `sltk/cli/_helpers.py` — add the backend name to `EXTRACTOR_BACKENDS` if it
-   should be accessible from the `sltk extract` CLI (the `extract` command in
-   `sltk/cli/commands/extract.py` reads its choices from there).
+5. `vlt/cli/_helpers.py` — add the backend name to `EXTRACTOR_BACKENDS` if it
+   should be accessible from the `vlt extract` CLI (the `extract` command in
+   `vlt/cli/commands/extract.py` reads its choices from there).
 
 **Base class / registry**
 
-Subclass `sltk.extraction.base.PoseExtractor` (an `ABC`). The subclass contract:
+Subclass `vlt.extraction.base.PoseExtractor` (an `ABC`). The subclass contract:
 
 - Implement the abstract members: `name` (property), `output_format` (property),
   `load_model()`, `extract_from_video()`, `extract_from_frames()`.
@@ -65,17 +65,17 @@ Subclass `sltk.extraction.base.PoseExtractor` (an `ABC`). The subclass contract:
   and capture failures in `ExtractionResult.errors` rather than raising.
 - Support the context-manager protocol for cleanup (`PoseExtractor` already
   provides `close()` / `__del__`).
-- Take a config dataclass that extends `sltk.extraction.base.ExtractionConfig`.
+- Take a config dataclass that extends `vlt.extraction.base.ExtractionConfig`.
 
-Return an `sltk.extraction.base.ExtractionResult` (`poses`, `metadata`,
+Return an `vlt.extraction.base.ExtractionResult` (`poses`, `metadata`,
 `num_frames`, `num_detections`, `fps`, `errors`). Use the base helpers
 `decode_video_frames` / `read_video_frames` / `get_video_info` to read video and
-`self.save_results(...)` (or `sltk.io.h5.save_poses_h5`) to write H5.
+`self.save_results(...)` (or `vlt.io.h5.save_poses_h5`) to write H5.
 
 ```python
-# sltk/extraction/mymodel.py
+# vlt/extraction/mymodel.py
 from dataclasses import dataclass
-from sltk.extraction.base import ExtractionConfig, ExtractionResult, PoseExtractor
+from vlt.extraction.base import ExtractionConfig, ExtractionResult, PoseExtractor
 
 @dataclass
 class MyModelConfig(ExtractionConfig):
@@ -91,7 +91,7 @@ class MyModelExtractor(PoseExtractor):
         return "mymodel"  # the data.formats id this writes
 
     def load_model(self, **kwargs) -> None:
-        from sltk.extraction.mymodel_deps import build_model  # lazy heavy import
+        from vlt.extraction.mymodel_deps import build_model  # lazy heavy import
         self._model = build_model(self.config.device)
         self._initialized = True
 
@@ -102,15 +102,15 @@ class MyModelExtractor(PoseExtractor):
         ...
 ```
 
-Then register it in `sltk/extraction/registry.py`. **`register_extractor` is a
+Then register it in `vlt/extraction/registry.py`. **`register_extractor` is a
 function call, not a class decorator** — it takes *string* import-coordinates so
 the registry can list/resolve backends without importing torch:
 
 ```python
-# sltk/extraction/registry.py (next to the existing register_extractor(...) calls)
+# vlt/extraction/registry.py (next to the existing register_extractor(...) calls)
 register_extractor(
     "mymodel",
-    module="sltk.extraction.mymodel",
+    module="vlt.extraction.mymodel",
     extractor_class="MyModelExtractor",
     config_class="MyModelConfig",
 )
@@ -122,9 +122,9 @@ name appears in `list_extractors()`.
 If you add a new on-disk format, also register it under
 [New pose format](#new-pose-format).
 
-**Canonical example:** `sltk/extraction/teaser.py` (FLAME face) — a self-contained
+**Canonical example:** `vlt/extraction/teaser.py` (FLAME face) — a self-contained
 wrapper with a config dataclass, `_save_*_results`, and `_to_pose_sequence`.
-`sltk/extraction/mediapipe.py` is the simplest (CPU-only) reference.
+`vlt/extraction/mediapipe.py` is the simplest (CPU-only) reference.
 
 ---
 
@@ -134,14 +134,14 @@ Add a loader for a sign-language dataset that yields `Sample` objects.
 
 **Files to touch**
 
-1. `sltk/data/datasets/<name>.py` — the `BaseDataset` subclass.
-2. `sltk/data/datasets/__init__.py` — import it, add it to the `DATASETS` registry
+1. `vlt/data/datasets/<name>.py` — the `BaseDataset` subclass.
+2. `vlt/data/datasets/__init__.py` — import it, add it to the `DATASETS` registry
    dict (and `LANGUAGE_DATASETS` for the relevant sign language), and add it to
    `__all__`.
 
 **Base class / registry**
 
-Subclass `sltk.data.datasets.base.BaseDataset` (an `ABC`). Set the class
+Subclass `vlt.data.datasets.base.BaseDataset` (an `ABC`). Set the class
 attributes `NAME`, `TASKS`, `LANGUAGES`, `CITATION`, and implement the two
 abstract methods:
 
@@ -156,8 +156,8 @@ Registration is a dict entry (the dataset "registry" is the `DATASETS` map used
 by `get_dataset()` / `list_datasets()`):
 
 ```python
-# sltk/data/datasets/__init__.py
-from sltk.data.datasets.mydataset import MyDataset
+# vlt/data/datasets/__init__.py
+from vlt.data.datasets.mydataset import MyDataset
 DATASETS = {
     ...,
     "mydataset": MyDataset,
@@ -167,8 +167,8 @@ LANGUAGE_DATASETS = {
 }
 ```
 
-**Canonical example:** `sltk/data/datasets/wlasl.py` (isolated-sign loader) and
-`sltk/data/datasets/bslcp.py` (continuous, ELAN-backed). Both subclass
+**Canonical example:** `vlt/data/datasets/wlasl.py` (isolated-sign loader) and
+`vlt/data/datasets/bslcp.py` (continuous, ELAN-backed). Both subclass
 `BaseDataset` and are wired into `DATASETS`.
 
 ---
@@ -180,15 +180,15 @@ segmentation.
 
 **Files to touch**
 
-1. `sltk/metrics/{translation,production,segmentation}.py` — add the metric
+1. `vlt/metrics/{translation,production,segmentation}.py` — add the metric
    function to the appropriate module.
-2. `sltk/metrics/registry.py` — add scale metadata to `METRIC_INFO` (`scale`,
+2. `vlt/metrics/registry.py` — add scale metadata to `METRIC_INFO` (`scale`,
    `higher_is_better`) so cheat-sheets and `get_metric_info()` can interpret it.
 3. The module's `__all__` and the aggregate `__all__` in
-   `sltk/metrics/__init__.py`.
+   `vlt/metrics/__init__.py`.
 4. The relevant high-level wrapper so the metric is selectable by key (see the
    important caveat below).
-5. `sltk/cli/commands/evaluate.py` — add the key to the `evaluate` subcommand's
+5. `vlt/cli/commands/evaluate.py` — add the key to the `evaluate` subcommand's
    accepted metric names if it should be CLI-selectable.
 
 **Pattern**
@@ -206,8 +206,8 @@ with the live `@register_metric(name, kind)` decorator (`kind` is
   `boundary_f1`, `segment_iou`).
 
 ```python
-# sltk/metrics/translation.py
-from sltk.metrics.registry import register_metric
+# vlt/metrics/translation.py
+from vlt.metrics.registry import register_metric
 
 @register_metric("mynew", "translation")   # kind: "translation" | "production"
 def mynew_score(predictions: list[str], references: list[str]) -> float:
@@ -230,15 +230,15 @@ def mynew_score(predictions: list[str], references: list[str]) -> float:
     `@register_metric` alone does **not** make a metric selectable through the
     high-level `translation_metrics(metrics=["mynew"])` wrapper. That wrapper
     validates and dispatches against a *hard-coded* tuple,
-    `_TRANSLATION_DISPATCH_ORDER` in `sltk/metrics/translation.py` — so you must
+    `_TRANSLATION_DISPATCH_ORDER` in `vlt/metrics/translation.py` — so you must
     also add `"mynew"` to that tuple. `production_metrics` works the same way.
     **Segmentation metrics are not registry-backed at all** — there is no
     `@register_metric` for them; wire a new one through the `segmentation_metrics`
     wrapper and `__all__` only.
 
-**Canonical example:** `sltk/metrics/translation.py:chrf_score`
+**Canonical example:** `vlt/metrics/translation.py:chrf_score`
 (`@register_metric("chrf", "translation")`, listed in `_TRANSLATION_DISPATCH_ORDER`,
-and exported from `__all__`). `sltk/metrics/production.py:mpjpe` is the canonical
+and exported from `__all__`). `vlt/metrics/production.py:mpjpe` is the canonical
 pose-metric example.
 
 ---
@@ -250,12 +250,12 @@ Add support for a new on-disk pose format (a new way to load/save a
 
 **Files to touch**
 
-- `sltk/data/formats.py` — add a format handler class decorated with
+- `vlt/data/formats.py` — add a format handler class decorated with
   `@register_format`. This is the canonical, already-working registry.
 
 **Decorator**
 
-Use `sltk.data.formats.register_format(name, **info)`. Decorate a class exposing
+Use `vlt.data.formats.register_format(name, **info)`. Decorate a class exposing
 static `load(path, fps, **kwargs) -> PoseSequence` and/or
 `save(poses, path, **kwargs)` methods. The decorator registers `load` into
 `_FORMAT_LOADERS`, `save` into `_FORMAT_SAVERS`, and `**info` (e.g.
@@ -263,7 +263,7 @@ static `load(path, fps, **kwargs) -> PoseSequence` and/or
 `list_formats()`).
 
 ```python
-# sltk/data/formats.py
+# vlt/data/formats.py
 @register_format("myformat", num_keypoints=21, keypoint_type="hand",
                  description="My custom hand format")
 class MyFormat:
@@ -282,7 +282,7 @@ Once registered, `load_poses(path, format="myformat", fps=...)`,
 automatically. If your format shares a keypoint layout with an existing family,
 add it to the `_FAMILY` map in `convert_poses` so relabelling conversions work.
 
-**Canonical example:** `sltk/data/formats.py:WiLoRFormat` (the sparse-to-dense H5
+**Canonical example:** `vlt/data/formats.py:WiLoRFormat` (the sparse-to-dense H5
 densification reference), with `SMPLXFormat` and `MediaPipeFormat` alongside it.
 
 ---
@@ -296,33 +296,33 @@ data, emitted as `NMSEvent`s on its own ELAN tier).
     Most additions are a new **per-signal** detector (blink, nod, mouth, …) that
     plugs into the existing `"teaser"` backend — that's the recipe below, using
     the `@register_detector` decorator registry in
-    `sltk/nms/detectors/registry.py`. A whole new detection **backend** (a
+    `vlt/nms/detectors/registry.py`. A whole new detection **backend** (a
     different model/pipeline that produces events) is the higher level: subclass
-    `sltk.nms.base.BaseNMSDetector` + an `NMSConfig`, then
+    `vlt.nms.base.BaseNMSDetector` + an `NMSConfig`, then
     `register_nms_detector("name", module=…, detector_class=…, config_class=…)`
-    in `sltk/nms/registry.py`, and resolve via `get_nms_detector("name")` —
+    in `vlt/nms/registry.py`, and resolve via `get_nms_detector("name")` —
     exactly the extractor/segmenter shape.
 
 **Files to touch (new per-signal detector)**
 
-1. `sltk/nms/detectors/<name>.py` — the `detect_<name>(...)` function that returns
+1. `vlt/nms/detectors/<name>.py` — the `detect_<name>(...)` function that returns
    `list[NMSEvent]` (or add to an existing module, e.g. `head.py`, `mouth.py`,
    `eyes.py`).
-2. `sltk/nms/detectors/registry.py` — wrap it in a `run(ctx, events)` callable and
+2. `vlt/nms/detectors/registry.py` — wrap it in a `run(ctx, events)` callable and
    register that with `@register_detector(name, requires=(...))`.
-3. `sltk/nms/constants.py` — add the detector name to the `ALL_DETECTORS` set, and
+3. `vlt/nms/constants.py` — add the detector name to the `ALL_DETECTORS` set, and
    any tunable defaults to `THRESHOLD_DEFAULTS`.
-4. `sltk/nms/detectors/__init__.py` — re-export the new `detect_<name>` function.
-5. `sltk/nms/detectors/pipeline.py` — only if the detector needs a *new signal*:
-   add it to the `ctx` dict built in `detect_all_nms`. And `sltk/nms/teaser_detector.py`
+4. `vlt/nms/detectors/__init__.py` — re-export the new `detect_<name>` function.
+5. `vlt/nms/detectors/pipeline.py` — only if the detector needs a *new signal*:
+   add it to the `ctx` dict built in `detect_all_nms`. And `vlt/nms/teaser_detector.py`
    only if that signal must be loaded from the H5 (gaze, e.g., loads NLF eye pose).
 
 **Pattern**
 
 Each per-signal detector is a `detect_<name>(...)` function returning
-`list[NMSEvent]` (`sltk.nms.models.NMSEvent`) tagged with its ELAN `tier`/`label`.
+`list[NMSEvent]` (`vlt.nms.models.NMSEvent`) tagged with its ELAN `tier`/`label`.
 It is wired into the pipeline through the **declarative registry**
-(`sltk/nms/detectors/registry.py`): `@register_detector(name, requires=(...))`
+(`vlt/nms/detectors/registry.py`): `@register_detector(name, requires=(...))`
 appends a `DetectorSpec(name, requires, run)` to `DETECTOR_REGISTRY`. The
 orchestrator `detect_all_nms` iterates that registry, **skips specs whose
 `requires` context signals are `None` or were not requested**, and invokes each
@@ -332,7 +332,7 @@ selecting detectors via `NMSConfig.detectors` (`{"all"}` expands to
 `ALL_DETECTORS`).
 
 ```python
-# sltk/nms/detectors/mysignal.py
+# vlt/nms/detectors/mysignal.py
 from ..models import NMSEvent
 
 def detect_mysignal(signal, successful_frames, valid, segments, *,
@@ -343,7 +343,7 @@ def detect_mysignal(signal, successful_frames, valid, segments, *,
 ```
 
 ```python
-# sltk/nms/detectors/registry.py
+# vlt/nms/detectors/registry.py
 @register_detector("mysignal", requires=("expression",))
 def _run_mysignal(ctx: dict, events: list) -> None:
     events.extend(detect_mysignal(
@@ -352,37 +352,37 @@ def _run_mysignal(ctx: dict, events: list) -> None:
     ))
 ```
 
-**Canonical example:** `sltk/nms/detectors/registry.py:_run_mouth`
+**Canonical example:** `vlt/nms/detectors/registry.py:_run_mouth`
 (`@register_detector("mouth", requires=("expression",))`) calling
 `detect_mouth_open` / `detect_lip_activity` from `mouth.py`, with the name listed
-in `ALL_DETECTORS` (`sltk/nms/constants.py`).
+in `ALL_DETECTORS` (`vlt/nms/constants.py`).
 
 ---
 
 ## New annotation converter
 
-Add a converter from a raw third-party annotation format to SLTK's unified
+Add a converter from a raw third-party annotation format to VLT's unified
 annotation JSON.
 
 **Files to touch**
 
-- `sltk/io/converters.py` — add a converter function decorated with
+- `vlt/io/converters.py` — add a converter function decorated with
   `@register_converter`. This is the canonical, already-working registry.
-- `sltk/io/__init__.py` — add the function to `__all__` if it should be importable
-  from `sltk.io`.
+- `vlt/io/__init__.py` — add the function to `__all__` if it should be importable
+  from `vlt.io`.
 
 **Decorator**
 
-Use `sltk.io.converters.register_converter(name)`. The decorated function reads
+Use `vlt.io.converters.register_converter(name)`. The decorated function reads
 the raw format, builds `Segment` / `SegmentList` / `Sample` objects, and writes
 the unified annotation with `write_unified_annotation`. Registration makes the
 converter discoverable via `get_converter(name)` / `list_converters()`.
 
 ```python
-# sltk/io/converters.py
+# vlt/io/converters.py
 @register_converter("myformat")
 def convert_myformat(input_path, output_path, dataset, **kwargs):
-    """Convert MyFormat annotations to SLTK unified format.
+    """Convert MyFormat annotations to VLT unified format.
 
     Returns:
         Path to the written unified annotation JSON.
@@ -392,9 +392,9 @@ def convert_myformat(input_path, output_path, dataset, **kwargs):
     return write_unified_annotation(sample, output_path, source_format="myformat")
 ```
 
-**Canonical example:** `sltk/io/converters.py:convert_elan` (ELAN `.eaf` →
+**Canonical example:** `vlt/io/converters.py:convert_elan` (ELAN `.eaf` →
 unified) and `convert_wlasl_json`, both registered with `@register_converter` and
-exported from `sltk/io/__init__.py`.
+exported from `vlt/io/__init__.py`.
 
 ---
 
@@ -411,15 +411,15 @@ a new checkpoint of the *same* architecture, just point its config at it (the
 gloss-head size is auto-derived from the checkpoint):
 
 ```python
-from sltk.segmentation import get_segmenter, TransformerSegmenterConfig
+from vlt.segmentation import get_segmenter, TransformerSegmenterConfig
 seg = get_segmenter("transformer",
                     config=TransformerSegmenterConfig(checkpoint_path="my.ckpt"))
 seg.run_h5("hands.h5")                       # cached per (name, full config)
-# or: export SLTK_SEGMENTOR_CHECKPOINT=/path/to/my.ckpt   (used when checkpoint_path is None)
+# or: export VLT_SEGMENTOR_CHECKPOINT=/path/to/my.ckpt   (used when checkpoint_path is None)
 ```
 
 **(B) A brand-new boundary model — a new backend.** Subclass
-`sltk.segmentation.base.BaseSegmenter` + a `SegmenterConfig` subclass, then
+`vlt.segmentation.base.BaseSegmenter` + a `SegmenterConfig` subclass, then
 register it. The base provides `load_features`, `run_h5`, and the
 context-manager lifecycle; you implement the four abstract members. `predict`
 must return a 1-D per-frame **BIO** label tensor (`0=OUT, 1=IN, 2=BEGIN`); the
@@ -427,11 +427,11 @@ model-agnostic downstream layer (`postprocess.py` / `output.py`) gives you
 JSON/ELAN/PT export for free.
 
 ```python
-# sltk/segmentation/mysegmenter.py
+# vlt/segmentation/mysegmenter.py
 from dataclasses import dataclass
 import torch
-from sltk.segmentation.base import BaseSegmenter, InputSpec, SegmenterConfig
-from sltk.segmentation.postprocess import label_fixes
+from vlt.segmentation.base import BaseSegmenter, InputSpec, SegmenterConfig
+from vlt.segmentation.postprocess import label_fixes
 
 @dataclass
 class MySegmenterConfig(SegmenterConfig):
@@ -460,10 +460,10 @@ class MySegmenter(BaseSegmenter):
 Then register it lazily (string coordinates, no torch import at registration):
 
 ```python
-# sltk/segmentation/registry.py (next to the existing register_segmenter(...) call)
+# vlt/segmentation/registry.py (next to the existing register_segmenter(...) call)
 register_segmenter(
     "mysegmenter",
-    module="sltk.segmentation.mysegmenter",
+    module="vlt.segmentation.mysegmenter",
     segmenter_class="MySegmenter",
     config_class="MySegmenterConfig",
 )
@@ -476,15 +476,15 @@ appears in `list_segmenters()`. The default 192-dim feature contract
 different inputs, set a different `input_spec.source_format` and override
 `load_features` to produce `(T, D)`.
 
-**Files to touch:** `sltk/segmentation/<name>.py` (your `BaseSegmenter` subclass +
-config), `sltk/segmentation/registry.py` (the `register_segmenter(...)` call);
-reuse `postprocess.py` + `output.py` unchanged; `sltk/cli/commands/segment.py` /
+**Files to touch:** `vlt/segmentation/<name>.py` (your `BaseSegmenter` subclass +
+config), `vlt/segmentation/registry.py` (the `register_segmenter(...)` call);
+reuse `postprocess.py` + `output.py` unchanged; `vlt/cli/commands/segment.py` /
 `--segmenter` choices if CLI-exposed.
 
-**Canonical example:** `sltk/segmentation/transformer_segmenter.py`
+**Canonical example:** `vlt/segmentation/transformer_segmenter.py`
 (`TransformerSegmenter` / `TransformerSegmenterConfig`, registered in
 `registry.py`) and the shared contract in `postprocess.extract_segments` /
-`output.save_predictions`. **Hands-on:** `notebooks/10_extending_sltk.ipynb` §1.
+`output.save_predictions`. **Hands-on:** `notebooks/10_extending_vlt.ipynb` §1.
 
 ---
 
@@ -498,14 +498,14 @@ by name and resolved through the cached `get_index_detector(name, language=...)`
 accessor. The default (and only built-in) backend is `"ipn"` (`IndexDetector`,
 the Index Proposal Network).
 
-**Files to touch:** `sltk/indexing/<name>.py` (your detector + config), plus a
-`register_index_detector(...)` call in `sltk/indexing/registry.py`.
+**Files to touch:** `vlt/indexing/<name>.py` (your detector + config), plus a
+`register_index_detector(...)` call in `vlt/indexing/registry.py`.
 
 ```python
-# sltk/indexing/registry.py (next to the existing register_index_detector(...) call)
+# vlt/indexing/registry.py (next to the existing register_index_detector(...) call)
 register_index_detector(
     "mymodel",
-    module="sltk.indexing.mymodel",
+    module="vlt.indexing.mymodel",
     detector_class="MyIndexDetector",
     config_class="MyIndexDetectorConfig",
 )
@@ -515,13 +515,13 @@ register_index_detector(
 builds its config, and calls `MyIndexDetector.from_pretrained(weights_path,
 device=..., threshold=...)`, caching the loaded instance.
 
-**Canonical example:** `sltk/indexing/detector.py` (`IndexDetector`, ported
+**Canonical example:** `vlt/indexing/detector.py` (`IndexDetector`, ported
 from the standalone `ipn` package with only imports and formatting changed,
-plus the SLTK-specific `predict_segments` — it satisfies
+plus the VLT-specific `predict_segments` — it satisfies
 `BaseIndexDetector`'s contract (`predict` / `predict_batch` / `predict_proba` /
 `predict_proba_batch` / `preprocess` / `trained_on` / `threshold`) by duck
 typing rather than subclassing, so its public API stays identical to the
-original package) and `sltk/indexing/base.py` (`IndexDetectorConfig`,
+original package) and `vlt/indexing/base.py` (`IndexDetectorConfig`,
 `resolve_index_weights_dir`).
 
 ---
@@ -535,16 +535,16 @@ against a dictionary using an embedder. Both use the registry shape — a base
 class + a config + a lazy registry + a cached `get_*()` accessor.
 
 **(A) A new embedder backend.** Subclass
-`sltk.embedding.base.BaseVideoEmbedder` + a config, then register it. The
+`vlt.embedding.base.BaseVideoEmbedder` + a config, then register it. The
 embedder owns the heavy model and exposes both the duck-typed contract
 `SimilaritySearch` needs (`embed_video` / `embed_frames` / `is_loaded` /
 `embedding_dim`) and the windowed contract a spotter consumes (`embed_windows` /
 `embed_segment_crops`).
 
 ```python
-# sltk/embedding/myembedder.py
+# vlt/embedding/myembedder.py
 from dataclasses import dataclass
-from sltk.embedding.base import BaseVideoEmbedder
+from vlt.embedding.base import BaseVideoEmbedder
 
 @dataclass
 class MyEmbedderConfig:
@@ -560,10 +560,10 @@ class MyEmbedder(BaseVideoEmbedder):
 ```
 
 ```python
-# sltk/embedding/registry.py
+# vlt/embedding/registry.py
 register_embedder(
     "myembedder",
-    module="sltk.embedding.myembedder",
+    module="vlt.embedding.myembedder",
     embedder_class="MyEmbedder",
     config_class="MyEmbedderConfig",
 )
@@ -575,20 +575,20 @@ index is `EmbeddingStore` (HDF5 cosine store) and the kernel is
 `compute_cosine_similarity` / `compute_cosine_distance_matrix` — swap either
 independently.
 
-**(B) A new spotter backend.** Subclass `sltk.embedding.base.BaseSpotter` (it
+**(B) A new spotter backend.** Subclass `vlt.embedding.base.BaseSpotter` (it
 consumes a `BaseVideoEmbedder`) and `register_spotter(...)`; resolve via
 `get_spotter("myspotter", embedder="signrep")`. The reference backend is
 `"signrep"` for both embedder and spotter; the reference embedder is
 checkpoint-swappable via `get_embedder("signrep", checkpoint=...)` or
-`SLTK_SIGNREP_CHECKPOINT`.
+`VLT_SIGNREP_CHECKPOINT`.
 
 ```python
-# sltk/embedding/registry.py
-register_spotter("myspotter", module="sltk.embedding.myspotter", spotter_class="MySpotter")
+# vlt/embedding/registry.py
+register_spotter("myspotter", module="vlt.embedding.myspotter", spotter_class="MySpotter")
 ```
 
 **(C) A new pooling strategy — append to a dict.** Two registries in
-`sltk/embedding/spotting_core.py` (re-exported from `sltk.embedding`):
+`vlt/embedding/spotting_core.py` (re-exported from `vlt.embedding`):
 `POOLING_METHODS` pools a dictionary clip's windows into one vector
 (`(features, active_probs=None, **kw) -> vector`, consumed by
 `extract_dictionary`); `SEGMENT_POOLING` pools a query segment's per-window
@@ -596,14 +596,14 @@ similarities (`(sims) -> per-entry scores`, consumed when matching). Define a
 function and insert it.
 
 ```python
-from sltk.embedding import POOLING_METHODS, SEGMENT_POOLING
+from vlt.embedding import POOLING_METHODS, SEGMENT_POOLING
 POOLING_METHODS["my_pool"] = lambda features, active_probs=None, **kw: features.mean(0)
 SEGMENT_POOLING["my_seg"] = lambda sims: sims.median(dim=0).values
 ```
 
-**Files to touch:** a new embedder/spotter class under `sltk/embedding/` +
-`sltk/embedding/registry.py` (`register_embedder` / `register_spotter`);
-`sltk/embedding/spotting_core.py` for new pooling; `sltk/embedding/__init__.py`
+**Files to touch:** a new embedder/spotter class under `vlt/embedding/` +
+`vlt/embedding/registry.py` (`register_embedder` / `register_spotter`);
+`vlt/embedding/spotting_core.py` for new pooling; `vlt/embedding/__init__.py`
 `__all__`/`__getattr__` if public.
 
 `get_spotter(name)` uses the embedder registered under the same name (or
@@ -614,12 +614,12 @@ reads the window length and vector size from its embedder, so a new model can
 often reuse it and override only `extract_dictionary`, as `SignMatchSpotter`
 does.
 
-**Canonical example:** `sltk/embedding/pipeline.py:SignRepVideoEmbedder` /
+**Canonical example:** `vlt/embedding/pipeline.py:SignRepVideoEmbedder` /
 `SignRepSpotter` (reference backends, registered in `registry.py`);
-`sltk/embedding/signmatch/` (a second backend with its own dictionary head),
-`sltk/embedding/similarity.py:SimilaritySearch` (consumes any
+`vlt/embedding/signmatch/` (a second backend with its own dictionary head),
+`vlt/embedding/similarity.py:SimilaritySearch` (consumes any
 `BaseVideoEmbedder`), and the `pool_*` / `segment_pool_*` functions. **Hands-on:**
-`notebooks/10_extending_sltk.ipynb` §2.
+`notebooks/10_extending_vlt.ipynb` §2.
 
 ---
 
@@ -627,36 +627,36 @@ does.
 
 Add a 2D skeleton overlay for a new pose format.
 
-There is no registry — `sltk/visualization/frames/overlay.py:_draw_detections`
+There is no registry — `vlt/visualization/frames/overlay.py:_draw_detections`
 dispatches on `viz_type` (wilor / nlf / teaser / mediapipe / rtmpose) to a
-`draw_<fmt>(frame, ...)` in `sltk/visualization/skeleton.py`, which draws using a
+`draw_<fmt>(frame, ...)` in `vlt/visualization/skeleton.py`, which draws using a
 module-level `<FMT>_CONNECTIONS` edge list.
 
 **Files to touch:**
 
-1. `sltk/visualization/skeleton.py` — add `draw_<fmt>(frame, kpts, ...)` and a
+1. `vlt/visualization/skeleton.py` — add `draw_<fmt>(frame, kpts, ...)` and a
    `<FMT>_CONNECTIONS` edge list; export `draw_<fmt>` in
-   `sltk/visualization/__init__.py` `__all__`.
-2. `sltk/visualization/frames/overlay.py` — add an `elif viz_type == "<fmt>":`
+   `vlt/visualization/__init__.py` `__all__`.
+2. `vlt/visualization/frames/overlay.py` — add an `elif viz_type == "<fmt>":`
    branch in `_draw_detections` and a `_get_<fmt>_frame` per-frame extractor.
-3. `sltk/visualization/frames/_common.py:parse_viz_spec` — only if a new spec
+3. `vlt/visualization/frames/_common.py:parse_viz_spec` — only if a new spec
    keyword is needed.
 
-**Canonical example:** `sltk/visualization/skeleton.py:draw_wilor_hands` (+
+**Canonical example:** `vlt/visualization/skeleton.py:draw_wilor_hands` (+
 `HAND_CONNECTIONS`) wired in `overlay.py:_draw_detections` under `viz_type == "wilor"`.
 
 ---
 
 ## New CLI subcommand
 
-Add a `sltk <command>`.
+Add a `vlt <command>`.
 
-Commands are defined per-topic in `sltk/cli/commands/*.py` and attached to the
-Click group with `main.add_command(...)` in `sltk/cli/main.py`. There is **no
+Commands are defined per-topic in `vlt/cli/commands/*.py` and attached to the
+Click group with `main.add_command(...)` in `vlt/cli/main.py`. There is **no
 auto-discovery** — you import and add it.
 
 ```python
-# sltk/cli/commands/hello.py
+# vlt/cli/commands/hello.py
 import click
 
 @click.command()
@@ -665,18 +665,18 @@ def hello(name):
     """Say hello."""
     click.echo(f"Hello {name}")
 
-# sltk/cli/commands/__init__.py  -> export `hello`
-# sltk/cli/main.py
-from sltk.cli.commands.hello import hello
+# vlt/cli/commands/__init__.py  -> export `hello`
+# vlt/cli/main.py
+from vlt.cli.commands.hello import hello
 main.add_command(hello)
 ```
 
-**Files to touch:** `sltk/cli/commands/<topic>.py`,
-`sltk/cli/commands/__init__.py`, `sltk/cli/main.py`. The entry point is
-`sltk = "sltk.cli.main:main"` in `pyproject.toml`.
+**Files to touch:** `vlt/cli/commands/<topic>.py`,
+`vlt/cli/commands/__init__.py`, `vlt/cli/main.py`. The entry point is
+`vlt = "vlt.cli.main:main"` in `pyproject.toml`.
 
-**Canonical example:** `sltk/cli/commands/segment.py` (the `segment` and `spot`
-commands), wired in `sltk/cli/main.py`.
+**Canonical example:** `vlt/cli/commands/segment.py` (the `segment` and `spot`
+commands), wired in `vlt/cli/main.py`.
 
 ---
 
@@ -691,7 +691,7 @@ commands), wired in `sltk/cli/main.py`.
 - [ ] Add it to the relevant `__all__` (and `DATASETS` / `EXTRACTOR_BACKENDS` /
       `ALL_DETECTORS` / `_TRANSLATION_DISPATCH_ORDER` / `METRIC_INFO` as applicable).
 - [ ] A targeted test next to the existing examples (see `tests/`).
-- [ ] `black sltk/ && ruff check sltk/ && mypy sltk/` pass (vendored `*_deps` are
+- [ ] `black vlt/ && ruff check vlt/ && mypy vlt/` pass (vendored `*_deps` are
       excluded).
 - [ ] For a runnable walkthrough of any recipe, mirror
-      `notebooks/10_extending_sltk.ipynb`.
+      `notebooks/10_extending_vlt.ipynb`.

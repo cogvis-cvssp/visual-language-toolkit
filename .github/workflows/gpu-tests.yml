@@ -7,7 +7,7 @@
 # and none of the downloaded model weights these tests need, so they cannot run
 # here. See test.yml for the default tier.
 #
-# Set the SLTK_TEST_*_ROOT variables on the runner to point at the datasets
+# Set the VLT_TEST_*_ROOT variables on the runner to point at the datasets
 # (see tests/integration/conftest.py).
 #
 # To enable: register a self-hosted runner with labels [self-hosted, gpu] that

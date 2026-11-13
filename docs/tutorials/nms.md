@@ -20,8 +20,8 @@ Each detector analyzes a specific subset of FLAME parameters and produces tempor
 You need a TEASER H5 file. Optionally, an NLF H5 file for gaze detection:
 
 ```python
-from sltk.extraction.teaser import TeaserExtractor
-from sltk.extraction.nlf import NLFExtractor
+from vlt.extraction.teaser import TeaserExtractor
+from vlt.extraction.nlf import NLFExtractor
 
 with TeaserExtractor() as ext:
     ext.load_model()
@@ -36,7 +36,7 @@ with NLFExtractor() as ext:
 ## Quick Start
 
 ```python
-from sltk.nms import get_nms_detector, NMSConfig
+from vlt.nms import get_nms_detector, NMSConfig
 
 # Build a detector backend (cached) with its config
 det = get_nms_detector("teaser", config=NMSConfig(
@@ -78,7 +78,7 @@ det.export(
 ### Running Specific Detectors
 
 ```python
-from sltk.nms import get_nms_detector, NMSConfig
+from vlt.nms import get_nms_detector, NMSConfig
 
 # Only blinks and head movements
 det = get_nms_detector("teaser", config=NMSConfig(
@@ -134,7 +134,7 @@ print(f"Usable time: {quality.usable_time_sec:.1f}s")
 ### Blink Parameters
 
 ```python
-from sltk.nms import get_nms_detector, NMSConfig
+from vlt.nms import get_nms_detector, NMSConfig
 
 det = get_nms_detector("teaser", config=NMSConfig(
     detectors={"blink"},
@@ -154,8 +154,8 @@ blinks, nms_events, quality = det.detect("video_teaser.h5")
 Override default thresholds for specific detectors:
 
 ```python
-from sltk.nms import get_nms_detector, NMSConfig
-from sltk.nms.constants import THRESHOLD_DEFAULTS
+from vlt.nms import get_nms_detector, NMSConfig
+from vlt.nms.constants import THRESHOLD_DEFAULTS
 
 # See defaults
 print(THRESHOLD_DEFAULTS)
@@ -257,8 +257,8 @@ paths = det.export(
 Instead of creating a separate NMS ELAN file, add NMS tiers to an ELAN file that already has segmentation or gloss tiers:
 
 ```python
-from sltk.io.elan_roundtrip import ElanDocument
-from sltk.nms import get_nms_detector, NMSConfig
+from vlt.io.elan_roundtrip import ElanDocument
+from vlt.nms import get_nms_detector, NMSConfig
 
 det = get_nms_detector("teaser", config=NMSConfig(detectors={"all"}))
 blinks, nms_events, quality = det.detect("video_teaser.h5")
@@ -288,7 +288,7 @@ doc.save()  # preserves all original tiers and XML structure
 
 ```python
 from pathlib import Path
-from sltk.nms import get_nms_detector, NMSConfig
+from vlt.nms import get_nms_detector, NMSConfig
 
 teaser_dir = Path("poses/")
 output_dir = Path("nms/")

@@ -15,7 +15,7 @@ class TestNLFInferenceFailures:
 
     @staticmethod
     def _processor(detect):
-        from sltk.extraction.nlf_deps.nlf_processor import NLFProcessorOptimized
+        from vlt.extraction.nlf_deps.nlf_processor import NLFProcessorOptimized
 
         # no model download: only nlf_model is used
         processor = object.__new__(NLFProcessorOptimized)

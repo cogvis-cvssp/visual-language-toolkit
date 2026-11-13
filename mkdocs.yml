@@ -1,9 +1,9 @@
-site_name: SLTK — Sign Language Toolkit
+site_name: VLT — Visual Language Toolkit
 site_description: A Python library for sign language video processing — from raw video to rich, multi-tier ELAN annotation files.
-site_author: Ed Fish
-site_url: https://sign-language-toolkit.readthedocs.io/
-repo_url: https://github.com/ed-fish/Sign-Language-Toolkit
-repo_name: Sign-Language-Toolkit
+site_author: VLT contributors
+site_url: https://visual-language-toolkit.readthedocs.io/
+repo_url: https://github.com/cogvis-cvssp/visual-language-toolkit
+repo_name: visual-language-toolkit
 
 theme:
   name: material
@@ -102,11 +102,11 @@ nav:
     - Overview: datasets/overview.md
   - Development:
     - Contributing: contributing.md
-    - Extending SLTK: extending.md
+    - Extending VLT: extending.md
 
 extra:
   social:
     - icon: fontawesome/brands/github
-      link: https://github.com/ed-fish/Sign-Language-Toolkit
+      link: https://github.com/cogvis-cvssp/visual-language-toolkit
     - icon: fontawesome/brands/python
-      link: https://pypi.org/project/signlangtk/
+      link: https://pypi.org/project/visual-language-toolkit/

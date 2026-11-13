@@ -1,4 +1,4 @@
-"""Tests for the SignMatch backend (sltk.embedding.signmatch).
+"""Tests for the SignMatch backend (vlt.embedding.signmatch).
 
 Covers:
 - Windowing: dictionary frame sampling, edge padding, continuous streaming
@@ -44,12 +44,12 @@ def _write_video(path, num_frames, seed, size=64, fps=25):
 
 class TestWindowing:
     def test_dictionary_frames_every_second_inclusive(self):
-        from sltk.embedding.signmatch.video import dictionary_frame_indices
+        from vlt.embedding.signmatch.video import dictionary_frame_indices
 
         assert dictionary_frame_indices(3, 11).tolist() == [3, 5, 7, 9, 11]
 
     def test_dictionary_frames_capped_at_80(self):
-        from sltk.embedding.signmatch.video import dictionary_frame_indices
+        from vlt.embedding.signmatch.video import dictionary_frame_indices
 
         indices = dictionary_frame_indices(0, 999)
         assert len(indices) == 80
@@ -59,7 +59,7 @@ class TestWindowing:
         "num_frames, windows, left_pad", [(10, 1, 11), (32, 1, 0), (33, 2, 7), (48, 2, 0)]
     )
     def test_to_windows_pads_to_the_grid(self, num_frames, windows, left_pad):
-        from sltk.embedding.signmatch.video import to_windows
+        from vlt.embedding.signmatch.video import to_windows
 
         frames = torch.arange(num_frames, dtype=torch.float32)[:, None, None, None]
         frames = frames.expand(num_frames, 3, 2, 2)
@@ -69,7 +69,7 @@ class TestWindowing:
         assert out[0, 0, : left_pad + 1, 0, 0].eq(0).all()
 
     def test_continuous_spans_cover_the_video(self, tmp_path):
-        from sltk.embedding.signmatch.video import iter_continuous_windows
+        from vlt.embedding.signmatch.video import iter_continuous_windows
 
         path = _write_video(tmp_path / "v.mp4", 100, 0)
         blocks = list(iter_continuous_windows(path, block_frames=40))
@@ -79,14 +79,14 @@ class TestWindowing:
         assert blocks[0][0].shape[1:] == (3, 32, 224, 224)
 
     def test_continuous_frame_stride(self, tmp_path):
-        from sltk.embedding.signmatch.video import iter_continuous_windows
+        from vlt.embedding.signmatch.video import iter_continuous_windows
 
         path = _write_video(tmp_path / "v.mp4", 100, 0)
         spans = [s for _, block in iter_continuous_windows(path, frame_stride=2) for s in block]
         assert spans == [(0, 63), (32, 95)]  # 50 kept frames, windows in source frames
 
     def test_short_continuous_video_is_padded(self, tmp_path):
-        from sltk.embedding.signmatch.video import iter_continuous_windows
+        from vlt.embedding.signmatch.video import iter_continuous_windows
 
         path = _write_video(tmp_path / "v.mp4", 12, 0)
         (windows, spans), *rest = list(iter_continuous_windows(path))
@@ -101,7 +101,7 @@ class TestWindowing:
 
 class TestKeptSpan:
     def test_keeps_frames_whose_mean_score_passes(self):
-        from sltk.embedding.signmatch.trimming import kept_span
+        from vlt.embedding.signmatch.trimming import kept_span
 
         # 40 frames -> 25 stride-1 windows; windows 5..14 are active.
         scores = torch.zeros(25)
@@ -110,7 +110,7 @@ class TestKeptSpan:
         assert 0 < first < last < 39
 
     def test_no_activity_keeps_everything(self):
-        from sltk.embedding.signmatch.trimming import kept_span
+        from vlt.embedding.signmatch.trimming import kept_span
 
         assert kept_span(torch.zeros(25), 40) == (0, 39)
         assert kept_span(torch.empty(0), 10) == (0, 9)
@@ -118,14 +118,14 @@ class TestKeptSpan:
 
 class TestLocateEntries:
     def test_best_first_one_per_entry(self):
-        from sltk.embedding.spotting_core import locate_entries
+        from vlt.embedding.spotting_core import locate_entries
 
         scores = torch.tensor([[0.9, 0.1], [0.8, 0.7], [0.2, 0.6]])
         hits = locate_entries(scores, [0, 16, 32], top_k=5)
         assert [(w, e) for w, e, _ in hits] == [(0, 0), (1, 1)]
 
     def test_gap_and_per_entry(self):
-        from sltk.embedding.spotting_core import locate_entries
+        from vlt.embedding.spotting_core import locate_entries
 
         scores = torch.tensor([[0.9], [0.85], [0.8], [0.1]])
         starts = [0, 16, 64, 96]
@@ -133,14 +133,14 @@ class TestLocateEntries:
         assert [w for w, _, _ in hits] == [0, 2, 3]  # window 1 is too close to 0
 
     def test_zero_gap_keeps_neighbouring_windows(self):
-        from sltk.embedding.spotting_core import locate_entries
+        from vlt.embedding.spotting_core import locate_entries
 
         scores = torch.tensor([[0.9], [0.85]])
         hits = locate_entries(scores, [0, 16], top_k=5, per_entry=2, gap=0)
         assert [w for w, _, _ in hits] == [0, 1]
 
     def test_widens_the_search_when_a_few_entries_dominate(self):
-        from sltk.embedding.spotting_core import locate_entries
+        from vlt.embedding.spotting_core import locate_entries
 
         # Entry 0 outscores the rest in every one of 12,000 windows, filling the
         # initial 10,000-score slice; per_entry keeps one of those hits only.
@@ -153,12 +153,12 @@ class TestLocateEntries:
         assert sorted(e for _, e, _ in hits) == [0, 1, 2]
 
     def test_no_hits_requested(self):
-        from sltk.embedding.spotting_core import locate_entries
+        from vlt.embedding.spotting_core import locate_entries
 
         assert locate_entries(torch.tensor([[0.9]]), [0], top_k=0) == []
 
     def test_floor(self):
-        from sltk.embedding.spotting_core import locate_entries
+        from vlt.embedding.spotting_core import locate_entries
 
         scores = torch.tensor([[0.9], [0.3]])
         hits = locate_entries(scores, [0, 100], top_k=5, per_entry=2, floor=0.5)
@@ -173,7 +173,7 @@ class TestLocateEntries:
 @pytest.fixture(scope="module")
 def checkpoint(tmp_path_factory):
     """A random-weights SignMatch weights file (BiLSTM head)."""
-    from sltk.embedding.signmatch.model import SignMatchModel
+    from vlt.embedding.signmatch.model import SignMatchModel
 
     torch.manual_seed(0)
     path = tmp_path_factory.mktemp("signmatch") / "weights.pt"
@@ -183,14 +183,14 @@ def checkpoint(tmp_path_factory):
 
 class TestModel:
     def test_patch_embedding_reads_32_frames(self):
-        from sltk.embedding.signmatch.model import SignMatchModel
+        from vlt.embedding.signmatch.model import SignMatchModel
 
         proj = SignMatchModel().backbone.backbone.backbone.patch_embed.proj
         assert proj.kernel_size == (5, 7, 7) and proj.stride == (4, 4, 4)
 
     @pytest.mark.parametrize("head", ["bilstm", "lstm"])
     def test_load_detects_the_dictionary_head(self, tmp_path, head):
-        from sltk.embedding.signmatch.model import SignMatchModel, load_signmatch
+        from vlt.embedding.signmatch.model import SignMatchModel, load_signmatch
 
         path = tmp_path / "w.pt"
         torch.save({"model": SignMatchModel(dictionary_head=head).state_dict()}, path)
@@ -204,7 +204,7 @@ class TestModel:
         assert torch.allclose(dictionary.norm(dim=1), torch.ones(2, device=DEVICE))
 
     def test_rejects_an_incomplete_weights_file(self, tmp_path):
-        from sltk.embedding.signmatch.model import SignMatchModel, load_signmatch
+        from vlt.embedding.signmatch.model import SignMatchModel, load_signmatch
 
         state = SignMatchModel().state_dict()
         state.pop("backbone.fc.1.weight")
@@ -213,8 +213,8 @@ class TestModel:
             load_signmatch(tmp_path / "w.pt", "cpu")
 
     def test_spotter_rejects_another_embedder(self):
-        from sltk.embedding.signmatch import SignMatchSpotter
-        from sltk.exceptions import ValidationError
+        from vlt.embedding.signmatch import SignMatchSpotter
+        from vlt.exceptions import ValidationError
 
         class Other:
             name = "signrep"
@@ -223,8 +223,8 @@ class TestModel:
             SignMatchSpotter(embedder=Other())
 
     def test_aggregation_other_than_default_raises(self, checkpoint, tmp_path):
-        from sltk.embedding.signmatch import SignMatchConfig, SignMatchVideoEmbedder
-        from sltk.exceptions import ValidationError
+        from vlt.embedding.signmatch import SignMatchConfig, SignMatchVideoEmbedder
+        from vlt.exceptions import ValidationError
 
         embedder = SignMatchVideoEmbedder(SignMatchConfig(checkpoint_path=checkpoint))
         with pytest.raises(ValidationError, match="dictionary head"):
@@ -255,8 +255,8 @@ def videos(tmp_path_factory):
 
 @pytest.fixture(scope="module")
 def matcher(checkpoint, videos, tmp_path_factory):
-    from sltk.embedding import reset_embedders, reset_spotters
-    from sltk.embedding.signmatch import SignMatcher
+    from vlt.embedding import reset_embedders, reset_spotters
+    from vlt.embedding.signmatch import SignMatcher
 
     reset_embedders()
     reset_spotters()
@@ -286,7 +286,7 @@ class TestSignMatcher:
         assert [h.score for h in hits] == sorted((h.score for h in hits), reverse=True)
 
     def test_find_unknown_gloss(self, matcher, videos):
-        from sltk.exceptions import ValidationError
+        from vlt.exceptions import ValidationError
 
         with pytest.raises(ValidationError, match="ZEBRA"):
             matcher.find(videos[1], glosses=["ZEBRA"])
@@ -300,7 +300,7 @@ class TestSignMatcher:
         assert (tmp_path / "out.eaf").exists()
 
     def test_cached_dictionary_reloads(self, matcher, checkpoint):
-        from sltk.embedding.signmatch import SignMatcher
+        from vlt.embedding.signmatch import SignMatcher
 
         source = Path(matcher.dictionary.file_paths[0]).parent
         assert source.name == "dictionary"  # <cache_dir>/<folder name>/
@@ -308,8 +308,8 @@ class TestSignMatcher:
         assert torch.allclose(reloaded.dictionary.features, matcher.dictionary.features)
 
     def test_signrep_spotter_rejects_signmatch_dictionary(self, matcher):
-        from sltk.embedding.pipeline import SignRepSpotter, SignRepVideoEmbedder
-        from sltk.exceptions import ValidationError
+        from vlt.embedding.pipeline import SignRepSpotter, SignRepVideoEmbedder
+        from vlt.exceptions import ValidationError
 
         source = Path(matcher.dictionary.file_paths[0]).parent
         spotter = SignRepSpotter(SignRepVideoEmbedder())
@@ -338,8 +338,8 @@ class TestSignMatcher:
         assert len(calls) == 3
 
     def test_pt_dictionary_from_another_model_is_rejected(self, matcher, tmp_path):
-        from sltk.embedding.pipeline import SignRepSpotter, SignRepVideoEmbedder
-        from sltk.exceptions import ValidationError
+        from vlt.embedding.pipeline import SignRepSpotter, SignRepVideoEmbedder
+        from vlt.exceptions import ValidationError
 
         path = tmp_path / "dictionary.pt"
         torch.save(
@@ -350,7 +350,7 @@ class TestSignMatcher:
         assert len(matcher.spotter.load_dictionary([path])) == 1
 
     def test_spot_batch_rejects_features_of_another_dimension(self, matcher, videos, tmp_path):
-        from sltk.exceptions import ValidationError
+        from vlt.exceptions import ValidationError
 
         features = tmp_path / "features"
         features.mkdir()
@@ -363,7 +363,7 @@ class TestSignMatcher:
             matcher.spotter.spot_batch(features, videos[2], [videos[0]], tmp_path / "out.json")
 
     def test_clips_of_one_gloss_are_kept_unless_deduplicated(self, matcher, tmp_path):
-        from sltk.embedding.signmatch import SignMatcher
+        from vlt.embedding.signmatch import SignMatcher
 
         folder = tmp_path / "variants"
         folder.mkdir()
@@ -377,12 +377,12 @@ class TestSignMatcher:
             [folder], deduplicate=True, checkpoint_path=checkpoint
         )
         assert deduplicated.dictionary.filenames == ["CAT-1"]
-        # The spotter, which `sltk spot --spotter signmatch` uses, keeps them too.
+        # The spotter, which `vlt spot --spotter signmatch` uses, keeps them too.
         assert matcher.spotter.load_dictionary([folder]).filenames == ["CAT-1", "CAT-2"]
 
     def test_get_spotter_uses_the_matching_embedder(self, matcher):
-        from sltk.embedding import get_spotter
-        from sltk.embedding.signmatch import SignMatchVideoEmbedder
+        from vlt.embedding import get_spotter
+        from vlt.embedding.signmatch import SignMatchVideoEmbedder
 
         assert isinstance(matcher.spotter.embedder, SignMatchVideoEmbedder)
         assert matcher.spotter.embedder.segment_length == 32

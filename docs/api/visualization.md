@@ -4,7 +4,7 @@ Skeleton and mesh overlay rendering for sign language video.
 
 ## Overview
 
-The `sltk.visualization` package renders pose data back onto video frames as
+The `vlt.visualization` package renders pose data back onto video frames as
 skeleton overlays or 3D mesh projections.
 
 | Function | Description |
@@ -16,7 +16,7 @@ skeleton overlays or 3D mesh projections.
 | `render_mano_hands` / `render_smplx_body` / `render_flame_face` | 3D meshes (require pyrender) |
 
 ```python
-from sltk.visualization import generate_overlay_video
+from vlt.visualization import generate_overlay_video
 
 generate_overlay_video(
     video_path="video.mp4",
@@ -33,19 +33,19 @@ to combine them (e.g. `"wilor+teaser"`).
 
 !!! note "Optional Dependencies"
     3D mesh rendering requires `pyrender` and `trimesh`. Install with
-    `pip install "signlangtk[mesh-viz]"` and check `has_mesh_deps()`.
+    `pip install --pre "visual-language-toolkit[mesh-viz]"` and check `has_mesh_deps()`.
 
 ```bash
 # CLI
-sltk visualize video.mp4 --poses video_wilor.h5 --type wilor -o overlay.mp4
-sltk visualize video.mp4 --poses video_wilor.h5 video_teaser.h5 --type wilor+teaser -o overlay.mp4
+vlt visualize video.mp4 --poses video_wilor.h5 --type wilor -o overlay.mp4
+vlt visualize video.mp4 --poses video_wilor.h5 video_teaser.h5 --type wilor+teaser -o overlay.mp4
 ```
 
 ---
 
 ## Overlay Pipeline
 
-::: sltk.visualization.pipeline
+::: vlt.visualization.pipeline
     options:
       members:
         - generate_overlay_video
@@ -54,7 +54,7 @@ sltk visualize video.mp4 --poses video_wilor.h5 video_teaser.h5 --type wilor+tea
 
 ## Frame Rendering
 
-::: sltk.visualization.frames
+::: vlt.visualization.frames
     options:
       members:
         - render_frame
@@ -67,7 +67,7 @@ sltk visualize video.mp4 --poses video_wilor.h5 video_teaser.h5 --type wilor+tea
 
 ## 2D Skeletons
 
-::: sltk.visualization.skeleton
+::: vlt.visualization.skeleton
     options:
       members:
         - draw_mediapipe_skeleton
@@ -80,7 +80,7 @@ sltk visualize video.mp4 --poses video_wilor.h5 video_teaser.h5 --type wilor+tea
 
 ## 3D Meshes
 
-::: sltk.visualization.mesh
+::: vlt.visualization.mesh
     options:
       members:
         - has_mesh_deps

@@ -1,8 +1,8 @@
-# Sign Language Toolkit (SLTK)
+# Visual Language Toolkit (VLT)
 
 **One command. Raw video in, multi-tier ELAN annotation out.**
 
-SLTK is a Python research toolkit that takes sign language video and produces rich, multi-tier ELAN annotation files — extracting 3D hand, body, and face poses, segmenting individual signs, spotting glosses from a dictionary, classifying index (pointing) signs, and detecting non-manual signals like blinks, head nods, and mouth movements.
+VLT is a Python research toolkit that takes sign language video and produces rich, multi-tier ELAN annotation files — extracting 3D hand, body, and face poses, segmenting individual signs, spotting glosses from a dictionary, classifying index (pointing) signs, and detecting non-manual signals like blinks, head nods, and mouth movements.
 
 ---
 
@@ -29,7 +29,7 @@ SLTK is a Python research toolkit that takes sign language video and produces ri
 The entire pipeline runs with a single CLI command:
 
 ```bash
-sltk pipeline video.mp4 -o output/
+vlt pipeline video.mp4 -o output/
 # → output/video.eaf  (10+ tiers: segmentation, blinks, head nods, mouth, gaze, ...)
 ```
 
@@ -39,16 +39,16 @@ sltk pipeline video.mp4 -o output/
 
 ```bash
 # Core library (ELAN I/O, datasets, analysis, CLI) — no GPU needed
-pip install signlangtk
+pip install --pre visual-language-toolkit
 
 # With GPU extraction backends
-pip install "signlangtk[wilor,nlf,teaser]"
+pip install --pre "visual-language-toolkit[wilor,nlf,teaser]"
 
 # Everything
-pip install "signlangtk[all]"
+pip install --pre "visual-language-toolkit[all]"
 ```
 
-> **Package name:** `signlangtk` on PyPI, `sltk` for Python imports.
+> **Package name:** `visual-language-toolkit` on PyPI, `vlt` for Python imports.
 
 See the [Installation Guide](getting-started/installation.md) for GPU setup, weight management, and troubleshooting.
 
@@ -60,27 +60,27 @@ See the [Installation Guide](getting-started/installation.md) for GPU setup, wei
 
 ```bash
 # Full pipeline: extract → segment → detect NMS → build ELAN
-sltk pipeline video.mp4 -o output/
+vlt pipeline video.mp4 -o output/
 
 # Individual steps
-sltk extract wilor video.mp4 -o hands.h5
-sltk extract teaser video.mp4 -o face.h5
-sltk segment hands.h5 -o segments.eaf -f elan --video video.mp4
-sltk nms face.h5 -o nms_output/
+vlt extract wilor video.mp4 -o hands.h5
+vlt extract teaser video.mp4 -o face.h5
+vlt segment hands.h5 -o segments.eaf -f elan --video video.mp4
+vlt nms face.h5 -o nms_output/
 
 # Index (pointing) vs lexical, per segment (needs NLF body + WiLoR hands)
-sltk index body.h5 hands.h5 -s segments.json -l bsl --eaf-out segments.eaf
+vlt index body.h5 hands.h5 -s segments.json -l bsl --eaf-out segments.eaf
 ```
 
 ### From Python
 
 ```python
-from sltk.extraction.wilor import WiLoRExtractor
-from sltk.extraction.teaser import TeaserExtractor
-from sltk.segmentation import get_segmenter
-from sltk.segmentation.postprocess import extract_segments
-from sltk.nms import get_nms_detector, NMSConfig
-from sltk.io.elan_roundtrip import ElanDocument
+from vlt.extraction.wilor import WiLoRExtractor
+from vlt.extraction.teaser import TeaserExtractor
+from vlt.segmentation import get_segmenter
+from vlt.segmentation.postprocess import extract_segments
+from vlt.nms import get_nms_detector, NMSConfig
+from vlt.io.elan_roundtrip import ElanDocument
 
 VIDEO, FPS = "recording.mp4", 25.0
 
@@ -126,7 +126,7 @@ doc.save("recording.eaf")
 
 ---
 
-## What SLTK Produces
+## What VLT Produces
 
 Running the full pipeline on a video generates an ELAN file with these tiers:
 
@@ -144,7 +144,7 @@ Running the full pipeline on a video generates an ELAN file with these tiers:
 | `EYE-GAZE` | NLF eye pose | Gaze direction |
 | `EYE-SQUINT` | TEASER eyelid | Partial eye closure |
 
-Index detection is a separate step: `sltk index ... --eaf-out video.eaf` adds an
+Index detection is a separate step: `vlt index ... --eaf-out video.eaf` adds an
 `Index` tier (`index` / `lexical` per segment). See [Index Detection](tutorials/indexing.md).
 
 ---
@@ -187,7 +187,7 @@ Built-in loaders for major sign language datasets:
 | [CSL-Daily](https://ustc-slr.github.io/datasets/2021_csl_daily/) | CSL | Continuous | Daily conversations |
 
 ```python
-from sltk.data.datasets import WLASLDataset
+from vlt.data.datasets import WLASLDataset
 
 dataset = WLASLDataset(root="/path/to/wlasl", split="train", num_classes=100)
 sample = dataset[0]
@@ -240,6 +240,6 @@ Step-by-step guides for every part of the toolkit:
 
 ## License
 
-**PolyForm Noncommercial License 1.0.0** — free for non-commercial use. See [LICENSE](https://github.com/ed-fish/Sign-Language-Toolkit/blob/main/LICENSE) for details.
+**PolyForm Noncommercial License 1.0.0** — free for non-commercial use. See [LICENSE](https://github.com/cogvis-cvssp/visual-language-toolkit/blob/main/LICENSE) for details.
 
-SLTK bundles models with their own license terms (MANO, SMPL-X, FLAME are non-commercial). See [Contributing](contributing.md) for third-party license details.
+VLT bundles models with their own license terms (MANO, SMPL-X, FLAME are non-commercial). See [Contributing](contributing.md) for third-party license details.

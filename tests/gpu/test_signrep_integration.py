@@ -3,7 +3,7 @@ GPU integration tests for the SignRep inference pipeline.
 
 These tests require:
 - A CUDA-capable GPU
-- The SignRep checkpoint at sltk/weights/signrep/ckpt.pt
+- The SignRep checkpoint at vlt/weights/signrep/ckpt.pt
 - The bundled example video + spotting-dictionary clips under sample-data/
 - (A few format-specific tests) optional pre-built dictionary .pt files
 
@@ -29,21 +29,17 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 SAMPLE_DIR = REPO_ROOT / "sample-data"
 
 # Bundled sample assets (overridable via env vars to point at a larger corpus).
-EXAMPLE_VIDEO = Path(os.environ.get("SLTK_TEST_VIDEO", SAMPLE_DIR / "example.mp4"))
+EXAMPLE_VIDEO = Path(os.environ.get("VLT_TEST_VIDEO", SAMPLE_DIR / "example.mp4"))
 CHECKPOINT = Path(
-    os.environ.get("SLTK_SIGNREP_CKPT", REPO_ROOT / "sltk" / "weights" / "signrep" / "ckpt.pt")
+    os.environ.get("VLT_SIGNREP_CKPT", REPO_ROOT / "vlt" / "weights" / "signrep" / "ckpt.pt")
 )
-SPOTTING_DICT_DIR = Path(os.environ.get("SLTK_TEST_DICT_DIR", SAMPLE_DIR / "spotting_dictionary"))
+SPOTTING_DICT_DIR = Path(os.environ.get("VLT_TEST_DICT_DIR", SAMPLE_DIR / "spotting_dictionary"))
 
 # Optional pre-built consolidated .pt dictionaries (only a few format-specific tests use these).
-DICT_PT_RACHEL = Path(
-    os.environ.get(
-        "SLTK_DICT_RACHEL", SAMPLE_DIR / "rachel.pt"
-    )
-)
+DICT_PT_RACHEL = Path(os.environ.get("VLT_DICT_RACHEL", SAMPLE_DIR / "rachel.pt"))
 DICT_PT_SIGNBANK = Path(
     os.environ.get(
-        "SLTK_DICT_SIGNBANK",
+        "VLT_DICT_SIGNBANK",
         SAMPLE_DIR / "signbank.pt",
     )
 )
@@ -67,8 +63,8 @@ pytestmark = [
 @pytest.fixture(scope="module")
 def pipeline():
     """Load the real SignRep spotter on GPU (once per module)."""
-    from sltk.embedding.pipeline import SignRepSpotter, SignRepVideoEmbedder
-    from sltk.embedding.signrep import SignRepConfig
+    from vlt.embedding.pipeline import SignRepSpotter, SignRepVideoEmbedder
+    from vlt.embedding.signrep import SignRepConfig
 
     emb = SignRepVideoEmbedder(
         SignRepConfig(
@@ -126,7 +122,7 @@ class TestDictionaryExtraction:
         assert abs(norm - 1.0) < 1e-5, f"Feature norm should be ~1.0, got {norm}"
 
     def test_all_pooling_methods(self, pipeline):
-        from sltk.embedding.pipeline import POOLING_METHODS
+        from vlt.embedding.pipeline import POOLING_METHODS
 
         for method in POOLING_METHODS:
             result = pipeline.extract_dictionary(str(EXAMPLE_VIDEO), method=method, stride=1)
@@ -302,7 +298,7 @@ class TestSpotting:
                 assert 0.0 <= sim <= 1.0, f"Similarity {sim} out of [0, 1] range"
 
     def test_spot_all_segment_pooling_methods(self, pipeline, sample_dictionary):
-        from sltk.embedding.pipeline import SEGMENT_POOLING
+        from vlt.embedding.pipeline import SEGMENT_POOLING
 
         continuous = pipeline.extract_continuous(str(EXAMPLE_VIDEO), stride=4)
         dictionary = sample_dictionary
@@ -442,8 +438,8 @@ class TestSignRepEmbedderIntegration:
 
     @pytest.fixture(scope="class")
     def embedder(self):
-        from sltk.embedding.pipeline import SignRepVideoEmbedder
-        from sltk.embedding.signrep import SignRepConfig
+        from vlt.embedding.pipeline import SignRepVideoEmbedder
+        from vlt.embedding.signrep import SignRepConfig
 
         config = SignRepConfig(
             checkpoint_path=str(CHECKPOINT),
@@ -546,7 +542,7 @@ class TestEndToEnd:
         cont = pipeline.extract_continuous(str(EXAMPLE_VIDEO), stride=4)
 
         # Build a small synthetic dictionary (no external files needed)
-        from sltk.embedding.pipeline import DictionaryIndex
+        from vlt.embedding.pipeline import DictionaryIndex
 
         rng = np.random.default_rng(42)
         feats = torch.from_numpy(rng.standard_normal((20, 768)).astype(np.float32))

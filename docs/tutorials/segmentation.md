@@ -1,6 +1,6 @@
 # Sign Segmentation
 
-This tutorial covers automatic sign boundary detection using SLTK's Transformer-based segmenter. The model reads WiLoR hand features and predicts per-frame BIO labels to identify where individual signs begin and end.
+This tutorial covers automatic sign boundary detection using VLT's Transformer-based segmenter. The model reads WiLoR hand features and predicts per-frame BIO labels to identify where individual signs begin and end.
 
 ## How It Works
 
@@ -21,7 +21,7 @@ The 192-dim feature vector is computed by converting MANO rotation matrices to a
 You need WiLoR H5 files. See the [extraction tutorial](extraction.md) for how to produce them:
 
 ```python
-from sltk.extraction.wilor import WiLoRExtractor
+from vlt.extraction.wilor import WiLoRExtractor
 
 with WiLoRExtractor() as ext:
     ext.load_model()
@@ -36,7 +36,7 @@ Run the segmenter on a file (or directory), then write the predictions to ELAN
 or JSON:
 
 ```python
-from sltk.segmentation import get_segmenter, save_predictions, OutputFormat
+from vlt.segmentation import get_segmenter, save_predictions, OutputFormat
 
 seg = get_segmenter("transformer")          # cached; loads the checkpoint once
 
@@ -64,7 +64,7 @@ The same flow is available from the CLI, with `--segmenter` selecting the
 backend (defaults to `transformer`):
 
 ```bash
-sltk segment video_wilor.h5 -o video_segments.eaf -f elan --video video.mp4 --segmenter transformer
+vlt segment video_wilor.h5 -o video_segments.eaf -f elan --video video.mp4 --segmenter transformer
 ```
 
 ### Low-Level API
@@ -72,8 +72,8 @@ sltk segment video_wilor.h5 -o video_segments.eaf -f elan --video video.mp4 --se
 For more control, drive the segmenter's `load_features` / `predict` directly:
 
 ```python
-from sltk.segmentation import get_segmenter
-from sltk.segmentation.postprocess import extract_segments
+from vlt.segmentation import get_segmenter
+from vlt.segmentation.postprocess import extract_segments
 
 seg = get_segmenter("transformer")  # cached; loads checkpoint once
 
@@ -111,7 +111,7 @@ for start, end in segments[:5]:
 Apply additional cleanup to the raw predictions:
 
 ```python
-from sltk.segmentation.postprocess import extract_segments, merge_begin_tags, label_fixes
+from vlt.segmentation.postprocess import extract_segments, merge_begin_tags, label_fixes
 
 # Clean up label transitions (two-pass BIO correction)
 labels = label_fixes(labels)
@@ -129,7 +129,7 @@ segments = extract_segments(labels)
 For more control over the ELAN output (e.g., adding segments alongside other tiers):
 
 ```python
-from sltk.io.elan_roundtrip import ElanDocument
+from vlt.io.elan_roundtrip import ElanDocument
 
 doc = ElanDocument.new(video_path="video.mp4")
 doc.add_tier("Segmentation")
@@ -164,9 +164,9 @@ Process a directory of WiLoR H5 files:
 
 ```python
 from pathlib import Path
-from sltk.segmentation import get_segmenter
-from sltk.segmentation.postprocess import extract_segments
-from sltk.io.elan_roundtrip import ElanDocument
+from vlt.segmentation import get_segmenter
+from vlt.segmentation.postprocess import extract_segments
+from vlt.io.elan_roundtrip import ElanDocument
 
 seg = get_segmenter("transformer")
 h5_dir = Path("poses/")
@@ -194,8 +194,8 @@ for h5_file in sorted(h5_dir.glob("*_wilor.h5")):
 Compare predictions against ground-truth ELAN annotations:
 
 ```python
-from sltk.metrics.segmentation import segmentation_metrics
-from sltk.io import read_eaf
+from vlt.metrics.segmentation import segmentation_metrics
+from vlt.io import read_eaf
 
 predictions = read_eaf("output/video_segments.eaf")
 references = read_eaf("annotations/video_ground_truth.eaf")
@@ -210,7 +210,7 @@ print(f"Mean IoU:           {results['mean_iou']:.3f}")
 
 ## Model Checkpoint
 
-The segmenter checkpoint (~180 MB) is downloaded from HuggingFace Hub on first use (with confirmation prompt). Override with the `SLTK_SEGMENTER_CHECKPOINT` environment variable (resolved by `TransformerSegmenterConfig.__post_init__` when `checkpoint_path` is `None`), or pass `get_segmenter("transformer", config=TransformerSegmenterConfig(checkpoint_path="my.ckpt"))`. Set `SLTK_AUTO_DOWNLOAD=1` to skip the prompt.
+The segmenter checkpoint (~180 MB) is downloaded from HuggingFace Hub on first use (with confirmation prompt). Override with the `VLT_SEGMENTER_CHECKPOINT` environment variable (resolved by `TransformerSegmenterConfig.__post_init__` when `checkpoint_path` is `None`), or pass `get_segmenter("transformer", config=TransformerSegmenterConfig(checkpoint_path="my.ckpt"))`. Set `VLT_AUTO_DOWNLOAD=1` to skip the prompt.
 
 The model architecture is a 4-layer Transformer encoder with:
 - Hidden size: 512

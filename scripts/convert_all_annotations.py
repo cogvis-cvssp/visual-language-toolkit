@@ -3,7 +3,7 @@
 Batch convert all annotations to unified format.
 
 This script processes all Phase 1 datasets and converts their
-annotations to the SLTK unified annotation format.
+annotations to the VLT unified annotation format.
 
 Usage:
     python scripts/convert_all_annotations.py
@@ -21,9 +21,9 @@ from typing import Dict, List, Optional, Any
 # Add parent to path for imports
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from sltk.config import DATASET_PATHS, get_config
-from sltk.io.converters import convert_dataset, ConversionResult
-from sltk.io.annotations import generate_manifest
+from vlt.config import DATASET_PATHS, get_config
+from vlt.io.converters import convert_dataset, ConversionResult
+from vlt.io.annotations import generate_manifest
 
 
 # Phase 1 datasets with their source configurations
@@ -256,7 +256,7 @@ def main():
         "--output", "-o",
         type=Path,
         default=None,
-        help="Output directory (default: sltk/data/annotations/v1.0, git-ignored)"
+        help="Output directory (default: vlt/data/annotations/v1.0, git-ignored)"
     )
     parser.add_argument(
         "--dataset", "-d",

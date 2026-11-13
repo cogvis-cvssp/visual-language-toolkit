@@ -1,11 +1,11 @@
-"""Tests for sltk.tracking.person_tracker."""
+"""Tests for vlt.tracking.person_tracker."""
 
 from unittest.mock import MagicMock
 
 import numpy as np
 import pytest
 
-from sltk.tracking.person_tracker import (
+from vlt.tracking.person_tracker import (
     PersonTrack,
     PersonTrackingResult,
     _find_person_for_hand,

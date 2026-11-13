@@ -51,7 +51,7 @@ class TestSkeletonDrawing:
 
     def test_draw_mediapipe_skeleton_basic(self):
         """draw_mediapipe_skeleton modifies frame pixels."""
-        from sltk.visualization.skeleton import draw_mediapipe_skeleton
+        from vlt.visualization.skeleton import draw_mediapipe_skeleton
 
         frame = self._make_frame()
         original_sum = frame.sum()
@@ -66,7 +66,7 @@ class TestSkeletonDrawing:
 
     def test_draw_mediapipe_with_hands(self):
         """draw_mediapipe_skeleton draws body + both hands."""
-        from sltk.visualization.skeleton import draw_mediapipe_skeleton
+        from vlt.visualization.skeleton import draw_mediapipe_skeleton
 
         frame = self._make_frame()
         rng = np.random.default_rng(42)
@@ -79,7 +79,7 @@ class TestSkeletonDrawing:
 
     def test_draw_mediapipe_pixel_coords(self):
         """Handles pixel-coordinate keypoints (values > 2)."""
-        from sltk.visualization.skeleton import draw_mediapipe_skeleton
+        from vlt.visualization.skeleton import draw_mediapipe_skeleton
 
         frame = self._make_frame(480, 640)
         rng = np.random.default_rng(42)
@@ -93,7 +93,7 @@ class TestSkeletonDrawing:
 
     def test_draw_mediapipe_low_confidence_hidden(self):
         """Joints with confidence < 0.1 are not drawn."""
-        from sltk.visualization.skeleton import draw_mediapipe_skeleton
+        from vlt.visualization.skeleton import draw_mediapipe_skeleton
 
         frame = self._make_frame()
         rng = np.random.default_rng(42)
@@ -108,7 +108,7 @@ class TestSkeletonDrawing:
 
     def test_draw_wilor_hands(self):
         """draw_wilor_hands draws hand detections."""
-        from sltk.visualization.skeleton import draw_wilor_hands
+        from vlt.visualization.skeleton import draw_wilor_hands
 
         frame = self._make_frame()
         original_sum = frame.sum()
@@ -125,7 +125,7 @@ class TestSkeletonDrawing:
 
     def test_draw_nlf_body(self):
         """draw_nlf_body draws SMPL-X skeleton."""
-        from sltk.visualization.skeleton import draw_nlf_body
+        from vlt.visualization.skeleton import draw_nlf_body
 
         frame = self._make_frame()
         original_sum = frame.sum()
@@ -139,7 +139,7 @@ class TestSkeletonDrawing:
 
     def test_draw_on_various_resolutions(self):
         """Drawing works on different frame sizes."""
-        from sltk.visualization.skeleton import draw_mediapipe_skeleton
+        from vlt.visualization.skeleton import draw_mediapipe_skeleton
 
         rng = np.random.default_rng(42)
         kpts = rng.uniform(0.2, 0.8, (33, 3)).astype(np.float32)
@@ -151,7 +151,7 @@ class TestSkeletonDrawing:
 
     def test_draw_empty_detections(self):
         """Empty detection arrays don't crash."""
-        from sltk.visualization.skeleton import draw_nlf_body, draw_wilor_hands
+        from vlt.visualization.skeleton import draw_nlf_body, draw_wilor_hands
 
         frame = self._make_frame()
         draw_wilor_hands(frame, np.zeros((0, 21, 2), dtype=np.float32))
@@ -229,7 +229,7 @@ class TestPipeline:
 
     def test_generate_mediapipe_overlay(self, test_video, mediapipe_h5, tmp_path):
         """Full pipeline: generates overlay video from MediaPipe data."""
-        from sltk.visualization.pipeline import generate_overlay_video
+        from vlt.visualization.pipeline import generate_overlay_video
 
         output = tmp_path / "overlays" / "test_mediapipe_skeleton.mp4"
         progress_calls = []
@@ -249,7 +249,7 @@ class TestPipeline:
 
     def test_generate_wilor_overlay(self, test_video, wilor_h5, tmp_path):
         """Full pipeline: generates overlay video from WiLoR data."""
-        from sltk.visualization.pipeline import generate_overlay_video
+        from vlt.visualization.pipeline import generate_overlay_video
 
         output = tmp_path / "overlays" / "test_wilor_skeleton.mp4"
         result = generate_overlay_video(
@@ -284,7 +284,7 @@ class TestPipeline:
 
     def test_generate_smplfx_overlay_joints_fallback(self, test_video, smplfx_joints_h5, tmp_path):
         """SMPLFX with no smplx params falls back to a 2-D joint overlay video."""
-        from sltk.visualization.pipeline import generate_overlay_video
+        from vlt.visualization.pipeline import generate_overlay_video
 
         output = tmp_path / "overlays" / "test_smplfx.mp4"
         progress_calls = []
@@ -301,7 +301,7 @@ class TestPipeline:
 
     def test_invalid_viz_type(self, test_video, mediapipe_h5, tmp_path):
         """Invalid viz_type raises ValueError."""
-        from sltk.visualization.pipeline import generate_overlay_video
+        from vlt.visualization.pipeline import generate_overlay_video
 
         with pytest.raises(ValueError, match="Unknown viz_type"):
             generate_overlay_video(
@@ -313,7 +313,7 @@ class TestPipeline:
 
     def test_missing_video(self, mediapipe_h5, tmp_path):
         """Missing video file raises FileNotFoundError."""
-        from sltk.visualization.pipeline import generate_overlay_video
+        from vlt.visualization.pipeline import generate_overlay_video
 
         with pytest.raises(FileNotFoundError):
             generate_overlay_video(
@@ -325,7 +325,7 @@ class TestPipeline:
 
     def test_missing_h5(self, test_video, tmp_path):
         """Missing H5 file raises FileNotFoundError."""
-        from sltk.visualization.pipeline import generate_overlay_video
+        from vlt.visualization.pipeline import generate_overlay_video
 
         with pytest.raises(FileNotFoundError):
             generate_overlay_video(
@@ -337,7 +337,7 @@ class TestPipeline:
 
     def test_output_directory_created(self, test_video, mediapipe_h5, tmp_path):
         """Output directory is created if it doesn't exist."""
-        from sltk.visualization.pipeline import generate_overlay_video
+        from vlt.visualization.pipeline import generate_overlay_video
 
         output = tmp_path / "deep" / "nested" / "dir" / "output.mp4"
         result = generate_overlay_video(
@@ -371,7 +371,7 @@ class TestSkeletonEdgeCases:
         are NaN. NaN < 2.0 evaluates to False, so the code skips normalization.
         Then _draw_connections calls int(NaN) which raises ValueError in numpy.
         """
-        from sltk.visualization.skeleton import draw_mediapipe_skeleton
+        from vlt.visualization.skeleton import draw_mediapipe_skeleton
 
         frame = self._make_frame()
         kpts = np.full((33, 3), np.nan, dtype=np.float64)
@@ -390,7 +390,7 @@ class TestSkeletonEdgeCases:
         Bug: to_pixels() uses max() heuristic. np.inf > 2.0 is True,
         so pixel-coord path is taken. Then int(np.inf) causes OverflowError.
         """
-        from sltk.visualization.skeleton import draw_mediapipe_skeleton
+        from vlt.visualization.skeleton import draw_mediapipe_skeleton
 
         frame = self._make_frame()
         kpts = np.full((33, 3), np.inf, dtype=np.float64)
@@ -410,7 +410,7 @@ class TestSkeletonEdgeCases:
         so normalization is skipped and the 0-1 values are treated as
         pixel coords (tiny dots near origin, effectively invisible).
         """
-        from sltk.visualization.skeleton import draw_mediapipe_skeleton
+        from vlt.visualization.skeleton import draw_mediapipe_skeleton
 
         frame = self._make_frame()
         rng = np.random.default_rng(42)
@@ -435,7 +435,7 @@ class TestSkeletonEdgeCases:
         keypoints[i][0] and keypoints[i][1], so it works -- but we should
         verify it does not index out of bounds or misinterpret the data.
         """
-        from sltk.visualization.skeleton import draw_wilor_hands
+        from vlt.visualization.skeleton import draw_wilor_hands
 
         frame = self._make_frame()
         rng = np.random.default_rng(42)
@@ -462,7 +462,7 @@ class TestSkeletonEdgeCases:
         This is a real data scenario: a small hand detection in the upper-left
         corner of a 1920x1080 frame where all joint pixels are < 2.
         """
-        from sltk.visualization.skeleton import draw_mediapipe_skeleton
+        from vlt.visualization.skeleton import draw_mediapipe_skeleton
 
         frame = self._make_frame(1080, 1920)
         # All joints have pixel coords between 0.5 and 1.9 (top-left corner)
@@ -494,7 +494,7 @@ class TestSkeletonEdgeCases:
         joints, they're silently lost. This test verifies by placing unique
         markers at joints 22-24 and checking if they appear.
         """
-        from sltk.visualization.skeleton import draw_nlf_body
+        from vlt.visualization.skeleton import draw_nlf_body
 
         frame = self._make_frame()
         joints = np.zeros((1, 55, 2), dtype=np.float32)
@@ -554,7 +554,7 @@ class TestPipelineEdgeCases:
         """
         import h5py
 
-        from sltk.visualization.pipeline import generate_overlay_video
+        from vlt.visualization.pipeline import generate_overlay_video
 
         h5_path = tmp_path / "features" / "test_wilor.h5"
         h5_path.parent.mkdir(parents=True, exist_ok=True)
@@ -606,7 +606,7 @@ class TestPipelineEdgeCases:
         """
         import h5py
 
-        from sltk.visualization.pipeline import generate_overlay_video
+        from vlt.visualization.pipeline import generate_overlay_video
 
         h5_path = tmp_path / "features" / "test_mediapipe_sparse.h5"
         h5_path.parent.mkdir(parents=True, exist_ok=True)
@@ -653,7 +653,7 @@ class TestPipelineEdgeCases:
         """
         import h5py
 
-        from sltk.visualization.pipeline import generate_overlay_video
+        from vlt.visualization.pipeline import generate_overlay_video
 
         h5_path = tmp_path / "features" / "test_wilor_neg.h5"
         h5_path.parent.mkdir(parents=True, exist_ok=True)
@@ -703,7 +703,7 @@ class TestPipelineEdgeCases:
         """
         from unittest.mock import patch
 
-        from sltk.visualization.pipeline import _reencode_h264
+        from vlt.visualization.pipeline import _reencode_h264
 
         # Create a fake source file
         source = tmp_path / "overlay.mp4"
@@ -742,7 +742,7 @@ class TestPipelineEdgeCases:
         """
         from unittest.mock import patch
 
-        from sltk.visualization.pipeline import _reencode_h264
+        from vlt.visualization.pipeline import _reencode_h264
 
         source = tmp_path / "overlay.mp4"
         source.write_bytes(b"original mp4v content")
@@ -773,7 +773,7 @@ class TestPipelineEdgeCases:
         """
         import h5py
 
-        from sltk.visualization.pipeline import generate_overlay_video
+        from vlt.visualization.pipeline import generate_overlay_video
 
         # Create a 5-frame video
         video_path = tmp_path / "short.mp4"
@@ -848,7 +848,7 @@ class TestRound3EdgeCases:
         The isfinite() guard catches NaN/Inf but NOT huge finite values.
         A corrupted H5 file or a bad extractor could produce coords like 1e10.
         """
-        from sltk.visualization.skeleton import draw_mediapipe_skeleton
+        from vlt.visualization.skeleton import draw_mediapipe_skeleton
 
         frame = self._make_frame()
         # Keypoints with huge pixel coords (not NaN/Inf -- just very large)
@@ -864,7 +864,7 @@ class TestRound3EdgeCases:
         There is no to_pixels() normalization or range check.
         Values >= 2^31 cause cv2.line to raise a TypeError.
         """
-        from sltk.visualization.skeleton import draw_wilor_hands
+        from vlt.visualization.skeleton import draw_wilor_hands
 
         frame = self._make_frame()
         # 1 hand detection with coords > INT32_MAX
@@ -880,7 +880,7 @@ class TestRound3EdgeCases:
         Bug: draw_nlf_body passes raw coords to _draw_connections.
         Values >= 2^31 produce Python ints that cv2 cannot parse.
         """
-        from sltk.visualization.skeleton import draw_nlf_body
+        from vlt.visualization.skeleton import draw_nlf_body
 
         frame = self._make_frame()
         # 1 detection, 55 joints, all with huge coords
@@ -910,7 +910,7 @@ class TestRound3EdgeCases:
         """
         import h5py
 
-        from sltk.visualization.pipeline import generate_overlay_video
+        from vlt.visualization.pipeline import generate_overlay_video
 
         tmp_path = Path(tempfile.mkdtemp())
 
@@ -1000,7 +1000,7 @@ class TestRound3EdgeCases:
         eye controls. While they may not need connections, they should
         at least be drawn as dots if they have valid coordinates.
         """
-        from sltk.visualization.skeleton import draw_nlf_body
+        from vlt.visualization.skeleton import draw_nlf_body
 
         frame = self._make_frame()
         joints = np.zeros((1, 55, 2), dtype=np.float32)
@@ -1037,7 +1037,7 @@ class TestRound3EdgeCases:
         This test documents the behavior: all-zero input = nothing drawn.
         (This test is expected to PASS -- it documents a known limitation.)
         """
-        from sltk.visualization.skeleton import draw_mediapipe_skeleton
+        from vlt.visualization.skeleton import draw_mediapipe_skeleton
 
         frame = self._make_frame()
         kpts = np.zeros((33, 3), dtype=np.float32)
@@ -1063,7 +1063,7 @@ class TestRound3EdgeCases:
         verifies that at least SOME joints are drawn when half are
         in positive normalized range.
         """
-        from sltk.visualization.skeleton import draw_mediapipe_skeleton
+        from vlt.visualization.skeleton import draw_mediapipe_skeleton
 
         frame = self._make_frame()
         rng = np.random.default_rng(42)
@@ -1095,7 +1095,7 @@ class TestRound3EdgeCases:
         """
         import h5py
 
-        from sltk.visualization.pipeline import generate_overlay_video
+        from vlt.visualization.pipeline import generate_overlay_video
 
         # Create a zero-frame video by creating and immediately releasing writer
         video_path = tmp_path / "empty.mp4"
@@ -1146,7 +1146,7 @@ class TestRound3EdgeCases:
         import subprocess
         from unittest.mock import patch
 
-        from sltk.visualization.pipeline import _reencode_h264
+        from vlt.visualization.pipeline import _reencode_h264
 
         tmp_path = Path(tempfile.mkdtemp())
         source = tmp_path / "overlay.mp4"
@@ -1182,7 +1182,7 @@ class TestParseVizSpec:
     """Tests for parse_viz_spec()."""
 
     def test_single_frame(self):
-        from sltk.visualization.frames import parse_viz_spec
+        from vlt.visualization.frames import parse_viz_spec
 
         mode, start, end = parse_viz_spec("50")
         assert mode == "frame"
@@ -1190,7 +1190,7 @@ class TestParseVizSpec:
         assert end == 51
 
     def test_frame_range(self):
-        from sltk.visualization.frames import parse_viz_spec
+        from vlt.visualization.frames import parse_viz_spec
 
         mode, start, end = parse_viz_spec("10:20")
         assert mode == "range"
@@ -1198,19 +1198,19 @@ class TestParseVizSpec:
         assert end == 20
 
     def test_video_mode(self):
-        from sltk.visualization.frames import parse_viz_spec
+        from vlt.visualization.frames import parse_viz_spec
 
         mode, start, end = parse_viz_spec("video")
         assert mode == "video"
 
     def test_video_mode_case_insensitive(self):
-        from sltk.visualization.frames import parse_viz_spec
+        from vlt.visualization.frames import parse_viz_spec
 
         mode, _, _ = parse_viz_spec("Video")
         assert mode == "video"
 
     def test_frame_zero(self):
-        from sltk.visualization.frames import parse_viz_spec
+        from vlt.visualization.frames import parse_viz_spec
 
         mode, start, end = parse_viz_spec("0")
         assert mode == "frame"
@@ -1232,7 +1232,7 @@ class TestRenderFrame:
     def test_render_wilor_frame(self, tmp_path):
         """Render a WiLoR frame with mock video and H5."""
         h5py = pytest.importorskip("h5py")
-        from sltk.visualization.frames import render_frame
+        from vlt.visualization.frames import render_frame
 
         video_path = tmp_path / "test.mp4"
         self._make_test_video(video_path)
@@ -1251,7 +1251,7 @@ class TestRenderFrame:
     def test_render_frame_no_detections(self, tmp_path):
         """Frame with no detections returns a valid image."""
         h5py = pytest.importorskip("h5py")
-        from sltk.visualization.frames import render_frame
+        from vlt.visualization.frames import render_frame
 
         video_path = tmp_path / "test.mp4"
         self._make_test_video(video_path)
@@ -1267,7 +1267,7 @@ class TestRenderFrame:
     def test_render_teaser_frame(self, tmp_path):
         """Render a TEASER frame with boxes and landmarks."""
         h5py = pytest.importorskip("h5py")
-        from sltk.visualization.frames import render_frame
+        from vlt.visualization.frames import render_frame
 
         video_path = tmp_path / "test.mp4"
         self._make_test_video(video_path)
@@ -1293,7 +1293,7 @@ class TestRenderFrames:
     def test_saves_pngs(self, tmp_path):
         """Verify PNG files are created for each frame in the range."""
         h5py = pytest.importorskip("h5py")
-        from sltk.visualization.frames import render_frames
+        from vlt.visualization.frames import render_frames
 
         video_path = tmp_path / "test.mp4"
         fourcc = cv2.VideoWriter_fourcc(*"mp4v")
@@ -1323,7 +1323,7 @@ class TestCompositeMeshRendering:
     """Tests for composite mesh rendering mode parsing and validation."""
 
     def test_valid_modes(self):
-        from sltk.visualization.frames import _VALID_MODES
+        from vlt.visualization.frames import _VALID_MODES
 
         assert "wilor" in _VALID_MODES
         assert "smplx" in _VALID_MODES
@@ -1334,7 +1334,7 @@ class TestCompositeMeshRendering:
 
     def test_invalid_mode_raises(self, tmp_path):
         """Invalid mode raises ValueError."""
-        from sltk.visualization.frames import render_composite_mesh_frame
+        from vlt.visualization.frames import render_composite_mesh_frame
 
         video = self._make_video(tmp_path)
         with pytest.raises(ValueError, match="Invalid mode"):
@@ -1343,7 +1343,7 @@ class TestCompositeMeshRendering:
     @requires_mesh_deps
     def test_missing_wilor_h5_raises(self, tmp_path):
         """Modes requiring wilor_h5 raise ValueError if not provided."""
-        from sltk.visualization.frames import render_composite_mesh_frame
+        from vlt.visualization.frames import render_composite_mesh_frame
 
         video = self._make_video(tmp_path)
         for mode in ["wilor", "smplx+wilor", "all"]:
@@ -1353,7 +1353,7 @@ class TestCompositeMeshRendering:
     @requires_mesh_deps
     def test_missing_nlf_h5_raises(self, tmp_path):
         """Modes requiring nlf_h5 raise ValueError if not provided."""
-        from sltk.visualization.frames import render_composite_mesh_frame
+        from vlt.visualization.frames import render_composite_mesh_frame
 
         video = self._make_video(tmp_path)
         for mode in ["smplx", "smplx+wilor", "smplx+teaser", "all"]:
@@ -1363,7 +1363,7 @@ class TestCompositeMeshRendering:
     @requires_mesh_deps
     def test_missing_teaser_h5_raises(self, tmp_path):
         """Modes requiring teaser_h5 raise ValueError if not provided."""
-        from sltk.visualization.frames import render_composite_mesh_frame
+        from vlt.visualization.frames import render_composite_mesh_frame
 
         video = self._make_video(tmp_path)
         for mode in ["teaser", "smplx+teaser", "all"]:
@@ -1373,7 +1373,7 @@ class TestCompositeMeshRendering:
     @requires_smplx
     def test_smplx_masked_faces_removes_hands(self):
         """_get_smplx_masked_faces removes hand triangles using LBS weights."""
-        from sltk.visualization.frames import (
+        from vlt.visualization.frames import (
             _SMPLX_MASKED_FACES_CACHE,
             _get_smplx_masked_faces,
             _get_smplx_model,
@@ -1394,7 +1394,7 @@ class TestCompositeMeshRendering:
     @requires_smplx
     def test_smplx_masked_faces_removes_head(self):
         """_get_smplx_masked_faces removes head triangles using LBS weights."""
-        from sltk.visualization.frames import (
+        from vlt.visualization.frames import (
             _SMPLX_MASKED_FACES_CACHE,
             _get_smplx_masked_faces,
             _get_smplx_model,
@@ -1414,7 +1414,7 @@ class TestCompositeMeshRendering:
     @requires_smplx
     def test_smplx_masked_faces_removes_both(self):
         """Removing hands+head removes more faces than either alone."""
-        from sltk.visualization.frames import (
+        from vlt.visualization.frames import (
             _SMPLX_MASKED_FACES_CACHE,
             _get_smplx_masked_faces,
             _get_smplx_model,
@@ -1436,7 +1436,7 @@ class TestCompositeMeshRendering:
 
     def test_smplx_masked_faces_empty_exclude(self):
         """Empty exclude_parts returns faces unchanged."""
-        from sltk.visualization.frames import _get_smplx_masked_faces
+        from vlt.visualization.frames import _get_smplx_masked_faces
 
         faces = np.array([[0, 1, 2], [3, 4, 5]])
         result = _get_smplx_masked_faces(faces, [])
@@ -1444,7 +1444,7 @@ class TestCompositeMeshRendering:
 
     def test_imports_work(self):
         """render_composite_mesh_frame and render_smplx_body are importable."""
-        from sltk.visualization import render_composite_mesh_frame, render_smplx_body
+        from vlt.visualization import render_composite_mesh_frame, render_smplx_body
 
         assert callable(render_composite_mesh_frame)
         assert callable(render_smplx_body)
@@ -1465,7 +1465,7 @@ class TestHasMeshDeps:
     """Test the mesh dependency checker."""
 
     def test_returns_bool(self):
-        from sltk.visualization.mesh import has_mesh_deps
+        from vlt.visualization.mesh import has_mesh_deps
 
         result = has_mesh_deps()
         assert isinstance(result, bool)

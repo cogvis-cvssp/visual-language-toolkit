@@ -1,18 +1,18 @@
 """Generate the IPN reference fixture used by ``tests/gpu/test_indexing.py``.
 
-Runs the **original** ``ipn`` package (not the SLTK port) to produce a small,
+Runs the **original** ``ipn`` package (not the VLT port) to produce a small,
 fully-reproducible reference: a random-init model (fixed torch seed) scored on
 synthetic segments (fixed numpy seed), with the resulting probabilities and a
 few preprocessed tensors saved to ``tests/fixtures/ipn_reference.npz``.
 
 The test does *not* load a saved model: it rebuilds ``IndexProposalNetwork``
-with the same ``torch.manual_seed(0)`` construction via ``sltk.indexing`` and
+with the same ``torch.manual_seed(0)`` construction via ``vlt.indexing`` and
 checks that random init is bit-identical between the original package and the
 port (verified once here -- see ``scripts/make_ipn_reference.py`` output --
 and re-verified by the test itself), so only the *inputs* and *expected
 outputs* need to be committed, not any weights.
 
-Usage (from the SLTK repo root, with a checkout of the ``indexer`` repo)::
+Usage (from the VLT repo root, with a checkout of the ``indexer`` repo)::
 
     python scripts/make_ipn_reference.py --ipn-src <indexer checkout>/index_model/src
 

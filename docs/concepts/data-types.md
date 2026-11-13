@@ -1,21 +1,21 @@
 # Core Data Types
 
-Everything in SLTK flows through a small set of data structures. Loaders
+Everything in VLT flows through a small set of data structures. Loaders
 convert *to* them, tools consume them, and exporters serialise *from* them.
 Learn these five and the rest of the toolkit reads the same everywhere.
 
 | Type | Lives in | What it is |
 |------|----------|------------|
-| [`PoseSequence`](#posesequence) | `sltk.data.core` | A `(T, N, C)` array of keypoints/parameters over time |
-| [`Segment`](#segment-and-segmentlist) / [`SegmentList`](#segment-and-segmentlist) | `sltk.data.core` | Labelled temporal intervals (a sign, a blink, a gloss) |
-| [`Sample`](#sample) | `sltk.data.core` | One dataset item (video + poses + segments + text) |
-| [`DetectionSequence`](#detectionsequence-and-detection) / [`Detection`](#detectionsequence-and-detection) | `sltk.io.detections` | The dense, per-frame detection container read from extractor H5 |
-| [`ExtractionResult`](#extractionresult-and-extractionconfig) / [`ExtractionConfig`](#extractionresult-and-extractionconfig) | `sltk.extraction.base` | The return value and the settings of an extractor run |
+| [`PoseSequence`](#posesequence) | `vlt.data.core` | A `(T, N, C)` array of keypoints/parameters over time |
+| [`Segment`](#segment-and-segmentlist) / [`SegmentList`](#segment-and-segmentlist) | `vlt.data.core` | Labelled temporal intervals (a sign, a blink, a gloss) |
+| [`Sample`](#sample) | `vlt.data.core` | One dataset item (video + poses + segments + text) |
+| [`DetectionSequence`](#detectionsequence-and-detection) / [`Detection`](#detectionsequence-and-detection) | `vlt.io.detections` | The dense, per-frame detection container read from extractor H5 |
+| [`ExtractionResult`](#extractionresult-and-extractionconfig) / [`ExtractionConfig`](#extractionresult-and-extractionconfig) | `vlt.extraction.base` | The return value and the settings of an extractor run |
 
 The first three are re-exported from the top level:
 
 ```python
-from sltk import PoseSequence, Segment, SegmentList, Sample
+from vlt import PoseSequence, Segment, SegmentList, Sample
 ```
 
 ---
@@ -27,7 +27,7 @@ The canonical pose container. A single `(T, N, C)` numpy array — `T` frames,
 `confidence`, and free-form `metadata`.
 
 ```python
-from sltk import PoseSequence
+from vlt import PoseSequence
 import numpy as np
 
 poses = PoseSequence(
@@ -81,7 +81,7 @@ ordered, list-like collection of them — the lingua franca for signs, glosses,
 blinks, and any other annotation tier.
 
 ```python
-from sltk import Segment, SegmentList
+from vlt import Segment, SegmentList
 
 seg = Segment(start=1.5, end=2.3, label="HELLO", tier="Gloss", confidence=0.91)
 seg.duration   # 0.8
@@ -141,7 +141,7 @@ else stays `None`. This is what `dataset[i]` yields from any
 [built-in loader](../datasets/overview.md).
 
 ```python
-from sltk.data.datasets import WLASLDataset
+from vlt.data.datasets import WLASLDataset
 
 dataset = WLASLDataset(root="/path/to/wlasl", split="train", num_classes=100)
 sample = dataset[0]
@@ -163,13 +163,13 @@ sample.duration      # from poses, else from segments span
 ## `DetectionSequence` and `Detection`
 
 When an extractor writes an H5 file, you read it back as a `DetectionSequence`
-(from `sltk.io.detections`, re-exported from `sltk.io`). This is the **dense,
+(from `vlt.io.detections`, re-exported from `vlt.io`). This is the **dense,
 per-frame view of raw model output** — *before* it is flattened into a
 `PoseSequence`. It is the right type when you care about *which* detection
 (left vs. right hand, which person) a keypoint belongs to.
 
 ```python
-from sltk.io import load_detections
+from vlt.io import load_detections
 
 det = load_detections("recording_wilor.h5")   # one call for ANY extractor
 det.num_frames        # 300
@@ -214,7 +214,7 @@ and returns an `ExtractionResult`.
 `ExtractionConfig` holds the run settings shared by all backends:
 
 ```python
-from sltk.extraction.base import ExtractionConfig
+from vlt.extraction.base import ExtractionConfig
 
 cfg = ExtractionConfig(
     device="auto",            # resolved to "cuda:0"/"cpu" in __post_init__
@@ -232,7 +232,7 @@ Each backend subclasses it to add model-specific knobs (e.g.
 `ExtractionResult` is what comes back:
 
 ```python
-from sltk.extraction import WiLoRExtractor
+from vlt.extraction import WiLoRExtractor
 
 with WiLoRExtractor() as ext:
     result = ext.extract_from_video("clip.mp4", "clip_wilor.h5")

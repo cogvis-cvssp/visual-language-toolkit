@@ -1,12 +1,12 @@
 # Evaluation Metrics
 
-This tutorial shows how to evaluate sign language translation, production, and segmentation systems using SLTK's metrics suite.
+This tutorial shows how to evaluate sign language translation, production, and segmentation systems using VLT's metrics suite.
 
 ## Setup
 
 ```bash
 # Lightweight text metrics (no model downloads)
-pip install "signlangtk[metrics]"
+pip install --pre "visual-language-toolkit[metrics]"
 
 # Pose metrics need only numpy/scipy (already installed with core)
 ```
@@ -14,8 +14,8 @@ pip install "signlangtk[metrics]"
 Optional extras for neural/video metrics:
 
 ```bash
-pip install "signlangtk[metrics-neural]"   # BLEURT, BERTScore
-pip install "signlangtk[metrics-video]"    # SSIM, PSNR, FID
+pip install --pre "visual-language-toolkit[metrics-neural]"   # BLEURT, BERTScore
+pip install --pre "visual-language-toolkit[metrics-video]"    # SSIM, PSNR, FID
 ```
 
 ---
@@ -27,7 +27,7 @@ Evaluate sign-to-text translation output against reference translations.
 ### Quick Start
 
 ```python
-from sltk.metrics import translation_metrics
+from vlt.metrics import translation_metrics
 
 predictions = ["the woman talks about her family", "he went to the store"]
 references = ["the woman is talking about her family", "he went to the shop"]
@@ -87,7 +87,7 @@ Evaluate sign language generation systems that produce 3D pose sequences.
 
 ```python
 import numpy as np
-from sltk.metrics import production_metrics
+from vlt.metrics import production_metrics
 
 pred = np.load("predicted_poses.npy")   # (T, N, 3)
 ref = np.load("reference_poses.npy")    # (T, N, 3)
@@ -119,7 +119,7 @@ results = production_metrics(
 ### Individual Metrics
 
 ```python
-from sltk.metrics import mpjpe, pa_mpjpe, pck, dtw_mje, ape, fgd
+from vlt.metrics import mpjpe, pa_mpjpe, pck, dtw_mje, ape, fgd
 
 # Basic error
 error = mpjpe(pred, ref)
@@ -156,8 +156,8 @@ accuracy = pck(pred, ref, threshold=0.05, joint_weights=weights)
 ### From PoseSequence Files
 
 ```python
-from sltk.data.core import PoseSequence
-from sltk.metrics import production_metrics
+from vlt.data.core import PoseSequence
+from vlt.metrics import production_metrics
 
 pred_seq = PoseSequence.load("predicted.h5")
 ref_seq = PoseSequence.load("reference.h5")
@@ -172,7 +172,7 @@ results = production_metrics(pred_seq, ref_seq)
 For systems that render sign language video.
 
 ```python
-from sltk.metrics import ssim, psnr, ssim_video, psnr_video, fid
+from vlt.metrics import ssim, psnr, ssim_video, psnr_video, fid
 
 # Single image pair
 ssim_score = ssim(pred_image, ref_image)
@@ -193,8 +193,8 @@ fid_score = fid("generated_frames/", "reference_frames/", device="cuda")
 Evaluate sign boundary detection.
 
 ```python
-from sltk.data.core import Segment, SegmentList
-from sltk.metrics import segmentation_metrics
+from vlt.data.core import Segment, SegmentList
+from vlt.metrics import segmentation_metrics
 
 predictions = SegmentList([
     Segment(0.0, 1.15, "HELLO"),
@@ -213,7 +213,7 @@ print(f"Mean IoU:    {results['mean_iou']:.3f}")
 For detailed analysis (per-class, confusion matrix):
 
 ```python
-from sltk.metrics import comprehensive_segmentation_metrics
+from vlt.metrics import comprehensive_segmentation_metrics
 
 result = comprehensive_segmentation_metrics(predictions, references)
 print(f"Label accuracy: {result.label_accuracy:.3f}")
@@ -228,22 +228,22 @@ All metrics are available from the command line:
 
 ```bash
 # Translation
-sltk evaluate preds.txt refs.txt --task translation
-sltk evaluate preds.txt refs.txt --task translation -m bleu4 -m chrf -m ter
+vlt evaluate preds.txt refs.txt --task translation
+vlt evaluate preds.txt refs.txt --task translation -m bleu4 -m chrf -m ter
 
 # Production
-sltk evaluate pred.h5 ref.h5 --task production
-sltk evaluate pred.h5 ref.h5 --task production -m mpjpe -m pck --pck-threshold 0.1
+vlt evaluate pred.h5 ref.h5 --task production
+vlt evaluate pred.h5 ref.h5 --task production -m mpjpe -m pck --pck-threshold 0.1
 
 # Segmentation
-sltk evaluate preds.eaf refs.eaf --task segmentation --tolerance 0.1
+vlt evaluate preds.eaf refs.eaf --task segmentation --tolerance 0.1
 
 # Save results
-sltk evaluate preds.txt refs.txt --task translation -o results.json
+vlt evaluate preds.txt refs.txt --task translation -o results.json
 ```
 
 ---
 
 ## Notebook
 
-For an interactive walkthrough, see the [Evaluation Metrics notebook](https://github.com/ed-fish/Sign-Language-Toolkit/blob/main/notebooks/04_evaluation_metrics.ipynb).
+For an interactive walkthrough, see the [Evaluation Metrics notebook](https://github.com/cogvis-cvssp/visual-language-toolkit/blob/main/notebooks/04_evaluation_metrics.ipynb).

@@ -1,6 +1,6 @@
 # Quick Start
 
-Get up and running with SLTK in 5 minutes.
+Get up and running with VLT in 5 minutes.
 
 ## Your First Dataset
 
@@ -9,7 +9,7 @@ Let's load a sign language dataset and explore its contents.
 ### Loading WLASL (Isolated Signs)
 
 ```python
-from sltk.data.datasets import WLASLDataset
+from vlt.data.datasets import WLASLDataset
 
 # Load WLASL-100 (100 most common signs)
 dataset = WLASLDataset(
@@ -77,7 +77,7 @@ print(f"Languages: {summary['languages']}")
 For continuous signing datasets with timed annotations:
 
 ```python
-from sltk.data.datasets import BSLCPDataset
+from vlt.data.datasets import BSLCPDataset
 
 # Load BSLCP
 dataset = BSLCPDataset(
@@ -117,7 +117,7 @@ Segments: 47
 Extract pose features from videos using WiLoR (3D hands), NLF (full body), or TEASER (face):
 
 ```python
-from sltk.extraction.wilor import WiLoRExtractor
+from vlt.extraction.wilor import WiLoRExtractor
 
 with WiLoRExtractor() as ext:
     ext.load_model()  # downloads weights on first use (prompts for confirmation)
@@ -131,7 +131,7 @@ print(f"FPS: {result.fps}")
 Or use MediaPipe for lightweight CPU-based extraction:
 
 ```python
-from sltk.extraction.mediapipe import MediaPipeExtractor
+from vlt.extraction.mediapipe import MediaPipeExtractor
 
 with MediaPipeExtractor() as ext:
     ext.load_model()

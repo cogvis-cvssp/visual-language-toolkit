@@ -7,7 +7,7 @@ video, given a dictionary of isolated sign clips:
 - **Where is this sign?** Find a dictionary sign in continuous signing, with no
   segmentation needed.
 - **What is signed in each segment?** Rank the dictionary for each segment that
-  `sltk segment` found.
+  `vlt segment` found.
 
 ## How SignMatch Works
 
@@ -33,11 +33,11 @@ interchangeable with SignMatch's.
 ## Prerequisites
 
 ```bash
-pip install "signlangtk[signmatch]"
+pip install --pre "visual-language-toolkit[signmatch]"
 ```
 
 The weights (about 250 MB) download on first use. To use a local copy, set
-`SLTK_SIGNMATCH_CHECKPOINT=/path/to/signmatch_rgb_v1.pt`.
+`VLT_SIGNMATCH_CHECKPOINT=/path/to/signmatch_rgb_v1.pt`.
 
 You need a folder of dictionary clips, one sign per video, named after the gloss:
 
@@ -54,7 +54,7 @@ log a warning; uncropped wide shots match less well.
 ## Quick Start
 
 ```python
-from sltk.embedding.signmatch import SignMatcher
+from vlt.embedding.signmatch import SignMatcher
 
 matcher = SignMatcher.from_videos(["dictionary/"], cache_dir="dictionary_cache/")
 
@@ -120,7 +120,7 @@ matcher = SignMatcher.from_videos(
 
 Trimming needs a SignRep checkpoint with a trained activity head: `ckpt.pt` from
 the [SignRep `v0.0.1` release](https://github.com/ryanwongsa/SignRep/releases/tag/v0.0.1).
-SLTK's default SignRep checkpoint has no activity head. The trimming rule is the
+VLT's default SignRep checkpoint has no activity head. The trimming rule is the
 one SignMatch used on ASL-Citizen, so trimmed clips match the paper's.
 
 ## Finding Signs in Continuous Video
@@ -146,7 +146,7 @@ segment JSON.
 
 ## Glossing Segments
 
-`gloss_segments` takes the segments JSON that `sltk segment` writes, or a list
+`gloss_segments` takes the segments JSON that `vlt segment` writes, or a list
 of `{"start_frame", "end_frame"}` dicts, and ranks the dictionary for each one.
 A segment overlaps several windows, and each window has its own similarity to a
 dictionary entry. `pooling` sets how those window scores combine into the
@@ -174,11 +174,11 @@ The result is the same `SpottingResult` as SignRep spotting, so `save_json` and
 
 ## From the Command Line
 
-`sltk spot` runs SignMatch with `--spotter signmatch`. A `-D` folder can hold
+`vlt spot` runs SignMatch with `--spotter signmatch`. A `-D` folder can hold
 dictionary videos, which are embedded on the fly, or `.npz` files:
 
 ```bash
-sltk spot signing.mp4 -s segments.json -D dictionary/ --spotter signmatch -k 5 -o glosses.eaf
+vlt spot signing.mp4 -s segments.json -D dictionary/ --spotter signmatch -k 5 -o glosses.eaf
 ```
 
 ## Lower-Level Access
@@ -187,7 +187,7 @@ sltk spot signing.mp4 -s segments.json -D dictionary/ --spotter signmatch -k 5 -
 SignRep's:
 
 ```python
-from sltk.embedding import get_embedder, get_spotter
+from vlt.embedding import get_embedder, get_spotter
 
 embedder = get_embedder("signmatch")
 vector = embedder.embed_dictionary("dictionary/HOUSE.mp4")          # (512,), dictionary head
@@ -213,10 +213,10 @@ arguments to `get_embedder`, `get_spotter` or `SignMatcher.from_videos`:
 | `trim_dictionary` | `False` | Trim dictionary clips with SignRep |
 
 The frames between windows (default 16) is a per-call `stride`: pass it to `find`,
-`gloss_segments`, `embed_windows` or `sltk spot --stride`.
+`gloss_segments`, `embed_windows` or `vlt spot --stride`.
 
 !!! note "Stride"
-    The paper's retrieval used a stride of 2 for continuous video. SLTK defaults
+    The paper's retrieval used a stride of 2 for continuous video. VLT defaults
     to 16, which is much faster and usually close in practice; lower `stride` for
     finer hit boundaries at a higher cost. Dictionary windows always use a
     stride of 16, whatever `stride` is.
@@ -234,4 +234,4 @@ The frames between windows (default 16) is a per-call `stride`: pass it to `find
 
 SignMatch and its weights are for non-commercial use only, under the
 [SignMatch Non-Commercial License](https://github.com/ryanwongsa/signmatch/blob/master/LICENSE),
-a copy of which ships with SLTK in `sltk/embedding/signmatch/LICENSE`.
+a copy of which ships with VLT in `vlt/embedding/signmatch/LICENSE`.

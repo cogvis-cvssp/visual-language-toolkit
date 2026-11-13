@@ -1,10 +1,10 @@
-# Contributing to SLTK
+# Contributing to VLT
 
 ## Development Setup
 
 ```bash
-git clone https://github.com/ed-fish/Sign-Language-Toolkit.git
-cd Sign-Language-Toolkit
+git clone https://github.com/cogvis-cvssp/visual-language-toolkit.git
+cd visual-language-toolkit
 pip install -e ".[dev]"
 ```
 
@@ -13,7 +13,7 @@ pip install -e ".[dev]"
 ```bash
 pip install -e ".[test]"
 pytest                         # default tier, same as CI (skips count as failures)
-pytest -m integration          # real datasets/weights; set SLTK_TEST_*_ROOT first
+pytest -m integration          # real datasets/weights; set VLT_TEST_*_ROOT first
 pip install -e ".[test-gpu]"   # on a CUDA machine
 pytest -m gpu                  # torch/CUDA tests; include the result in PRs touching them
 ```
@@ -25,22 +25,22 @@ See [testing.md](testing.md) for the test tiers and the rules every test follows
 We use **black** for formatting, **ruff** for linting, and **mypy** for type checking:
 
 ```bash
-black sltk/
-ruff check sltk/
-mypy sltk/
+black vlt/
+ruff check vlt/
+mypy vlt/
 ```
 
 ### Vendored / External Code
 
 The following directories contain vendored third-party code and are excluded from linting:
 
-- `sltk/extraction/wilor_deps/`
-- `sltk/extraction/smplfx_deps/`
-- `sltk/extraction/depth_anything_deps/`
-- `sltk/extraction/nlf_deps/`
-- `sltk/extraction/rtmpose_deps/`
-- `sltk/extraction/teaser_deps/`
-- `sltk/embedding/signrep_models/backbones/`
+- `vlt/extraction/wilor_deps/`
+- `vlt/extraction/smplfx_deps/`
+- `vlt/extraction/depth_anything_deps/`
+- `vlt/extraction/nlf_deps/`
+- `vlt/extraction/rtmpose_deps/`
+- `vlt/extraction/teaser_deps/`
+- `vlt/embedding/signrep_models/backbones/`
 
 Do not modify these unless updating the upstream dependency.
 

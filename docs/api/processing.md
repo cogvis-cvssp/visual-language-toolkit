@@ -4,17 +4,17 @@ Pose normalization and feature extraction.
 
 ## Overview
 
-`sltk.processing` provides position/scale normalization, velocity/acceleration
+`vlt.processing` provides position/scale normalization, velocity/acceleration
 derivatives, and angle/HaMeR feature computation for `PoseSequence` data.
 
 ```python
-from sltk.processing import normalize_poses, compute_velocity
+from vlt.processing import normalize_poses, compute_velocity
 
 normalized = normalize_poses(poses, method="shoulder_centered", scale="unit_torso")
 velocity = compute_velocity(normalized)
 ```
 
-`sltk.normalize(...)` is a convenience wrapper around `normalize_poses`.
+`vlt.normalize(...)` is a convenience wrapper around `normalize_poses`.
 
 ---
 
@@ -22,7 +22,7 @@ velocity = compute_velocity(normalized)
 
 Center, scale, and align poses, and compute temporal derivatives.
 
-::: sltk.processing.normalization
+::: vlt.processing.normalization
     options:
       members:
         - normalize_poses
@@ -44,7 +44,7 @@ Center, scale, and align poses, and compute temporal derivatives.
 Compute joint-angle and HaMeR-style features used by the segmenter, and
 load/save feature files.
 
-::: sltk.processing.features
+::: vlt.processing.features
     options:
       members:
         - compute_angle_features

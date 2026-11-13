@@ -1,6 +1,6 @@
 # Testing strategy
 
-How SLTK is tested, what each kind of test is for, and the rules every test
+How VLT is tested, what each kind of test is for, and the rules every test
 follows. If you are adding or changing a test, this page is the contract.
 
 ## Principles
@@ -34,7 +34,7 @@ Commands:
 
 ```bash
 pytest                         # default tier, same as CI (integration and gpu deselected)
-pytest -m integration          # real data/weights; set SLTK_TEST_*_ROOT first
+pytest -m integration          # real data/weights; set VLT_TEST_*_ROOT first
 pytest -m gpu                  # torch/CUDA tests, on a CUDA machine (pip install -e ".[test-gpu]")
 pytest -m "gpu or integration" # what the GPU runner runs
 ```

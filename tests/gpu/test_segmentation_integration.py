@@ -3,7 +3,7 @@ GPU integration tests for the segmentation v2 pipeline.
 
 These tests require:
 - A CUDA-capable GPU
-- The segmentor v2 checkpoint at sltk/weights/segmentor/segmentor_v2.ckpt
+- The segmentor v2 checkpoint at vlt/weights/segmentor/segmentor_v2.ckpt
 - Example WiLoR H5 file at tests/fixtures/example_wilor.h5
 
 Run with:
@@ -23,11 +23,11 @@ torch = pytest.importorskip("torch")
 REPO_ROOT = Path(__file__).resolve().parents[2]
 CHECKPOINT = Path(
     os.environ.get(
-        "SLTK_SEGMENTOR_CKPT", REPO_ROOT / "sltk" / "weights" / "segmentor" / "segmentor_v2.ckpt"
+        "VLT_SEGMENTOR_CKPT", REPO_ROOT / "vlt" / "weights" / "segmentor" / "segmentor_v2.ckpt"
     )
 )
 EXAMPLE_H5 = Path(
-    os.environ.get("SLTK_TEST_WILOR_H5", REPO_ROOT / "tests" / "fixtures" / "example_wilor.h5")
+    os.environ.get("VLT_TEST_WILOR_H5", REPO_ROOT / "tests" / "fixtures" / "example_wilor.h5")
 )
 
 pytestmark = [
@@ -56,7 +56,7 @@ pytestmark = [
 @pytest.fixture(scope="module")
 def runner():
     """Load the real segmenter on GPU (once per module)."""
-    from sltk.segmentation.transformer_segmenter import (
+    from vlt.segmentation.transformer_segmenter import (
         TransformerSegmenter,
         TransformerSegmenterConfig,
     )
@@ -75,7 +75,7 @@ class TestH5Loading:
     """Test loading WiLoR H5 features."""
 
     def test_h5_to_features_shape(self):
-        from sltk.segmentation.h5_loader import h5_to_features
+        from vlt.segmentation.h5_loader import h5_to_features
 
         features = h5_to_features(EXAMPLE_H5)
         assert features.dim() == 2
@@ -83,7 +83,7 @@ class TestH5Loading:
         assert features.shape[0] > 0
 
     def test_h5_to_features_dtype(self):
-        from sltk.segmentation.h5_loader import h5_to_features
+        from vlt.segmentation.h5_loader import h5_to_features
 
         features = h5_to_features(EXAMPLE_H5)
         assert features.dtype == torch.float32
@@ -98,7 +98,7 @@ class TestFullPipeline:
     """End-to-end: H5 -> features -> BIO labels -> segments."""
 
     def test_predict_returns_bio_labels(self, runner):
-        from sltk.segmentation.h5_loader import h5_to_features
+        from vlt.segmentation.h5_loader import h5_to_features
 
         features = h5_to_features(EXAMPLE_H5)
         labels = runner.predict(features, include_begin=True)
@@ -109,15 +109,15 @@ class TestFullPipeline:
         assert unique_vals.issubset({0, 1, 2})
 
     def test_predict_without_begin(self, runner):
-        from sltk.segmentation.h5_loader import h5_to_features
+        from vlt.segmentation.h5_loader import h5_to_features
 
         features = h5_to_features(EXAMPLE_H5)
         labels = runner.predict(features, include_begin=False)
         assert 2 not in labels.tolist()
 
     def test_extract_segments_from_predictions(self, runner):
-        from sltk.segmentation.h5_loader import h5_to_features
-        from sltk.segmentation.postprocess import extract_segments
+        from vlt.segmentation.h5_loader import h5_to_features
+        from vlt.segmentation.postprocess import extract_segments
 
         features = h5_to_features(EXAMPLE_H5)
         labels = runner.predict(features, include_begin=True)
@@ -152,7 +152,7 @@ class TestOutputFormats:
     def test_save_json(self, runner, tmp_path):
         import json
 
-        from sltk.segmentation.output import OutputFormat, save_predictions
+        from vlt.segmentation.output import OutputFormat, save_predictions
 
         predictions = runner.run_h5(EXAMPLE_H5)
         out = save_predictions(predictions, tmp_path / "out.json", OutputFormat.JSON)
@@ -165,7 +165,7 @@ class TestOutputFormats:
     def test_save_elan(self, runner, tmp_path):
         import xml.etree.ElementTree as ET
 
-        from sltk.segmentation.output import OutputFormat, save_predictions
+        from vlt.segmentation.output import OutputFormat, save_predictions
 
         predictions = runner.run_h5(EXAMPLE_H5)
         out = save_predictions(predictions, tmp_path / "out.eaf", OutputFormat.ELAN)
@@ -176,7 +176,7 @@ class TestOutputFormats:
         assert root.tag == "ANNOTATION_DOCUMENT"
 
     def test_save_pt(self, runner, tmp_path):
-        from sltk.segmentation.output import OutputFormat, save_predictions
+        from vlt.segmentation.output import OutputFormat, save_predictions
 
         predictions = runner.run_h5(EXAMPLE_H5)
         out = save_predictions(predictions, tmp_path / "out.pt", OutputFormat.PT)

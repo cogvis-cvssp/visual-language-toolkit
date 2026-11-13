@@ -1,4 +1,4 @@
-"""Tests for the license-gated weight downloader (sltk.weights.gated)."""
+"""Tests for the license-gated weight downloader (vlt.weights.gated)."""
 
 import zipfile
 from pathlib import Path
@@ -6,9 +6,9 @@ from pathlib import Path
 import pytest
 from click.testing import CliRunner
 
-from sltk.cli.commands.weights import download_weights
-from sltk.weights import gated
-from sltk.weights.gated import (
+from vlt.cli.commands.weights import download_weights
+from vlt.weights import gated
+from vlt.weights.gated import (
     GatedDownloadError,
     _extract_members,
     download_gated_model,
@@ -52,7 +52,7 @@ class TestLinksFile:
     def test_env_var_overrides_default(self, tmp_path, monkeypatch):
         f = tmp_path / "mine.yaml"
         f.write_text("smplx: https://example.com/x.zip\n")
-        monkeypatch.setenv("SLTK_WEIGHTS_LINKS_FILE", str(f))
+        monkeypatch.setenv("VLT_WEIGHTS_LINKS_FILE", str(f))
         assert load_links() == {"smplx": {"smplx": "https://example.com/x.zip"}}
 
 
@@ -114,8 +114,8 @@ class TestDownloadGatedModel:
             download_gated_model("nope", cache_dir=tmp_path, username="u", password="p")
 
     def test_requires_credentials(self, tmp_path, monkeypatch):
-        monkeypatch.delenv("SLTK_MPI_USERNAME", raising=False)
-        monkeypatch.delenv("SLTK_MPI_PASSWORD", raising=False)
+        monkeypatch.delenv("VLT_MPI_USERNAME", raising=False)
+        monkeypatch.delenv("VLT_MPI_PASSWORD", raising=False)
         with pytest.raises(GatedDownloadError, match="Credentials required"):
             download_gated_model("smplx", cache_dir=tmp_path)
 
@@ -176,8 +176,8 @@ class TestDownloadGatedModel:
             raise AssertionError("no archive should be downloaded")
 
         monkeypatch.setattr(gated, "_download_archive", _boom)
-        monkeypatch.delenv("SLTK_MPI_USERNAME", raising=False)
-        monkeypatch.delenv("SLTK_MPI_PASSWORD", raising=False)
+        monkeypatch.delenv("VLT_MPI_USERNAME", raising=False)
+        monkeypatch.delenv("VLT_MPI_PASSWORD", raising=False)
 
         # No username/password passed — must not raise "Credentials required".
         download_gated_model("flame", cache_dir=tmp_path)
@@ -204,8 +204,8 @@ class TestDownloadGatedModel:
             return real(url, dest, **k)  # real path handles local copy + public GETs
 
         cache = tmp_path / "cache"
-        monkeypatch.delenv("SLTK_MPI_USERNAME", raising=False)
-        monkeypatch.delenv("SLTK_MPI_PASSWORD", raising=False)
+        monkeypatch.delenv("VLT_MPI_USERNAME", raising=False)
+        monkeypatch.delenv("VLT_MPI_PASSWORD", raising=False)
         # Pre-stage the public archives so no real network is needed.
         for rel in (
             "body_models/flame/FLAME_masks.pkl",

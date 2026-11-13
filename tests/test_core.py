@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-from sltk.data.core import PoseSequence, Sample, Segment, SegmentList
+from vlt.data.core import PoseSequence, Sample, Segment, SegmentList
 
 
 class TestPoseSequence:

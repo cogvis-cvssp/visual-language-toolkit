@@ -20,7 +20,7 @@ individual signs start and end. It produces BIO frame labels — `OUT=0`, `IN=1`
 ### Quick start
 
 ```python
-from sltk.segmentation import get_segmenter, save_predictions, OutputFormat
+from vlt.segmentation import get_segmenter, save_predictions, OutputFormat
 
 seg = get_segmenter("transformer")          # cached; loads the model once
 predictions = seg.run_h5("video_wilor.h5")  # {name: BIO tensor}
@@ -28,7 +28,7 @@ save_predictions(predictions, "out.json", OutputFormat.JSON, fps=25.0)
 ```
 
 Add a new segmenter by subclassing `BaseSegmenter` and calling
-`register_segmenter(...)` — see [Extending SLTK](../extending.md#new-segmenter).
+`register_segmenter(...)` — see [Extending VLT](../extending.md#new-segmenter).
 
 ---
 
@@ -39,26 +39,26 @@ Segmenters mirror the extraction pattern: a `BaseSegmenter` ABC + a
 `get_segmenter(name, config=...)` accessor. The default backend is
 `"transformer"` (`TransformerSegmenter`).
 
-::: sltk.segmentation.base
+::: vlt.segmentation.base
     options:
       members:
         - BaseSegmenter
         - SegmenterConfig
         - InputSpec
 
-::: sltk.segmentation.cache
+::: vlt.segmentation.cache
     options:
       members:
         - get_segmenter
 
-::: sltk.segmentation.registry
+::: vlt.segmentation.registry
     options:
       members:
         - register_segmenter
         - get_segmenter_class
         - list_segmenters
 
-::: sltk.segmentation.transformer_segmenter
+::: vlt.segmentation.transformer_segmenter
     options:
       members:
         - TransformerSegmenter
@@ -70,7 +70,7 @@ Segmenters mirror the extraction pattern: a `BaseSegmenter` ABC + a
 
 Convert frame-level BIO predictions into clean segments.
 
-::: sltk.segmentation.postprocess
+::: vlt.segmentation.postprocess
     options:
       members:
         - extract_segments
@@ -81,7 +81,7 @@ Convert frame-level BIO predictions into clean segments.
 
 ## Output
 
-::: sltk.segmentation.output
+::: vlt.segmentation.output
     options:
       members:
         - OutputFormat

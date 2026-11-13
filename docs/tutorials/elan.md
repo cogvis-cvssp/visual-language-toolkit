@@ -1,13 +1,13 @@
 # Working with ELAN Files
 
-This tutorial covers reading, writing, and building multi-tier ELAN annotation files with SLTK. The focus is on generating ELAN files from pipeline outputs (segmentation, spotting, NMS) and combining them into rich annotation files.
+This tutorial covers reading, writing, and building multi-tier ELAN annotation files with VLT. The focus is on generating ELAN files from pipeline outputs (segmentation, spotting, NMS) and combining them into rich annotation files.
 
 ## Creating a New ELAN File
 
 Use `ElanDocument.new()` to create a fresh ELAN file with a linked video:
 
 ```python
-from sltk.io.elan_roundtrip import ElanDocument
+from vlt.io.elan_roundtrip import ElanDocument
 
 doc = ElanDocument.new(video_path="video.mp4")
 
@@ -32,7 +32,7 @@ doc.save("output.eaf")
 This is the core use case: combining segmentation, spotting, and NMS results into a single ELAN file.
 
 ```python
-from sltk.io.elan_roundtrip import ElanDocument
+from vlt.io.elan_roundtrip import ElanDocument
 
 doc = ElanDocument.new(video_path="video.mp4")
 fps = 25.0
@@ -78,7 +78,7 @@ doc.save("video_full.eaf")
 ```
 
 To add an `Index` tier (`index` / `lexical` per segment), either run
-`sltk index ... --eaf-out video_full.eaf`, which updates the file in place, or
+`vlt index ... --eaf-out video_full.eaf`, which updates the file in place, or
 add it from Python with `get_index_detector().predict_segments()`. See
 [Index Detection](indexing.md).
 
@@ -87,7 +87,7 @@ add it from Python with `get_index_detector().predict_segments()`. See
 ### Simple Read
 
 ```python
-from sltk.io import read_eaf
+from vlt.io import read_eaf
 
 segments = read_eaf("annotations.eaf")
 print(f"Loaded {len(segments)} segments from tiers: {segments.tiers}")
@@ -111,7 +111,7 @@ gloss_only = all_segments.filter_by_tier("Gloss")
 `ElanDocument` preserves the full XML structure (controlled vocabularies, linguistic types, referencing annotations) through read-modify-write cycles:
 
 ```python
-from sltk.io.elan_roundtrip import ElanDocument
+from vlt.io.elan_roundtrip import ElanDocument
 
 doc = ElanDocument.open("annotations.eaf")
 
@@ -152,8 +152,8 @@ doc.save("modified.eaf")  # saves to new path, original untouched
 For quick export without XML-preservation:
 
 ```python
-from sltk.io import write_eaf
-from sltk.data import Segment, SegmentList
+from vlt.io import write_eaf
+from vlt.data import Segment, SegmentList
 
 segments = SegmentList([
     Segment(start=0.0, end=1.5, label="HELLO", tier="Gloss"),
@@ -170,7 +170,7 @@ write_eaf(segments, "output.eaf", video_path="video.mp4")
 
 ```python
 from pathlib import Path
-from sltk.io import read_eaf
+from vlt.io import read_eaf
 
 eaf_dir = Path("annotations/")
 for eaf_file in sorted(eaf_dir.glob("*.eaf")):
@@ -184,7 +184,7 @@ for eaf_file in sorted(eaf_dir.glob("*.eaf")):
 Combine annotations from multiple ELAN files:
 
 ```python
-from sltk.io.elan_roundtrip import ElanDocument
+from vlt.io.elan_roundtrip import ElanDocument
 
 # Start from the manual annotation file
 doc = ElanDocument.open("manual.eaf")
@@ -209,7 +209,7 @@ doc.save("merged.eaf")
 
 ```python
 import csv
-from sltk.io import read_eaf
+from vlt.io import read_eaf
 from pathlib import Path
 
 with open("corpus.csv", "w", newline="") as f:
@@ -231,8 +231,8 @@ with open("corpus.csv", "w", newline="") as f:
 Extract pose data for specific annotated segments:
 
 ```python
-from sltk.io import read_eaf
-from sltk.io.h5 import load_poses_h5
+from vlt.io import read_eaf
+from vlt.io.h5 import load_poses_h5
 
 segments = read_eaf("annotations.eaf", tiers=["Gloss"])
 poses = load_poses_h5("video_wilor.h5")
@@ -248,10 +248,10 @@ for seg in segments:
 
 ```bash
 # ELAN to JSON
-sltk from-elan annotations.eaf --output segments.json --tier Gloss
+vlt from-elan annotations.eaf --output segments.json --tier Gloss
 
 # JSON to ELAN
-sltk to-elan segments.json --output output.eaf --video video.mp4
+vlt to-elan segments.json --output output.eaf --video video.mp4
 ```
 
 ## Next Steps

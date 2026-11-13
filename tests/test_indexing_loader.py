@@ -1,4 +1,4 @@
-"""Torch-free tests for sltk.indexing: imports, the H5 loader, and the ``sltk index``
+"""Torch-free tests for vlt.indexing: imports, the H5 loader, and the ``vlt index``
 CLI (with a stand-in detector). Kept apart from tests/test_indexing.py, which
 skips without torch, so these also run in CI, where torch is not installed.
 
@@ -27,10 +27,10 @@ from tests._indexing_h5 import write_nlf_h5, write_wilor_h5
 
 
 def test_import_and_list_detectors_stays_torch_free():
-    """Importing sltk.indexing and listing backends must never pull torch."""
+    """Importing vlt.indexing and listing backends must never pull torch."""
     code = (
         "import sys\n"
-        "import sltk.indexing as idx\n"
+        "import vlt.indexing as idx\n"
         "assert idx.list_index_detectors() == ['ipn']\n"
         "assert 'torch' not in sys.modules, 'torch was imported eagerly'\n"
         "print('OK')\n"
@@ -46,8 +46,8 @@ def test_import_and_list_detectors_stays_torch_free():
     assert "OK" in result.stdout
 
 
-def test_sltk_import_stays_torch_free():
-    code = "import sys\nimport sltk\nassert 'torch' not in sys.modules\nprint('OK')\n"
+def test_vlt_import_stays_torch_free():
+    code = "import sys\nimport vlt\nassert 'torch' not in sys.modules\nprint('OK')\n"
     result = subprocess.run(
         [sys.executable, "-c", code],
         cwd=str(Path(__file__).parent.parent),
@@ -60,13 +60,13 @@ def test_sltk_import_stays_torch_free():
 
 
 # ===========================================================================
-# H5 adapter (sltk.indexing.h5_loader)
+# H5 adapter (vlt.indexing.h5_loader)
 # ===========================================================================
 
 
 class TestH5Loader:
     def test_load_segment_basic_shapes(self, tmp_path):
-        from sltk.indexing.h5_loader import load_segment
+        from vlt.indexing.h5_loader import load_segment
 
         nlf = tmp_path / "v_nlf.h5"
         wilor = tmp_path / "v_wilor.h5"
@@ -79,8 +79,8 @@ class TestH5Loader:
         assert left.shape == (11, 21, 3)
 
     def test_handedness_selects_correct_hand(self, tmp_path):
-        """Slot 0 = left, slot 1 = right (sltk convention)."""
-        from sltk.indexing.h5_loader import load_segment
+        """Slot 0 = left, slot 1 = right (vlt convention)."""
+        from vlt.indexing.h5_loader import load_segment
 
         nlf = tmp_path / "v_nlf.h5"
         wilor = tmp_path / "v_wilor.h5"
@@ -93,7 +93,7 @@ class TestH5Loader:
         np.testing.assert_allclose(left, kp3d[0:5, 0])
 
     def test_inclusive_end_frame(self, tmp_path):
-        from sltk.indexing.h5_loader import load_segment
+        from vlt.indexing.h5_loader import load_segment
 
         nlf = tmp_path / "v_nlf.h5"
         wilor = tmp_path / "v_wilor.h5"
@@ -105,7 +105,7 @@ class TestH5Loader:
 
     def test_missing_hand_frames_are_held(self, tmp_path):
         """A frame with no detection for one hand is filled by nearest-valid-frame hold."""
-        from sltk.indexing.h5_loader import load_segment
+        from vlt.indexing.h5_loader import load_segment
 
         nlf = tmp_path / "v_nlf.h5"
         wilor = tmp_path / "v_wilor.h5"
@@ -122,7 +122,7 @@ class TestH5Loader:
 
     def test_hand_missing_for_whole_segment_is_zero_filled(self, tmp_path, caplog):
         """A one-handed sign (no left hand anywhere in range) loads with zeros + a warning."""
-        from sltk.indexing.h5_loader import load_segment
+        from vlt.indexing.h5_loader import load_segment
 
         nlf = tmp_path / "v_nlf.h5"
         wilor = tmp_path / "v_wilor.h5"
@@ -132,14 +132,14 @@ class TestH5Loader:
         with h5py.File(wilor, "r+") as f:
             f["valid"][...] = valid
 
-        with caplog.at_level(logging.WARNING, logger="sltk.indexing.h5_loader"):
+        with caplog.at_level(logging.WARNING, logger="vlt.indexing.h5_loader"):
             _, right, left = load_segment(nlf, wilor, 2, 6)
         np.testing.assert_array_equal(left, np.zeros((5, 21, 3), dtype=np.float32))
         np.testing.assert_allclose(right, kp3d[2:7, 1])
         assert "No left hand detected in frames [2, 6]" in caplog.text
 
     def test_no_body_frames_raises_with_frame_range(self, tmp_path):
-        from sltk.indexing.h5_loader import load_segment
+        from vlt.indexing.h5_loader import load_segment
 
         nlf = tmp_path / "v_nlf.h5"
         wilor = tmp_path / "v_wilor.h5"
@@ -155,7 +155,7 @@ class TestH5Loader:
     def test_nlf_file_with_no_detections_raises_a_clear_error(self, tmp_path):
         """An empty NLF extraction writes only ``valid`` (no ``keypoints_3d``), as when
         inference failed on every frame; the loader must say so, not crash."""
-        from sltk.indexing.h5_loader import load_segment
+        from vlt.indexing.h5_loader import load_segment
 
         nlf = tmp_path / "v_nlf.h5"
         wilor = tmp_path / "v_wilor.h5"
@@ -170,8 +170,8 @@ class TestH5Loader:
             load_segment(nlf, wilor, 0, 5)
 
     def test_video_poses_reads_each_file_once(self, tmp_path, monkeypatch):
-        import sltk.io.detections as detections
-        from sltk.indexing.h5_loader import VideoPoses, load_segment
+        import vlt.io.detections as detections
+        from vlt.indexing.h5_loader import VideoPoses, load_segment
 
         nlf = tmp_path / "v_nlf.h5"
         wilor = tmp_path / "v_wilor.h5"
@@ -193,7 +193,7 @@ class TestH5Loader:
                 np.testing.assert_array_equal(got, want)
 
     def test_multi_person_selects_by_person_id(self, tmp_path):
-        from sltk.indexing.h5_loader import load_segment
+        from vlt.indexing.h5_loader import load_segment
 
         nlf = tmp_path / "v_nlf.h5"
         wilor = tmp_path / "v_wilor.h5"
@@ -231,9 +231,9 @@ class TestH5Loader:
         np.testing.assert_allclose(body_default, kp_body[0:5, 1])
 
     def test_multi_person_without_person_id_matches_hands_to_bodies(self, tmp_path):
-        """`sltk extract` output has no person_id: persons come from tracking,
+        """`vlt extract` output has no person_id: persons come from tracking,
         and each hand goes to the body it spatially belongs to."""
-        from sltk.indexing.h5_loader import load_segment
+        from vlt.indexing.h5_loader import load_segment
 
         nlf = tmp_path / "v_nlf.h5"
         wilor = tmp_path / "v_wilor.h5"
@@ -266,12 +266,12 @@ class TestH5Loader:
         np.testing.assert_allclose(right, kp_wilor[0:5, 1])
 
     def test_resolve_segment_frames_tuples_passthrough(self):
-        from sltk.indexing.h5_loader import resolve_segment_frames
+        from vlt.indexing.h5_loader import resolve_segment_frames
 
         assert resolve_segment_frames([(1, 5), (10, 20)]) == [(1, 5), (10, 20)]
 
     def test_resolve_segment_frames_requires_nlf_h5_for_time_based(self):
-        from sltk.indexing.h5_loader import resolve_segment_frames
+        from vlt.indexing.h5_loader import resolve_segment_frames
 
         class FakeSeg:
             start = 0.5
@@ -281,14 +281,14 @@ class TestH5Loader:
             resolve_segment_frames([FakeSeg()])
 
     def test_frames_from_seconds(self):
-        from sltk.indexing.h5_loader import frames_from_seconds
+        from vlt.indexing.h5_loader import frames_from_seconds
 
         assert frames_from_seconds(0.0, 1.0, fps=25.0) == (0, 24)
         assert frames_from_seconds(1.0, 1.0, fps=25.0) == (25, 25)  # clamped, zero-length
 
 
 # ===========================================================================
-# CLI (sltk index) -- with a stand-in detector, so no torch or weights
+# CLI (vlt index) -- with a stand-in detector, so no torch or weights
 # ===========================================================================
 
 
@@ -320,10 +320,10 @@ class _FakeDetector:
 
 @pytest.fixture
 def fake_detector(monkeypatch):
-    import sltk.indexing
+    import vlt.indexing
 
     det = _FakeDetector()
-    monkeypatch.setattr(sltk.indexing, "get_index_detector", lambda **_: det)
+    monkeypatch.setattr(vlt.indexing, "get_index_detector", lambda **_: det)
     return det
 
 
@@ -373,7 +373,7 @@ class TestIndexCLI:
     def _run(self, *args):
         from click.testing import CliRunner
 
-        from sltk.cli.commands.index import index
+        from vlt.cli.commands.index import index
 
         return CliRunner().invoke(index, [str(a) for a in args])
 
@@ -443,7 +443,7 @@ class TestIndexCLI:
         ]
 
     def test_eaf_out_rerun_replaces_index_tier(self, tmp_path, fake_detector):
-        from sltk.io.elan_roundtrip import ElanDocument
+        from vlt.io.elan_roundtrip import ElanDocument
 
         nlf = tmp_path / "v_nlf.h5"
         wilor = tmp_path / "v_wilor.h5"

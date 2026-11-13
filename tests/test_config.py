@@ -1,4 +1,4 @@
-"""Tests for sltk.config path/environment configuration."""
+"""Tests for vlt.config path/environment configuration."""
 
 from __future__ import annotations
 
@@ -6,8 +6,8 @@ from pathlib import Path
 
 import pytest
 
-import sltk.config as config_mod
-from sltk.config import (
+import vlt.config as config_mod
+from vlt.config import (
     ENV_ANNOTATION_ROOT,
     ENV_DATASET_ROOT,
     ENV_DATASETS_ROOT,
@@ -16,13 +16,13 @@ from sltk.config import (
     ENV_IK_SOLVER_ROOT,
     ENV_RESEARCH_DATA_ROOT,
     ENV_VIDEO_ROOT,
-    SLTKConfig,
+    VLTConfig,
     get_config,
     get_default_dataset_roots,
     get_ik_solver_root,
 )
 
-# Every SLTK env var the config module reads. Cleared before each test so the
+# Every VLT env var the config module reads. Cleared before each test so the
 # suite is hermetic regardless of the developer's shell environment.
 _ALL_ENV_VARS = [
     ENV_ANNOTATION_ROOT,
@@ -33,14 +33,14 @@ _ALL_ENV_VARS = [
     ENV_FEATURE_POOL_ROOT,
     ENV_DATASETS_ROOT,
     ENV_IK_SOLVER_ROOT,
-    "SLTK_BSLCP_ROOT",
-    "SLTK_BSLCP2_ROOT",
+    "VLT_BSLCP_ROOT",
+    "VLT_BSLCP2_ROOT",
 ]
 
 
 @pytest.fixture(autouse=True)
 def _clean_env(monkeypatch):
-    """Ensure no SLTK_* override leaks in from the host environment."""
+    """Ensure no VLT_* override leaks in from the host environment."""
     for var in _ALL_ENV_VARS:
         monkeypatch.delenv(var, raising=False)
     # Reset the cached global singleton so get_config() rebuilds.
@@ -54,19 +54,19 @@ def _clean_env(monkeypatch):
 
 
 def test_annotation_root_defaults_to_package_path():
-    cfg = SLTKConfig()
+    cfg = VLTConfig()
     expected = Path(config_mod.__file__).parent / "data" / "annotations" / "v1.0"
     assert cfg.annotation_root == expected
 
 
 def test_optional_roots_default_to_none():
-    cfg = SLTKConfig()
+    cfg = VLTConfig()
     assert cfg.video_root is None
     assert cfg.dataset_root is None
 
 
 def test_feature_root_default():
-    cfg = SLTKConfig()
+    cfg = VLTConfig()
     # Default feature root is computed from the feature pool root at import time.
     assert cfg.feature_root == config_mod.DEFAULT_FEATURE_ROOT
     assert cfg.feature_root.name == "features2"
@@ -83,25 +83,25 @@ def test_get_ik_solver_root_defaults_to_none():
 
 def test_annotation_root_env_override(monkeypatch, tmp_path):
     monkeypatch.setenv(ENV_ANNOTATION_ROOT, str(tmp_path / "anns"))
-    cfg = SLTKConfig()
+    cfg = VLTConfig()
     assert cfg.annotation_root == tmp_path / "anns"
 
 
 def test_video_root_env_override(monkeypatch, tmp_path):
     monkeypatch.setenv(ENV_VIDEO_ROOT, str(tmp_path / "videos"))
-    cfg = SLTKConfig()
+    cfg = VLTConfig()
     assert cfg.video_root == tmp_path / "videos"
 
 
 def test_feature_root_env_override(monkeypatch, tmp_path):
     monkeypatch.setenv(ENV_FEATURE_ROOT, str(tmp_path / "feats"))
-    cfg = SLTKConfig()
+    cfg = VLTConfig()
     assert cfg.feature_root == tmp_path / "feats"
 
 
 def test_dataset_root_env_override(monkeypatch, tmp_path):
     monkeypatch.setenv(ENV_DATASET_ROOT, str(tmp_path / "ds"))
-    cfg = SLTKConfig()
+    cfg = VLTConfig()
     assert cfg.dataset_root == tmp_path / "ds"
 
 
@@ -116,7 +116,7 @@ def test_ik_solver_root_env_override(monkeypatch, tmp_path):
 
 
 def test_research_data_root_default():
-    assert config_mod._get_research_data_root() == Path.home() / "sltk-data"
+    assert config_mod._get_research_data_root() == Path.home() / "vlt-data"
 
 
 def test_research_data_root_env_override(monkeypatch, tmp_path):
@@ -159,14 +159,14 @@ def test_default_dataset_roots_uses_datasets_root(monkeypatch, tmp_path):
 
 def test_get_annotation_path_appends_normalized_dataset(monkeypatch, tmp_path):
     monkeypatch.setenv(ENV_ANNOTATION_ROOT, str(tmp_path))
-    cfg = SLTKConfig()
+    cfg = VLTConfig()
     # Dataset names are lowercased and hyphens normalized to underscores.
     assert cfg.get_annotation_path("MS-ASL") == tmp_path / "ms_asl"
 
 
 def test_get_feature_path_uses_dataset_and_format(monkeypatch, tmp_path):
     monkeypatch.setenv(ENV_FEATURE_ROOT, str(tmp_path))
-    cfg = SLTKConfig()
+    cfg = VLTConfig()
     assert cfg.get_feature_path("wlasl", "smpl") == tmp_path / "wlasl" / "smpl"
     # Default format is wilor.
     assert cfg.get_feature_path("wlasl") == tmp_path / "wlasl" / "wilor"
@@ -174,24 +174,24 @@ def test_get_feature_path_uses_dataset_and_format(monkeypatch, tmp_path):
 
 def test_get_dataset_path_env_override_takes_precedence(monkeypatch, tmp_path):
     monkeypatch.setenv(ENV_DATASET_ROOT, str(tmp_path / "ds"))
-    cfg = SLTKConfig()
+    cfg = VLTConfig()
     assert cfg.get_dataset_path("bslcp") == tmp_path / "ds" / "bslcp"
 
 
 def test_get_dataset_path_known_dataset():
-    cfg = SLTKConfig()
+    cfg = VLTConfig()
     path = cfg.get_dataset_path("how2sign")
     assert path is not None
     assert path == config_mod.DATASET_PATHS["how2sign"]["root"]
 
 
 def test_get_dataset_path_unknown_returns_none():
-    cfg = SLTKConfig()
+    cfg = VLTConfig()
     assert cfg.get_dataset_path("not_a_real_dataset") is None
 
 
 def test_get_dataset_info_known_and_unknown():
-    cfg = SLTKConfig()
+    cfg = VLTConfig()
     info = cfg.get_dataset_info("bslcp")
     assert info is not None
     assert info["language"] == "bsl"
@@ -200,21 +200,21 @@ def test_get_dataset_info_known_and_unknown():
 
 
 def test_list_datasets_nonempty():
-    cfg = SLTKConfig()
+    cfg = VLTConfig()
     names = cfg.list_datasets()
     assert "bslcp" in names
     assert "wlasl" in names
 
 
 def test_list_datasets_by_language():
-    cfg = SLTKConfig()
+    cfg = VLTConfig()
     bsl = cfg.list_datasets_by_language("BSL")  # case-insensitive
     assert "bslcp" in bsl
     assert all(config_mod.DATASET_PATHS[n]["language"] == "bsl" for n in bsl)
 
 
 def test_list_datasets_by_format():
-    cfg = SLTKConfig()
+    cfg = VLTConfig()
     elan = cfg.list_datasets_by_format("ELAN")  # case-insensitive
     assert "bslcp" in elan
     assert all(config_mod.DATASET_PATHS[n]["annotation_format"] == "elan" for n in elan)
@@ -229,4 +229,4 @@ def test_get_config_returns_singleton():
     first = get_config()
     second = get_config()
     assert first is second
-    assert isinstance(first, SLTKConfig)
+    assert isinstance(first, VLTConfig)

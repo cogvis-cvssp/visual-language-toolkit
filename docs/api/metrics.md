@@ -4,7 +4,7 @@ Evaluation metrics for sign language tasks.
 
 ## Overview
 
-SLTK provides metrics for three evaluation tasks:
+VLT provides metrics for three evaluation tasks:
 
 | Task | Metrics | Use Case |
 |------|---------|----------|
@@ -18,13 +18,13 @@ Metrics are split into install groups to keep the base lightweight:
 
 ```bash
 # Lightweight text metrics (sacrebleu, rouge-score) — no model downloads
-pip install "signlangtk[metrics]"
+pip install --pre "visual-language-toolkit[metrics]"
 
 # Neural metrics (BLEURT, BERTScore) — requires model downloads (~400MB+)
-pip install "signlangtk[metrics-neural]"
+pip install --pre "visual-language-toolkit[metrics-neural]"
 
 # Video quality metrics (SSIM, PSNR, FID) — scikit-image + pytorch-fid
-pip install "signlangtk[metrics-video]"
+pip install --pre "visual-language-toolkit[metrics-video]"
 ```
 
 Production **pose** metrics (MPJPE, PA-MPJPE, PCK, DTW-MJE, APE, FGD) require only
@@ -32,10 +32,10 @@ numpy and scipy, which are core dependencies — no extra install needed.
 
 The `translation_metrics` / `production_metrics` / `segmentation_metrics`
 wrappers compute several metrics at once and accept a `metrics=[...]` selector;
-to add a metric see [Extending SLTK](../extending.md).
+to add a metric see [Extending VLT](../extending.md).
 
 ```python
-from sltk.metrics import translation_metrics, production_metrics, segmentation_metrics
+from vlt.metrics import translation_metrics, production_metrics, segmentation_metrics
 
 results = translation_metrics(predictions, references,
                               metrics=["bleu4", "rouge_l", "chrf", "ter", "meteor"])
@@ -53,7 +53,7 @@ Functions take `(predictions: list[str], references: list[str], ...)` and return
 a score. Pose metrics below take numpy arrays of shape `(T, N, C)` (single frames
 `(N, C)` also accepted); NaN-valued joints are masked automatically.
 
-::: sltk.metrics.translation
+::: vlt.metrics.translation
     options:
       members:
         - translation_metrics
@@ -73,7 +73,7 @@ a score. Pose metrics below take numpy arrays of shape `(T, N, C)` (single frame
 Pose comparison metrics for skeleton outputs and video-quality metrics for
 rendered outputs.
 
-::: sltk.metrics.production
+::: vlt.metrics.production
     options:
       members:
         - production_metrics
@@ -93,7 +93,7 @@ rendered outputs.
 
 ## Segmentation Metrics
 
-::: sltk.metrics.segmentation
+::: vlt.metrics.segmentation
     options:
       members:
         - segmentation_metrics
@@ -168,7 +168,7 @@ boundary.
 ## CLI Usage
 
 ```bash
-sltk evaluate predictions.eaf references.eaf --task segmentation --tolerance 0.1
-sltk evaluate preds.txt refs.txt --task translation -m bleu4 -m chrf -m ter -m meteor
-sltk evaluate pred.h5 ref.h5 --task production -m mpjpe -m pck --pck-threshold 0.1
+vlt evaluate predictions.eaf references.eaf --task segmentation --tolerance 0.1
+vlt evaluate preds.txt refs.txt --task translation -m bleu4 -m chrf -m ter -m meteor
+vlt evaluate pred.h5 ref.h5 --task production -m mpjpe -m pck --pck-threshold 0.1
 ```

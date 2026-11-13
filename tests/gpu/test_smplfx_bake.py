@@ -11,11 +11,11 @@ from types import SimpleNamespace
 import numpy as np
 import torch
 
-from sltk.extraction.smplfx_deps.smpl_fx.body_models import (
+from vlt.extraction.smplfx_deps.smpl_fx.body_models import (
     _mouth_plane_weights,
     _to_rotmats,
 )
-from sltk.extraction.smplfx_deps.smpl_fx.neck import bake_linear_neck
+from vlt.extraction.smplfx_deps.smpl_fx.neck import bake_linear_neck
 
 
 def test_linear_neck_bake_matches_per_call_blend():

@@ -3,8 +3,8 @@
 import numpy as np
 import pytest
 
-from sltk.data.core import Segment, SegmentList
-from sltk.metrics.segmentation import (
+from vlt.data.core import Segment, SegmentList
+from vlt.metrics.segmentation import (
     SegmentationResult,
     boundary_f1,
     boundary_f1_multi_tolerance,
@@ -251,7 +251,7 @@ class TestTranslationMetrics:
 
     def test_wer_perfect(self):
         """Test WER with perfect match."""
-        from sltk.metrics.translation import wer
+        from vlt.metrics.translation import wer
 
         predictions = ["hello world", "how are you"]
         references = ["hello world", "how are you"]
@@ -262,7 +262,7 @@ class TestTranslationMetrics:
 
     def test_wer_all_wrong(self):
         """Test WER with completely wrong predictions."""
-        from sltk.metrics.translation import wer
+        from vlt.metrics.translation import wer
 
         predictions = ["foo bar baz"]
         references = ["hello world"]
@@ -771,7 +771,7 @@ class TestBleuBrevityPenalty:
     def test_bleu4_includes_brevity_penalty(self):
         """Short translations should have lower bleu4 than raw 4-gram precision."""
         pytest.importorskip("sacrebleu")
-        from sltk.metrics.translation import _compute_bleu
+        from vlt.metrics.translation import _compute_bleu
 
         # Short predictions vs longer references triggers brevity penalty
         predictions = ["the cat"]
@@ -786,7 +786,7 @@ class TestBleuBrevityPenalty:
     def test_bleu4_equals_sacrebleu_score(self):
         """bleu4 should match sacrebleu's .score (combined BLEU-4 with BP)."""
         sacrebleu = pytest.importorskip("sacrebleu")
-        from sltk.metrics.translation import _compute_bleu
+        from vlt.metrics.translation import _compute_bleu
 
         predictions = ["the cat sat"]
         references = ["the cat sat on the mat by the door"]
@@ -805,7 +805,7 @@ class TestBleuBrevityPenalty:
         """translation_metrics() should return all requested metric keys."""
         pytest.importorskip("sacrebleu")
         pytest.importorskip("rouge_score")
-        from sltk.metrics.translation import translation_metrics
+        from vlt.metrics.translation import translation_metrics
 
         preds = ["hello world", "how are you"]
         refs = ["hello there", "how are you doing"]
@@ -942,7 +942,7 @@ class TestBleurtScore:
     def test_perfect_match_high_score(self):
         """Identical sentences should score close to 1."""
         _skip_if_bleurt_unusable()
-        from sltk.metrics.translation import bleurt_score
+        from vlt.metrics.translation import bleurt_score
 
         score = bleurt_score(
             ["the cat sat on the mat"],
@@ -953,7 +953,7 @@ class TestBleurtScore:
     def test_bad_match_low_score(self):
         """Completely unrelated sentences should score low."""
         _skip_if_bleurt_unusable()
-        from sltk.metrics.translation import bleurt_score
+        from vlt.metrics.translation import bleurt_score
 
         score = bleurt_score(
             ["purple elephants dance on clouds"],
@@ -964,7 +964,7 @@ class TestBleurtScore:
     def test_multiple_pairs(self):
         """Score should be the mean across all pairs."""
         _skip_if_bleurt_unusable()
-        from sltk.metrics.translation import bleurt_score
+        from vlt.metrics.translation import bleurt_score
 
         preds = ["the cat sat on the mat", "totally wrong unrelated text"]
         refs = ["the cat sat on the mat", "the dog ran in the park"]
@@ -977,7 +977,7 @@ class TestBleurtScore:
         """BLEURT should be accessible through translation_metrics()."""
         _skip_if_bleurt_unusable()
         pytest.importorskip("sacrebleu")
-        from sltk.metrics.translation import translation_metrics
+        from vlt.metrics.translation import translation_metrics
 
         preds = ["the cat sat on the mat"]
         refs = ["the cat sat on the mat"]
@@ -998,14 +998,14 @@ class TestChrFScore:
 
     def test_identical_strings_high_score(self):
         pytest.importorskip("sacrebleu")
-        from sltk.metrics.translation import chrf_score
+        from vlt.metrics.translation import chrf_score
 
         score = chrf_score(["the cat sat on the mat"], ["the cat sat on the mat"])
         assert score > 90.0
 
     def test_different_strings_lower_score(self):
         pytest.importorskip("sacrebleu")
-        from sltk.metrics.translation import chrf_score
+        from vlt.metrics.translation import chrf_score
 
         score = chrf_score(["purple elephants fly"], ["the cat sat on the mat"])
         assert score < 50.0
@@ -1013,7 +1013,7 @@ class TestChrFScore:
     def test_word_order_zero_vs_two(self):
         """chrF (word_order=0) and chrF++ (word_order=2) should differ."""
         pytest.importorskip("sacrebleu")
-        from sltk.metrics.translation import chrf_score
+        from vlt.metrics.translation import chrf_score
 
         preds = ["the cat sat on the mat"]
         refs = ["a cat is sitting on a mat"]
@@ -1025,7 +1025,7 @@ class TestChrFScore:
 
     def test_via_translation_metrics(self):
         pytest.importorskip("sacrebleu")
-        from sltk.metrics.translation import translation_metrics
+        from vlt.metrics.translation import translation_metrics
 
         preds = ["hello world"]
         refs = ["hello world"]
@@ -1039,21 +1039,21 @@ class TestTERScore:
 
     def test_identical_strings_zero(self):
         pytest.importorskip("sacrebleu")
-        from sltk.metrics.translation import ter_score
+        from vlt.metrics.translation import ter_score
 
         score = ter_score(["the cat sat on the mat"], ["the cat sat on the mat"])
         assert score == 0.0
 
     def test_edits_increase_score(self):
         pytest.importorskip("sacrebleu")
-        from sltk.metrics.translation import ter_score
+        from vlt.metrics.translation import ter_score
 
         score = ter_score(["the dog ran in the park"], ["the cat sat on the mat"])
         assert score > 0.0
 
     def test_via_translation_metrics(self):
         pytest.importorskip("sacrebleu")
-        from sltk.metrics.translation import translation_metrics
+        from vlt.metrics.translation import translation_metrics
 
         preds = ["hello world"]
         refs = ["hello world"]
@@ -1073,7 +1073,7 @@ class TestMeteorScore:
         except LookupError:
             pytest.skip("WordNet not downloaded")
 
-        from sltk.metrics.translation import meteor_score
+        from vlt.metrics.translation import meteor_score
 
         score = meteor_score(["the cat sat on the mat"], ["the cat sat on the mat"])
         assert score > 0.95
@@ -1086,7 +1086,7 @@ class TestMeteorScore:
         except LookupError:
             pytest.skip("WordNet not downloaded")
 
-        from sltk.metrics.translation import meteor_score
+        from vlt.metrics.translation import meteor_score
 
         score = meteor_score(["purple elephants fly"], ["the cat sat on the mat"])
         assert score < 0.5
@@ -1099,7 +1099,7 @@ class TestMeteorScore:
         except LookupError:
             pytest.skip("WordNet not downloaded")
 
-        from sltk.metrics.translation import translation_metrics
+        from vlt.metrics.translation import translation_metrics
 
         preds = ["hello world"]
         refs = ["hello world"]
@@ -1115,7 +1115,7 @@ class TestBERTScoreMetric:
 
     def test_identical_strings_high(self):
         pytest.importorskip("bert_score")
-        from sltk.metrics.translation import bert_score_metric
+        from vlt.metrics.translation import bert_score_metric
 
         try:
             score = bert_score_metric(
@@ -1128,7 +1128,7 @@ class TestBERTScoreMetric:
 
     def test_different_strings_lower(self):
         pytest.importorskip("bert_score")
-        from sltk.metrics.translation import bert_score_metric
+        from vlt.metrics.translation import bert_score_metric
 
         try:
             score = bert_score_metric(
@@ -1149,13 +1149,13 @@ class TestMPJPE:
     """Tests for Mean Per Joint Position Error."""
 
     def test_identical_poses_zero(self):
-        from sltk.metrics.production import mpjpe
+        from vlt.metrics.production import mpjpe
 
         poses = np.random.randn(10, 17, 3)
         assert mpjpe(poses, poses) == 0.0
 
     def test_known_displacement(self):
-        from sltk.metrics.production import mpjpe
+        from vlt.metrics.production import mpjpe
 
         ref = np.zeros((5, 4, 3))
         pred = np.ones((5, 4, 3))
@@ -1164,7 +1164,7 @@ class TestMPJPE:
         assert abs(mpjpe(pred, ref) - expected) < 1e-6
 
     def test_nan_handling(self):
-        from sltk.metrics.production import mpjpe
+        from vlt.metrics.production import mpjpe
 
         ref = np.zeros((3, 4, 3))
         pred = np.ones((3, 4, 3))
@@ -1175,7 +1175,7 @@ class TestMPJPE:
         assert result > 0.0
 
     def test_joint_weights(self):
-        from sltk.metrics.production import mpjpe
+        from vlt.metrics.production import mpjpe
 
         ref = np.zeros((5, 4, 3))
         pred = np.ones((5, 4, 3))
@@ -1198,13 +1198,13 @@ class TestMPJPE:
         assert emph_high > base > emph_low
 
     def test_shape_mismatch_raises(self):
-        from sltk.metrics.production import mpjpe
+        from vlt.metrics.production import mpjpe
 
         with pytest.raises(ValueError):
             mpjpe(np.zeros((5, 4, 3)), np.zeros((5, 3, 3)))
 
     def test_single_frame(self):
-        from sltk.metrics.production import mpjpe
+        from vlt.metrics.production import mpjpe
 
         ref = np.zeros((4, 3))
         pred = np.ones((4, 3))
@@ -1216,7 +1216,7 @@ class TestPAMPJPE:
     """Tests for Procrustes-Aligned MPJPE."""
 
     def test_rotation_invariance(self):
-        from sltk.metrics.production import mpjpe, pa_mpjpe
+        from vlt.metrics.production import mpjpe, pa_mpjpe
 
         ref = np.random.randn(10, 17, 3)
         # Rotate 90 degrees around z-axis
@@ -1228,7 +1228,7 @@ class TestPAMPJPE:
         assert mpjpe(pred, ref) > pa_mpjpe(pred, ref)
 
     def test_scale_invariance(self):
-        from sltk.metrics.production import pa_mpjpe
+        from vlt.metrics.production import pa_mpjpe
 
         ref = np.random.randn(10, 17, 3)
         pred = ref * 2.0  # Scaled version
@@ -1237,7 +1237,7 @@ class TestPAMPJPE:
 
     def test_pa_leq_unaligned(self):
         """PA-MPJPE should always be <= raw MPJPE."""
-        from sltk.metrics.production import mpjpe, pa_mpjpe
+        from vlt.metrics.production import mpjpe, pa_mpjpe
 
         ref = np.random.randn(10, 17, 3)
         pred = ref + np.random.randn(10, 17, 3) * 0.5
@@ -1248,13 +1248,13 @@ class TestPCK:
     """Tests for Percentage of Correct Keypoints."""
 
     def test_perfect_score(self):
-        from sltk.metrics.production import pck
+        from vlt.metrics.production import pck
 
         poses = np.random.randn(10, 17, 3)
         assert pck(poses, poses) == 1.0
 
     def test_threshold_sensitivity(self):
-        from sltk.metrics.production import pck
+        from vlt.metrics.production import pck
 
         ref = np.zeros((5, 4, 3))
         pred = np.zeros((5, 4, 3))
@@ -1264,7 +1264,7 @@ class TestPCK:
         assert pck(pred, ref, threshold=0.05) == 0.0  # None within
 
     def test_partial_correct(self):
-        from sltk.metrics.production import pck
+        from vlt.metrics.production import pck
 
         ref = np.zeros((1, 4, 3))
         pred = np.zeros((1, 4, 3))
@@ -1281,13 +1281,13 @@ class TestDTWMJE:
     """Tests for Dynamic Time Warping Mean Joint Error."""
 
     def test_same_length_identical(self):
-        from sltk.metrics.production import dtw_mje
+        from vlt.metrics.production import dtw_mje
 
         poses = np.random.randn(10, 4, 3)
         assert dtw_mje(poses, poses) < 1e-10
 
     def test_different_lengths(self):
-        from sltk.metrics.production import dtw_mje
+        from vlt.metrics.production import dtw_mje
 
         pred = np.random.randn(8, 4, 3)
         ref = np.random.randn(12, 4, 3)
@@ -1297,7 +1297,7 @@ class TestDTWMJE:
 
     def test_temporal_shift_resilience(self):
         """DTW should handle temporal shifts better than raw frame-wise comparison."""
-        from sltk.metrics.production import dtw_mje, mpjpe
+        from vlt.metrics.production import dtw_mje, mpjpe
 
         base = np.random.randn(20, 4, 3)
         # Shifted version (remove first 2, pad end)
@@ -1317,7 +1317,7 @@ class TestDTWMJE:
         reachable, so the banded result equals the full-DTW optimum exactly.
         Reference-verified: previously 50-vs-120 was ~36% too high.
         """
-        from sltk.metrics.production import dtw_mje
+        from vlt.metrics.production import dtw_mje
 
         def _full_dtw_mje(pred, ref):
             pred = np.asarray(pred, float)
@@ -1375,7 +1375,7 @@ class TestDTWMJE:
         Old behavior gave an all-NaN frame cost 0.0, diluting the mean toward
         zero (under-counting error). Now it is NaN and dropped, mirroring mpjpe.
         """
-        from sltk.metrics.production import dtw_mje
+        from vlt.metrics.production import dtw_mje
 
         rng = np.random.RandomState(11)
         pred = rng.randn(4, 4, 3)
@@ -1390,19 +1390,19 @@ class TestDTWMJE:
         assert dtw_mje(pred_n, ref_n) == pytest.approx(expected)
 
     def test_fully_nan_returns_nan(self):
-        from sltk.metrics.production import dtw_mje
+        from vlt.metrics.production import dtw_mje
 
         allnan = np.full((4, 4, 3), np.nan)
         assert np.isnan(dtw_mje(allnan, allnan))
 
     def test_empty_input_returns_nan(self):
-        from sltk.metrics.production import dtw_mje
+        from vlt.metrics.production import dtw_mje
 
         empty = np.empty((0, 4, 3))
         assert np.isnan(dtw_mje(empty, np.random.randn(5, 4, 3)))
 
     def test_non_finite_cost_raises(self):
-        from sltk.metrics.production import _dtw_path
+        from vlt.metrics.production import _dtw_path
 
         cost = np.full((3, 3), np.inf)
         cost[0, 0] = 0.0
@@ -1414,7 +1414,7 @@ class TestAPE:
     """Tests for Average Position Error."""
 
     def test_returns_correct_shape(self):
-        from sltk.metrics.production import ape
+        from vlt.metrics.production import ape
 
         pred = np.random.randn(10, 4, 3)
         ref = np.random.randn(10, 4, 3)
@@ -1422,7 +1422,7 @@ class TestAPE:
         assert result.shape == (10,)
 
     def test_identical_poses_zeros(self):
-        from sltk.metrics.production import ape
+        from vlt.metrics.production import ape
 
         poses = np.random.randn(10, 4, 3)
         result = ape(poses, poses)
@@ -1433,7 +1433,7 @@ class TestFGD:
     """Tests for Frechet Gesture Distance."""
 
     def test_same_distribution_near_zero(self):
-        from sltk.metrics.production import fgd
+        from vlt.metrics.production import fgd
 
         np.random.seed(42)
         seqs = [np.random.randn(20, 4, 3) for _ in range(50)]
@@ -1441,7 +1441,7 @@ class TestFGD:
         assert score < 1.0
 
     def test_different_distributions_higher(self):
-        from sltk.metrics.production import fgd
+        from vlt.metrics.production import fgd
 
         np.random.seed(42)
         seqs_a = [np.random.randn(20, 4, 3) for _ in range(50)]
@@ -1450,20 +1450,20 @@ class TestFGD:
         assert score > 1.0
 
     def test_identical_inputs_exactly_zero(self):
-        from sltk.metrics.production import fgd
+        from vlt.metrics.production import fgd
 
         np.random.seed(5)
         seqs = [np.random.randn(20, 4, 3) for _ in range(30)]
         assert fgd(seqs, seqs) == pytest.approx(0.0, abs=1e-6)
 
     def test_single_sample_raises(self):
-        from sltk.metrics.production import fgd
+        from vlt.metrics.production import fgd
 
         with pytest.raises(ValueError, match="at least 2"):
             fgd([np.random.randn(20, 4, 3)], [np.random.randn(20, 4, 3)])
 
     def test_empty_raises(self):
-        from sltk.metrics.production import fgd
+        from vlt.metrics.production import fgd
 
         with pytest.raises(ValueError, match="at least 2"):
             fgd([], [])
@@ -1506,7 +1506,7 @@ class TestProductionMetricsWrapper:
     """Tests for production_metrics wrapper."""
 
     def test_default_metrics(self):
-        from sltk.metrics.production import production_metrics
+        from vlt.metrics.production import production_metrics
 
         pred = np.random.randn(10, 4, 3)
         ref = np.random.randn(10, 4, 3)
@@ -1516,7 +1516,7 @@ class TestProductionMetricsWrapper:
         assert "pck" in result
 
     def test_custom_selection(self):
-        from sltk.metrics.production import production_metrics
+        from vlt.metrics.production import production_metrics
 
         pred = np.random.randn(10, 4, 3)
         ref = np.random.randn(10, 4, 3)
@@ -1528,7 +1528,7 @@ class TestProductionMetricsWrapper:
     def test_pose_sequence_input(self):
         from dataclasses import dataclass
 
-        from sltk.metrics.production import production_metrics
+        from vlt.metrics.production import production_metrics
 
         @dataclass
         class FakePoseSequence:
@@ -1550,14 +1550,14 @@ class TestSSIM:
 
     def test_identical_images(self):
         pytest.importorskip("skimage")
-        from sltk.metrics.production import ssim
+        from vlt.metrics.production import ssim
 
         img = np.random.randint(0, 255, (64, 64, 3), dtype=np.uint8)
         assert ssim(img, img) > 0.99
 
     def test_different_images(self):
         pytest.importorskip("skimage")
-        from sltk.metrics.production import ssim
+        from vlt.metrics.production import ssim
 
         img1 = np.zeros((64, 64, 3), dtype=np.uint8)
         img2 = np.full((64, 64, 3), 255, dtype=np.uint8)
@@ -1566,7 +1566,7 @@ class TestSSIM:
     def test_uint8_matches_skimage_255(self):
         """uint8 English case is unchanged vs skimage with data_range=255."""
         sk = pytest.importorskip("skimage.metrics")
-        from sltk.metrics.production import ssim
+        from vlt.metrics.production import ssim
 
         rng = np.random.RandomState(3)
         a = rng.randint(0, 255, (64, 64, 3), dtype=np.uint8)
@@ -1577,7 +1577,7 @@ class TestSSIM:
     def test_argument_order_independent(self):
         """data_range from BOTH images -> ssim(a,b) == ssim(b,a) for float input."""
         pytest.importorskip("skimage")
-        from sltk.metrics.production import ssim
+        from vlt.metrics.production import ssim
 
         rng = np.random.RandomState(8)
         a = rng.rand(64, 64, 3) * 0.3
@@ -1586,7 +1586,7 @@ class TestSSIM:
 
     def test_too_small_image_raises(self):
         pytest.importorskip("skimage")
-        from sltk.metrics.production import ssim
+        from vlt.metrics.production import ssim
 
         with pytest.raises(ValueError, match="window"):
             ssim(np.zeros((3, 3, 3), np.uint8), np.zeros((3, 3, 3), np.uint8))
@@ -1597,7 +1597,7 @@ class TestPSNR:
 
     def test_identical_images_high(self):
         pytest.importorskip("skimage")
-        from sltk.metrics.production import psnr
+        from vlt.metrics.production import psnr
 
         img = np.random.randint(0, 255, (64, 64, 3), dtype=np.uint8)
         # PSNR of identical images is inf
@@ -1606,7 +1606,7 @@ class TestPSNR:
 
     def test_noisy_images_lower(self):
         pytest.importorskip("skimage")
-        from sltk.metrics.production import psnr
+        from vlt.metrics.production import psnr
 
         np.random.seed(42)
         img = np.random.randint(50, 200, (64, 64, 3), dtype=np.uint8)
@@ -1619,7 +1619,7 @@ class TestPSNR:
     def test_uint8_matches_skimage_255(self):
         """uint8 English case unchanged vs skimage with data_range=255."""
         sk = pytest.importorskip("skimage.metrics")
-        from sltk.metrics.production import psnr
+        from vlt.metrics.production import psnr
 
         rng = np.random.RandomState(3)
         a = rng.randint(0, 255, (64, 64, 3), dtype=np.uint8)
@@ -1636,7 +1636,7 @@ class TestPSNR:
         the combined max-min.
         """
         sk = pytest.importorskip("skimage.metrics")
-        from sltk.metrics.production import psnr
+        from vlt.metrics.production import psnr
 
         rng = np.random.RandomState(8)
         a = rng.rand(64, 64, 3) * 0.3
@@ -1648,7 +1648,7 @@ class TestPSNR:
 
     def test_argument_order_independent(self):
         pytest.importorskip("skimage")
-        from sltk.metrics.production import psnr
+        from vlt.metrics.production import psnr
 
         rng = np.random.RandomState(8)
         a = rng.rand(64, 64, 3) * 0.3
@@ -1661,14 +1661,14 @@ class TestVideoQualityEdges:
 
     def test_psnr_video_empty_returns_nan(self):
         pytest.importorskip("skimage")
-        from sltk.metrics.production import psnr_video
+        from vlt.metrics.production import psnr_video
 
         empty = np.empty((0, 64, 64, 3), dtype=np.uint8)
         assert np.isnan(psnr_video(empty, empty))
 
     def test_ssim_video_empty_returns_nan(self):
         pytest.importorskip("skimage")
-        from sltk.metrics.production import ssim_video
+        from vlt.metrics.production import ssim_video
 
         empty = np.empty((0, 64, 64, 3), dtype=np.uint8)
         assert np.isnan(ssim_video(empty, empty))
@@ -1676,7 +1676,7 @@ class TestVideoQualityEdges:
     def test_ssim_video_consistent_data_range(self):
         """ssim_video uses a single data_range across frames (uint8 -> 255)."""
         sk = pytest.importorskip("skimage.metrics")
-        from sltk.metrics.production import ssim_video
+        from vlt.metrics.production import ssim_video
 
         rng = np.random.RandomState(1)
         v1 = rng.randint(0, 255, (3, 64, 64, 3), dtype=np.uint8)
@@ -1703,7 +1703,7 @@ class TestMultilingualBLEU:
     def test_english_default_unchanged(self):
         """lang='en' (default) must reproduce the historical 13a tokenizer."""
         pytest.importorskip("sacrebleu")
-        from sltk.metrics.translation import _compute_bleu
+        from vlt.metrics.translation import _compute_bleu
 
         preds = ["the cat sat on the mat"]
         refs = ["the cat sat on a mat"]
@@ -1715,7 +1715,7 @@ class TestMultilingualBLEU:
     def test_chinese_identical_scores_100(self):
         """Identical Chinese sentence: 13a tokenizer gives 0, 'zh' gives ~100."""
         pytest.importorskip("sacrebleu")
-        from sltk.metrics.translation import _compute_bleu
+        from vlt.metrics.translation import _compute_bleu
 
         zh = ["猫坐在垫子上"]  # "the cat sits on the mat"
         broken = _compute_bleu(zh, zh, lang="en")
@@ -1726,7 +1726,7 @@ class TestMultilingualBLEU:
     def test_score_clamped_to_100(self):
         """A perfect Chinese match must never exceed 100.0 (clamp)."""
         pytest.importorskip("sacrebleu")
-        from sltk.metrics.translation import bleu_score
+        from vlt.metrics.translation import bleu_score
 
         zh = ["猫坐在垫子上"]
         assert bleu_score(zh, zh, lang="zh") <= 100.0
@@ -1734,7 +1734,7 @@ class TestMultilingualBLEU:
 
     def test_explicit_tokenize_overrides_lang(self):
         pytest.importorskip("sacrebleu")
-        from sltk.metrics.translation import _compute_bleu
+        from vlt.metrics.translation import _compute_bleu
 
         zh = ["猫坐在垫子上"]
         # tokenize='13a' forced even though lang='zh' -> back to broken 0.0
@@ -1742,7 +1742,7 @@ class TestMultilingualBLEU:
 
     def test_empty_input_returns_zeros(self):
         pytest.importorskip("sacrebleu")
-        from sltk.metrics.translation import _compute_bleu, bleu_score
+        from vlt.metrics.translation import _compute_bleu, bleu_score
 
         assert _compute_bleu([], []) == {f"bleu{n}": 0.0 for n in range(1, 5)}
         assert bleu_score([], []) == 0.0
@@ -1754,7 +1754,7 @@ class TestMultilingualROUGE:
     def test_english_default_unchanged(self):
         """lang='en' keeps use_stemmer=True and whitespace tokenization."""
         pytest.importorskip("rouge_score")
-        from sltk.metrics.translation import rouge_score
+        from vlt.metrics.translation import rouge_score
 
         preds = ["the cat sat on the mat"]
         refs = ["the cat sat on a mat"]
@@ -1765,7 +1765,7 @@ class TestMultilingualROUGE:
     def test_chinese_identical_scores_one(self):
         """Char tokenizer makes an identical Chinese sentence score ~1.0."""
         pytest.importorskip("rouge_score")
-        from sltk.metrics.translation import rouge_score
+        from vlt.metrics.translation import rouge_score
 
         zh = ["猫坐在垫子上"]
         assert rouge_score(zh, zh, lang="zh") == pytest.approx(1.0)
@@ -1773,7 +1773,7 @@ class TestMultilingualROUGE:
     def test_chinese_different_gives_partial_credit(self):
         """Different Chinese sentences get char-level partial credit, not 0/1."""
         pytest.importorskip("rouge_score")
-        from sltk.metrics.translation import rouge_score
+        from vlt.metrics.translation import rouge_score
 
         pred = ["猫坐在垫子上"]
         ref = ["狗坐在垫子上"]  # 1 char differs
@@ -1786,7 +1786,7 @@ class TestMultilingualTER:
 
     def test_english_default_unchanged(self):
         pytest.importorskip("sacrebleu")
-        from sltk.metrics.translation import ter_score
+        from vlt.metrics.translation import ter_score
 
         preds = ["the cat sat on the mat"]
         refs = ["the cat sat on a mat"]
@@ -1796,7 +1796,7 @@ class TestMultilingualTER:
     def test_chinese_near_identical_low_score(self):
         """Near-identical Chinese TER drops from 100 (broken) to a true low."""
         pytest.importorskip("sacrebleu")
-        from sltk.metrics.translation import ter_score
+        from vlt.metrics.translation import ter_score
 
         pred = ["猫坐在垫子上面"]  # one extra char
         ref = ["猫坐在垫子上"]
@@ -1808,7 +1808,7 @@ class TestMultilingualTER:
 
     def test_empty_input_zero(self):
         pytest.importorskip("sacrebleu")
-        from sltk.metrics.translation import ter_score
+        from vlt.metrics.translation import ter_score
 
         assert ter_score([], []) == 0.0
 
@@ -1817,7 +1817,7 @@ class TestMultilingualWER:
     """WER multilingual / char-level support and English backward-compat."""
 
     def test_english_default_unchanged(self):
-        from sltk.metrics.translation import wer
+        from vlt.metrics.translation import wer
 
         preds = ["hello world", "how are you today"]
         refs = ["hello there", "how are you doing today"]
@@ -1826,7 +1826,7 @@ class TestMultilingualWER:
 
     def test_english_matches_jiwer(self):
         jiwer = pytest.importorskip("jiwer")
-        from sltk.metrics.translation import wer
+        from vlt.metrics.translation import wer
 
         preds = ["hello world", "how are you today", "the cat sat on the mat"]
         refs = ["hello there", "how are you doing today", "the cat sat on a mat"]
@@ -1835,14 +1835,14 @@ class TestMultilingualWER:
         assert ours == pytest.approx(ref)
 
     def test_chinese_char_level_identical_zero(self):
-        from sltk.metrics.translation import wer
+        from vlt.metrics.translation import wer
 
         zh = ["猫坐在垫子上"]
         assert wer(zh, zh, lang="zh") == 0.0
 
     def test_chinese_char_level_matches_jiwer(self):
         jiwer = pytest.importorskip("jiwer")
-        from sltk.metrics.translation import wer
+        from vlt.metrics.translation import wer
 
         pred = ["猫坐在垫子上"]
         ref = ["狗坐在垫子上"]  # 1 of 6 chars differs
@@ -1859,13 +1859,13 @@ class TestTranslationMetricsRobustness:
     """translation_metrics name validation, empty input, lang threading."""
 
     def test_unknown_metric_raises(self):
-        from sltk.metrics.translation import translation_metrics
+        from vlt.metrics.translation import translation_metrics
 
         with pytest.raises(ValueError, match="Unknown translation metric"):
             translation_metrics(["a"], ["b"], metrics=["bleu4", "not_a_metric"])
 
     def test_empty_input_returns_zero_dict(self):
-        from sltk.metrics.translation import translation_metrics
+        from vlt.metrics.translation import translation_metrics
 
         result = translation_metrics([], [], metrics=["bleu1", "bleu4", "rouge_l"])
         assert result == {"bleu1": 0.0, "bleu4": 0.0, "rouge_l": 0.0}
@@ -1874,7 +1874,7 @@ class TestTranslationMetricsRobustness:
         """lang='zh' should fix bleu4/rouge_l/chrf/ter for identical Chinese."""
         pytest.importorskip("sacrebleu")
         pytest.importorskip("rouge_score")
-        from sltk.metrics.translation import translation_metrics
+        from vlt.metrics.translation import translation_metrics
 
         zh = ["猫坐在垫子上"]
         result = translation_metrics(zh, zh, metrics=["bleu4", "rouge_l", "chrf", "ter"], lang="zh")
@@ -1887,7 +1887,7 @@ class TestTranslationMetricsRobustness:
         """A fixed English corpus must yield the exact same default dict."""
         pytest.importorskip("sacrebleu")
         pytest.importorskip("rouge_score")
-        from sltk.metrics.translation import translation_metrics
+        from vlt.metrics.translation import translation_metrics
 
         preds = ["hello world", "how are you today", "the cat sat on the mat"]
         refs = ["hello there", "how are you doing today", "the cat sat on a mat"]
@@ -1909,7 +1909,7 @@ class TestMetricInfoRegistry:
     """Tests for the METRIC_INFO scale-metadata map."""
 
     def test_scale_and_direction(self):
-        from sltk.metrics.registry import get_metric_info
+        from vlt.metrics.registry import get_metric_info
 
         assert get_metric_info("bleu4") == {"scale": "0-100", "higher_is_better": True}
         assert get_metric_info("chrf")["scale"] == "0-100"
@@ -1919,7 +1919,7 @@ class TestMetricInfoRegistry:
         assert get_metric_info("wer") == {"scale": "0-inf", "higher_is_better": False}
 
     def test_production_and_segmentation_present(self):
-        from sltk.metrics.registry import METRIC_INFO
+        from vlt.metrics.registry import METRIC_INFO
 
         for name in ("mpjpe", "pa_mpjpe", "pck", "boundary_f1", "mean_iou"):
             assert name in METRIC_INFO
@@ -1929,7 +1929,7 @@ class TestMetricInfoRegistry:
         assert METRIC_INFO["pck"] == {"scale": "0-1", "higher_is_better": True}
 
     def test_unknown_metric_raises(self):
-        from sltk.metrics.registry import get_metric_info
+        from vlt.metrics.registry import get_metric_info
 
         with pytest.raises(KeyError):
             get_metric_info("does_not_exist")

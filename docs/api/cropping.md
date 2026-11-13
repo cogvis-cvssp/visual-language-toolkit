@@ -4,7 +4,7 @@ GPU-accelerated region-of-interest cropping for sign language video.
 
 ## Overview
 
-The `sltk.cropping` package provides batched, GPU-accelerated functions for
+The `vlt.cropping` package provides batched, GPU-accelerated functions for
 extracting image sub-regions defined by landmarks or bounding boxes. It is
 designed to be used both by the extraction pipeline and standalone by
 data-loading pipelines.
@@ -23,7 +23,7 @@ data-loading pipelines.
     can call it directly.
 
 ```python
-from sltk.cropping import crop_lips_from_video
+from vlt.cropping import crop_lips_from_video
 
 crops, frame_indices, bboxes = crop_lips_from_video(
     "recording.mp4", output_size=96, padding_scale=1.5, device="cuda:0",
@@ -41,7 +41,7 @@ subset (eyes, hands, …), not just lips. Lip landmark indices are exposed as
 
 ### Generic ROI cropping
 
-::: sltk.cropping.roi
+::: vlt.cropping.roi
     options:
       members:
         - crop_roi_batched
@@ -49,7 +49,7 @@ subset (eyes, hands, …), not just lips. Lip landmark indices are exposed as
 
 ### Lip cropping
 
-::: sltk.cropping.lips
+::: vlt.cropping.lips
     options:
       members:
         - LipCropConfig

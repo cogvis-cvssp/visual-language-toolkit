@@ -1,4 +1,4 @@
-"""Snapshot tests for SLTK's deterministic writers.
+"""Snapshot tests for VLT's deterministic writers.
 
 Each test writes a fixed input and compares the file byte-for-byte (after
 normalising volatile values like dates and temp paths) with ``tests/snapshots/``.
@@ -11,7 +11,6 @@ from types import SimpleNamespace
 
 import pytest
 
-from sltk.data.core import Segment, SegmentList
 from tests import _nms_synthetic as synth
 from tests._snapshot import (
     EAF_DATE,
@@ -21,6 +20,7 @@ from tests._snapshot import (
     replace_path,
     round_floats,
 )
+from vlt.data.core import Segment, SegmentList
 
 SEGMENTS = SegmentList(
     [
@@ -83,7 +83,7 @@ class TestExtractorH5Writers:
     def test_save_results(self, snapshot, tmp_path, name):
         import importlib
 
-        module = importlib.import_module(f"sltk.extraction.{name}")
+        module = importlib.import_module(f"vlt.extraction.{name}")
         cls = {"wilor": "WiLoRExtractor", "nlf": "NLFExtractor", "teaser": "TeaserExtractor"}
         extractor = getattr(module, cls[name])()  # no weights loaded
         video_info = {"fps": 25.0, "num_frames": 4, "width": 1920, "height": 1080}
@@ -96,7 +96,7 @@ class TestExtractorH5Writers:
 
 class TestElanWriters:
     def test_write_eaf_multi_tier(self, snapshot, tmp_path):
-        from sltk.io.elan import write_eaf
+        from vlt.io.elan import write_eaf
 
         path = write_eaf(SEGMENTS, tmp_path / "out.eaf", video_path="video.mp4")
         snapshot.check(
@@ -106,7 +106,7 @@ class TestElanWriters:
         )
 
     def test_write_spotting_eaf(self, snapshot, tmp_path):
-        from sltk.io.elan import write_spotting_eaf
+        from vlt.io.elan import write_spotting_eaf
 
         segments = [
             SimpleNamespace(
@@ -138,7 +138,7 @@ class TestElanWriters:
 
 class TestUnifiedAnnotationWriters:
     def test_write_unified_annotation(self, snapshot, tmp_path, sample_sample):
-        from sltk.io.annotations import write_unified_annotation
+        from vlt.io.annotations import write_unified_annotation
 
         path = write_unified_annotation(
             sample_sample,
@@ -154,7 +154,7 @@ class TestUnifiedAnnotationWriters:
         )
 
     def test_write_manifest(self, snapshot, tmp_path):
-        from sltk.io.annotations import write_manifest
+        from vlt.io.annotations import write_manifest
 
         path = write_manifest(
             "test_dataset",
@@ -175,7 +175,7 @@ class TestUnifiedAnnotationWriters:
 
 @pytest.fixture(scope="module")
 def nms_detection(tmp_path_factory):
-    from sltk.nms import NMSConfig, get_nms_detector
+    from vlt.nms import NMSConfig, get_nms_detector
 
     d = tmp_path_factory.mktemp("nms_snapshot")
     h5 = d / "clip.h5"
@@ -222,7 +222,7 @@ class TestTimestampFormat:
         import json
         from datetime import datetime
 
-        from sltk.io.annotations import write_unified_annotation
+        from vlt.io.annotations import write_unified_annotation
 
         path = write_unified_annotation(sample_sample, tmp_path / "s.json", source_format="elan")
         data = json.loads(path.read_text(encoding="utf-8"))
@@ -236,7 +236,7 @@ class TestTimestampFormat:
         import json
         from datetime import datetime
 
-        from sltk.io.annotations import write_manifest
+        from vlt.io.annotations import write_manifest
 
         path = write_manifest("d", [], tmp_path / "manifest.json")
         value = json.loads(path.read_text(encoding="utf-8"))["created_at"]

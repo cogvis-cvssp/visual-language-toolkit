@@ -4,9 +4,9 @@ Video embeddings and similarity search for sign language.
 
 ## Overview
 
-`sltk.embedding` provides SignRep video embeddings (a Hiera backbone +
+`vlt.embedding` provides SignRep video embeddings (a Hiera backbone +
 projection heads), a gloss-spotting pipeline, and cross-dataset cosine-similarity
-search. The classes are lazily imported, so `from sltk.embedding import ...` does
+search. The classes are lazily imported, so `from vlt.embedding import ...` does
 not load torch until used.
 
 Two registry-driven backends (mirroring extraction): an **embedder** turns video
@@ -27,7 +27,7 @@ second.
 | `signmatch` | 32 frames | 512 | Learned LSTM dictionary head | No |
 
 ```python
-from sltk.embedding import get_embedder, get_spotter, SimilaritySearch
+from vlt.embedding import get_embedder, get_spotter, SimilaritySearch
 
 embedder = get_embedder("signrep")               # cached; loads the model once
 embedding = embedder.embed_video("video.mp4")    # (768,)
@@ -40,20 +40,20 @@ result = spotter.spot_from_video("video.mp4", "segments.json", ["dict/"])
 ```
 
 Add a new embedder/spotter with `register_embedder` / `register_spotter` — see
-[Extending SLTK](../extending.md#new-spotter-embedding-backend).
+[Extending VLT](../extending.md#new-spotter-embedding-backend).
 
 ---
 
 ## Base classes, registries & cached accessors
 
-::: sltk.embedding.base
+::: vlt.embedding.base
     options:
       members:
         - BaseVideoEmbedder
         - BaseSpotter
         - SpotterConfig
 
-::: sltk.embedding.registry
+::: vlt.embedding.registry
     options:
       members:
         - get_embedder
@@ -70,12 +70,12 @@ Add a new embedder/spotter with `register_embedder` / `register_spotter` — see
 `SignRepConfig` configures the embedder; `SignRepVideoEmbedder` owns the model
 and extraction; `SignRepSpotter` does dictionary build + matching.
 
-::: sltk.embedding.signrep
+::: vlt.embedding.signrep
     options:
       members:
         - SignRepConfig
 
-::: sltk.embedding.pipeline
+::: vlt.embedding.pipeline
     options:
       members:
         - SignRepVideoEmbedder
@@ -89,19 +89,19 @@ and extraction; `SignRepSpotter` does dictionary build + matching.
 and both branches; `SignMatchSpotter` reuses `SignRepSpotter`'s matching with
 SignMatch's dictionary head. See the [SignMatch tutorial](../tutorials/signmatch.md).
 
-::: sltk.embedding.signmatch.matcher
+::: vlt.embedding.signmatch.matcher
     options:
       members:
         - SignMatcher
         - GlossMatch
         - SignHit
 
-::: sltk.embedding.signmatch.config
+::: vlt.embedding.signmatch.config
     options:
       members:
         - SignMatchConfig
 
-::: sltk.embedding.signmatch.embedder
+::: vlt.embedding.signmatch.embedder
     options:
       members:
         - SignMatchVideoEmbedder
@@ -113,7 +113,7 @@ SignMatch's dictionary head. See the [SignMatch tutorial](../tutorials/signmatch
 
 Index datasets, find similar signs, and compute cosine similarity.
 
-::: sltk.embedding.similarity
+::: vlt.embedding.similarity
     options:
       members:
         - SimilaritySearch

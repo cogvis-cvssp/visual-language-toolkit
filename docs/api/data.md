@@ -1,6 +1,6 @@
 # Data Module
 
-Core data structures and dataset loaders for SLTK.
+Core data structures and dataset loaders for VLT.
 
 These are the canonical formats used throughout the toolkit: all loaders convert
 *to* them and all tools expect them. The signatures below are generated from the
@@ -9,7 +9,7 @@ source docstrings.
 ## Core Data Structures
 
 ```python
-from sltk.data import PoseSequence, Segment, SegmentList, Sample
+from vlt.data import PoseSequence, Segment, SegmentList, Sample
 ```
 
 `PoseSequence` holds pose data as `(T, N, C)` (frames × keypoints × coords);
@@ -17,7 +17,7 @@ from sltk.data import PoseSequence, Segment, SegmentList, Sample
 and gloss annotations); `Sample` is the unified per-datapoint container returned
 by dataset loaders.
 
-::: sltk.data.core
+::: vlt.data.core
 
 ---
 
@@ -39,7 +39,7 @@ by dataset loaders.
 | YT-ASL | ASL | Continuous | `YTASLDataset` |
 
 ```python
-from sltk.data.datasets import get_dataset, list_datasets, WLASLDataset
+from vlt.data.datasets import get_dataset, list_datasets, WLASLDataset
 
 print(list_datasets())
 dataset = get_dataset("wlasl", root="/path/to/wlasl", split="train")
@@ -53,14 +53,14 @@ All loaders subclass `BaseDataset` and share a common interface (`len(dataset)`,
 `feature_root=` + `load_poses=True` + `pose_format="wilor"` to attach
 pre-extracted poses to each `Sample`.
 
-::: sltk.data.datasets.base
+::: vlt.data.datasets.base
 
 ---
 
 ## Pose Formats
 
 New formats are registered with the `@register_format` decorator (see the
-[Extending SLTK](../extending.md) guide).
+[Extending VLT](../extending.md) guide).
 
 ### Supported Formats
 
@@ -139,7 +139,7 @@ WiLoR extracts 3D hand meshes with 21 keypoints per hand in MANO format:
 
 ### Format API
 
-::: sltk.data.formats
+::: vlt.data.formats
     options:
       members:
         - load_poses

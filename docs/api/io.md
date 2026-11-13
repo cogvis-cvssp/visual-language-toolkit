@@ -6,32 +6,32 @@ and annotation-format converters.
 ## Overview
 
 ```python
-from sltk.io import read_eaf, write_eaf, load_detections, load_poses_h5
+from vlt.io import read_eaf, write_eaf, load_detections, load_poses_h5
 ```
 
-- **ELAN** (`sltk.io.elan`) — read/write `.eaf` annotation files to/from
+- **ELAN** (`vlt.io.elan`) — read/write `.eaf` annotation files to/from
   `SegmentList`. An XML-preserving round-trip document lives in
-  `sltk.io.elan_roundtrip.ElanDocument`.
-- **Unified detection schema** (`sltk.io.detections`) — the canonical, dense
+  `vlt.io.elan_roundtrip.ElanDocument`.
+- **Unified detection schema** (`vlt.io.detections`) — the canonical, dense
   HDF5 layout every extractor writes (`schema_version = 2`). Read *any*
   extractor's output with one call, `load_detections(path)` → a
   [`DetectionSequence`](#unified-detection-schema). This is the recommended way
   to consume extractor output.
-- **HDF5 pose files** (`sltk.io.h5`) — the lower-level `PoseSequence`
+- **HDF5 pose files** (`vlt.io.h5`) — the lower-level `PoseSequence`
   reader/writer (`load_poses_h5` / `save_poses_h5`) and the feature helper
   `load_h5_features` used by the segmenter.
-- **Unified annotations** (`sltk.io.annotations`) — the dataset-agnostic JSON
+- **Unified annotations** (`vlt.io.annotations`) — the dataset-agnostic JSON
   annotation format and manifest helpers, plus the canonical tier-name
   constants (`TIER_GLOSS`, `TIER_MOUTHING`, …).
-- **Converters** (`sltk.io.converters`) — register/convert third-party
+- **Converters** (`vlt.io.converters`) — register/convert third-party
   annotation formats to unified JSON via `@register_converter`
-  (see [Extending SLTK](../extending.md)).
-- **Safe writes** (`sltk.io.safe_write`) — atomic writes, versioning, and
+  (see [Extending VLT](../extending.md)).
+- **Safe writes** (`vlt.io.safe_write`) — atomic writes, versioning, and
   backups for `.eaf` files.
 
 ```python
 # ELAN round-trip
-from sltk.io import read_eaf, write_eaf
+from vlt.io import read_eaf, write_eaf
 segments = read_eaf("input.eaf")
 gloss_only = segments.filter_by_tier("Gloss")
 write_eaf(gloss_only, "output.eaf", video_path="source.mp4")
@@ -41,7 +41,7 @@ write_eaf(gloss_only, "output.eaf", video_path="source.mp4")
 
 ## ELAN
 
-::: sltk.io.elan
+::: vlt.io.elan
     options:
       members:
         - read_eaf
@@ -84,7 +84,7 @@ params/<name>   (T, D, ...)   float32   model params (mano/ smplx/ flame/ …)
 existing files keep working unchanged.
 
 ```python
-from sltk.io import load_detections
+from vlt.io import load_detections
 
 det = load_detections("recording_wilor.h5")   # same call for ANY extractor
 print(det.num_frames, det.num_detections, det.keypoint_format)  # e.g. 300 2 mano_21
@@ -106,7 +106,7 @@ Write the canonical schema with `save_detections(...)`, or build a sequence
 in memory and call `.save()`:
 
 ```python
-from sltk.io import save_detections, DetectionSequence
+from vlt.io import save_detections, DetectionSequence
 
 # From an extractor's results dict (legacy-keyed flat arrays + model params):
 seq = DetectionSequence.from_extractor_results(results, attrs={"fps": 25.0})
@@ -117,7 +117,7 @@ For code that still expects the old flat per-detection H5 (e.g. an external
 script), `open_legacy_h5(path)` yields an h5py-like handle that serves *either*
 a legacy or a canonical file through the old layout.
 
-::: sltk.io.detections
+::: vlt.io.detections
     options:
       members:
         - load_detections
@@ -135,7 +135,7 @@ Lower-level `PoseSequence` read/write. Most code should prefer
 direct `PoseSequence` round-trips and for the segmenter's feature loader
 (`load_h5_features`).
 
-::: sltk.io.h5
+::: vlt.io.h5
     options:
       members:
         - load_poses_h5
@@ -148,7 +148,7 @@ direct `PoseSequence` round-trips and for the segmenter's feature loader
 
 ## Unified Annotations
 
-::: sltk.io.annotations
+::: vlt.io.annotations
     options:
       members:
         - read_unified_annotation
@@ -163,7 +163,7 @@ direct `PoseSequence` round-trips and for the segmenter's feature loader
 
 ## Converters
 
-::: sltk.io.converters
+::: vlt.io.converters
     options:
       members:
         - register_converter
@@ -176,7 +176,7 @@ direct `PoseSequence` round-trips and for the segmenter's feature loader
 
 ## Safe Writes
 
-::: sltk.io.safe_write
+::: vlt.io.safe_write
     options:
       members:
         - atomic_write

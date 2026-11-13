@@ -1,10 +1,10 @@
-# Contributing to SLTK
+# Contributing to VLT
 
 ## Development Setup
 
 ```bash
-git clone https://github.com/ed-fish/Sign-Language-Toolkit.git
-cd Sign-Language-Toolkit
+git clone https://github.com/cogvis-cvssp/visual-language-toolkit.git
+cd visual-language-toolkit
 pip install -e ".[dev]"
 ```
 
@@ -13,7 +13,7 @@ pip install -e ".[dev]"
 ```bash
 pip install -e ".[test]"
 pytest                         # default tier, same as CI (skips count as failures)
-pytest -m integration          # real datasets/weights; set SLTK_TEST_*_ROOT first
+pytest -m integration          # real datasets/weights; set VLT_TEST_*_ROOT first
 pip install -e ".[test-gpu]"   # on a CUDA machine
 pytest -m gpu                  # torch/CUDA tests; include the result in PRs touching them
 ```
@@ -25,22 +25,22 @@ See [docs/testing.md](docs/testing.md) for the test tiers and the rules every te
 We use **black** for formatting, **ruff** for linting, and **mypy** for type checking:
 
 ```bash
-black sltk/
-ruff check sltk/
-mypy sltk/
+black vlt/
+ruff check vlt/
+mypy vlt/
 ```
 
 ### Vendored / External Code
 
 The following directories contain vendored third-party code and are excluded from linting:
 
-- `sltk/extraction/wilor_deps/`
-- `sltk/extraction/smplfx_deps/`
-- `sltk/extraction/depth_anything_deps/`
-- `sltk/extraction/nlf_deps/`
-- `sltk/extraction/rtmpose_deps/`
-- `sltk/extraction/teaser_deps/`
-- `sltk/embedding/signrep_models/backbones/`
+- `vlt/extraction/wilor_deps/`
+- `vlt/extraction/smplfx_deps/`
+- `vlt/extraction/depth_anything_deps/`
+- `vlt/extraction/nlf_deps/`
+- `vlt/extraction/rtmpose_deps/`
+- `vlt/extraction/teaser_deps/`
+- `vlt/embedding/signrep_models/backbones/`
 
 Do not modify these unless updating the upstream dependency.
 
@@ -49,11 +49,11 @@ Do not modify these unless updating the upstream dependency.
 Public API uses **Google-style docstrings** with `Args:` / `Returns:` / `Raises:`
 sections. `mkdocstrings` renders these into the API reference.
 
-## Extending SLTK
+## Extending VLT
 
 To add a new extractor backend, dataset loader, metric, pose format, NMS
 detector, or annotation converter, see the
-**[Extending SLTK guide](docs/extending.md)**. Each extension point has a
+**[Extending VLT guide](docs/extending.md)**. Each extension point has a
 concrete recipe listing the exact files to touch, the base class / registry /
 decorator to use, and the canonical existing example to copy from. For the
 subsystem map, dependency direction, and data contracts, see
@@ -69,7 +69,7 @@ mkdocs build              # build static site to site/
 
 ## Licence and Sign-off (DCO)
 
-SLTK is released under the [PolyForm Noncommercial License 1.0.0](LICENSE): free to use, modify and share for non-commercial purposes. Contributions are accepted under the same licence.
+VLT is released under the [PolyForm Noncommercial License 1.0.0](LICENSE): free to use, modify and share for non-commercial purposes. Contributions are accepted under the same licence.
 
 Every commit must carry a `Signed-off-by` line certifying the [Developer Certificate of Origin](DCO): that you wrote the change, or otherwise have the right to submit it under this project's licence. Add it with the `-s` flag:
 

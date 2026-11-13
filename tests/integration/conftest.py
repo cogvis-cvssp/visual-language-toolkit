@@ -16,14 +16,14 @@ import pytest
 
 # env var -> example default location (set the env var to your own copy)
 _DATASETS = {
-    "bslcp": ("SLTK_TEST_BSLCP_ROOT", "/data/datasets/multiview/BSLCP"),
+    "bslcp": ("VLT_TEST_BSLCP_ROOT", "/data/datasets/multiview/BSLCP"),
     "bobsl": (
-        "SLTK_TEST_BOBSL_ROOT",
+        "VLT_TEST_BOBSL_ROOT",
         "/data/datasets/mixedmode/BOBSL/bobsl-v1-release",
     ),
-    "asldict": ("SLTK_TEST_ASLDICT_ROOT", "/data/datasets/singlevideo/asldict"),
+    "asldict": ("VLT_TEST_ASLDICT_ROOT", "/data/datasets/singlevideo/asldict"),
     "bslcp_features": (
-        "SLTK_TEST_BSLCP_FEATURES",
+        "VLT_TEST_BSLCP_FEATURES",
         "/data/SignFeaturePool/features2/BSLCP2",
     ),
 }

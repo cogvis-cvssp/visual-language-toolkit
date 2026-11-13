@@ -1,23 +1,23 @@
 # Command Line Interface
 
-SLTK provides a comprehensive CLI for the full pipeline — from pose extraction to ELAN output — without writing any Python.
+VLT provides a comprehensive CLI for the full pipeline — from pose extraction to ELAN output — without writing any Python.
 
 The subcommand reference below is hand-maintained because the CLI is built with
-`argparse`; the programmatic entry point is `sltk.cli.main:main` (installed as the
-`sltk` console script). To add a subcommand, edit `sltk/cli/main.py`.
+`argparse`; the programmatic entry point is `vlt.cli.main:main` (installed as the
+`vlt` console script). To add a subcommand, edit `vlt/cli/main.py`.
 
-::: sltk.cli.main
+::: vlt.cli.main
     options:
       members:
         - main
 
 ## Installation
 
-The `sltk` command is installed automatically:
+The `vlt` command is installed automatically:
 
 ```bash
-pip install signlangtk
-sltk --version
+pip install --pre visual-language-toolkit
+vlt --version
 ```
 
 ---
@@ -28,17 +28,17 @@ Run the complete extraction → segmentation → NMS → ELAN pipeline in a sing
 
 ```bash
 # Full pipeline: all three extractors + segmentation + NMS
-sltk pipeline video.mp4 -o output/
+vlt pipeline video.mp4 -o output/
 # → output/video.eaf  (10+ annotation tiers)
 
 # Skip body extraction for speed (hands + face only)
-sltk pipeline video.mp4 -o output/ --skip-nlf
+vlt pipeline video.mp4 -o output/ --skip-nlf
 
 # Skip NMS detection (segmentation only)
-sltk pipeline video.mp4 -o output/ --skip-nms
+vlt pipeline video.mp4 -o output/ --skip-nms
 
 # Skip everything except extraction
-sltk pipeline video.mp4 -o output/ --skip-nms --skip-segment
+vlt pipeline video.mp4 -o output/ --skip-nms --skip-segment
 ```
 
 **Options:**
@@ -69,19 +69,19 @@ Extract pose data from video using a specific backend.
 
 ```bash
 # WiLoR — 3D hand reconstruction
-sltk extract wilor video.mp4 -o video_wilor.h5
+vlt extract wilor video.mp4 -o video_wilor.h5
 
 # NLF — full-body SMPL-X
-sltk extract nlf video.mp4 -o video_nlf.h5
+vlt extract nlf video.mp4 -o video_nlf.h5
 
 # TEASER — FLAME face parameters
-sltk extract teaser video.mp4 -o video_teaser.h5
+vlt extract teaser video.mp4 -o video_teaser.h5
 
 # MediaPipe — lightweight CPU-only holistic
-sltk extract mediapipe video.mp4 -o video_mediapipe.h5
+vlt extract mediapipe video.mp4 -o video_mediapipe.h5
 
 # With options
-sltk extract wilor video.mp4 -o video_wilor.h5 \
+vlt extract wilor video.mp4 -o video_wilor.h5 \
     --device cuda:1 \
     --batch-size 64
 ```
@@ -109,13 +109,13 @@ Detect sign boundaries from WiLoR hand features.
 
 ```bash
 # From H5 file → ELAN
-sltk segment video_wilor.h5 -o segments.eaf -f elan --video video.mp4
+vlt segment video_wilor.h5 -o segments.eaf -f elan --video video.mp4
 
 # From H5 file → JSON
-sltk segment video_wilor.h5 -o segments.json -f json
+vlt segment video_wilor.h5 -o segments.json -f json
 
 # From video directly (auto-extracts WiLoR first)
-sltk segment video.mp4 -o segments.eaf -f elan
+vlt segment video.mp4 -o segments.eaf -f elan
 ```
 
 **Options:**
@@ -135,13 +135,13 @@ Detect non-manual signals (blinks, head nods, mouth movements, etc.) from TEASER
 
 ```bash
 # All NMS detectors
-sltk nms video_teaser.h5 -o nms_output/
+vlt nms video_teaser.h5 -o nms_output/
 
 # With NLF data for gaze detection
-sltk nms video_teaser.h5 -o nms_output/ --smpl video_nlf.h5
+vlt nms video_teaser.h5 -o nms_output/ --smpl video_nlf.h5
 
 # Specific detectors only
-sltk nms video_teaser.h5 -o nms_output/ --detectors blink,nod,shake
+vlt nms video_teaser.h5 -o nms_output/ --detectors blink,nod,shake
 ```
 
 **Options:**
@@ -167,28 +167,28 @@ nms_output/
 ## index
 
 Classify sign segments as index (pointing) or lexical signs with the Index
-Proposal Network (IPN). Needs `pip install "signlangtk[indexing]"` (torch >= 2.9).
+Proposal Network (IPN). Needs `pip install --pre "visual-language-toolkit[indexing]"` (torch >= 2.9).
 See the [Index Detection tutorial](../tutorials/indexing.md).
 
 ```bash
-# Segments from a `sltk segment -f json` file
-sltk index video_nlf.h5 video_wilor.h5 -s segments.json -l bsl -o index.json
+# Segments from a `vlt segment -f json` file
+vlt index video_nlf.h5 video_wilor.h5 -s segments.json -l bsl -o index.json
 
 # Segments from an ELAN tier
-sltk index video_nlf.h5 video_wilor.h5 --eaf video.eaf --tier Segmentation -l dgs
+vlt index video_nlf.h5 video_wilor.h5 --eaf video.eaf --tier Segmentation -l dgs
 
 # Also write an "Index" ELAN tier
-sltk index video_nlf.h5 video_wilor.h5 -s segments.json -l bsl --eaf-out video.eaf
+vlt index video_nlf.h5 video_wilor.h5 -s segments.json -l bsl --eaf-out video.eaf
 ```
 
-**Arguments:** `NLF_H5` (body poses from `sltk extract nlf`) and `WILOR_H5`
-(hand poses from `sltk extract wilor`).
+**Arguments:** `NLF_H5` (body poses from `vlt extract nlf`) and `WILOR_H5`
+(hand poses from `vlt extract wilor`).
 
 **Options:**
 
 | Option | Description |
 |--------|-------------|
-| `-s, --segments` | Segments JSON from `sltk segment -f json`, or a bare list of `{start_frame, end_frame}` dicts |
+| `-s, --segments` | Segments JSON from `vlt segment -f json`, or a bare list of `{start_frame, end_frame}` dicts |
 | `--eaf` | Read segments from an ELAN file instead of `--segments` (give exactly one of the two) |
 | `--tier` | ELAN tier to read with `--eaf` (only needed if the file has more than one tier) |
 | `--video-key` | Which video's entry to use in a multi-video `--segments` JSON |
@@ -217,7 +217,7 @@ Match detected segments to a dictionary of known signs using SignRep or
 SignMatch embeddings.
 
 ```bash
-sltk spot video.mp4 \
+vlt spot video.mp4 \
     --segments segments.json \
     --dictionary /data/dictionaries/bsldict/signrep/ \
     -o spotted.eaf
@@ -236,7 +236,7 @@ sltk spot video.mp4 \
 | `--stride` | Frames between windows (default: 4 for signrep, 16 for signmatch) |
 
 ```bash
-sltk spot video.mp4 -s segments.json -D dictionary_videos/ --spotter signmatch
+vlt spot video.mp4 -s segments.json -D dictionary_videos/ --spotter signmatch
 ```
 
 See [Matching Dictionary Signs with SignMatch](../tutorials/signmatch.md).
@@ -249,10 +249,10 @@ Convert poses between formats.
 
 ```bash
 # Convert MediaPipe to H5
-sltk convert input.npy output.h5 --from mediapipe --to h5
+vlt convert input.npy output.h5 --from mediapipe --to h5
 
 # Specify frame rate
-sltk convert input.npy output.h5 --from mediapipe --to h5 --fps 30.0
+vlt convert input.npy output.h5 --from mediapipe --to h5 --fps 30.0
 ```
 
 **Options:**
@@ -271,23 +271,23 @@ Evaluate predictions against ground truth.
 
 ```bash
 # Segmentation evaluation
-sltk evaluate predictions.eaf references.eaf --task segmentation
+vlt evaluate predictions.eaf references.eaf --task segmentation
 
 # Translation evaluation (default: BLEU-1 through BLEU-4 + ROUGE-L)
-sltk evaluate predictions.txt references.txt --task translation
+vlt evaluate predictions.txt references.txt --task translation
 
 # Translation with specific metrics
-sltk evaluate preds.txt refs.txt --task translation -m bleu4 -m chrf -m ter -m meteor
+vlt evaluate preds.txt refs.txt --task translation -m bleu4 -m chrf -m ter -m meteor
 
 # Production (pose) evaluation
-sltk evaluate pred.h5 ref.h5 --task production
-sltk evaluate pred.h5 ref.h5 --task production -m mpjpe -m pck --pck-threshold 0.1
+vlt evaluate pred.h5 ref.h5 --task production
+vlt evaluate pred.h5 ref.h5 --task production -m mpjpe -m pck --pck-threshold 0.1
 
 # Save results to JSON
-sltk evaluate preds.eaf refs.eaf --task segmentation -o results.json
+vlt evaluate preds.eaf refs.eaf --task segmentation -o results.json
 
 # Adjust boundary tolerance
-sltk evaluate preds.eaf refs.eaf --task segmentation --tolerance 0.2
+vlt evaluate preds.eaf refs.eaf --task segmentation --tolerance 0.2
 ```
 
 **Options:**
@@ -335,10 +335,10 @@ Export segments to ELAN format.
 
 ```bash
 # Basic export
-sltk to-elan segments.json -o output.eaf
+vlt to-elan segments.json -o output.eaf
 
 # Link to video and set tier name
-sltk to-elan segments.json -o output.eaf --video source.mp4 --tier Gloss
+vlt to-elan segments.json -o output.eaf --video source.mp4 --tier Gloss
 ```
 
 **Input format (JSON):**
@@ -366,10 +366,10 @@ Import segments from ELAN format.
 
 ```bash
 # View tiers and segment counts
-sltk from-elan annotations.eaf
+vlt from-elan annotations.eaf
 
 # Export specific tiers to JSON
-sltk from-elan annotations.eaf --tier Gloss --tier Translation -o segments.json
+vlt from-elan annotations.eaf --tier Gloss --tier Translation -o segments.json
 ```
 
 **Options:**
@@ -383,7 +383,7 @@ sltk from-elan annotations.eaf --tier Gloss --tier Translation -o segments.json
 
 ## Unified-annotation commands
 
-These commands convert raw third-party dataset annotations into SLTK's
+These commands convert raw third-party dataset annotations into VLT's
 dataset-agnostic *unified annotation JSON* and inspect the result. (Distinct
 from `to-elan` / `from-elan`, which work with single `.eaf` files.)
 
@@ -393,8 +393,8 @@ Convert a raw dataset's annotations to unified JSON, then (by default) build a
 `manifest.json`.
 
 ```bash
-sltk convert-annotations wlasl --source raw/wlasl/ --output unified/wlasl/
-sltk convert-annotations bslcp --source raw/bslcp/ --output unified/bslcp/ --format elan
+vlt convert-annotations wlasl --source raw/wlasl/ --output unified/wlasl/
+vlt convert-annotations bslcp --source raw/bslcp/ --output unified/bslcp/ --format elan
 ```
 
 **Argument:** `dataset` — dataset name (e.g. `wlasl`, `how2sign`, `bslcp`).
@@ -413,8 +413,8 @@ sltk convert-annotations bslcp --source raw/bslcp/ --output unified/bslcp/ --for
 Validate one unified annotation JSON file or a whole directory.
 
 ```bash
-sltk validate-annotations unified/wlasl/
-sltk validate-annotations unified/wlasl/00001.json --strict
+vlt validate-annotations unified/wlasl/
+vlt validate-annotations unified/wlasl/00001.json --strict
 ```
 
 **Argument:** `path` — a JSON file or directory.
@@ -425,7 +425,7 @@ sltk validate-annotations unified/wlasl/00001.json --strict
 (Re)build a `manifest.json` index for a unified annotation directory.
 
 ```bash
-sltk generate-manifest unified/wlasl/ --dataset wlasl
+vlt generate-manifest unified/wlasl/ --dataset wlasl
 ```
 
 **Argument:** `annotation_dir`.
@@ -437,7 +437,7 @@ List the annotation formats `convert-annotations` understands (backed by
 `list_converters()`).
 
 ```bash
-sltk annotation-formats
+vlt annotation-formats
 ```
 
 ### annotation-info
@@ -445,8 +445,8 @@ sltk annotation-formats
 Summarise a unified annotation file, a `manifest.json`, or a directory.
 
 ```bash
-sltk annotation-info unified/wlasl/manifest.json
-sltk annotation-info unified/wlasl/00001.json
+vlt annotation-info unified/wlasl/manifest.json
+vlt annotation-info unified/wlasl/00001.json
 ```
 
 **Argument:** `path`.
@@ -458,8 +458,8 @@ sltk annotation-info unified/wlasl/00001.json
 Show information about a pose H5 or ELAN file.
 
 ```bash
-sltk info video_wilor.h5
-sltk info annotations.eaf
+vlt info video_wilor.h5
+vlt info annotations.eaf
 ```
 
 **Output example (H5):**
@@ -491,7 +491,7 @@ ELAN File: annotations.eaf
 List supported pose formats.
 
 ```bash
-sltk formats
+vlt formats
 ```
 
 ---
@@ -501,7 +501,7 @@ sltk formats
 ### Full Pipeline (One Command)
 
 ```bash
-sltk pipeline recording.mp4 -o output/
+vlt pipeline recording.mp4 -o output/
 # Creates: output/recording_wilor.h5, output/recording_teaser.h5,
 #          output/recording_nlf.h5, output/recording.eaf
 ```
@@ -510,20 +510,20 @@ sltk pipeline recording.mp4 -o output/
 
 ```bash
 # 1. Extract poses
-sltk extract wilor recording.mp4 -o poses/recording_wilor.h5
-sltk extract teaser recording.mp4 -o poses/recording_teaser.h5
+vlt extract wilor recording.mp4 -o poses/recording_wilor.h5
+vlt extract teaser recording.mp4 -o poses/recording_teaser.h5
 
 # 2. Segment signs
-sltk segment poses/recording_wilor.h5 -o segments/recording.eaf \
+vlt segment poses/recording_wilor.h5 -o segments/recording.eaf \
     -f elan --video recording.mp4
 
 # 3. Detect non-manual signals
-sltk nms poses/recording_teaser.h5 -o nms/ --video recording.mp4
+vlt nms poses/recording_teaser.h5 -o nms/ --video recording.mp4
 
 # 4. Classify index (pointing) vs lexical signs (needs NLF + WiLoR poses)
-sltk extract nlf recording.mp4 -o poses/recording_nlf.h5
-sltk segment poses/recording_wilor.h5 -o segments/recording.json -f json
-sltk index poses/recording_nlf.h5 poses/recording_wilor.h5 \
+vlt extract nlf recording.mp4 -o poses/recording_nlf.h5
+vlt segment poses/recording_wilor.h5 -o segments/recording.json -f json
+vlt index poses/recording_nlf.h5 poses/recording_wilor.h5 \
     -s segments/recording.json -l bsl -o index/recording.json
 ```
 
@@ -533,14 +533,14 @@ sltk index poses/recording_nlf.h5 poses/recording_wilor.h5 \
 # Extract all videos in a directory
 for f in videos/*.mp4; do
     stem=$(basename "${f%.mp4}")
-    sltk extract wilor "$f" -o "poses/${stem}_wilor.h5"
-    sltk extract teaser "$f" -o "poses/${stem}_teaser.h5"
+    vlt extract wilor "$f" -o "poses/${stem}_wilor.h5"
+    vlt extract teaser "$f" -o "poses/${stem}_teaser.h5"
 done
 
 # Segment all
 for f in poses/*_wilor.h5; do
     stem=$(basename "${f%_wilor.h5}")
-    sltk segment "$f" -o "segments/${stem}.eaf" -f elan --video "videos/${stem}.mp4"
+    vlt segment "$f" -o "segments/${stem}.eaf" -f elan --video "videos/${stem}.mp4"
 done
 ```
 
@@ -550,17 +550,17 @@ done
 
 ```bash
 # Skip weight download confirmation
-export SLTK_AUTO_DOWNLOAD=1
+export VLT_AUTO_DOWNLOAD=1
 
 # Override weight cache location
-export SLTK_WEIGHTS_DIR=/path/to/weights
+export VLT_WEIGHTS_DIR=/path/to/weights
 
 # Per-model weight overrides
-export SLTK_WILOR_CHECKPOINT=/path/to/wilor_final.ckpt
-export SLTK_NLF_MODEL=/path/to/nlf_model.torchscript
-export SLTK_SIGNREP_CHECKPOINT=/path/to/signrep.pt
-export SLTK_SEGMENTOR_V2_CHECKPOINT=/path/to/segmentor.ckpt
-export SLTK_IPN_DIR=/path/to/ipn            # contains ipn-b/ and ipn-m/
+export VLT_WILOR_CHECKPOINT=/path/to/wilor_final.ckpt
+export VLT_NLF_MODEL=/path/to/nlf_model.torchscript
+export VLT_SIGNREP_CHECKPOINT=/path/to/signrep.pt
+export VLT_SEGMENTOR_V2_CHECKPOINT=/path/to/segmentor.ckpt
+export VLT_IPN_DIR=/path/to/ipn            # contains ipn-b/ and ipn-m/
 ```
 
 ---
@@ -578,9 +578,9 @@ export SLTK_IPN_DIR=/path/to/ipn            # contains ipn-b/ and ipn-m/
 ## Help
 
 ```bash
-sltk --help
-sltk pipeline --help
-sltk extract --help
-sltk segment --help
-sltk nms --help
+vlt --help
+vlt pipeline --help
+vlt extract --help
+vlt segment --help
+vlt nms --help
 ```

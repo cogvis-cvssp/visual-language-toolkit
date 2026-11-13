@@ -1,4 +1,4 @@
-"""Synthetic NLF/WiLoR H5 writers shared by the sltk.indexing tests (torch-free)."""
+"""Synthetic NLF/WiLoR H5 writers shared by the vlt.indexing tests (torch-free)."""
 
 from __future__ import annotations
 

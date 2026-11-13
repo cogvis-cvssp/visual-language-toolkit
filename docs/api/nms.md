@@ -4,7 +4,7 @@ Detect blinks, head movements, mouth activity, eyebrow raises, gaze direction, a
 
 ## Overview
 
-The `sltk.nms` package detects non-manual signals (NMS) from FLAME face
+The `vlt.nms` package detects non-manual signals (NMS) from FLAME face
 parameters extracted by the TEASER pipeline. It provides both a Python API and a
 CLI.
 
@@ -23,13 +23,13 @@ CLI.
 !!! note "Prerequisites"
     NMS detection requires a TEASER H5 file. Gaze detection additionally
     requires an NLF H5 file. To add a new detector, see
-    [Extending SLTK](../extending.md).
+    [Extending VLT](../extending.md).
 
-The full set of detector names is `sltk.nms.constants.ALL_DETECTORS`; default
-thresholds are in `sltk.nms.constants.THRESHOLD_DEFAULTS`.
+The full set of detector names is `vlt.nms.constants.ALL_DETECTORS`; default
+thresholds are in `vlt.nms.constants.THRESHOLD_DEFAULTS`.
 
 ```python
-from sltk.nms import get_nms_detector, NMSConfig
+from vlt.nms import get_nms_detector, NMSConfig
 
 det = get_nms_detector("teaser", config=NMSConfig(
     detectors={"all"},          # or {"blink", "nod", "shake"}
@@ -51,29 +51,29 @@ NMS detectors mirror the extraction pattern: a `BaseNMSDetector` ABC + an
 `get_nms_detector(name, config=...)`. The default backend is `"teaser"`
 (`NonManualSignalDetector`). `detect()` returns a `DetectionResult`. (The
 per-*signal* detectors — blink/nod/mouth/… — have their own
-`@register_detector` registry in `sltk.nms.detectors.registry`; the `teaser`
+`@register_detector` registry in `vlt.nms.detectors.registry`; the `teaser`
 backend uses it internally.)
 
-::: sltk.nms.base
+::: vlt.nms.base
     options:
       members:
         - BaseNMSDetector
         - NMSConfig
         - DetectionResult
 
-::: sltk.nms.cache
+::: vlt.nms.cache
     options:
       members:
         - get_nms_detector
 
-::: sltk.nms.registry
+::: vlt.nms.registry
     options:
       members:
         - register_nms_detector
         - get_nms_detector_class
         - list_nms_detectors
 
-::: sltk.nms.teaser_detector
+::: vlt.nms.teaser_detector
     options:
       members:
         - NonManualSignalDetector
@@ -81,7 +81,7 @@ backend uses it internally.)
 
 ### Event and quality types
 
-::: sltk.nms.models
+::: vlt.nms.models
     options:
       members:
         - BlinkEvent
@@ -91,7 +91,7 @@ backend uses it internally.)
 
 ### Exporters
 
-::: sltk.nms.io.exporters
+::: vlt.nms.io.exporters
     options:
       members:
         - export_elan
@@ -104,16 +104,16 @@ backend uses it internally.)
 
 ```bash
 # All NMS detectors
-sltk nms face_teaser.h5 -o nms_output/ --detectors all
+vlt nms face_teaser.h5 -o nms_output/ --detectors all
 
 # Blinks only (default)
-sltk nms face_teaser.h5 -o nms_output/
+vlt nms face_teaser.h5 -o nms_output/
 
 # Specific detectors
-sltk nms face_teaser.h5 -o nms_output/ --detectors blink nod shake
+vlt nms face_teaser.h5 -o nms_output/ --detectors blink nod shake
 
 # With gaze detection (requires NLF file)
-sltk nms face_teaser.h5 -o nms_output/ --detectors all --smpl body_nlf.h5
+vlt nms face_teaser.h5 -o nms_output/ --detectors all --smpl body_nlf.h5
 ```
 
 ---
@@ -125,7 +125,7 @@ statistics. Disable with `no_adaptive=True`, or override individual values via
 the `thresholds=` dict (keys from `THRESHOLD_DEFAULTS`).
 
 ```python
-from sltk.nms import get_nms_detector, NMSConfig
+from vlt.nms import get_nms_detector, NMSConfig
 
 det = get_nms_detector("teaser", config=NMSConfig(
     detectors={"all"},

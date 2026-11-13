@@ -97,8 +97,8 @@ BSLCP_SESSIONS = {
 
 
 def make_bslcp(root: Path) -> Path:
-    from sltk.data.core import Segment, SegmentList
-    from sltk.io.elan import write_eaf
+    from vlt.data.core import Segment, SegmentList
+    from vlt.io.elan import write_eaf
 
     root.mkdir(parents=True, exist_ok=True)
     for session, segs in BSLCP_SESSIONS.items():

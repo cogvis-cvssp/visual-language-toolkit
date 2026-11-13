@@ -1,0 +1,43 @@
+# Download links for license-gated body-model archives.
+#
+# These archives cannot be redistributed and live behind a login on the
+# authors' portals. Register once on the relevant site, then run
+#
+#     vlt download-weights <model> --links-file <this file>
+#
+# (or set VLT_WEIGHTS_LINKS_FILE to point at your own copy). The command will
+# prompt for your portal username/password, download the archive with those
+# credentials, unzip it, and place the required files in the VLT weights cache.
+#
+# Keys must match the model names in vlt.weights.hub.LICENSE_GATED_MODELS
+# (smplx, mano, flame). Add/override links here as you gain access to each.
+#
+# Each model has its own portal, registration and license, so
+# `vlt download-weights --all` asks for a separate login per model. Register
+# and accept the license on each site before its archive becomes downloadable:
+#   SMPL-X -> https://smpl-x.is.tue.mpg.de
+#   MANO   -> https://mano.is.tue.mpg.de
+#   FLAME  -> https://flame.is.tue.mpg.de
+# A model is either a single URL (one archive) or a {archive_key: url} mapping
+# when its files come from several downloads (as FLAME does: the gated model zip
+# plus two public direct downloads of masks + mediapipe landmarks). Archive keys
+# must match vlt.weights.hub.LICENSE_GATED_MODELS[<model>]["archives"].
+smplx:
+  smplx: https://download.is.tue.mpg.de/download.php?domain=smplx&sfile=models_smplx_v1_1.zip
+  correspondences: https://download.is.tue.mpg.de/download.php?domain=smplx&sfile=smplx_mano_flame_correspondences.zip
+  # Public raw .json (not an archive) pinned to a Meshcapade wiki commit.
+  vert_segmentation: https://raw.githubusercontent.com/Meshcapade/wiki/23b9518fc1492c52c0bfba2e3623c95f1c5aafb6/assets/SMPL_body_segmentation/smplx/smplx_vert_segmentation.json
+mano: https://download.is.tue.mpg.de/download.php?domain=mano&sfile=mano_v1_2.zip
+flame:
+  flame_pkl: https://download.is.tue.mpg.de/download.php?domain=flame&resume=1&sfile=FLAME2020.zip
+  flame_masks: https://files.is.tue.mpg.de/tbolkart/FLAME/FLAME_masks.zip
+  mediapipe_landmarks: https://files.is.tue.mpg.de/tbolkart/FLAME/mediapipe_landmark_embedding.zip
+  # Eyelid blendshapes — raw .npy files (not archives) from the pixel3dmm repo.
+  l_eyelid: https://github.com/SimonGiebenhain/pixel3dmm/raw/refs/heads/master/src/pixel3dmm/tracking/flame/blendshapes/l_eyelid.npy
+  r_eyelid: https://github.com/SimonGiebenhain/pixel3dmm/raw/refs/heads/master/src/pixel3dmm/tracking/flame/blendshapes/r_eyelid.npy
+  # Static landmark embedding — from the vltk HF repo (public resolve URL).
+  flame_static_embedding: https://huggingface.co/cogvis-cvssp/vltk/resolve/main/body_models/flame/flame_static_embedding.pkl
+  # Barycentric landmark embedding — raw .npy from the DECA repo.
+  landmark_embedding: https://raw.githubusercontent.com/yfeng95/DECA/master/data/landmark_embedding.npy
+  # Neck-ring vertex indices — from the vltk HF repo (public resolve URL).
+  neck_rings: https://huggingface.co/cogvis-cvssp/vltk/resolve/main/body_models/flame/neck_rings.json

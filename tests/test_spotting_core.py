@@ -7,7 +7,7 @@ import json
 import numpy as np
 import pytest
 
-from sltk.embedding.spotting_core import (
+from vlt.embedding.spotting_core import (
     ContinuousResult,
     DictionaryResult,
     SegmentMatch,
@@ -18,7 +18,7 @@ from sltk.embedding.spotting_core import (
     parse_gloss_name,
     segments_for_video,
 )
-from sltk.exceptions import FormatError
+from vlt.exceptions import FormatError
 
 
 def _segments_json(tmp_path, payload):

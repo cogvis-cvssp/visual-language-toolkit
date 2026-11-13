@@ -10,15 +10,15 @@ import json
 
 import pytest
 
-from sltk.data.core import Sample
+from vlt.data.core import Sample
 
 pytestmark = pytest.mark.integration
 
 
 class TestRealBSLCP:
     def test_layout_contract(self, bslcp_root):
-        from sltk.data.datasets import BSLCPDataset
-        from sltk.io.elan import get_eaf_tiers
+        from vlt.data.datasets import BSLCPDataset
+        from vlt.io.elan import get_eaf_tiers
 
         eafs = sorted(bslcp_root.glob("*.eaf"))
         assert eafs, f"no .eaf files in {bslcp_root}"
@@ -28,7 +28,7 @@ class TestRealBSLCP:
         ), f"{eafs[0].name} has none of the expected gloss tiers; found {sorted(tiers)}"
 
     def test_loads_and_segments_are_well_formed(self, bslcp_root):
-        from sltk.data.datasets import BSLCPDataset
+        from vlt.data.datasets import BSLCPDataset
 
         ds = BSLCPDataset(root=bslcp_root)
         assert len(ds) > 0
@@ -43,12 +43,12 @@ class TestRealBSLCP:
             assert seg.tier
 
     def test_signers(self, bslcp_root):
-        from sltk.data.datasets import BSLCPDataset
+        from vlt.data.datasets import BSLCPDataset
 
         assert len(BSLCPDataset(root=bslcp_root).get_signers()) > 0
 
     def test_poses_load(self, bslcp_root, bslcp_features):
-        from sltk.data.datasets import BSLCPDataset
+        from vlt.data.datasets import BSLCPDataset
 
         ds = BSLCPDataset(
             root=bslcp_root, feature_root=bslcp_features, load_poses=True, pose_format="wilor"
@@ -68,7 +68,7 @@ class TestRealBOBSL:
         assert any((bobsl_root / "subtitles" / "audio-aligned").glob("*.vtt"))
 
     def test_mouthings(self, bobsl_root):
-        from sltk.data.datasets import BOBSLDataset
+        from vlt.data.datasets import BOBSLDataset
 
         ds = BOBSLDataset(root=bobsl_root, split="train", annotation_type="mouthings")
         assert len(ds) > 0
@@ -78,7 +78,7 @@ class TestRealBOBSL:
         assert all(0.0 <= s.confidence <= 1.0 for s in sample.segments)
 
     def test_subtitles(self, bobsl_root):
-        from sltk.data.datasets import BOBSLDataset
+        from vlt.data.datasets import BOBSLDataset
 
         ds = BOBSLDataset(root=bobsl_root, split="train", annotation_type="subtitles")
         assert len(ds) > 0
@@ -87,7 +87,7 @@ class TestRealBOBSL:
         assert all(s.end >= s.start >= 0 for s in segs)
 
     def test_vocabulary_and_stats(self, bobsl_root):
-        from sltk.data.datasets import BOBSLDataset
+        from vlt.data.datasets import BOBSLDataset
 
         ds = BOBSLDataset(root=bobsl_root, split="train", annotation_type="mouthings")
         vocab = ds.get_vocabulary(min_count=10)
@@ -104,7 +104,7 @@ class TestRealASLDict:
         assert {"entry_id", "entry_source", "entry_video_link"} <= set(meta[0]["entries"][0])
 
     def test_loads(self, asldict_root):
-        from sltk.data.datasets import ASLDictDataset
+        from vlt.data.datasets import ASLDictDataset
 
         ds = ASLDictDataset(root=asldict_root)
         assert len(ds) > 0
@@ -114,7 +114,7 @@ class TestRealASLDict:
         assert len(ds.get_vocabulary()) > 0
 
     def test_filter_by_word_matches_counts(self, asldict_root):
-        from sltk.data.datasets import ASLDictDataset
+        from vlt.data.datasets import ASLDictDataset
 
         ds = ASLDictDataset(root=asldict_root)
         counts = ds.get_word_counts()

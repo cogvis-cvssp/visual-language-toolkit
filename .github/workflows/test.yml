@@ -19,13 +19,13 @@ jobs:
       - name: Install dependencies
         run: pip install black==26.3.1 ruff==0.14.11
       - name: Check formatting
-        run: black --check sltk tests --exclude "(wilor_deps|smplfx_deps|depth_anything_deps|nlf_deps|rtmpose_deps|teaser_deps|signrep_models/backbones)"
+        run: black --check vlt tests --exclude "(wilor_deps|smplfx_deps|depth_anything_deps|nlf_deps|rtmpose_deps|teaser_deps|signrep_models/backbones)"
       - name: Lint
-        run: ruff check sltk tests
+        run: ruff check vlt tests
 
   typecheck:
     runs-on: ubuntu-latest
-    # Blocking: `mypy sltk` exits 0 cleanly. The previous transitive-dep crash
+    # Blocking: `mypy vlt` exits 0 cleanly. The previous transitive-dep crash
     # (mypy followed albumentations -> scikit-image -> tifffile, and tifffile
     # uses Python 3.12 `type` syntax that fails to parse under
     # python_version = 3.10) is fixed by the third-party [[tool.mypy.overrides]]
@@ -41,7 +41,7 @@ jobs:
       - name: Install dependencies
         run: pip install -e ".[dev,analysis,metrics]"
       - name: Type check
-        run: mypy sltk
+        run: mypy vlt
 
   test:
     runs-on: ubuntu-latest
@@ -65,7 +65,7 @@ jobs:
       - name: Run tests
         # Default tier; the integration and gpu tiers run in gpu-tests.yml.
         # See docs/testing.md. Raise the coverage floor as coverage grows.
-        run: pytest --cov=sltk --cov-report=xml --cov-fail-under=65
+        run: pytest --cov=vlt --cov-report=xml --cov-fail-under=65
       - name: Upload coverage
         uses: codecov/codecov-action@v4
         if: matrix.python-version == '3.11'

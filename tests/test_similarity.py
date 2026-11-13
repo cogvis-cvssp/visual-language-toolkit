@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from sltk.embedding.similarity import (
+from vlt.embedding.similarity import (
     EmbeddingStore,
     SimilarityMatch,
     compute_cosine_distance_matrix,
@@ -335,7 +335,7 @@ def _get_signrep_root() -> Path:
     """Get SignRep root for tests."""
     import os
 
-    env_root = os.environ.get("SLTK_SIGNREP_ROOT")
+    env_root = os.environ.get("VLT_SIGNREP_ROOT")
     if env_root:
         return Path(env_root)
     return Path.home() / "Projects" / "SignRep"
@@ -359,7 +359,7 @@ class TestSignRepIntegration:
     @pytest.mark.gpu  # needs torch and the SignRep checkpoint
     def test_signrep_config(self):
         """Test SignRepConfig creation."""
-        from sltk.embedding import SignRepConfig
+        from vlt.embedding import SignRepConfig
 
         config = SignRepConfig()
         assert config.segment_length == 16
@@ -369,7 +369,7 @@ class TestSignRepIntegration:
     @pytest.mark.gpu  # needs torch and the SignRep checkpoint
     def test_signrep_lazy_load(self):
         """Test SignRepVideoEmbedder with lazy loading (not loaded until .load())."""
-        from sltk.embedding import SignRepVideoEmbedder
+        from vlt.embedding import SignRepVideoEmbedder
 
         embedder = SignRepVideoEmbedder()
         assert not embedder.is_loaded()
@@ -404,7 +404,7 @@ class TestSimilaritySearchMock:
     @pytest.fixture
     def mock_search(self):
         """Create SimilaritySearch with mock embedder."""
-        from sltk.embedding.similarity import EmbeddingStore, SimilaritySearch
+        from vlt.embedding.similarity import EmbeddingStore, SimilaritySearch
 
         embedder = self.MockEmbedder()
         store = EmbeddingStore()

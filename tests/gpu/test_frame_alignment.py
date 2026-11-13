@@ -17,12 +17,12 @@ import pytest
 
 torch = pytest.importorskip("torch")
 
-from sltk.extraction.base import decode_video_frames, read_video_array  # noqa: E402
-from sltk.extraction.smplfx_deps.h5_adapters import (  # noqa: E402
+from vlt.extraction.base import decode_video_frames, read_video_array  # noqa: E402
+from vlt.extraction.smplfx_deps.h5_adapters import (  # noqa: E402
     load_nlf_for_fitting,
     summarize_nlf_persons,
 )
-from sltk.extraction.smplfx_fitting import _clip_first_dim  # noqa: E402
+from vlt.extraction.smplfx_fitting import _clip_first_dim  # noqa: E402
 
 
 def _write_nlf_h5(

@@ -5,8 +5,8 @@ from unittest.mock import MagicMock, patch
 import numpy as np
 import pytest
 
-from sltk.data.core import PoseSequence
-from sltk.exceptions import ConfigurationError
+from vlt.data.core import PoseSequence
+from vlt.exceptions import ConfigurationError
 
 
 def _check_mediapipe_available():
@@ -34,7 +34,7 @@ class TestExtractionBase:
 
     def test_extraction_config(self):
         """Test ExtractionConfig creation."""
-        from sltk.extraction import ExtractionConfig
+        from vlt.extraction import ExtractionConfig
 
         config = ExtractionConfig(
             device="cuda:0",
@@ -48,7 +48,7 @@ class TestExtractionBase:
 
     def test_extraction_result(self):
         """Test ExtractionResult creation."""
-        from sltk.extraction import ExtractionResult
+        from vlt.extraction import ExtractionResult
 
         # Successful result
         data = np.random.randn(100, 21, 3).astype(np.float32)
@@ -67,7 +67,7 @@ class TestExtractionBase:
 
     def test_extraction_result_failure(self):
         """Test ExtractionResult with errors."""
-        from sltk.extraction import ExtractionResult
+        from vlt.extraction import ExtractionResult
 
         result = ExtractionResult(
             errors=["Model not found"],
@@ -84,7 +84,7 @@ class TestMediaPipeExtractor:
 
     def test_config_creation(self):
         """Test MediaPipeConfig creation."""
-        from sltk.extraction.mediapipe import MediaPipeConfig
+        from vlt.extraction.mediapipe import MediaPipeConfig
 
         config = MediaPipeConfig(
             enable_body=True,
@@ -99,7 +99,7 @@ class TestMediaPipeExtractor:
 
     def test_extractor_initialization(self):
         """Test MediaPipeExtractor initialization."""
-        from sltk.extraction.mediapipe import MediaPipeExtractor
+        from vlt.extraction.mediapipe import MediaPipeExtractor
 
         extractor = MediaPipeExtractor()
 
@@ -111,7 +111,7 @@ class TestMediaPipeExtractor:
     @pytest.mark.integration  # downloads MediaPipe .task models
     def test_extractor_load_model(self):
         """Test loading MediaPipe model."""
-        from sltk.extraction.mediapipe import MediaPipeExtractor
+        from vlt.extraction.mediapipe import MediaPipeExtractor
 
         extractor = MediaPipeExtractor()
         extractor.load_model()
@@ -123,7 +123,7 @@ class TestMediaPipeExtractor:
     @pytest.mark.integration  # downloads MediaPipe .task models
     def test_extract_from_frames(self):
         """Test extraction from numpy frames."""
-        from sltk.extraction.mediapipe import MediaPipeConfig, MediaPipeExtractor
+        from vlt.extraction.mediapipe import MediaPipeConfig, MediaPipeExtractor
 
         # Create dummy frames
         frames = np.random.randint(0, 255, (10, 480, 640, 3), dtype=np.uint8)
@@ -150,7 +150,7 @@ class TestWiLoRExtractor:
 
     def test_config_creation(self):
         """Test WiLoRConfig creation."""
-        from sltk.extraction.wilor import WiLoRConfig
+        from vlt.extraction.wilor import WiLoRConfig
 
         config = WiLoRConfig(
             checkpoint_path="/path/to/model.pth",
@@ -163,7 +163,7 @@ class TestWiLoRExtractor:
 
     def test_extractor_initialization(self):
         """Test WiLoRExtractor initialization."""
-        from sltk.extraction.wilor import WiLoRExtractor
+        from vlt.extraction.wilor import WiLoRExtractor
 
         extractor = WiLoRExtractor()
 
@@ -179,7 +179,7 @@ class TestWiLoRExtractor:
         """
         from unittest.mock import patch
 
-        from sltk.extraction.wilor import WiLoRConfig
+        from vlt.extraction.wilor import WiLoRConfig
 
         ckpt, det = tmp_path / "wilor_final.ckpt", tmp_path / "detector.pt"
         ckpt.touch()
@@ -187,7 +187,7 @@ class TestWiLoRExtractor:
         registry = {"wilor_checkpoint": ckpt, "wilor_detector": det}
 
         with patch(
-            "sltk.extraction.weights.get_weight_path",
+            "vlt.extraction.weights.get_weight_path",
             side_effect=lambda name, custom_path=None: registry.get(name),
         ):
             config = WiLoRConfig()
@@ -198,17 +198,17 @@ class TestWiLoRExtractor:
     def test_explicit_checkpoint_path_not_overridden(self, tmp_path):
         from unittest.mock import patch
 
-        from sltk.extraction.wilor import WiLoRConfig
+        from vlt.extraction.wilor import WiLoRConfig
 
         mine = tmp_path / "mine.ckpt"
         mine.touch()
-        with patch("sltk.extraction.weights.get_weight_path", return_value=tmp_path / "other"):
+        with patch("vlt.extraction.weights.get_weight_path", return_value=tmp_path / "other"):
             config = WiLoRConfig(checkpoint_path=str(mine))
         assert config.checkpoint_path == str(mine)
 
     def test_merge_batch_results_empty_has_full_schema(self):
         """Empty merge must include the mano subgroup and all top-level keys."""
-        from sltk.extraction.wilor import WiLoRExtractor
+        from vlt.extraction.wilor import WiLoRExtractor
 
         merged = WiLoRExtractor._merge_batch_results([])
         assert merged["num_detections"] == 0
@@ -226,8 +226,8 @@ class TestWiLoRExtractor:
 
         pytest.importorskip("torch")
 
-        from sltk.extraction.base import ExtractionResult, get_video_info
-        from sltk.extraction.wilor import WiLoRConfig, WiLoRExtractor
+        from vlt.extraction.base import ExtractionResult, get_video_info
+        from vlt.extraction.wilor import WiLoRConfig, WiLoRExtractor
 
         ext = WiLoRExtractor(WiLoRConfig())
         ext._processor = MagicMock()
@@ -238,11 +238,11 @@ class TestWiLoRExtractor:
         fake_info = {"fps": 25.0, "num_frames": 8, "width": 64, "height": 64}
 
         with (
-            patch("sltk.extraction.base.decode_video_frames", return_value=fake_frames),
-            patch("sltk.extraction.base.get_frame_count", return_value=len(fake_frames)),
-            patch("sltk.extraction.wilor.get_video_info", return_value=fake_info),
+            patch("vlt.extraction.base.decode_video_frames", return_value=fake_frames),
+            patch("vlt.extraction.base.get_frame_count", return_value=len(fake_frames)),
+            patch("vlt.extraction.wilor.get_video_info", return_value=fake_info),
             patch.object(ext, "_save_wilor_results"),
-            caplog.at_level(logging.WARNING, logger="sltk.extraction.wilor"),
+            caplog.at_level(logging.WARNING, logger="vlt.extraction.wilor"),
         ):
             result = ext.extract_from_video("/tmp/fake.mp4", output_path=None)
 
@@ -260,7 +260,7 @@ class TestNLFExtractor:
 
     def test_config_creation(self):
         """Test NLFConfig creation."""
-        from sltk.extraction.nlf import NLFConfig
+        from vlt.extraction.nlf import NLFConfig
 
         config = NLFConfig(
             model_path="/path/to/model.pt",
@@ -273,7 +273,7 @@ class TestNLFExtractor:
 
     def test_extractor_initialization(self):
         """Test NLFExtractor initialization."""
-        from sltk.extraction.nlf import NLFExtractor
+        from vlt.extraction.nlf import NLFExtractor
 
         extractor = NLFExtractor()
 
@@ -288,7 +288,7 @@ class TestNLFExtractor:
         on disk, so we must explicitly set model_path=None after construction
         to simulate missing weights and test the error path.
         """
-        from sltk.extraction.nlf import NLFConfig, NLFExtractor
+        from vlt.extraction.nlf import NLFConfig, NLFExtractor
 
         config = NLFConfig()
         # Override auto-resolved path to simulate missing weights
@@ -304,7 +304,7 @@ class TestPoseUplifter:
 
     def test_config_creation(self):
         """Test UpliftConfig creation."""
-        from sltk.extraction.uplift import UpliftConfig
+        from vlt.extraction.uplift import UpliftConfig
 
         config = UpliftConfig(
             method="mlp",
@@ -316,7 +316,7 @@ class TestPoseUplifter:
 
     def test_uplifter_initialization(self):
         """Test PoseUplifter initialization."""
-        from sltk.extraction.uplift import PoseUplifter
+        from vlt.extraction.uplift import PoseUplifter
 
         uplifter = PoseUplifter()
 
@@ -324,7 +324,7 @@ class TestPoseUplifter:
 
     def test_triangulation(self):
         """Test multi-view triangulation."""
-        from sltk.extraction.uplift import PoseUplifter, UpliftConfig
+        from vlt.extraction.uplift import PoseUplifter, UpliftConfig
 
         # Create simple 2D observations from 2 cameras
         # Camera 1: looking down Z axis
@@ -375,7 +375,7 @@ class TestPoseUplifter:
 
     def test_normalize_poses_2d(self):
         """Test 2D pose normalization."""
-        from sltk.extraction.uplift import PoseUplifter
+        from vlt.extraction.uplift import PoseUplifter
 
         uplifter = PoseUplifter()
 
@@ -401,7 +401,7 @@ class TestExtractionIntegration:
 
     def test_lazy_import(self):
         """Test lazy import of extraction modules."""
-        from sltk import extraction
+        from vlt import extraction
 
         # These should not raise
         _ = extraction.PoseExtractor
@@ -410,7 +410,7 @@ class TestExtractionIntegration:
 
     def test_extraction_result_to_posesequence(self):
         """Test converting ExtractionResult to PoseSequence."""
-        from sltk.extraction import ExtractionResult
+        from vlt.extraction import ExtractionResult
 
         data = np.random.randn(50, 33, 3).astype(np.float32)
         poses = PoseSequence(data=data, fps=30.0, format="mediapipe")
@@ -432,7 +432,7 @@ class TestTeaserExtractor:
 
     def test_config_creation(self):
         """Test TeaserConfig creation with explicit paths."""
-        from sltk.extraction.teaser import TeaserConfig
+        from vlt.extraction.teaser import TeaserConfig
 
         config = TeaserConfig(
             checkpoint_path="/path/to/Teaser.pt",
@@ -446,7 +446,7 @@ class TestTeaserExtractor:
 
     def test_extractor_initialization(self):
         """Test TeaserExtractor initialization."""
-        from sltk.extraction.teaser import TeaserExtractor
+        from vlt.extraction.teaser import TeaserExtractor
 
         extractor = TeaserExtractor()
         assert extractor.name == "teaser"
@@ -455,7 +455,7 @@ class TestTeaserExtractor:
 
     def test_load_requires_checkpoint(self):
         """Test that load_model raises when checkpoint is missing."""
-        from sltk.extraction.teaser import TeaserConfig, TeaserExtractor
+        from vlt.extraction.teaser import TeaserConfig, TeaserExtractor
 
         config = TeaserConfig()
         config.checkpoint_path = None
@@ -467,7 +467,7 @@ class TestTeaserExtractor:
     @pytest.mark.gpu  # needs torch (docs/testing.md)
     def test_load_model_uses_mediapipe(self):
         """Test that load_model creates processor without face_detector_path."""
-        from sltk.extraction.teaser import TeaserConfig, TeaserExtractor
+        from vlt.extraction.teaser import TeaserConfig, TeaserExtractor
 
         config = TeaserConfig(checkpoint_path="/path/to/Teaser.pt")
         extractor = TeaserExtractor(config)
@@ -482,7 +482,7 @@ class TestTeaserExtractor:
         with (
             patch.dict(
                 "sys.modules",
-                {"sltk.extraction.teaser_deps": fake_deps},
+                {"vlt.extraction.teaser_deps": fake_deps},
             ),
             patch("torch.device"),
         ):
@@ -501,20 +501,20 @@ class TestTeaserExtractor:
         """
         from unittest.mock import patch
 
-        from sltk.extraction.teaser import TeaserConfig
+        from vlt.extraction.teaser import TeaserConfig
 
         ckpt = tmp_path / "teaser.pth"
         ckpt.touch()
 
         with (
             patch(
-                "sltk.extraction.weights.get_weight_path",
+                "vlt.extraction.weights.get_weight_path",
                 side_effect=lambda name, custom_path=None: (
                     ckpt if name == "teaser_checkpoint" else None
                 ),
             ),
-            patch("sltk.weights.hub.get_cache_dir", return_value=tmp_path / "cache"),
-            patch("sltk.weights.hub.ensure_weights") as ensure,
+            patch("vlt.weights.hub.get_cache_dir", return_value=tmp_path / "cache"),
+            patch("vlt.weights.hub.ensure_weights") as ensure,
         ):
             config = TeaserConfig()
 

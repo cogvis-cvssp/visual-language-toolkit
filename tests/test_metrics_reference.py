@@ -14,8 +14,8 @@ import math
 import numpy as np
 import pytest
 
-from sltk.data.core import Segment, SegmentList
-from sltk.metrics import (
+from vlt.data.core import Segment, SegmentList
+from vlt.metrics import (
     bleu_score,
     chrf_score,
     comprehensive_segmentation_metrics,
@@ -24,7 +24,7 @@ from sltk.metrics import (
     translation_metrics,
     wer,
 )
-from sltk.metrics.registry import METRIC_INFO, get_metric_info
+from vlt.metrics.registry import METRIC_INFO, get_metric_info
 
 sacrebleu = pytest.importorskip("sacrebleu")
 

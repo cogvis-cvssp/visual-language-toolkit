@@ -6,8 +6,8 @@ from unittest.mock import patch
 
 import pytest
 
-import sltk.utils.device as device_mod
-from sltk.utils.device import auto_detect_device, is_cuda_device, resolve_device
+import vlt.utils.device as device_mod
+from vlt.utils.device import auto_detect_device, is_cuda_device, resolve_device
 
 try:
     import torch
@@ -28,7 +28,7 @@ def _reset_warning_flag():
 
 
 # Suppress the nvidia-smi subprocess call in tests that mock CUDA away
-_no_nvidia = patch("sltk.utils.device._check_nvidia_gpu_without_cuda", return_value=False)
+_no_nvidia = patch("vlt.utils.device._check_nvidia_gpu_without_cuda", return_value=False)
 
 
 class TestAutoDetectDevice:
@@ -45,13 +45,13 @@ class TestAutoDetectDevice:
         with patch.dict("sys.modules", {"torch": None}):
             # Force re-evaluation by calling directly
             # (the function catches ImportError internally)
-            from sltk.utils.device import auto_detect_device as _detect
+            from vlt.utils.device import auto_detect_device as _detect
 
             assert _detect() == "cpu"
 
     @requires_torch
     @_no_nvidia
-    @patch("sltk.utils.device.os.environ.get", return_value="0")
+    @patch("vlt.utils.device.os.environ.get", return_value="0")
     def test_returns_cpu_when_no_cuda_no_mps(self, _mock_env, _mock_nv):
         """When CUDA and MPS are unavailable, returns cpu."""
         with (
@@ -68,7 +68,7 @@ class TestAutoDetectDevice:
     @requires_torch
     @_no_nvidia
     def test_mps_not_used_without_env_var(self, _mock_nv):
-        """MPS is opt-in via SLTK_ENABLE_MPS=1."""
+        """MPS is opt-in via VLT_ENABLE_MPS=1."""
         with (
             patch("torch.cuda.is_available", return_value=False),
             patch("torch.backends.mps.is_available", return_value=True),
@@ -82,7 +82,7 @@ class TestAutoDetectDevice:
         with (
             patch("torch.cuda.is_available", return_value=False),
             patch("torch.backends.mps.is_available", return_value=True),
-            patch.dict("os.environ", {"SLTK_ENABLE_MPS": "1"}),
+            patch.dict("os.environ", {"VLT_ENABLE_MPS": "1"}),
         ):
             assert auto_detect_device() == "mps"
 
@@ -93,10 +93,10 @@ class TestAutoDetectDevice:
 
         with (
             patch("torch.cuda.is_available", return_value=False),
-            patch("sltk.utils.device._check_nvidia_gpu_without_cuda", return_value=True),
+            patch("vlt.utils.device._check_nvidia_gpu_without_cuda", return_value=True),
             patch("torch.backends.mps.is_available", return_value=False),
             patch.dict("os.environ", {}, clear=True),
-            caplog.at_level(logging.WARNING, logger="sltk.utils.device"),
+            caplog.at_level(logging.WARNING, logger="vlt.utils.device"),
         ):
             result = auto_detect_device()
 
@@ -111,10 +111,10 @@ class TestAutoDetectDevice:
 
         with (
             patch("torch.cuda.is_available", return_value=False),
-            patch("sltk.utils.device._check_nvidia_gpu_without_cuda", return_value=True),
+            patch("vlt.utils.device._check_nvidia_gpu_without_cuda", return_value=True),
             patch("torch.backends.mps.is_available", return_value=False),
             patch.dict("os.environ", {}, clear=True),
-            caplog.at_level(logging.WARNING, logger="sltk.utils.device"),
+            caplog.at_level(logging.WARNING, logger="vlt.utils.device"),
         ):
             auto_detect_device()
             auto_detect_device()
@@ -165,14 +165,14 @@ class TestExtractionConfigDeviceResolution:
     """Test that ExtractionConfig resolves 'auto' device."""
 
     def test_default_resolves_auto(self):
-        from sltk.extraction.base import ExtractionConfig
+        from vlt.extraction.base import ExtractionConfig
 
         config = ExtractionConfig()
         assert config.device != "auto"
         assert config.device in ("cpu", "mps") or config.device.startswith("cuda")
 
     def test_explicit_device_preserved(self):
-        from sltk.extraction.base import ExtractionConfig
+        from vlt.extraction.base import ExtractionConfig
 
         config = ExtractionConfig(device="cpu")
         assert config.device == "cpu"

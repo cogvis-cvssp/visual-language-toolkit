@@ -1,6 +1,6 @@
 # End-to-End Pipeline: Video to Multi-Tier ELAN
 
-This tutorial walks through the complete SLTK pipeline, taking a raw sign language video and producing an ELAN annotation file with multiple tiers: sign boundaries, spotted glosses, and non-manual signals.
+This tutorial walks through the complete VLT pipeline, taking a raw sign language video and producing an ELAN annotation file with multiple tiers: sign boundaries, spotted glosses, and non-manual signals.
 
 ## What You'll Build
 
@@ -23,10 +23,10 @@ Starting from a single video, you'll produce an ELAN file with these tiers:
 ## Prerequisites
 
 ```bash
-pip install "signlangtk[wilor,nlf,teaser]"
+pip install --pre "visual-language-toolkit[wilor,nlf,teaser]"
 ```
 
-A GPU (CUDA, or Apple MPS with `SLTK_ENABLE_MPS=1`) makes the extraction models much faster, but they also run on CPU. Model weights are downloaded from HuggingFace Hub on first use (with confirmation prompt). Set `SLTK_AUTO_DOWNLOAD=1` to skip prompts.
+A GPU (CUDA, or Apple MPS with `VLT_ENABLE_MPS=1`) makes the extraction models much faster, but they also run on CPU. Model weights are downloaded from HuggingFace Hub on first use (with confirmation prompt). Set `VLT_AUTO_DOWNLOAD=1` to skip prompts.
 
 ## Step 1: Extract Poses
 
@@ -42,7 +42,7 @@ OUTPUT.mkdir(parents=True, exist_ok=True)
 stem = Path(VIDEO).stem
 
 # ── WiLoR: 3D hand keypoints + MANO rotation matrices ──────────
-from sltk.extraction.wilor import WiLoRExtractor
+from vlt.extraction.wilor import WiLoRExtractor
 
 with WiLoRExtractor() as ext:
     ext.load_model()
@@ -52,7 +52,7 @@ with WiLoRExtractor() as ext:
 torch.cuda.empty_cache()
 
 # ── NLF: Full-body SMPL-X (55 joints) ──────────────────────────
-from sltk.extraction.nlf import NLFExtractor
+from vlt.extraction.nlf import NLFExtractor
 
 with NLFExtractor() as ext:
     ext.load_model()
@@ -62,7 +62,7 @@ with NLFExtractor() as ext:
 torch.cuda.empty_cache()
 
 # ── TEASER: FLAME face parameters ──────────────────────────────
-from sltk.extraction.teaser import TeaserExtractor
+from vlt.extraction.teaser import TeaserExtractor
 
 with TeaserExtractor() as ext:
     ext.load_model()
@@ -80,8 +80,8 @@ After this step you have three H5 files:
 The segmenter uses WiLoR hand features (192-dim MANO axis-angle representation) to predict per-frame BIO labels.
 
 ```python
-from sltk.segmentation import get_segmenter
-from sltk.segmentation.postprocess import extract_segments
+from vlt.segmentation import get_segmenter
+from vlt.segmentation.postprocess import extract_segments
 
 wilor_h5 = str(OUTPUT / f"{stem}_wilor.h5")
 
@@ -105,7 +105,7 @@ print(f"Found {len(segments)} sign segments")
 Match each detected segment against a dictionary of known signs using SignRep visual features.
 
 ```python
-from sltk.embedding import get_spotter
+from vlt.embedding import get_spotter
 
 spotter = get_spotter("signrep")            # cached; loads the embedder once
 
@@ -146,7 +146,7 @@ If you don't have a dictionary yet, see [Building a Dictionary](#building-a-dict
 Use TEASER face data to detect blinks, head movements, mouth movements, eyebrow raises, and gaze direction.
 
 ```python
-from sltk.nms import get_nms_detector, NMSConfig
+from vlt.nms import get_nms_detector, NMSConfig
 
 teaser_h5 = str(OUTPUT / f"{stem}_teaser.h5")
 nlf_h5 = str(OUTPUT / f"{stem}_nlf.h5")
@@ -173,7 +173,7 @@ for tier, count in tier_counts.most_common():
 Now combine all results into a single ELAN file with multiple annotation tiers.
 
 ```python
-from sltk.io.elan_roundtrip import ElanDocument
+from vlt.io.elan_roundtrip import ElanDocument
 
 doc = ElanDocument.new(video_path=VIDEO)
 
@@ -219,11 +219,11 @@ print(f"Tiers: {[t.name for t in doc.get_tiers()]}")
 
 The NLF and WiLoR files from Step 1 are also the input to index detection,
 which labels each segment from Step 2 as *index* (pointing) or *lexical*. It
-needs `pip install "signlangtk[indexing]"` (torch >= 2.9) and is not part of
-`sltk pipeline`.
+needs `pip install --pre "visual-language-toolkit[indexing]"` (torch >= 2.9) and is not part of
+`vlt pipeline`.
 
 ```python
-from sltk.indexing import get_index_detector
+from vlt.indexing import get_index_detector
 
 detector = get_index_detector(language="bsl")   # or "dgs" for German Sign Language
 index_preds = detector.predict_segments(
@@ -239,7 +239,7 @@ print(f"Index signs: {sum(p.is_index for p in index_preds)} / {len(index_preds)}
 ```
 
 `predict_segments` raises a `ValueError` if a segment has no body detection.
-The `sltk index` CLI skips those segments instead. See the
+The `vlt index` CLI skips those segments instead. See the
 [Index Detection tutorial](indexing.md) for details.
 
 ## Batch Processing
@@ -254,12 +254,12 @@ video_dir = Path("data/videos/")
 output_dir = Path("data/output/")
 output_dir.mkdir(parents=True, exist_ok=True)
 
-from sltk.extraction.wilor import WiLoRExtractor
-from sltk.extraction.teaser import TeaserExtractor
-from sltk.segmentation import get_segmenter
-from sltk.segmentation.postprocess import extract_segments
-from sltk.nms import get_nms_detector, NMSConfig
-from sltk.io.elan_roundtrip import ElanDocument
+from vlt.extraction.wilor import WiLoRExtractor
+from vlt.extraction.teaser import TeaserExtractor
+from vlt.segmentation import get_segmenter
+from vlt.segmentation.postprocess import extract_segments
+from vlt.nms import get_nms_detector, NMSConfig
+from vlt.io.elan_roundtrip import ElanDocument
 
 seg = get_segmenter("transformer")
 det = get_nms_detector("teaser", config=NMSConfig(detectors={"all"}))
@@ -314,7 +314,7 @@ for video_path in sorted(video_dir.glob("*.mp4")):
 Before you can spot glosses (Step 3), you need a dictionary of sign features. Extract one feature per isolated sign video:
 
 ```python
-from sltk.embedding import get_spotter
+from vlt.embedding import get_spotter
 from pathlib import Path
 
 spotter = get_spotter("signrep")

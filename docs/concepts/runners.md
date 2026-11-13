@@ -1,6 +1,6 @@
 # Runners & the Model Lifecycle
 
-Most of SLTK's heavy lifting is done by **runners** — objects that load a model
+Most of VLT's heavy lifting is done by **runners** — objects that load a model
 once and then process many inputs. Every heavy subsystem now follows the **same
 shape**, so once you understand one you understand the rest:
 
@@ -24,7 +24,7 @@ lifecycle is always the same:
 Every accessor shares the same guarantees:
 
 - **Lazy registry.** Backends are registered by name as *strings* (module +
-  class names). `import sltk` and `list_*()` never pull torch — the heavy import
+  class names). `import vlt` and `list_*()` never pull torch — the heavy import
   happens only when you call the accessor.
 - **Cached, load-once.** The first call builds the config (resolving device +
   checkpoint), loads the model, and caches the instance keyed on
@@ -45,10 +45,10 @@ you the cached one.
 ## Extractors
 
 An extractor is a runner with an explicit lifecycle. Every backend subclasses
-`sltk.extraction.base.PoseExtractor` and shares the same four-step contract:
+`vlt.extraction.base.PoseExtractor` and shares the same four-step contract:
 
 ```python
-from sltk.extraction import WiLoRExtractor, WiLoRConfig
+from vlt.extraction import WiLoRExtractor, WiLoRConfig
 
 cfg = WiLoRConfig(device="auto")           # 1. configure
 with WiLoRExtractor(cfg) as ext:           # 2. context manager -> auto cleanup
@@ -65,15 +65,15 @@ You can also resolve an extractor by name through the registry, exactly like the
 other subsystems:
 
 ```python
-from sltk.extraction import get_extractor
+from vlt.extraction import get_extractor
 ext = get_extractor("wilor")               # cached, loaded once
 ```
 
 Key behaviours of the lifecycle:
 
-- **Lazy import.** `from sltk.extraction import WiLoRExtractor` does *not* import
+- **Lazy import.** `from vlt.extraction import WiLoRExtractor` does *not* import
   torch — the heavy import is deferred to `load_model()` (and the module is only
-  resolved when you reference the class). `import sltk` stays cheap.
+  resolved when you reference the class). `import vlt` stays cheap.
 - **Auto-load.** `extract_from_video` / `extract_from_frames` call
   `load_model()` for you if you haven't. The explicit call above just makes the
   cost visible.
@@ -106,7 +106,7 @@ Whatever backend produced the H5, read it with the one canonical call —
 [`DetectionSequence`](data-types.md#detectionsequence-and-detection):
 
 ```python
-from sltk.io import load_detections
+from vlt.io import load_detections
 det = load_detections("clip_wilor.h5")
 ```
 
@@ -119,13 +119,13 @@ See the [Extraction tutorial](../tutorials/extraction.md) and
 
 Sign segmentation is a textbook runner: load a Transformer checkpoint once, then
 predict BIO labels (`0=OUT`, `1=IN`, `2=BEGIN`) for any number of feature
-sequences. The base class is `sltk.segmentation.base.BaseSegmenter`; the default
+sequences. The base class is `vlt.segmentation.base.BaseSegmenter`; the default
 backend is `"transformer"` (`TransformerSegmenter`). You rarely construct it
 directly — `get_segmenter()` returns a **process-wide cached** instance keyed on
 `(name, checkpoint_path, device)`:
 
 ```python
-from sltk.segmentation import get_segmenter
+from vlt.segmentation import get_segmenter
 
 seg = get_segmenter("transformer")          # builds + loads + caches on first call
 seg = get_segmenter("transformer")          # same object, no reload
@@ -137,7 +137,7 @@ a different checkpoint or device builds a fresh segmenter instead of silently
 reusing the first:
 
 ```python
-from sltk.segmentation import TransformerSegmenterConfig
+from vlt.segmentation import TransformerSegmenterConfig
 
 seg = get_segmenter("transformer", config=TransformerSegmenterConfig(
     checkpoint_path="experiment.ckpt", device="cuda:1",
@@ -145,12 +145,12 @@ seg = get_segmenter("transformer", config=TransformerSegmenterConfig(
 ```
 
 The checkpoint is resolved (when `checkpoint_path` is `None`) by the config's
-`__post_init__` from `SLTK_SEGMENTOR_CHECKPOINT` or the bundled weights
+`__post_init__` from `VLT_SEGMENTOR_CHECKPOINT` or the bundled weights
 directory. The segmenter runs on a single `.h5` file (or a directory of them)
 and pairs with `save_predictions` for file output:
 
 ```python
-from sltk.segmentation import save_predictions, OutputFormat
+from vlt.segmentation import save_predictions, OutputFormat
 
 # One-shot file -> file (handles a single .h5 or a directory of them)
 preds = seg.run_h5("hands.h5")              # {video_name: (T,) BIO tensor}
@@ -163,7 +163,7 @@ labels = seg.predict(features, include_begin=True)
 Turn the labels into time segments with `extract_segments`:
 
 ```python
-from sltk.segmentation.postprocess import extract_segments
+from vlt.segmentation.postprocess import extract_segments
 spans = extract_segments(labels)   # [(start_frame, end_frame), ...]
 ```
 
@@ -171,9 +171,9 @@ spans = extract_segments(labels)   # [(start_frame, end_frame), ...]
     The `"transformer"` backend wraps the `Transformer_Encoder` architecture, so
     a *new* checkpoint of the same architecture needs **no code** — just point
     `TransformerSegmenterConfig(checkpoint_path=...)` (or
-    `SLTK_SEGMENTOR_CHECKPOINT`) at it. A *different* architecture is a new
+    `VLT_SEGMENTOR_CHECKPOINT`) at it. A *different* architecture is a new
     backend: subclass `BaseSegmenter` and `register_segmenter(...)`; see
-    [Extending SLTK › New segmenter](../extending.md#new-segmenter).
+    [Extending VLT › New segmenter](../extending.md#new-segmenter).
 
 See the [Segmentation tutorial](../tutorials/segmentation.md).
 
@@ -183,11 +183,11 @@ See the [Segmentation tutorial](../tutorials/segmentation.md).
 
 Non-manual-signal detection follows the same shape, even though the `"teaser"`
 backend holds no heavy torch model (it's numpy/scipy). The base class is
-`sltk.nms.base.BaseNMSDetector` and the config is `NMSConfig`;
+`vlt.nms.base.BaseNMSDetector` and the config is `NMSConfig`;
 `get_nms_detector()` returns a cached detector:
 
 ```python
-from sltk.nms import get_nms_detector, NMSConfig
+from vlt.nms import get_nms_detector, NMSConfig
 
 det = get_nms_detector("teaser", config=NMSConfig(
     detectors={"all"},     # or a subset: {"blink", "nod", "mouth", "gaze"}
@@ -208,7 +208,7 @@ paths = det.export(
 detector. The `NMSConfig.detectors` set selects which signals run (`{"all"}`
 expands to `ALL_DETECTORS`: nod, shake, tilt, mouth, eyebrow, gaze, squint,
 lips — plus `blink`). Thresholds fall back **user override → adaptive → default**
-(`THRESHOLD_DEFAULTS` in `sltk/nms/constants.py`).
+(`THRESHOLD_DEFAULTS` in `vlt/nms/constants.py`).
 
 Gaze additionally needs NLF eye pose; point `NMSConfig(smpl_path=...)` /
 `smpl_root` at the NLF H5 or it is skipped.
@@ -216,11 +216,11 @@ Gaze additionally needs NLF eye pose; point `NMSConfig(smpl_path=...)` /
 !!! note "Two registries"
     `get_nms_detector` selects the detector *backend* (which model/pipeline);
     today only `"teaser"`. The per-*signal* detectors (blink, nod, mouth, …) have
-    their own `@register_detector` registry in `sltk.nms.detectors.registry`,
+    their own `@register_detector` registry in `vlt.nms.detectors.registry`,
     which the `teaser` backend uses internally — a separate, lower level.
 
 See the [Non-Manual Signals tutorial](../tutorials/nms.md) and, to add your own,
-[Extending SLTK › New NMS detector](../extending.md#new-nms-detector).
+[Extending VLT › New NMS detector](../extending.md#new-nms-detector).
 
 ---
 
@@ -234,7 +234,7 @@ backend is `"ipn"` (the Index Proposal Network), with one released model per
 sign language:
 
 ```python
-from sltk.indexing import get_index_detector
+from vlt.indexing import get_index_detector
 
 det = get_index_detector(language="bsl")      # builds + loads + caches on first call
 det = get_index_detector(language="bsl")      # same object, no reload
@@ -243,7 +243,7 @@ det_dgs = get_index_detector(language="dgs")  # different model, separate cache 
 preds = det.predict_segments("clip_nlf.h5", "clip_wilor.h5", [(10, 34), (40, 58)])
 ```
 
-`sltk.indexing` itself is torch-free to import. Torch (>= 2.9) is loaded only
+`vlt.indexing` itself is torch-free to import. Torch (>= 2.9) is loaded only
 when the detector module is first used. `reset_index_detectors()` clears the
 cache.
 
@@ -256,7 +256,7 @@ cache.
     package.
 
 See the [Index Detection tutorial](../tutorials/indexing.md) and, to add your
-own, [Extending SLTK › New index-detection backend](../extending.md#new-index-detection-backend).
+own, [Extending VLT › New index-detection backend](../extending.md#new-index-detection-backend).
 
 ---
 
@@ -269,8 +269,8 @@ Gloss spotting splits into two registry-driven backends that compose: an
 backend is `"signrep"` for both:
 
 ```python
-from sltk.embedding import get_embedder, get_spotter
-from sltk.embedding.similarity import SimilaritySearch, EmbeddingStore
+from vlt.embedding import get_embedder, get_spotter
+from vlt.embedding.similarity import SimilaritySearch, EmbeddingStore
 
 embedder = get_embedder("signrep")            # cached SignRep model (768-dim)
 search = SimilaritySearch(embedder, store=EmbeddingStore("index.h5"))
@@ -282,11 +282,11 @@ result = spotter.spot_from_video("clip.mp4", "segments.json", ["dict/"])
 ```
 
 The reference embedder is checkpoint-swappable via config kwargs on
-`get_embedder("signrep", checkpoint=...)` or `SLTK_SIGNREP_CHECKPOINT`. The
+`get_embedder("signrep", checkpoint=...)` or `VLT_SIGNREP_CHECKPOINT`. The
 spotter's `embedder=` argument lets you swap the embedding backend independently
 of the matching logic. See the
 [Gloss Spotting tutorial](../tutorials/similarity.md) and
-[Extending SLTK › New spotter / embedding backend](../extending.md#new-spotter-embedding-backend).
+[Extending VLT › New spotter / embedding backend](../extending.md#new-spotter-embedding-backend).
 
 `"signmatch"` is a second backend pair. Its embedder owns how a dictionary clip
 becomes one vector (a learned head rather than pooled windows), so
@@ -298,15 +298,15 @@ uses its high-level `SignMatcher` instead; see
 
 ## Putting the runners together
 
-The `sltk pipeline` CLI command is the orchestrator that chains these runners —
+The `vlt pipeline` CLI command is the orchestrator that chains these runners —
 extract (WiLoR + TEASER) → segment → spot → detect NMS → assemble ELAN — so you
 rarely wire them by hand:
 
 ```bash
-sltk pipeline video.mp4 -o output/      # one command, all runners
+vlt pipeline video.mp4 -o output/      # one command, all runners
 ```
 
-Index detection is not part of `sltk pipeline` yet. Run `sltk index` on the
+Index detection is not part of `vlt pipeline` yet. Run `vlt index` on the
 pipeline's NLF + WiLoR H5 files and segments afterwards (see the
 [Index Detection tutorial](../tutorials/indexing.md)).
 

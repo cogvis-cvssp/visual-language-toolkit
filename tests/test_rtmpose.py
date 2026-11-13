@@ -51,7 +51,7 @@ def _make_rtmpose_h5(path, T: int = 4, N: int = 1, K: int = 133) -> tuple[np.nda
 
 class TestRTMPoseConfig:
     def test_defaults(self):
-        from sltk.extraction.rtmpose import RTMPoseConfig
+        from vlt.extraction.rtmpose import RTMPoseConfig
 
         cfg = RTMPoseConfig()
         assert cfg.mode == "balanced"
@@ -63,19 +63,19 @@ class TestRTMPoseConfig:
         assert cfg.pose_batch_size == 0
 
     def test_kp_dtype_float16(self):
-        from sltk.extraction.rtmpose import RTMPoseConfig
+        from vlt.extraction.rtmpose import RTMPoseConfig
 
         cfg = RTMPoseConfig(kp_dtype_bits=16)
         assert cfg.kp_dtype == np.float16
 
     def test_kp_dtype_float32(self):
-        from sltk.extraction.rtmpose import RTMPoseConfig
+        from vlt.extraction.rtmpose import RTMPoseConfig
 
         cfg = RTMPoseConfig(kp_dtype_bits=32)
         assert cfg.kp_dtype == np.float32
 
     def test_pose_batch_size_propagated(self):
-        from sltk.extraction.rtmpose import RTMPoseConfig
+        from vlt.extraction.rtmpose import RTMPoseConfig
 
         cfg = RTMPoseConfig(pose_batch_size=8)
         assert cfg.pose_batch_size == 8
@@ -88,20 +88,20 @@ class TestRTMPoseConfig:
 
 class TestRTMPoseExtractor:
     def test_name_and_format(self):
-        from sltk.extraction.rtmpose import RTMPoseExtractor
+        from vlt.extraction.rtmpose import RTMPoseExtractor
 
         ext = RTMPoseExtractor()
         assert ext.name == "rtmpose"
         assert ext.output_format == "coco_wholebody"
 
     def test_not_initialized_at_construction(self):
-        from sltk.extraction.rtmpose import RTMPoseExtractor
+        from vlt.extraction.rtmpose import RTMPoseExtractor
 
         ext = RTMPoseExtractor()
         assert not ext.is_initialized
 
     def test_custom_config_stored(self):
-        from sltk.extraction.rtmpose import RTMPoseConfig, RTMPoseExtractor
+        from vlt.extraction.rtmpose import RTMPoseConfig, RTMPoseExtractor
 
         cfg = RTMPoseConfig(mode="performance", kpt_thr=0.3)
         ext = RTMPoseExtractor(cfg)
@@ -109,7 +109,7 @@ class TestRTMPoseExtractor:
         assert ext.config.kpt_thr == 0.3
 
     def test_context_manager_closes(self):
-        from sltk.extraction.rtmpose import RTMPoseExtractor
+        from vlt.extraction.rtmpose import RTMPoseExtractor
 
         with RTMPoseExtractor() as ext:
             ext._initialized = True
@@ -123,7 +123,7 @@ class TestRTMPoseExtractor:
 
 class TestRTMPoseProcessorConfig:
     def test_defaults(self):
-        from sltk.extraction.rtmpose_deps.rtmpose_processor import RTMPoseProcessorConfig
+        from vlt.extraction.rtmpose_deps.rtmpose_processor import RTMPoseProcessorConfig
 
         cfg = RTMPoseProcessorConfig()
         assert cfg.mode == "balanced"
@@ -131,7 +131,7 @@ class TestRTMPoseProcessorConfig:
         assert cfg.pose_batch_size == 0
 
     def test_custom_pose_batch_size(self):
-        from sltk.extraction.rtmpose_deps.rtmpose_processor import RTMPoseProcessorConfig
+        from vlt.extraction.rtmpose_deps.rtmpose_processor import RTMPoseProcessorConfig
 
         cfg = RTMPoseProcessorConfig(pose_batch_size=16)
         assert cfg.pose_batch_size == 16
@@ -144,7 +144,7 @@ class TestRTMPoseProcessorConfig:
 
 class TestRunPoseSequential:
     def _make_processor(self):
-        from sltk.extraction.rtmpose_deps.rtmpose_processor import (
+        from vlt.extraction.rtmpose_deps.rtmpose_processor import (
             RTMPoseProcessor,
             RTMPoseProcessorConfig,
         )
@@ -188,7 +188,7 @@ class TestRunPoseSequential:
 
 class TestRunPoseBatch:
     def _make_processor(self, pose_batch_size: int = 0):
-        from sltk.extraction.rtmpose_deps.rtmpose_processor import (
+        from vlt.extraction.rtmpose_deps.rtmpose_processor import (
             RTMPoseProcessor,
             RTMPoseProcessorConfig,
         )
@@ -325,7 +325,7 @@ class TestRunPoseBatch:
 
 class TestProcessFrames:
     def _make_processor(self, backend: str = "onnxruntime"):
-        from sltk.extraction.rtmpose_deps.rtmpose_processor import (
+        from vlt.extraction.rtmpose_deps.rtmpose_processor import (
             RTMPoseProcessor,
             RTMPoseProcessorConfig,
         )
@@ -396,14 +396,14 @@ class TestProcessFrames:
 
 class TestCollectPerPerson:
     def test_empty_inputs(self):
-        from sltk.extraction.rtmpose import RTMPoseExtractor
+        from vlt.extraction.rtmpose import RTMPoseExtractor
 
         result = RTMPoseExtractor._collect_per_person([], [], [], {})
         assert result["filtered"] is False
         assert result["per_person_kp"] == {}
 
     def test_single_person_accumulation(self):
-        from sltk.extraction.rtmpose import RTMPoseExtractor
+        from vlt.extraction.rtmpose import RTMPoseExtractor
 
         K = 133
         kp0 = np.ones((1, K, 3), dtype=np.float32)
@@ -425,7 +425,7 @@ class TestCollectPerPerson:
 
 class TestResultsToPoses:
     def _make_extractor(self):
-        from sltk.extraction.rtmpose import RTMPoseConfig, RTMPoseExtractor
+        from vlt.extraction.rtmpose import RTMPoseConfig, RTMPoseExtractor
 
         return RTMPoseExtractor(RTMPoseConfig())
 
@@ -495,7 +495,7 @@ class TestResultsToPoses:
 
 class TestExtractFromFrames:
     def test_returns_extraction_result(self):
-        from sltk.extraction.rtmpose import RTMPoseConfig, RTMPoseExtractor
+        from vlt.extraction.rtmpose import RTMPoseConfig, RTMPoseExtractor
 
         T, K = 6, 133
         ext = RTMPoseExtractor(RTMPoseConfig(filter=False))
@@ -521,7 +521,7 @@ class TestExtractFromFrames:
         assert result.poses.data.shape[0] == T
 
     def test_calls_load_model_when_not_initialized(self):
-        from sltk.extraction.rtmpose import RTMPoseConfig, RTMPoseExtractor
+        from vlt.extraction.rtmpose import RTMPoseConfig, RTMPoseExtractor
 
         ext = RTMPoseExtractor(RTMPoseConfig(filter=False))
         T, _K = 2, 133
@@ -554,7 +554,7 @@ class TestExtractFromFrames:
 
 class TestLoadDetectionsRTMPose:
     def test_keypoints_3d_has_correct_shape(self, tmp_path):
-        from sltk.io.detections import load_detections
+        from vlt.io.detections import load_detections
 
         T, N, K = 5, 1, 133
         kp, _ = _make_rtmpose_h5(tmp_path / "rtm.h5", T=T, N=N, K=K)
@@ -564,7 +564,7 @@ class TestLoadDetectionsRTMPose:
         assert det.keypoints_3d.shape == (T, N, K, 3)
 
     def test_keypoints_2d_also_set(self, tmp_path):
-        from sltk.io.detections import load_detections
+        from vlt.io.detections import load_detections
 
         T, N, K = 3, 1, 133
         _make_rtmpose_h5(tmp_path / "rtm.h5", T=T, N=N, K=K)
@@ -574,7 +574,7 @@ class TestLoadDetectionsRTMPose:
         assert det.keypoints_2d.shape == (T, N, K, 2)
 
     def test_per_detection_keypoints_3d_shape(self, tmp_path):
-        from sltk.io.detections import load_detections
+        from vlt.io.detections import load_detections
 
         T, N, K = 4, 1, 133
         kp_raw, _ = _make_rtmpose_h5(tmp_path / "rtm.h5", T=T, N=N, K=K)
@@ -587,7 +587,7 @@ class TestLoadDetectionsRTMPose:
         assert d.keypoints_3d.shape == (K, 3)
 
     def test_confidence_channel_preserved(self, tmp_path):
-        from sltk.io.detections import load_detections
+        from vlt.io.detections import load_detections
 
         T, N, K = 2, 1, 133
         # Build a known keypoints array so we can check channel 2
@@ -605,7 +605,7 @@ class TestLoadDetectionsRTMPose:
 
     def test_old_2d_only_file_padded_with_zeros(self, tmp_path):
         """H5 files with C=2 keypoints (old format) get a zero confidence channel."""
-        from sltk.io.detections import load_detections
+        from vlt.io.detections import load_detections
 
         T, N, K = 3, 1, 133
         kp2d = np.ones((T, N, K, 2), dtype=np.float32)
@@ -622,7 +622,7 @@ class TestLoadDetectionsRTMPose:
         np.testing.assert_allclose(det.keypoints_3d[:, :, :, 2], 0.0)
 
     def test_boxes_parsed_from_bboxes(self, tmp_path):
-        from sltk.io.detections import load_detections
+        from vlt.io.detections import load_detections
 
         T, N, K = 3, 1, 133
         _make_rtmpose_h5(tmp_path / "rtm.h5", T=T, N=N, K=K)
@@ -632,7 +632,7 @@ class TestLoadDetectionsRTMPose:
         assert det.boxes.shape == (T, N, 4)  # xyxy per detection
 
     def test_keypoint_scores_extracted(self, tmp_path):
-        from sltk.io.detections import load_detections
+        from vlt.io.detections import load_detections
 
         T, N, K = 2, 1, 133
         kp = np.zeros((T, N, K, 3), dtype=np.float32)

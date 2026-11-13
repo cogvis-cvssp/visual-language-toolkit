@@ -19,7 +19,7 @@ Dictionary (.npz files, one per gloss) ─────────────�
 ## Prerequisites
 
 ```bash
-pip install "signlangtk[all]"
+pip install --pre "visual-language-toolkit[all]"
 ```
 
 You need:
@@ -29,9 +29,9 @@ You need:
 ## Quick Start: Spot Glosses in a Video
 
 ```python
-from sltk.embedding import get_spotter
-from sltk.segmentation import get_segmenter
-from sltk.segmentation.postprocess import extract_segments
+from vlt.embedding import get_spotter
+from vlt.segmentation import get_segmenter
+from vlt.segmentation.postprocess import extract_segments
 
 # 1. Segment the video
 seg = get_segmenter("transformer")
@@ -66,7 +66,7 @@ for seg in result.segments:
 Before spotting, you need a dictionary. Extract one feature per isolated sign video:
 
 ```python
-from sltk.embedding import get_spotter
+from vlt.embedding import get_spotter
 from pathlib import Path
 
 spotter = get_spotter("signrep")
@@ -170,7 +170,7 @@ The same one-shot flow is available from the CLI, with `--spotter` /
 `--embedder` selecting the backends (both default to `signrep`):
 
 ```bash
-sltk spot video.mp4 --segments video_segments.json \
+vlt spot video.mp4 --segments video_segments.json \
     --dictionary /data/dictionaries/bsldict/signrep/ -o video_spotted.eaf \
     --spotter signrep --embedder signrep
 ```
@@ -189,7 +189,7 @@ This creates tiers `Rank-1` through `Rank-N` and `Score-1` through `Score-N`.
 For more control, build the ELAN file manually:
 
 ```python
-from sltk.io.elan_roundtrip import ElanDocument
+from vlt.io.elan_roundtrip import ElanDocument
 
 doc = ElanDocument.new(video_path="video.mp4")
 
@@ -214,7 +214,7 @@ doc.save("video_spotted_custom.eaf")
 For similarity search rather than spotting:
 
 ```python
-from sltk.embedding import get_embedder
+from vlt.embedding import get_embedder
 
 embedder = get_embedder("signrep")          # cached; loads the model once
 
@@ -229,7 +229,7 @@ embeddings = {p: embedder.embed_video(p) for p in ["v1.mp4", "v2.mp4"]}
 ## Similarity Search
 
 ```python
-from sltk.embedding.similarity import SimilaritySearch
+from vlt.embedding.similarity import SimilaritySearch
 
 search = SimilaritySearch(embedder)
 matches = search.find_similar(
@@ -248,7 +248,7 @@ for match in matches:
 tune the embedder by name:
 
 ```python
-from sltk.embedding import get_embedder
+from vlt.embedding import get_embedder
 
 embedder = get_embedder(
     "signrep",
@@ -261,7 +261,7 @@ embedder = get_embedder(
 )
 ```
 
-The model checkpoint (~350 MB) is downloaded from HuggingFace Hub on first use (with confirmation prompt). Override with `SLTK_SIGNREP_CHECKPOINT` or `get_embedder("signrep", checkpoint_path="my.ckpt")`, or set `SLTK_AUTO_DOWNLOAD=1` to skip the prompt.
+The model checkpoint (~350 MB) is downloaded from HuggingFace Hub on first use (with confirmation prompt). Override with `VLT_SIGNREP_CHECKPOINT` or `get_embedder("signrep", checkpoint_path="my.ckpt")`, or set `VLT_AUTO_DOWNLOAD=1` to skip the prompt.
 
 ## Next Steps
 

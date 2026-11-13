@@ -1,4 +1,4 @@
-"""Tests for the canonical dense detection schema (sltk.io.detections)."""
+"""Tests for the canonical dense detection schema (vlt.io.detections)."""
 
 from __future__ import annotations
 
@@ -6,11 +6,11 @@ import h5py
 import numpy as np
 import pytest
 
-from sltk.io import Detection, DetectionSequence, load_detections, save_detections
+from vlt.io import Detection, DetectionSequence, load_detections, save_detections
 
 
 def test_public_api_exports():
-    # The unified API must be importable straight from sltk.io.
+    # The unified API must be importable straight from vlt.io.
     assert all(
         callable(x) or isinstance(x, type)
         for x in (load_detections, save_detections, DetectionSequence, Detection)
@@ -139,8 +139,8 @@ def test_canonical_resave_round_trips_consumers(tmp_path):
     """A legacy file re-saved as canonical must read back identically AND yield
     identical segmenter features — proving consumers work on canonical output."""
     pytest.importorskip("torch")  # h5_to_features (segmenter consumer) needs torch
-    from sltk.data.formats import load_poses
-    from sltk.segmentation.h5_loader import h5_to_features
+    from vlt.data.formats import load_poses
+    from vlt.segmentation.h5_loader import h5_to_features
 
     legacy = tmp_path / "legacy_wilor.h5"
     _write_legacy_img_idx(legacy)
@@ -238,7 +238,7 @@ def test_multiperson_teaser_picks_signer(tmp_path):
 def test_from_extractor_results_real_wilor_shape(tmp_path):
     """The writer path must tolerate the real WiLoR results dict: a scalar
     ``num_detections`` key and corner-format ``bboxes`` (M, 2, 2)."""
-    from sltk.io.detections import DetectionSequence
+    from vlt.io.detections import DetectionSequence
 
     M, T = 5, 4
     results = {

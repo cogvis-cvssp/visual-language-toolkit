@@ -10,19 +10,19 @@ import sys
 
 
 def test_registered_under_signmatch():
-    from sltk.embedding import EMBEDDERS, SPOTTERS, list_embedders, list_spotters
+    from vlt.embedding import EMBEDDERS, SPOTTERS, list_embedders, list_spotters
 
     assert "signmatch" in list_embedders()
     assert "signmatch" in list_spotters()
-    assert EMBEDDERS["signmatch"].module == "sltk.embedding.signmatch.embedder"
+    assert EMBEDDERS["signmatch"].module == "vlt.embedding.signmatch.embedder"
     assert SPOTTERS["signmatch"].spotter_class == "SignMatchSpotter"
 
 
 def test_package_import_stays_torch_free():
     code = (
         "import sys\n"
-        "from sltk.embedding.signmatch import SignMatchConfig\n"
-        "import sltk.embedding\n"
+        "from vlt.embedding.signmatch import SignMatchConfig\n"
+        "import vlt.embedding\n"
         "SignMatchConfig(device='cpu')\n"
         "assert 'torch' not in sys.modules, 'torch imported'\n"
     )
@@ -30,8 +30,8 @@ def test_package_import_stays_torch_free():
 
 
 def test_config_defaults_follow_the_paper():
-    from sltk.embedding.signmatch import SignMatchConfig
-    from sltk.embedding.signmatch.config import MAX_DICTIONARY_FRAMES, STRIDE, WINDOW
+    from vlt.embedding.signmatch import SignMatchConfig
+    from vlt.embedding.signmatch.config import MAX_DICTIONARY_FRAMES, STRIDE, WINDOW
 
     config = SignMatchConfig(device="cpu")
     assert (WINDOW, STRIDE, MAX_DICTIONARY_FRAMES) == (32, 16, 80)
@@ -41,17 +41,17 @@ def test_config_defaults_follow_the_paper():
 
 
 def test_weights_registered():
-    from sltk.extraction.weights import ENV_OVERRIDES, WEIGHT_PATHS_RELATIVE
-    from sltk.weights.hub import MODEL_FILES, WEIGHT_TO_MODEL
+    from vlt.extraction.weights import ENV_OVERRIDES, WEIGHT_PATHS_RELATIVE
+    from vlt.weights.hub import MODEL_FILES, WEIGHT_TO_MODEL
 
-    assert ENV_OVERRIDES["signmatch_checkpoint"] == "SLTK_SIGNMATCH_CHECKPOINT"
+    assert ENV_OVERRIDES["signmatch_checkpoint"] == "VLT_SIGNMATCH_CHECKPOINT"
     path = WEIGHT_PATHS_RELATIVE["signmatch_checkpoint"]
     assert path in MODEL_FILES[WEIGHT_TO_MODEL["signmatch_checkpoint"]]
 
 
 def test_get_spotter_default_embedder(monkeypatch):
     """The embedder defaults to the spotter's own name, else to ``signrep``."""
-    from sltk.embedding import registry
+    from vlt.embedding import registry
 
     requested: list[str] = []
 

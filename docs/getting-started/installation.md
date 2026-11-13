@@ -1,6 +1,6 @@
 # Installation
 
-This guide covers how to install SLTK and its dependencies.
+This guide covers how to install VLT and its dependencies.
 
 ## Requirements
 
@@ -12,37 +12,37 @@ This guide covers how to install SLTK and its dependencies.
 ### From PyPI
 
 ```bash
-pip install signlangtk
+pip install --pre visual-language-toolkit
 ```
 
 ### From Source
 
 ```bash
-git clone https://github.com/ed-fish/Sign-Language-Toolkit.git
-cd Sign-Language-Toolkit
+git clone https://github.com/cogvis-cvssp/visual-language-toolkit.git
+cd visual-language-toolkit
 pip install -e .
 ```
 
 ## Installation Options
 
-SLTK supports optional dependencies for different use cases:
+VLT supports optional dependencies for different use cases:
 
 ### Core Only (Minimal)
 
 ```bash
-pip install signlangtk
+pip install --pre visual-language-toolkit
 ```
 
 This installs:
 
 - Dataset loaders
 - ELAN file support (read/write)
-- CLI (`sltk` command)
+- CLI (`vlt` command)
 
 ### With Hand Extraction (WiLoR)
 
 ```bash
-pip install "signlangtk[wilor]"
+pip install --pre "visual-language-toolkit[wilor]"
 ```
 
 Adds: PyTorch, MANO hand model dependencies. Runs on CPU, CUDA or MPS (a GPU is much faster).
@@ -50,7 +50,7 @@ Adds: PyTorch, MANO hand model dependencies. Runs on CPU, CUDA or MPS (a GPU is 
 ### With Body Extraction (NLF)
 
 ```bash
-pip install "signlangtk[nlf]"
+pip install --pre "visual-language-toolkit[nlf]"
 ```
 
 Adds: PyTorch, SMPL-X body model.
@@ -58,7 +58,7 @@ Adds: PyTorch, SMPL-X body model.
 ### With Face Extraction (TEASER)
 
 ```bash
-pip install "signlangtk[teaser]"
+pip install --pre "visual-language-toolkit[teaser]"
 ```
 
 Adds: PyTorch, FLAME face model, MediaPipe face detection, timm.
@@ -66,7 +66,7 @@ Adds: PyTorch, FLAME face model, MediaPipe face detection, timm.
 ### With Index Detection (IPN)
 
 ```bash
-pip install "signlangtk[indexing]"
+pip install --pre "visual-language-toolkit[indexing]"
 ```
 
 Adds: PyTorch (**>= 2.9**), safetensors. Classifies sign segments as index
@@ -78,13 +78,13 @@ Adds: PyTorch (**>= 2.9**), safetensors. Classifies sign segments as index
 
 ```bash
 # Lightweight text metrics (sacrebleu, rouge-score) — no model downloads
-pip install "signlangtk[metrics]"
+pip install --pre "visual-language-toolkit[metrics]"
 
 # Neural metrics (BLEURT, BERTScore) — requires model downloads
-pip install "signlangtk[metrics-neural]"
+pip install --pre "visual-language-toolkit[metrics-neural]"
 
 # Video quality metrics (SSIM, PSNR, FID)
-pip install "signlangtk[metrics-video]"
+pip install --pre "visual-language-toolkit[metrics-video]"
 ```
 
 Pose production metrics (MPJPE, PA-MPJPE, PCK, etc.) use only numpy/scipy and need no extra install.
@@ -92,7 +92,7 @@ Pose production metrics (MPJPE, PA-MPJPE, PCK, etc.) use only numpy/scipy and ne
 ### With Embedding Model Support
 
 ```bash
-pip install "signlangtk[analysis]"
+pip install --pre "visual-language-toolkit[analysis]"
 ```
 
 Adds: scikit-learn, albumentations (required by the SignRep embedding model).
@@ -100,7 +100,7 @@ Adds: scikit-learn, albumentations (required by the SignRep embedding model).
 ### With SignMatch Dictionary Matching
 
 ```bash
-pip install "signlangtk[signmatch]"
+pip install --pre "visual-language-toolkit[signmatch]"
 ```
 
 Adds: torch, timm, albumentations and OpenCV for
@@ -109,7 +109,7 @@ Adds: torch, timm, albumentations and OpenCV for
 ### Full Installation
 
 ```bash
-pip install "signlangtk[all]"
+pip install --pre "visual-language-toolkit[all]"
 ```
 
 Installs everything except `rtmpose` and `smplfx` (which require mmcv, installed separately via `mim install mmcv mmdet`). Note that the `rtmpose` backend is currently experimental and not registered — see the [Extraction API](../api/extraction.md#rtmpose-extractor).
@@ -117,7 +117,7 @@ Installs everything except `rtmpose` and `smplfx` (which require mmcv, installed
 ### Development Installation
 
 ```bash
-pip install "signlangtk[dev]"
+pip install --pre "visual-language-toolkit[dev]"
 ```
 
 Adds: pytest, black, ruff, mypy.
@@ -128,7 +128,7 @@ Adds: pytest, black, ruff, mypy.
 
 ```bash
 pip install torch torchvision --index-url https://download.pytorch.org/whl/cu118
-pip install "signlangtk[all]"
+pip install --pre "visual-language-toolkit[all]"
 ```
 
 Extraction commands auto-detect the GPU — no `--device` flag needed.
@@ -136,7 +136,7 @@ Extraction commands auto-detect the GPU — no `--device` flag needed.
 ### macOS (Intel or Apple Silicon)
 
 ```bash
-pip install "signlangtk[all]"
+pip install --pre "visual-language-toolkit[all]"
 ```
 
 PyTorch installs CPU-only on macOS by default. Extraction backends (WiLoR, NLF, TEASER) will run on CPU, which is slower but functional.
@@ -144,42 +144,42 @@ PyTorch installs CPU-only on macOS by default. Extraction backends (WiLoR, NLF, 
 Apple Silicon MPS acceleration is experimental. To try it:
 
 ```bash
-export SLTK_ENABLE_MPS=1
+export VLT_ENABLE_MPS=1
 ```
 
 ### Windows
 
 ```bash
-pip install "signlangtk[all]"
+pip install --pre "visual-language-toolkit[all]"
 ```
 
-If `sltk` is not recognized after install, the Scripts directory isn't on your PATH.
-You can always use `python -m sltk` instead:
+If `vlt` is not recognized after install, the Scripts directory isn't on your PATH.
+You can always use `python -m vlt` instead:
 
 ```powershell
-python -m sltk --help
-python -m sltk pipeline video.mp4
+python -m vlt --help
+python -m vlt pipeline video.mp4
 ```
 
 For a smaller download (CPU-only PyTorch, no CUDA):
 
 ```bash
 pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
-pip install "signlangtk[all]"
+pip install --pre "visual-language-toolkit[all]"
 ```
 
 If you have an NVIDIA GPU, install the CUDA version of PyTorch first:
 
 ```bash
 pip install torch torchvision --index-url https://download.pytorch.org/whl/cu118
-pip install "signlangtk[all]"
+pip install --pre "visual-language-toolkit[all]"
 ```
 
 ### ROCm (AMD GPU, Linux only)
 
 ```bash
 pip install torch torchvision --index-url https://download.pytorch.org/whl/rocm5.4.2
-pip install "signlangtk[all]"
+pip install --pre "visual-language-toolkit[all]"
 ```
 
 ### External Dependencies
@@ -190,44 +190,44 @@ pip install "signlangtk[all]"
 - **Windows**: `winget install ffmpeg` or download from [ffmpeg.org](https://ffmpeg.org/download.html)
 - **Linux**: `apt install ffmpeg` (Debian/Ubuntu) or equivalent
 
-SLTK will skip overlay encoding gracefully if ffmpeg is not found.
+VLT will skip overlay encoding gracefully if ffmpeg is not found.
 
 ## GPU Support
 
 ### Device Auto-Detection
 
-SLTK auto-detects the best available device:
+VLT auto-detects the best available device:
 
 1. **CUDA** (NVIDIA GPU) — used when available
-2. **MPS** (Apple Silicon) — used only if `SLTK_ENABLE_MPS=1` is set
+2. **MPS** (Apple Silicon) — used only if `VLT_ENABLE_MPS=1` is set
 3. **CPU** — fallback on all platforms
 
 You can override the device for any command:
 
 ```bash
-sltk extract wilor video.mp4 --device cpu       # Force CPU
-sltk extract wilor video.mp4 --device cuda:1     # Specific GPU
-sltk pipeline video.mp4 --device cpu             # Full pipeline on CPU
+vlt extract wilor video.mp4 --device cpu       # Force CPU
+vlt extract wilor video.mp4 --device cuda:1     # Specific GPU
+vlt pipeline video.mp4 --device cpu             # Full pipeline on CPU
 ```
 
 ## Verify Installation
 
 ```python
-import sltk
+import vlt
 
 # Check version
-print(f"SLTK version: {sltk.__version__}")
+print(f"VLT version: {vlt.__version__}")
 
 # Check available datasets
-from sltk.data.datasets import list_datasets
+from vlt.data.datasets import list_datasets
 print(f"Available datasets: {list_datasets()}")
 
 # Test extraction (if installed)
 try:
-    from sltk.extraction.wilor import WiLoRExtractor
+    from vlt.extraction.wilor import WiLoRExtractor
     print("WiLoR extraction: Available")
 except ImportError:
-    print("WiLoR extraction: Not installed (pip install signlangtk[wilor])")
+    print("WiLoR extraction: Not installed (pip install --pre visual-language-toolkit[wilor])")
 ```
 
 ### Verify GPU Setup
@@ -253,38 +253,38 @@ print(f"VRAM: {torch.cuda.get_device_properties(0).total_mem / 1e9:.1f} GB")
 
 ## Model Weights
 
-Model weights are downloaded from [HuggingFace Hub](https://huggingface.co/cogvis-cvssp/vltk) on first use and cached at `~/.cache/sltk/weights/`. SLTK will **prompt for confirmation** before downloading, showing the model size and cache location.
+Model weights are downloaded from [HuggingFace Hub](https://huggingface.co/cogvis-cvssp/vltk) on first use and cached at `~/.cache/vlt/weights/`. VLT will **prompt for confirmation** before downloading, showing the model size and cache location.
 
 | Model | Approx. Size | Cache Path |
 |-------|-------------|------------|
-| WiLoR (hands) | ~2.5 GB | `~/.cache/sltk/weights/wilor/` |
-| NLF (body) | ~540 MB | `~/.cache/sltk/weights/nlf/` |
-| SignRep (embedding) | ~350 MB | `~/.cache/sltk/weights/signrep/` |
-| SignMatch (dictionary matching) | ~250 MB | `~/.cache/sltk/weights/signmatch/` |
-| Segmenter | ~180 MB | `~/.cache/sltk/weights/segmentor/` |
+| WiLoR (hands) | ~2.5 GB | `~/.cache/vlt/weights/wilor/` |
+| NLF (body) | ~540 MB | `~/.cache/vlt/weights/nlf/` |
+| SignRep (embedding) | ~350 MB | `~/.cache/vlt/weights/signrep/` |
+| SignMatch (dictionary matching) | ~250 MB | `~/.cache/vlt/weights/signmatch/` |
+| Segmenter | ~180 MB | `~/.cache/vlt/weights/segmentor/` |
 
 !!! tip "Offline / Air-gapped machines"
-    Download weights once on a connected machine with `SLTK_AUTO_DOWNLOAD=1`,
-    then copy `~/.cache/sltk/weights/` to the target machine.  Or point
-    `SLTK_WEIGHTS_DIR` to a shared network location.
+    Download weights once on a connected machine with `VLT_AUTO_DOWNLOAD=1`,
+    then copy `~/.cache/vlt/weights/` to the target machine.  Or point
+    `VLT_WEIGHTS_DIR` to a shared network location.
 
 To skip the confirmation prompt (e.g., in scripts or CI):
 ```bash
-export SLTK_AUTO_DOWNLOAD=1
+export VLT_AUTO_DOWNLOAD=1
 ```
 
 Override the cache location:
 ```bash
-export SLTK_WEIGHTS_DIR=/path/to/weights
+export VLT_WEIGHTS_DIR=/path/to/weights
 ```
 
 Or point to individual model weights directly:
 ```bash
-export SLTK_WILOR_CHECKPOINT=/path/to/wilor_final.ckpt
-export SLTK_NLF_MODEL=/path/to/nlf_model.torchscript
-export SLTK_SIGNREP_CHECKPOINT=/path/to/signrep.pt
-export SLTK_SIGNMATCH_CHECKPOINT=/path/to/signmatch_rgb_v1.pt
-export SLTK_SEGMENTOR_V2_CHECKPOINT=/path/to/segmentor.ckpt
+export VLT_WILOR_CHECKPOINT=/path/to/wilor_final.ckpt
+export VLT_NLF_MODEL=/path/to/nlf_model.torchscript
+export VLT_SIGNREP_CHECKPOINT=/path/to/signrep.pt
+export VLT_SIGNMATCH_CHECKPOINT=/path/to/signmatch_rgb_v1.pt
+export VLT_SEGMENTOR_V2_CHECKPOINT=/path/to/segmentor.ckpt
 ```
 
 ### MANO and SMPL-X Models (License-Gated)
@@ -298,7 +298,7 @@ The MANO hand model and SMPL-X body model have their own license terms and **can
 3. Either drop the files in the default location (no env var needed):
 
 ```
-~/.cache/sltk/weights/wilor/mano_data/
+~/.cache/vlt/weights/wilor/mano_data/
 ├── MANO_LEFT.pkl
 ├── MANO_RIGHT.pkl
 └── mano_mean_params.npz
@@ -307,7 +307,7 @@ The MANO hand model and SMPL-X body model have their own license terms and **can
 Or point to a custom directory:
 
 ```bash
-export SLTK_MANO_DIR=/path/to/mano_data/
+export VLT_MANO_DIR=/path/to/mano_data/
 ```
 
 #### SMPL-X (required for NLF body extraction)
@@ -317,15 +317,15 @@ export SLTK_MANO_DIR=/path/to/mano_data/
 3. Either place it in the default location (no env var needed):
 
 ```
-~/.cache/sltk/weights/nlf/SMPLX_NEUTRAL.npz
+~/.cache/vlt/weights/nlf/SMPLX_NEUTRAL.npz
 ```
 
 Or set the path to a custom location:
 
 ```bash
-export SLTK_SMPLX_MODEL=/path/to/SMPLX_NEUTRAL.npz
+export VLT_SMPLX_MODEL=/path/to/SMPLX_NEUTRAL.npz
 # or equivalently:
-export SLTK_NLF_SMPLX=/path/to/SMPLX_NEUTRAL.npz
+export VLT_NLF_SMPLX=/path/to/SMPLX_NEUTRAL.npz
 ```
 
 #### FLAME (required for TEASER face extraction)
@@ -346,13 +346,13 @@ export SLTK_NLF_SMPLX=/path/to/SMPLX_NEUTRAL.npz
 3. Either place the directory at the default cache path:
 
 ```
-~/.cache/sltk/weights/teaser/flame_assets/
+~/.cache/vlt/weights/teaser/flame_assets/
 ```
 
 Or point to a custom location:
 
 ```bash
-export SLTK_FLAME_ASSETS_DIR=/path/to/flame_assets/
+export VLT_FLAME_ASSETS_DIR=/path/to/flame_assets/
 ```
 
 If the FLAME files cannot be found, TEASER extraction will raise `FileNotFoundError` with the expected path.
@@ -365,7 +365,7 @@ The EHM module (`EHMExtractor`, `get_ehm_keypoints`, EHM mesh rendering in NB07)
 fuses body, hand, and face models into a single seamless mesh.  It requires **all
 three** model asset directories, each containing multiple files.
 
-#### SMPL-X assets directory (`SLTK_SMPLX_ASSETS_DIR`)
+#### SMPL-X assets directory (`VLT_SMPLX_ASSETS_DIR`)
 
 This is a single directory holding SMPL-X *and* FLAME model files co-located
 (required by the EHM SMPLX class):
@@ -392,16 +392,16 @@ archive) and supplementary FLAME files from [flame.is.tue.mpg.de](https://flame.
 Default cache location (no env var needed if files are present):
 
 ```
-~/.cache/sltk/weights/nlf/
+~/.cache/vlt/weights/nlf/
 ```
 
 Or point to a custom directory:
 
 ```bash
-export SLTK_SMPLX_ASSETS_DIR=/path/to/smplx_assets/
+export VLT_SMPLX_ASSETS_DIR=/path/to/smplx_assets/
 ```
 
-#### FLAME assets directory (`SLTK_FLAME_ASSETS_DIR`)
+#### FLAME assets directory (`VLT_FLAME_ASSETS_DIR`)
 
 ```
 <flame_assets_dir>/
@@ -418,24 +418,24 @@ export SLTK_SMPLX_ASSETS_DIR=/path/to/smplx_assets/
 Default cache location:
 
 ```
-~/.cache/sltk/weights/teaser/flame_assets/
+~/.cache/vlt/weights/teaser/flame_assets/
 ```
 
 Or:
 
 ```bash
-export SLTK_FLAME_ASSETS_DIR=/path/to/flame_assets/
-# Falls back to SLTK_SMPLX_ASSETS_DIR when unset (use if files are co-located)
+export VLT_FLAME_ASSETS_DIR=/path/to/flame_assets/
+# Falls back to VLT_SMPLX_ASSETS_DIR when unset (use if files are co-located)
 ```
 
-#### MANO assets directory (`SLTK_MANO_DIR`)
+#### MANO assets directory (`VLT_MANO_DIR`)
 
 Same as the WiLoR MANO setup above — reused automatically by EHM.
 
 #### Verify EHM asset resolution
 
 ```python
-from sltk.extraction.weights import get_weight_path
+from vlt.extraction.weights import get_weight_path
 
 print("smplx_assets_dir:", get_weight_path("smplx_assets_dir"))
 print("flame_assets_dir:", get_weight_path("flame_assets_dir"))
@@ -445,7 +445,7 @@ print("mano_dir        :", get_weight_path("wilor_mano_dir"))
 All three should print a path (not `None`) before using `get_ehm_keypoints` or
 any EHM visualization function.
 
-If the files cannot be found in any of these locations, SLTK will print instructions pointing to the download pages.
+If the files cannot be found in any of these locations, VLT will print instructions pointing to the download pages.
 
 ## Troubleshooting
 
@@ -467,12 +467,12 @@ WiLoR models (~2.5 GB) are downloaded with user confirmation on first use. If yo
 
 ```bash
 # Option 1: Set env var to skip the download prompt
-export SLTK_WILOR_CHECKPOINT=/path/to/wilor_final.ckpt
+export VLT_WILOR_CHECKPOINT=/path/to/wilor_final.ckpt
 
 # Option 2: Set in Python
 ```
 ```python
-from sltk.extraction.wilor import WiLoRExtractor, WiLoRConfig
+from vlt.extraction.wilor import WiLoRExtractor, WiLoRConfig
 
 config = WiLoRConfig(checkpoint_path="/path/to/wilor_final.ckpt")
 with WiLoRExtractor(config) as ext:
@@ -484,7 +484,7 @@ with WiLoRExtractor(config) as ext:
 For processing large videos, reduce the batch size:
 
 ```python
-from sltk.extraction.wilor import WiLoRExtractor, WiLoRConfig
+from vlt.extraction.wilor import WiLoRExtractor, WiLoRConfig
 
 config = WiLoRConfig(img_batch_size=32)  # default is 128
 with WiLoRExtractor(config) as ext:
@@ -495,5 +495,5 @@ with WiLoRExtractor(config) as ext:
 ## Next Steps
 
 - [Quick Start Guide](quickstart.md) — Load your first dataset and extract poses
-- [Configuration](configuration.md) — Configure SLTK settings
+- [Configuration](configuration.md) — Configure VLT settings
 - [End-to-End Pipeline](../tutorials/full_pipeline.md) — Video to multi-tier ELAN

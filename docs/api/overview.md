@@ -1,10 +1,10 @@
 # API Reference
 
-Complete API reference for the Sign Language Toolkit (SLTK).
+Complete API reference for the Visual Language Toolkit (VLT).
 
 ## Architecture Overview
 
-SLTK is organized into modules that can be used independently or chained together:
+VLT is organized into modules that can be used independently or chained together:
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
@@ -73,57 +73,57 @@ SLTK is organized into modules that can be used independently or chained togethe
 
 | Module | Description |
 |--------|-------------|
-| [`sltk.extraction.wilor`](extraction.md) | WiLoR — 3D hand keypoints + MANO rotations |
-| [`sltk.extraction.nlf`](extraction.md) | NLF — Full-body SMPL-X pose |
-| [`sltk.extraction.teaser`](extraction.md) | TEASER — FLAME face parameters |
-| [`sltk.extraction.mediapipe`](extraction.md) | MediaPipe — Holistic (body, hands, face) |
-| [`sltk.extraction.rtmpose`](extraction.md#rtmpose-extractor) | RTMPose — Multi-person COCO-WholeBody (experimental, not registered) |
-| [`sltk.cropping`](cropping.md) | GPU-accelerated ROI cropping (lips, hands, generic) |
+| [`vlt.extraction.wilor`](extraction.md) | WiLoR — 3D hand keypoints + MANO rotations |
+| [`vlt.extraction.nlf`](extraction.md) | NLF — Full-body SMPL-X pose |
+| [`vlt.extraction.teaser`](extraction.md) | TEASER — FLAME face parameters |
+| [`vlt.extraction.mediapipe`](extraction.md) | MediaPipe — Holistic (body, hands, face) |
+| [`vlt.extraction.rtmpose`](extraction.md#rtmpose-extractor) | RTMPose — Multi-person COCO-WholeBody (experimental, not registered) |
+| [`vlt.cropping`](cropping.md) | GPU-accelerated ROI cropping (lips, hands, generic) |
 
 ### Segmentation, Indexing & NMS
 
 | Module | Description |
 |--------|-------------|
-| [`sltk.segmentation`](segmentation.md) | Automatic sign boundary detection |
-| [`sltk.indexing`](indexing.md) | Index (pointing) vs lexical sign classification (IPN) |
-| [`sltk.nms`](nms.md) | Non-manual signal detection (blinks, nods, gaze, ...) |
+| [`vlt.segmentation`](segmentation.md) | Automatic sign boundary detection |
+| [`vlt.indexing`](indexing.md) | Index (pointing) vs lexical sign classification (IPN) |
+| [`vlt.nms`](nms.md) | Non-manual signal detection (blinks, nods, gaze, ...) |
 
 ### Embedding
 
 | Module | Description |
 |--------|-------------|
-| [`sltk.embedding.signrep`](embedding.md) | SignRep video embeddings |
-| [`sltk.embedding.pipeline`](embedding.md) | Gloss spotting pipeline |
+| [`vlt.embedding.signrep`](embedding.md) | SignRep video embeddings |
+| [`vlt.embedding.pipeline`](embedding.md) | Gloss spotting pipeline |
 
 ### Processing & Visualization
 
 | Module | Description |
 |--------|-------------|
-| [`sltk.processing.normalization`](processing.md) | Pose normalization |
-| [`sltk.processing.features`](processing.md) | Feature computation (angles, HaMeR) |
-| [`sltk.visualization`](visualization.md) | Skeleton and mesh overlay rendering |
+| [`vlt.processing.normalization`](processing.md) | Pose normalization |
+| [`vlt.processing.features`](processing.md) | Feature computation (angles, HaMeR) |
+| [`vlt.visualization`](visualization.md) | Skeleton and mesh overlay rendering |
 
 ### I/O
 
 | Module | Description |
 |--------|-------------|
-| [`sltk.io.elan`](io.md) | Read/write ELAN (.eaf) files |
-| [`sltk.io.elan_roundtrip`](io.md) | XML-preserving ELAN document class |
-| [`sltk.io.detections`](io.md#unified-detection-schema) | Canonical dense detection schema — `load_detections` / `DetectionSequence` |
-| [`sltk.io.h5`](io.md) | Lower-level HDF5 `PoseSequence` handling |
+| [`vlt.io.elan`](io.md) | Read/write ELAN (.eaf) files |
+| [`vlt.io.elan_roundtrip`](io.md) | XML-preserving ELAN document class |
+| [`vlt.io.detections`](io.md#unified-detection-schema) | Canonical dense detection schema — `load_detections` / `DetectionSequence` |
+| [`vlt.io.h5`](io.md) | Lower-level HDF5 `PoseSequence` handling |
 
 ### Datasets
 
 | Module | Description |
 |--------|-------------|
-| [`sltk.data.datasets`](../datasets/overview.md) | Dataset loaders |
+| [`vlt.data.datasets`](../datasets/overview.md) | Dataset loaders |
 
 ### Metrics & Other
 
 | Module | Description |
 |--------|-------------|
-| [`sltk.metrics`](metrics.md) | Evaluation metrics (IoU, BLEU, WER, MPJPE, ...) |
-| [`sltk.cli`](cli.md) | Command-line interface |
+| [`vlt.metrics`](metrics.md) | Evaluation metrics (IoU, BLEU, WER, MPJPE, ...) |
+| [`vlt.cli`](cli.md) | Command-line interface |
 
 ---
 
@@ -131,42 +131,42 @@ SLTK is organized into modules that can be used independently or chained togethe
 
 ```python
 # Core data structures
-from sltk.data.core import PoseSequence, Segment, SegmentList, Sample
+from vlt.data.core import PoseSequence, Segment, SegmentList, Sample
 
 # Dataset loading
-from sltk.data.datasets import get_dataset, list_datasets, WLASLDataset
+from vlt.data.datasets import get_dataset, list_datasets, WLASLDataset
 
 # Pose extraction
-from sltk.extraction.wilor import WiLoRExtractor, WiLoRConfig
-from sltk.extraction.nlf import NLFExtractor, NLFConfig
-from sltk.extraction.teaser import TeaserExtractor, TeaserConfig
-from sltk.extraction.mediapipe import MediaPipeExtractor, MediaPipeConfig
+from vlt.extraction.wilor import WiLoRExtractor, WiLoRConfig
+from vlt.extraction.nlf import NLFExtractor, NLFConfig
+from vlt.extraction.teaser import TeaserExtractor, TeaserConfig
+from vlt.extraction.mediapipe import MediaPipeExtractor, MediaPipeConfig
 
 # ROI cropping (lips, hands, generic)
-from sltk.cropping import crop_lips_from_video, crop_roi_batched, LipCropConfig
+from vlt.cropping import crop_lips_from_video, crop_roi_batched, LipCropConfig
 
 # Segmentation
-from sltk.segmentation import get_segmenter, save_predictions, OutputFormat
-from sltk.segmentation.postprocess import extract_segments
+from vlt.segmentation import get_segmenter, save_predictions, OutputFormat
+from vlt.segmentation.postprocess import extract_segments
 
-# Index detection (needs signlangtk[indexing])
-from sltk.indexing import get_index_detector, VideoPoses
+# Index detection (needs visual-language-toolkit[indexing])
+from vlt.indexing import get_index_detector, VideoPoses
 
 # NMS detection
-from sltk.nms import get_nms_detector, NMSConfig
+from vlt.nms import get_nms_detector, NMSConfig
 
 # Embedding / Spotting
-from sltk.embedding import get_embedder, get_spotter
+from vlt.embedding import get_embedder, get_spotter
 
 # I/O
-from sltk.io.elan import read_eaf, write_eaf
-from sltk.io.elan_roundtrip import ElanDocument
-from sltk.io.h5 import load_poses_h5
+from vlt.io.elan import read_eaf, write_eaf
+from vlt.io.elan_roundtrip import ElanDocument
+from vlt.io.h5 import load_poses_h5
 
 # Processing
-from sltk.processing.features import compute_hamer_features
-from sltk.processing.normalization import normalize_poses
+from vlt.processing.features import compute_hamer_features
+from vlt.processing.normalization import normalize_poses
 
 # Visualization
-from sltk.visualization import generate_overlay_video, render_frame
+from vlt.visualization import generate_overlay_video, render_frame
 ```

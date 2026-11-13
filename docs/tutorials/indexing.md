@@ -10,12 +10,12 @@ returns an index probability, using an SL-GCN encoder.
 ```
 video.mp4
     │
-    ├─ sltk extract nlf ───► video_nlf.h5    (T, 55, 3) SMPL-X body joints
-    ├─ sltk extract wilor ─► video_wilor.h5  (T, 21, 3) per hand
+    ├─ vlt extract nlf ───► video_nlf.h5    (T, 55, 3) SMPL-X body joints
+    ├─ vlt extract wilor ─► video_wilor.h5  (T, 21, 3) per hand
     │
-    ├─ sltk segment ───────► segments.json   [(start_frame, end_frame), ...]
+    ├─ vlt segment ───────► segments.json   [(start_frame, end_frame), ...]
     │
-    └─ sltk index ─────────► index.json      "index" / "lexical" per segment
+    └─ vlt index ─────────► index.json      "index" / "lexical" per segment
                              (+ optional "Index" ELAN tier)
 ```
 
@@ -25,16 +25,16 @@ probability is at or above the decision threshold (0.5 by default).
 
 ## Prerequisites
 
-Install the indexing extra (it is also included in `signlangtk[all]`):
+Install the indexing extra (it is also included in `visual-language-toolkit[all]`):
 
 ```bash
-pip install "signlangtk[indexing]"
+pip install --pre "visual-language-toolkit[indexing]"
 ```
 
 !!! warning "torch >= 2.9"
     The `ipn` backend needs **torch >= 2.9**. Its forward pass disables TF32
     with the per-op `fp32_precision` API, so a segment gets the same result
-    alone or in a batch, on CPU or GPU. Importing `sltk.indexing.detector` on
+    alone or in a batch, on CPU or GPU. Importing `vlt.indexing.detector` on
     an older torch raises an `ImportError` that tells you to upgrade.
 
 You also need NLF body and WiLoR hand H5 files for the video, and the sign
@@ -42,9 +42,9 @@ segments to classify. See the [extraction](extraction.md) and
 [segmentation](segmentation.md) tutorials:
 
 ```bash
-sltk extract nlf video.mp4 -o video_nlf.h5
-sltk extract wilor video.mp4 -o video_wilor.h5
-sltk segment video_wilor.h5 -o segments.json -f json
+vlt extract nlf video.mp4 -o video_nlf.h5
+vlt extract wilor video.mp4 -o video_wilor.h5
+vlt segment video_wilor.h5 -o segments.json -f json
 ```
 
 The model weights (~60 MB for both models) download from HuggingFace Hub the
@@ -66,7 +66,7 @@ other sign languages.
 ## Quick Start (CLI)
 
 ```bash
-sltk index video_nlf.h5 video_wilor.h5 -s segments.json -l bsl -o index.json
+vlt index video_nlf.h5 video_wilor.h5 -s segments.json -l bsl -o index.json
 ```
 
 ```
@@ -96,15 +96,15 @@ Without `-o`, the output goes next to the NLF file as `<nlf stem>_index.json`
 
 ### Reading segments from ELAN
 
-If your segments are in an ELAN file (from `sltk segment -f elan`, or from
+If your segments are in an ELAN file (from `vlt segment -f elan`, or from
 hand annotation), pass `--eaf` and the tier to read:
 
 ```bash
-sltk index video_nlf.h5 video_wilor.h5 --eaf video.eaf --tier Segmentation -l dgs
+vlt index video_nlf.h5 video_wilor.h5 --eaf video.eaf --tier Segmentation -l dgs
 ```
 
 If the file has only one tier, you can leave out `--tier`. To list a file's
-tiers, run `sltk from-elan video.eaf`. ELAN times are in seconds, so SLTK
+tiers, run `vlt from-elan video.eaf`. ELAN times are in seconds, so VLT
 converts them to frames using the NLF file's `fps`.
 
 ### Writing an "Index" ELAN tier
@@ -113,12 +113,12 @@ Add `--eaf-out` to also write the predictions as an `Index` tier, with one
 `index` or `lexical` annotation per segment:
 
 ```bash
-sltk index video_nlf.h5 video_wilor.h5 --eaf video.eaf --tier Segmentation \
+vlt index video_nlf.h5 video_wilor.h5 --eaf video.eaf --tier Segmentation \
     -l bsl --eaf-out video.eaf
 ```
 
-If the `.eaf` file already exists, SLTK updates it in place, so you can pass
-the same file as `--eaf`. If the file already has an `Index` tier, SLTK
+If the `.eaf` file already exists, VLT updates it in place, so you can pass
+the same file as `--eaf`. If the file already has an `Index` tier, VLT
 replaces it, so running the command again does not duplicate annotations.
 
 See the [CLI reference](../api/cli.md#index) for every option.
@@ -132,7 +132,7 @@ per `(name, language, weights_dir, device, threshold)`, and later calls reuse
 it. `predict_segments` reads the segments straight out of the H5 files:
 
 ```python
-from sltk.indexing import get_index_detector
+from vlt.indexing import get_index_detector
 
 detector = get_index_detector(language="bsl")
 
@@ -155,12 +155,12 @@ Each result is an `IndexPrediction` with these fields:
 | `threshold` | `float` | The decision threshold that was used |
 | `is_index` | `bool` | `label == "index"` |
 
-`segments` can also contain `sltk.data.core.Segment` objects (start and end in
+`segments` can also contain `vlt.data.core.Segment` objects (start and end in
 seconds), which are converted to frames using the NLF file's `fps`.
 
-### Using `sltk segment` output
+### Using `vlt segment` output
 
-`sltk segment -f json` writes `start_frame` / `end_frame` fields, and their
+`vlt segment -f json` writes `start_frame` / `end_frame` fields, and their
 convention (inclusive end) is the one IPN expects, so you can pass them
 straight through:
 
@@ -206,7 +206,7 @@ keypoints, or you load segments in several passes, use `VideoPoses` so the
 files are read only once:
 
 ```python
-from sltk.indexing import VideoPoses
+from vlt.indexing import VideoPoses
 
 poses = VideoPoses("video_nlf.h5", "video_wilor.h5")
 body, right, left = poses.segment(10, 34)       # inclusive frame range
@@ -231,8 +231,8 @@ On the CLI, pass `--threshold 0.7`.
 ## Things to Know
 
 **Frame ranges are inclusive** at both ends. This matches
-`sltk.segmentation.postprocess.extract_segments` and the
-`start_frame` / `end_frame` fields that `sltk segment` writes. When you
+`vlt.segmentation.postprocess.extract_segments` and the
+`start_frame` / `end_frame` fields that `vlt segment` writes. When you
 convert seconds to frames, `frames_from_seconds` treats the end time as
 `(last_frame + 1) / fps`, which matches ELAN and `Segment`.
 
@@ -249,30 +249,30 @@ skipped. `predict_segments` raises a `ValueError` instead.
 
 In a multi-person recording, `--person-id` (CLI) or `person_id=` (Python)
 picks the signer to classify. On the CLI, the id selects both that person's
-segments in a multi-person `sltk segment` JSON (whose `persons` keys are
-person ids) and their H5 detections. If you don't give an id, SLTK uses the
+segments in a multi-person `vlt segment` JSON (whose `persons` keys are
+person ids) and their H5 detections. If you don't give an id, VLT uses the
 primary signer recorded in the NLF file.
 
 ## Weights
 
-SLTK looks for the weight folders (`config.json` + `model.safetensors`) in
+VLT looks for the weight folders (`config.json` + `model.safetensors`) in
 this order:
 
 1. An explicit `weights_dir` (`get_index_detector(weights_dir=...)` or
    `IndexDetectorConfig.weights_dir`)
-2. `SLTK_IPN_DIR`: a folder that contains `ipn-b/` and `ipn-m/` subfolders
-3. The SLTK weights cache. Any missing file is downloaded from HuggingFace
+2. `VLT_IPN_DIR`: a folder that contains `ipn-b/` and `ipn-m/` subfolders
+3. The VLT weights cache. Any missing file is downloaded from HuggingFace
    Hub, including files left out by an interrupted download.
 
 ```bash
-export SLTK_IPN_DIR=/path/to/ipn    # contains ipn-b/ and ipn-m/
+export VLT_IPN_DIR=/path/to/ipn    # contains ipn-b/ and ipn-m/
 ```
 
 ## Next Steps
 
 - [Indexing API reference](../api/indexing.md): every class and function in
-  `sltk.indexing`
+  `vlt.indexing`
 - [ELAN Annotation Files](elan.md): work with the `Index` tier alongside your
   other annotations
-- [Extending SLTK](../extending.md#new-index-detection-backend): add your own
+- [Extending VLT](../extending.md#new-index-detection-backend): add your own
   index-detection backend

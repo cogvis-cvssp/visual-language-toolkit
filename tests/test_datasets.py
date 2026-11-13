@@ -7,10 +7,10 @@ values.
 
 import pytest
 
-from sltk.data.core import Sample
-from sltk.data.datasets.base import BaseDataset
-from sltk.exceptions import DatasetNotFoundError, SampleNotFoundError
 from tests import _dummy_datasets as dummy
+from vlt.data.core import Sample
+from vlt.data.datasets.base import BaseDataset
+from vlt.exceptions import DatasetNotFoundError, SampleNotFoundError
 
 
 class TestBSLCPDataset:
@@ -19,7 +19,7 @@ class TestBSLCPDataset:
         return dummy.make_bslcp(tmp_path / "bslcp")
 
     def test_index_lists_every_eaf_session(self, root):
-        from sltk.data.datasets import BSLCPDataset
+        from vlt.data.datasets import BSLCPDataset
 
         ds = BSLCPDataset(root=root)
         assert ds.NAME == "bslcp"
@@ -27,7 +27,7 @@ class TestBSLCPDataset:
         assert len(ds) == 3
 
     def test_sample_contents(self, root):
-        from sltk.data.datasets import BSLCPDataset
+        from vlt.data.datasets import BSLCPDataset
 
         sample = BSLCPDataset(root=root).get_by_id("BF01n")
 
@@ -45,14 +45,14 @@ class TestBSLCPDataset:
         ]
 
     def test_video_resolved_only_when_present(self, root):
-        from sltk.data.datasets import BSLCPDataset
+        from vlt.data.datasets import BSLCPDataset
 
         ds = BSLCPDataset(root=root)
         assert ds.get_by_id("BF01n").video_path == root / "BF01n.mov"
         assert ds.get_by_id("BF01c").video_path is None
 
     def test_signers_and_filters(self, root):
-        from sltk.data.datasets import BSLCPDataset
+        from vlt.data.datasets import BSLCPDataset
 
         ds = BSLCPDataset(root=root)
         assert ds.get_signers() == ["BF", "CM"]
@@ -60,12 +60,12 @@ class TestBSLCPDataset:
         assert BSLCPDataset(root=root, signer_filter=["CM"]).sample_ids == ["CM02n"]
 
     def test_vocabulary_is_sorted_union(self, root):
-        from sltk.data.datasets import BSLCPDataset
+        from vlt.data.datasets import BSLCPDataset
 
         assert BSLCPDataset(root=root).get_vocabulary() == ["GOODBYE", "HELLO", "WAVE", "WORLD"]
 
     def test_corrupt_eaf_is_flagged_not_silent(self, root):
-        from sltk.data.datasets import BSLCPDataset
+        from vlt.data.datasets import BSLCPDataset
 
         (root / "BF01c.eaf").write_text("<not valid xml", encoding="utf-8")
         sample = BSLCPDataset(root=root).get_by_id("BF01c")
@@ -73,7 +73,7 @@ class TestBSLCPDataset:
         assert sample.metadata["eaf_parse_error"]
 
     def test_missing_root_raises(self, tmp_path):
-        from sltk.data.datasets import BSLCPDataset
+        from vlt.data.datasets import BSLCPDataset
 
         with pytest.raises(DatasetNotFoundError):
             BSLCPDataset(root=tmp_path / "nope")
@@ -85,14 +85,14 @@ class TestBOBSLDataset:
         return dummy.make_bobsl(tmp_path / "bobsl")
 
     def test_word_index(self, root):
-        from sltk.data.datasets import BOBSLDataset
+        from vlt.data.datasets import BOBSLDataset
 
         ds = BOBSLDataset(root=root, split="train", annotation_type="mouthings")
         assert ds.NAME == "bobsl"
         assert ds.sample_ids == ["hello", "world"]
 
     def test_word_sample_centres_segments_on_spotted_time(self, root):
-        from sltk.data.datasets import BOBSLDataset
+        from vlt.data.datasets import BOBSLDataset
 
         ds = BOBSLDataset(root=root, split="train", annotation_type="mouthings")
         sample = ds.get_by_id("hello")
@@ -106,7 +106,7 @@ class TestBOBSLDataset:
         assert sorted(sample.metadata["videos"]) == ["v1", "v2"]
 
     def test_video_index_groups_and_sorts_mouthings(self, root):
-        from sltk.data.datasets import BOBSLDataset
+        from vlt.data.datasets import BOBSLDataset
 
         ds = BOBSLDataset(root=root, split="train", annotation_type="mouthings", index_by="video")
         assert ds.sample_ids == ["v1", "v2"]
@@ -119,7 +119,7 @@ class TestBOBSLDataset:
         assert sample.glosses == ["hello", "world"]
 
     def test_min_probability_filters_occurrences(self, root):
-        from sltk.data.datasets import BOBSLDataset
+        from vlt.data.datasets import BOBSLDataset
 
         ds = BOBSLDataset(
             root=root, split="train", annotation_type="mouthings", min_probability=0.6
@@ -128,7 +128,7 @@ class TestBOBSLDataset:
         assert ds.get_split_stats()["total_occurrences"] == 2
 
     def test_min_probability_drops_words_with_no_occurrence(self, root):
-        from sltk.data.datasets import BOBSLDataset
+        from vlt.data.datasets import BOBSLDataset
 
         ds = BOBSLDataset(
             root=root, split="train", annotation_type="mouthings", min_probability=0.85
@@ -136,19 +136,19 @@ class TestBOBSLDataset:
         assert ds.sample_ids == ["hello"]
 
     def test_splits_are_separate(self, root):
-        from sltk.data.datasets import BOBSLDataset
+        from vlt.data.datasets import BOBSLDataset
 
         assert BOBSLDataset(root=root, split="val").sample_ids == ["hello"]
 
     def test_vocabulary_min_count(self, root):
-        from sltk.data.datasets import BOBSLDataset
+        from vlt.data.datasets import BOBSLDataset
 
         ds = BOBSLDataset(root=root, split="train", annotation_type="mouthings")
         assert ds.get_vocabulary() == ["hello", "world"]
         assert ds.get_vocabulary(min_count=2) == ["hello"]
 
     def test_split_stats(self, root):
-        from sltk.data.datasets import BOBSLDataset
+        from vlt.data.datasets import BOBSLDataset
 
         ds = BOBSLDataset(root=root, split="train", annotation_type="mouthings")
         assert ds.get_split_stats() == {
@@ -160,7 +160,7 @@ class TestBOBSLDataset:
         }
 
     def test_subtitles_parsed_with_multiline_cues(self, root):
-        from sltk.data.datasets import BOBSLDataset
+        from vlt.data.datasets import BOBSLDataset
 
         ds = BOBSLDataset(root=root, split="train", annotation_type="subtitles")
         assert ds.sample_ids == ["v1", "v2"]
@@ -179,14 +179,14 @@ class TestASLDictDataset:
         return dummy.make_asldict(tmp_path / "asldict")
 
     def test_every_entry_is_a_sample(self, root):
-        from sltk.data.datasets import ASLDictDataset
+        from vlt.data.datasets import ASLDictDataset
 
         ds = ASLDictDataset(root=root)
         assert ds.NAME == "asldict"
         assert len(ds) == sum(len(v) for v in dummy.ASLDICT_WORDS.values())
 
     def test_sample_fields(self, root):
-        from sltk.data.datasets import ASLDictDataset
+        from vlt.data.datasets import ASLDictDataset
 
         ds = ASLDictDataset(root=root)
         sample = ds.get_by_id(ds.filter_by_word("book")[0])
@@ -196,7 +196,7 @@ class TestASLDictDataset:
         assert sample.metadata["entry_id"] == "1"
 
     def test_ids_are_unique_and_stable(self, root):
-        from sltk.data.datasets import ASLDictDataset
+        from vlt.data.datasets import ASLDictDataset
 
         a = ASLDictDataset(root=root).sample_ids
         b = ASLDictDataset(root=root).sample_ids
@@ -204,7 +204,7 @@ class TestASLDictDataset:
         assert len(set(a)) == len(a)
 
     def test_vocabulary_sources_and_counts(self, root):
-        from sltk.data.datasets import ASLDictDataset
+        from vlt.data.datasets import ASLDictDataset
 
         ds = ASLDictDataset(root=root)
         assert ds.get_vocabulary() == ["apple", "book", "car"]
@@ -212,7 +212,7 @@ class TestASLDictDataset:
         assert ds.get_word_counts() == {"apple": 2, "book": 1, "car": 3}
 
     def test_filter_by_word_matches_counts(self, root):
-        from sltk.data.datasets import ASLDictDataset
+        from vlt.data.datasets import ASLDictDataset
 
         ds = ASLDictDataset(root=root)
         for word, n in ds.get_word_counts().items():
@@ -221,18 +221,18 @@ class TestASLDictDataset:
         assert ds.filter_by_word("missing") == []
 
     def test_filter_by_source(self, root):
-        from sltk.data.datasets import ASLDictDataset
+        from vlt.data.datasets import ASLDictDataset
 
         assert len(ASLDictDataset(root=root).filter_by_source("aslpro")) == 3
 
     def test_constructor_filters(self, root):
-        from sltk.data.datasets import ASLDictDataset
+        from vlt.data.datasets import ASLDictDataset
 
         assert len(ASLDictDataset(root=root, source_filter=["handspeak"])) == 1
         assert len(ASLDictDataset(root=root, word_filter=["Apple", "book"])) == 3
 
     def test_video_resolved_only_when_file_exists(self, root):
-        from sltk.data.datasets import ASLDictDataset
+        from vlt.data.datasets import ASLDictDataset
 
         ds = ASLDictDataset(root=root)
         apple = ds.get_by_id(ds.filter_by_word("apple")[0])
@@ -240,7 +240,7 @@ class TestASLDictDataset:
         assert ds.get_by_id(ds.filter_by_word("book")[0]).video_path is None
 
     def test_unknown_id_raises(self, root):
-        from sltk.data.datasets import ASLDictDataset
+        from vlt.data.datasets import ASLDictDataset
 
         with pytest.raises(SampleNotFoundError):
             ASLDictDataset(root=root).get_by_id("nope")
@@ -248,7 +248,7 @@ class TestASLDictDataset:
 
 class TestDatasetInterface:
     def test_base_dataset_interface(self):
-        from sltk.data.datasets import ASLDictDataset, BOBSLDataset, BSLCPDataset
+        from vlt.data.datasets import ASLDictDataset, BOBSLDataset, BSLCPDataset
 
         for ds_class in (BSLCPDataset, BOBSLDataset, ASLDictDataset):
             assert hasattr(ds_class, "NAME")
@@ -257,7 +257,7 @@ class TestDatasetInterface:
             assert issubclass(ds_class, BaseDataset)
 
     def test_samples_follow_unified_format(self, tmp_path):
-        from sltk.data.datasets import ASLDictDataset, BOBSLDataset, BSLCPDataset
+        from vlt.data.datasets import ASLDictDataset, BOBSLDataset, BSLCPDataset
 
         datasets = [
             BSLCPDataset(root=dummy.make_bslcp(tmp_path / "c")),
@@ -273,7 +273,7 @@ class TestDatasetInterface:
                 assert hasattr(sample, attr), f"{ds.NAME} sample missing {attr}"
 
     def test_index_out_of_range(self, tmp_path):
-        from sltk.data.datasets import ASLDictDataset
+        from vlt.data.datasets import ASLDictDataset
 
         ds = ASLDictDataset(root=dummy.make_asldict(tmp_path / "a"))
         with pytest.raises(IndexError):
@@ -293,7 +293,7 @@ class TestDatasetRegistry:
 
     def test_list_datasets(self):
         """Test listing available datasets."""
-        from sltk.data.datasets import list_datasets
+        from vlt.data.datasets import list_datasets
 
         datasets = list_datasets()
         assert isinstance(datasets, list)
@@ -312,7 +312,7 @@ class TestDatasetRegistry:
     )
     def test_list_datasets_for_language(self, language, expected_members):
         """Test listing datasets for specific languages."""
-        from sltk.data.datasets import list_datasets_for_language
+        from vlt.data.datasets import list_datasets_for_language
 
         datasets = list_datasets_for_language(language)
         for name in expected_members:
@@ -320,7 +320,7 @@ class TestDatasetRegistry:
 
     def test_unknown_dataset(self):
         """Test error for unknown dataset."""
-        from sltk.data.datasets import get_dataset
+        from vlt.data.datasets import get_dataset
 
         with pytest.raises(DatasetNotFoundError):
             get_dataset("nonexistent_dataset", root="/tmp")
@@ -374,7 +374,7 @@ class TestWLASLDatasetMock:
 
     def test_wlasl_loading(self, mock_wlasl_dir):
         """Test WLASL dataset loading."""
-        from sltk.data.datasets import WLASLDataset
+        from vlt.data.datasets import WLASLDataset
 
         dataset = WLASLDataset(
             root=mock_wlasl_dir,
@@ -387,7 +387,7 @@ class TestWLASLDatasetMock:
 
     def test_wlasl_vocabulary(self, mock_wlasl_dir):
         """Test WLASL vocabulary extraction."""
-        from sltk.data.datasets import WLASLDataset
+        from vlt.data.datasets import WLASLDataset
 
         dataset = WLASLDataset(root=mock_wlasl_dir, split="all", num_classes=2)
         vocab = dataset.get_vocabulary()
@@ -414,7 +414,7 @@ class TestPhoenix2014TDatasetMock:
 
     def test_phoenix_loading(self, mock_phoenix_dir):
         """Test Phoenix-2014T dataset loading."""
-        from sltk.data.datasets import Phoenix2014TDataset
+        from vlt.data.datasets import Phoenix2014TDataset
 
         dataset = Phoenix2014TDataset(root=mock_phoenix_dir, split="train")
 
@@ -445,7 +445,7 @@ class TestYTSL25DatasetMock:
 
     def test_ytsl_loading(self, mock_ytsl_dir):
         """Test YTSL-25 dataset loading."""
-        from sltk.data.datasets import YTSL25Dataset
+        from vlt.data.datasets import YTSL25Dataset
 
         dataset = YTSL25Dataset(root=mock_ytsl_dir, split="train", language="asl")
 
@@ -455,7 +455,7 @@ class TestYTSL25DatasetMock:
 
     def test_ytsl_annotation_type(self, mock_ytsl_dir):
         """Test YTSL-25 uses captions not glosses."""
-        from sltk.data.datasets import YTSL25Dataset
+        from vlt.data.datasets import YTSL25Dataset
 
         dataset = YTSL25Dataset(root=mock_ytsl_dir, split="all", language="asl")
         summary = dataset.summary()
@@ -477,7 +477,7 @@ class TestYTSL25DatasetMock:
 
         Regression: '.5' previously parsed as 0.005s instead of 0.5s.
         """
-        from sltk.data.datasets import YTSL25Dataset
+        from vlt.data.datasets import YTSL25Dataset
 
         ds = YTSL25Dataset(root=mock_ytsl_dir, split="all", language="asl")
         assert ds._parse_time(timecode) == pytest.approx(expected)
@@ -510,7 +510,7 @@ Welcome to the show
 
     def test_ytasl_loading(self, mock_ytasl_dir):
         """Test YT-ASL dataset loading."""
-        from sltk.data.datasets import YTASLDataset
+        from vlt.data.datasets import YTASLDataset
 
         dataset = YTASLDataset(root=mock_ytasl_dir, split="train")
 
@@ -519,7 +519,7 @@ Welcome to the show
 
     def test_ytasl_vtt_parsing(self, mock_ytasl_dir):
         """Test VTT subtitle parsing."""
-        from sltk.data.datasets import YTASLDataset
+        from vlt.data.datasets import YTASLDataset
 
         dataset = YTASLDataset(root=mock_ytasl_dir, split="all")
 
@@ -534,7 +534,7 @@ class TestAllDatasetsInterface:
 
     def test_all_datasets_have_required_attributes(self):
         """Test that all datasets have required class attributes."""
-        from sltk.data.datasets import DATASETS
+        from vlt.data.datasets import DATASETS
 
         for name, ds_class in DATASETS.items():
             assert hasattr(ds_class, "NAME"), f"{name} missing NAME"

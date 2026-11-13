@@ -1,11 +1,11 @@
 # Dataset Overview
 
-SLTK supports loading 10+ sign language datasets with a unified API. Each dataset loader handles the specific file structure and annotation format, providing a consistent `Sample` interface.
+VLT supports loading 10+ sign language datasets with a unified API. Each dataset loader handles the specific file structure and annotation format, providing a consistent `Sample` interface.
 
 ## Quick Start
 
 ```python
-from sltk.data.datasets import get_dataset, list_datasets
+from vlt.data.datasets import get_dataset, list_datasets
 
 # See all available datasets
 print(list_datasets())
@@ -73,7 +73,7 @@ Video: /data/datasets/singlevideo/wlasl/videos/00001.mp4
 All datasets share the same interface:
 
 ```python
-from sltk.data.datasets import get_dataset
+from vlt.data.datasets import get_dataset
 
 # Load any dataset
 dataset = get_dataset("wlasl", root="/path/to/data", split="train")

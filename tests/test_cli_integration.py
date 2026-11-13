@@ -1,5 +1,5 @@
 """
-CLI integration tests for SLTK.
+CLI integration tests for VLT.
 
 Tests all CLI commands, argument parsing, and error handling.
 """
@@ -26,7 +26,7 @@ except ImportError:
 
 requires_torch = pytest.mark.gpu  # torch tests are gpu-tier (docs/testing.md)
 
-from sltk.cli.main import main
+from vlt.cli.main import main
 
 
 @pytest.fixture
@@ -42,7 +42,7 @@ class TestMainGroup:
         """Test --help flag."""
         result = runner.invoke(main, ["--help"])
         assert result.exit_code == 0
-        assert "Sign Language Toolkit" in result.output
+        assert "Visual Language Toolkit" in result.output
 
     def test_version(self, runner):
         """Test --version flag."""
@@ -103,14 +103,14 @@ class TestConvertCommand:
         )
         assert result.exit_code != 0
 
-    @patch("sltk.data.core.PoseSequence")
+    @patch("vlt.data.core.PoseSequence")
     def test_convert_success(self, mock_pose_seq, runner, tmp_path):
         """Test successful convert command with mocked PoseSequence."""
         input_file = tmp_path / "input.h5"
         input_file.touch()
         output_file = tmp_path / "output.h5"
 
-        # Mock the PoseSequence class (convert imports it lazily from sltk.data.core)
+        # Mock the PoseSequence class (convert imports it lazily from vlt.data.core)
         mock_instance = MagicMock()
         mock_instance.num_frames = 100
         mock_pose_seq.load.return_value = mock_instance
@@ -236,7 +236,7 @@ class TestEvaluateCommand:
         )
         assert result.exit_code != 0
 
-    @patch("sltk.metrics.translation.translation_metrics")
+    @patch("vlt.metrics.translation.translation_metrics")
     def test_evaluate_translation_success(
         self, mock_metrics, runner, temp_predictions_file, temp_references_file
     ):
@@ -261,7 +261,7 @@ class TestEvaluateCommand:
         assert result.exit_code == 0
         assert "Results" in result.output
 
-    @patch("sltk.metrics.translation.translation_metrics")
+    @patch("vlt.metrics.translation.translation_metrics")
     def test_evaluate_with_output_file(
         self, mock_metrics, runner, temp_predictions_file, temp_references_file, tmp_path
     ):
@@ -476,8 +476,8 @@ class TestFromElanCommand:
     def test_from_elan_warns_non_eaf_extension(self, runner, tmp_path):
         """Test from-elan warns about non-.eaf extension."""
         # Create a file with wrong extension but valid content
-        from sltk.data.core import Segment, SegmentList
-        from sltk.io.elan import write_eaf
+        from vlt.data.core import Segment, SegmentList
+        from vlt.io.elan import write_eaf
 
         segments = SegmentList([Segment(0.0, 1.0, "TEST")])
         eaf_content = tmp_path / "test.xml"  # Wrong extension
@@ -781,7 +781,7 @@ class TestAnnotationInfoCommand:
 
     def test_annotation_info_manifest(self, runner, tmp_path, sample_unified_annotation):
         """Test annotation-info for manifest.json."""
-        from sltk.io.annotations import generate_manifest
+        from vlt.io.annotations import generate_manifest
 
         # Create annotation files
         for i in range(3):
@@ -848,7 +848,7 @@ class TestExtractCommand:
         assert result.exit_code != 0
 
     @requires_torch
-    @patch("sltk.extraction.wilor.WiLoRExtractor")
+    @patch("vlt.extraction.wilor.WiLoRExtractor")
     def test_extract_wilor_success(self, mock_extractor_cls, runner, tmp_path):
         video = tmp_path / "test.mp4"
         video.touch()
@@ -876,7 +876,7 @@ class TestExtractCommand:
         assert "50" in result.output  # num_detections
 
     @requires_torch
-    @patch("sltk.extraction.nlf.NLFExtractor")
+    @patch("vlt.extraction.nlf.NLFExtractor")
     def test_extract_nlf_success(self, mock_extractor_cls, runner, tmp_path):
         video = tmp_path / "test.mp4"
         video.touch()
@@ -902,7 +902,7 @@ class TestExtractCommand:
         assert "200" in result.output
 
     @requires_torch
-    @patch("sltk.extraction.teaser.TeaserExtractor")
+    @patch("vlt.extraction.teaser.TeaserExtractor")
     def test_extract_teaser_success(self, mock_extractor_cls, runner, tmp_path):
         video = tmp_path / "test.mp4"
         video.touch()
@@ -928,7 +928,7 @@ class TestExtractCommand:
         assert "150" in result.output
 
     @requires_torch
-    @patch("sltk.extraction.wilor.WiLoRExtractor")
+    @patch("vlt.extraction.wilor.WiLoRExtractor")
     def test_extract_default_output_path(self, mock_extractor_cls, runner, tmp_path):
         """Output defaults to <stem>_<backend>.h5 in the same directory."""
         video = tmp_path / "my_video.mp4"
@@ -948,7 +948,7 @@ class TestExtractCommand:
         assert "my_video_wilor.h5" in result.output
 
     @requires_torch
-    @patch("sltk.extraction.wilor.WiLoRExtractor")
+    @patch("vlt.extraction.wilor.WiLoRExtractor")
     def test_extract_with_batch_size(self, mock_extractor_cls, runner, tmp_path):
         video = tmp_path / "test.mp4"
         video.touch()
@@ -969,7 +969,7 @@ class TestExtractCommand:
         assert result.exit_code == 0
 
     @requires_torch
-    @patch("sltk.extraction.wilor.WiLoRExtractor")
+    @patch("vlt.extraction.wilor.WiLoRExtractor")
     def test_extract_cuda_oom_error(self, mock_extractor_cls, runner, tmp_path):
         video = tmp_path / "test.mp4"
         video.touch()
@@ -1009,7 +1009,7 @@ class TestSegmentCommand:
         assert result.exit_code != 0
 
     @requires_torch
-    @patch("sltk.segmentation.get_segmenter")
+    @patch("vlt.segmentation.get_segmenter")
     def test_segment_h5_success(self, mock_segment, runner, tmp_path):
         h5_file = tmp_path / "video_wilor.h5"
         h5_file.touch()
@@ -1025,7 +1025,7 @@ class TestSegmentCommand:
         mock_segment.assert_called_once()
 
     @requires_torch
-    @patch("sltk.segmentation.get_segmenter")
+    @patch("vlt.segmentation.get_segmenter")
     def test_segment_h5_elan_output(self, mock_segment, runner, tmp_path):
         h5_file = tmp_path / "video_wilor.h5"
         h5_file.touch()
@@ -1054,7 +1054,7 @@ class TestSegmentCommand:
         assert call_kwargs is not None
 
     @requires_torch
-    @patch("sltk.segmentation.get_segmenter")
+    @patch("vlt.segmentation.get_segmenter")
     def test_segment_default_output_path(self, mock_segment, runner, tmp_path):
         h5_file = tmp_path / "clip_wilor.h5"
         h5_file.touch()
@@ -1067,8 +1067,8 @@ class TestSegmentCommand:
         assert "clip_wilor_segments.json" in result.output
 
     @requires_torch
-    @patch("sltk.segmentation.get_segmenter")
-    @patch("sltk.extraction.wilor.WiLoRExtractor")
+    @patch("vlt.segmentation.get_segmenter")
+    @patch("vlt.extraction.wilor.WiLoRExtractor")
     def test_segment_video_auto_extract(self, mock_extractor_cls, mock_segment, runner, tmp_path):
         """When input is a video, WiLoR should be run first."""
         video = tmp_path / "clip.mp4"
@@ -1104,9 +1104,9 @@ class TestSegmentCommand:
         mock_segment.assert_called_once()
 
     @requires_torch
-    @patch("sltk.segmentation.save_predictions")
-    @patch("sltk.segmentation.get_segmenter")
-    @patch("sltk.extraction.wilor.WiLoRExtractor")
+    @patch("vlt.segmentation.save_predictions")
+    @patch("vlt.segmentation.get_segmenter")
+    @patch("vlt.extraction.wilor.WiLoRExtractor")
     def test_segment_video_uses_extracted_fps(
         self, mock_extractor_cls, mock_segment, mock_save, runner, tmp_path
     ):
@@ -1132,8 +1132,8 @@ class TestSegmentCommand:
         assert kwargs["fps"] == 30.0
 
     @requires_torch
-    @patch("sltk.segmentation.get_segmenter")
-    @patch("sltk.extraction.wilor.WiLoRExtractor")
+    @patch("vlt.segmentation.get_segmenter")
+    @patch("vlt.extraction.wilor.WiLoRExtractor")
     def test_segment_video_no_keep_h5(self, mock_extractor_cls, mock_segment, runner, tmp_path):
         """--no-keep-h5 should remove the intermediate WiLoR H5."""
         video = tmp_path / "clip.mp4"
@@ -1160,8 +1160,8 @@ class TestSegmentCommand:
         assert "Removed intermediate" in result.output
 
     @requires_torch
-    @patch("sltk.segmentation.get_segmenter")
-    @patch("sltk.extraction.wilor.WiLoRExtractor")
+    @patch("vlt.segmentation.get_segmenter")
+    @patch("vlt.extraction.wilor.WiLoRExtractor")
     def test_segment_video_logs_steps(self, mock_extractor_cls, mock_segment, runner, tmp_path):
         """Verify all user-facing log messages appear."""
         video = tmp_path / "clip.mp4"
@@ -1191,7 +1191,7 @@ class TestSegmentCommand:
         assert "Loading segmentation model" in result.output
 
     @requires_torch
-    @patch("sltk.extraction.wilor.WiLoRExtractor")
+    @patch("vlt.extraction.wilor.WiLoRExtractor")
     def test_segment_video_wilor_failure(self, mock_extractor_cls, runner, tmp_path):
         """WiLoR failure should produce a clear error."""
         video = tmp_path / "clip.mp4"
@@ -1211,9 +1211,9 @@ class TestSegmentCommand:
         assert "batch-size" in result.output
 
     @requires_torch
-    @patch("sltk.segmentation.save_predictions")
-    @patch("sltk.segmentation.get_segmenter")
-    @patch("sltk.extraction.wilor.WiLoRExtractor")
+    @patch("vlt.segmentation.save_predictions")
+    @patch("vlt.segmentation.get_segmenter")
+    @patch("vlt.extraction.wilor.WiLoRExtractor")
     def test_segment_video_links_video_in_elan(
         self, mock_extractor_cls, mock_segment, mock_save, runner, tmp_path
     ):
@@ -1241,7 +1241,7 @@ class TestSegmentCommand:
         assert kwargs["media_path"] == str(video)
 
     @requires_torch
-    @patch("sltk.segmentation.get_segmenter")
+    @patch("vlt.segmentation.get_segmenter")
     def test_segment_h5_does_not_run_wilor(self, mock_segment, runner, tmp_path):
         """H5 input should NOT trigger WiLoR extraction."""
         h5_file = tmp_path / "video_wilor.h5"
@@ -1295,7 +1295,7 @@ class TestSpotCommand:
         assert result.exit_code != 0
 
     @requires_torch
-    @patch("sltk.embedding.get_spotter")
+    @patch("vlt.embedding.get_spotter")
     def test_spot_success(self, mock_get_spotter, runner, tmp_path):
         video = tmp_path / "test.mp4"
         video.touch()
@@ -1338,7 +1338,7 @@ class TestSpotCommand:
         mock_spot_result.save_eaf.assert_called_once()
 
     @requires_torch
-    @patch("sltk.embedding.get_spotter")
+    @patch("vlt.embedding.get_spotter")
     def test_spot_default_output_path(self, mock_get_spotter, runner, tmp_path):
         video = tmp_path / "my_clip.mp4"
         video.touch()
@@ -1378,7 +1378,7 @@ class TestNMSCommand:
         result = runner.invoke(main, ["nms", "/nonexistent/teaser.h5"])
         assert result.exit_code != 0
 
-    @patch("sltk.nms.get_nms_detector")
+    @patch("vlt.nms.get_nms_detector")
     def test_nms_success(self, mock_get_nms, runner, tmp_path):
         h5_file = tmp_path / "video_teaser.h5"
         h5_file.touch()
@@ -1409,7 +1409,7 @@ class TestNMSCommand:
         mock_det.detect.assert_called_once()
         mock_det.export.assert_called_once()
 
-    @patch("sltk.nms.get_nms_detector")
+    @patch("vlt.nms.get_nms_detector")
     def test_nms_with_nlf(self, mock_get_nms, runner, tmp_path):
         teaser_h5 = tmp_path / "video_teaser.h5"
         teaser_h5.touch()
@@ -1430,7 +1430,7 @@ class TestNMSCommand:
         _, kwargs = mock_get_nms.call_args
         assert kwargs["config"].smpl_path == str(nlf_h5)
 
-    @patch("sltk.nms.get_nms_detector")
+    @patch("vlt.nms.get_nms_detector")
     def test_nms_specific_detectors(self, mock_get_nms, runner, tmp_path):
         h5_file = tmp_path / "video_teaser.h5"
         h5_file.touch()
@@ -1448,7 +1448,7 @@ class TestNMSCommand:
         _, kwargs = mock_get_nms.call_args
         assert kwargs["config"].detectors == {"blink", "nod"}
 
-    @patch("sltk.nms.get_nms_detector")
+    @patch("vlt.nms.get_nms_detector")
     def test_nms_json_format(self, mock_get_nms, runner, tmp_path):
         h5_file = tmp_path / "video_teaser.h5"
         h5_file.touch()
@@ -1468,7 +1468,7 @@ class TestNMSCommand:
         _, kwargs = mock_get_nms.return_value.export.call_args
         assert "json" in kwargs["formats"]
 
-    @patch("sltk.nms.get_nms_detector")
+    @patch("vlt.nms.get_nms_detector")
     def test_nms_no_adaptive(self, mock_get_nms, runner, tmp_path):
         h5_file = tmp_path / "video_teaser.h5"
         h5_file.touch()
@@ -1507,12 +1507,12 @@ class TestPipelineCommand:
         assert result.exit_code != 0
 
     @requires_torch
-    @patch("sltk.io.elan_roundtrip.ElanDocument")
-    @patch("sltk.nms.get_nms_detector")
-    @patch("sltk.segmentation.get_segmenter")
-    @patch("sltk.extraction.teaser.TeaserExtractor")
-    @patch("sltk.extraction.nlf.NLFExtractor")
-    @patch("sltk.extraction.wilor.WiLoRExtractor")
+    @patch("vlt.io.elan_roundtrip.ElanDocument")
+    @patch("vlt.nms.get_nms_detector")
+    @patch("vlt.segmentation.get_segmenter")
+    @patch("vlt.extraction.teaser.TeaserExtractor")
+    @patch("vlt.extraction.nlf.NLFExtractor")
+    @patch("vlt.extraction.wilor.WiLoRExtractor")
     def test_pipeline_full_success(
         self,
         mock_wilor_cls,
@@ -1577,9 +1577,9 @@ class TestPipelineCommand:
         assert "Saved" in result.output
 
     @requires_torch
-    @patch("sltk.io.elan_roundtrip.ElanDocument")
-    @patch("sltk.segmentation.get_segmenter")
-    @patch("sltk.extraction.wilor.WiLoRExtractor")
+    @patch("vlt.io.elan_roundtrip.ElanDocument")
+    @patch("vlt.segmentation.get_segmenter")
+    @patch("vlt.extraction.wilor.WiLoRExtractor")
     def test_pipeline_skip_nlf_and_teaser(
         self,
         mock_wilor_cls,
@@ -1622,7 +1622,7 @@ class TestPipelineCommand:
         assert "Skipping NMS" in result.output
 
     @requires_torch
-    @patch("sltk.extraction.wilor.WiLoRExtractor")
+    @patch("vlt.extraction.wilor.WiLoRExtractor")
     def test_pipeline_wilor_failure_aborts(self, mock_wilor_cls, runner, tmp_path):
         video = tmp_path / "test.mp4"
         video.touch()

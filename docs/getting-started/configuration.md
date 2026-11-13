@@ -1,49 +1,49 @@
 # Configuration
 
-SLTK is configured through environment variables and per-extractor config objects.
+VLT is configured through environment variables and per-extractor config objects.
 
 ## Environment Variables
 
 ### Model Weights
 
-Weights are downloaded from HuggingFace Hub on first use. SLTK prompts for confirmation before downloading, showing the model size and cache location. Override with explicit paths or skip the prompt:
+Weights are downloaded from HuggingFace Hub on first use. VLT prompts for confirmation before downloading, showing the model size and cache location. Override with explicit paths or skip the prompt:
 
 ```bash
 # Skip the download confirmation prompt (for scripts/CI)
-export SLTK_AUTO_DOWNLOAD=1
+export VLT_AUTO_DOWNLOAD=1
 
-# Override weight cache location (default: ~/.cache/sltk/weights/)
-export SLTK_WEIGHTS_DIR="/path/to/weights"
+# Override weight cache location (default: ~/.cache/vlt/weights/)
+export VLT_WEIGHTS_DIR="/path/to/weights"
 
 # Per-model overrides (bypass download entirely)
-export SLTK_WILOR_CHECKPOINT="/path/to/wilor_final.ckpt"
-export SLTK_NLF_MODEL="/path/to/nlf_model.torchscript"
-export SLTK_SIGNREP_CHECKPOINT="/path/to/signrep.pt"
-export SLTK_SIGNMATCH_CHECKPOINT="/path/to/signmatch_rgb_v1.pt"
-export SLTK_SEGMENTOR_CHECKPOINT="/path/to/segmentor.ckpt"
-export SLTK_IPN_DIR="/path/to/ipn"   # index detection: folder with ipn-b/ and ipn-m/
+export VLT_WILOR_CHECKPOINT="/path/to/wilor_final.ckpt"
+export VLT_NLF_MODEL="/path/to/nlf_model.torchscript"
+export VLT_SIGNREP_CHECKPOINT="/path/to/signrep.pt"
+export VLT_SIGNMATCH_CHECKPOINT="/path/to/signmatch_rgb_v1.pt"
+export VLT_SEGMENTOR_CHECKPOINT="/path/to/segmentor.ckpt"
+export VLT_IPN_DIR="/path/to/ipn"   # index detection: folder with ipn-b/ and ipn-m/
 ```
 
 ### Dataset Paths
 
 ```bash
 # Feature and dataset roots
-export SLTK_FEATURE_ROOT="/path/to/features"
-export SLTK_DATASET_ROOT="/path/to/datasets"
-export SLTK_ANNOTATION_ROOT="/path/to/annotations"   # locally generated; not distributed (see below)
-export SLTK_VIDEO_ROOT="/path/to/videos"
+export VLT_FEATURE_ROOT="/path/to/features"
+export VLT_DATASET_ROOT="/path/to/datasets"
+export VLT_ANNOTATION_ROOT="/path/to/annotations"   # locally generated; not distributed (see below)
+export VLT_VIDEO_ROOT="/path/to/videos"
 
 # Research infrastructure paths
-export SLTK_RESEARCH_DATA_ROOT="/data"
-export SLTK_FEATURE_POOL_ROOT="/data/SignFeaturePool"
-export SLTK_DATASETS_ROOT="/data/datasets"
+export VLT_RESEARCH_DATA_ROOT="/data"
+export VLT_FEATURE_POOL_ROOT="/data/SignFeaturePool"
+export VLT_DATASETS_ROOT="/data/datasets"
 ```
 
 The unified annotation corpus is not distributed with the repository or the pip
 wheel: parts of it are derived from licence-restricted data (e.g. BSLCP, whose
 licence does not allow redistribution by third parties). Generate it locally from
 datasets you are licensed to use with `scripts/convert_all_annotations.py`, and
-point `SLTK_ANNOTATION_ROOT` at the output.
+point `VLT_ANNOTATION_ROOT` at the output.
 
 ## Extractor Configuration
 
@@ -51,16 +51,16 @@ Each extractor has its own config dataclass. Pass it when constructing the extra
 
 !!! tip "Leave `device` unset for the default"
     `device` defaults to `"auto"`: CUDA if available, otherwise MPS (only if
-    `SLTK_ENABLE_MPS=1` is set, see [Installation](installation.md#device-auto-detection)),
+    `VLT_ENABLE_MPS=1` is set, see [Installation](installation.md#device-auto-detection)),
     otherwise CPU. The `device="auto"` lines below only spell this out; omit
     them to get the same behaviour. Set `device` explicitly (`"cpu"`, `"cuda:1"`,
     `"mps"`) only to override the choice. An explicit `device` always wins over
-    `SLTK_ENABLE_MPS`.
+    `VLT_ENABLE_MPS`.
 
 ### WiLoR (Hands)
 
 ```python
-from sltk.extraction.wilor import WiLoRExtractor, WiLoRConfig
+from vlt.extraction.wilor import WiLoRExtractor, WiLoRConfig
 
 config = WiLoRConfig(
     device="auto",            # default; or "cpu", "cuda:0", "mps"
@@ -82,7 +82,7 @@ with WiLoRExtractor(config) as ext:
 ### NLF (Full Body)
 
 ```python
-from sltk.extraction.nlf import NLFExtractor, NLFConfig
+from vlt.extraction.nlf import NLFExtractor, NLFConfig
 
 config = NLFConfig(
     device="auto",            # default; or "cpu", "cuda:0", "mps"
@@ -97,7 +97,7 @@ config = NLFConfig(
 ### TEASER (Face)
 
 ```python
-from sltk.extraction.teaser import TeaserExtractor, TeaserConfig
+from vlt.extraction.teaser import TeaserExtractor, TeaserConfig
 
 config = TeaserConfig(
     device="auto",            # default; or "cpu", "cuda:0", "mps"
@@ -111,7 +111,7 @@ config = TeaserConfig(
 ### MediaPipe (Lightweight)
 
 ```python
-from sltk.extraction.mediapipe import MediaPipeExtractor, MediaPipeConfig
+from vlt.extraction.mediapipe import MediaPipeExtractor, MediaPipeConfig
 
 config = MediaPipeConfig(
     enable_body=True,
@@ -125,7 +125,7 @@ config = MediaPipeConfig(
 ## Dataset Configuration
 
 ```python
-from sltk.data.datasets import BSLCPDataset, WLASLDataset
+from vlt.data.datasets import BSLCPDataset, WLASLDataset
 
 # BSLCP with pre-extracted features
 dataset = BSLCPDataset(
@@ -148,7 +148,7 @@ dataset = WLASLDataset(
 Override NMS detection thresholds:
 
 ```python
-from sltk.nms import get_nms_detector, NMSConfig
+from vlt.nms import get_nms_detector, NMSConfig
 
 det = get_nms_detector("teaser", config=NMSConfig(
     detectors={"all"},
@@ -162,7 +162,7 @@ det = get_nms_detector("teaser", config=NMSConfig(
 blinks, nms_events, quality = det.detect("video_teaser.h5")
 ```
 
-See `sltk.nms.constants.THRESHOLD_DEFAULTS` for all available threshold keys.
+See `vlt.nms.constants.THRESHOLD_DEFAULTS` for all available threshold keys.
 
 ## Index Detection
 
@@ -170,7 +170,7 @@ Choose the model with `language`, and optionally override the device,
 decision threshold or weights folder:
 
 ```python
-from sltk.indexing import get_index_detector, IndexDetectorConfig
+from vlt.indexing import get_index_detector, IndexDetectorConfig
 
 det = get_index_detector(config=IndexDetectorConfig(
     language="dgs",        # "bsl" (B model) or "dgs" (M model)
@@ -180,13 +180,13 @@ det = get_index_detector(config=IndexDetectorConfig(
 ))
 ```
 
-When `weights_dir` is `None`, SLTK resolves the weights from `SLTK_IPN_DIR`,
-then the SLTK weights cache (downloading on first use). See the
+When `weights_dir` is `None`, VLT resolves the weights from `VLT_IPN_DIR`,
+then the VLT weights cache (downloading on first use). See the
 [Index Detection tutorial](../tutorials/indexing.md#weights).
 
 ## Next Steps
 
-- [Quick Start](quickstart.md) — Begin using SLTK
+- [Quick Start](quickstart.md) — Begin using VLT
 - [End-to-End Pipeline](../tutorials/full_pipeline.md) — Video to multi-tier ELAN
 - [Extraction Tutorial](../tutorials/extraction.md) — Detailed extractor configuration
 - [Index Detection Tutorial](../tutorials/indexing.md) — Index vs lexical sign classification

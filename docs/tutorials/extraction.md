@@ -1,6 +1,6 @@
 # Pose Extraction
 
-This tutorial covers extracting pose data from sign language videos using SLTK's extraction backends: **WiLoR** (3D hands), **NLF** (full-body SMPL-X), **TEASER** (FLAME face), **MediaPipe** (lightweight holistic), **RTMPose** (multi-person whole-body keypoints), and **SMPLFX** (multi-modal SMPL-X optimisation).
+This tutorial covers extracting pose data from sign language videos using VLT's extraction backends: **WiLoR** (3D hands), **NLF** (full-body SMPL-X), **TEASER** (FLAME face), **MediaPipe** (lightweight holistic), **RTMPose** (multi-person whole-body keypoints), and **SMPLFX** (multi-modal SMPL-X optimisation).
 
 ## Overview
 
@@ -14,7 +14,7 @@ with SomeExtractor(config) as ext:
 
 `extract_from_video()` returns an `ExtractionResult` with `.num_frames`, `.num_detections`, `.fps`, `.success`, and `.errors`.
 
-Weights are downloaded from HuggingFace Hub on first use (with confirmation prompt) and cached at `~/.cache/sltk/weights/`. Set `SLTK_AUTO_DOWNLOAD=1` to skip the prompt.
+Weights are downloaded from HuggingFace Hub on first use (with confirmation prompt) and cached at `~/.cache/vlt/weights/`. Set `VLT_AUTO_DOWNLOAD=1` to skip the prompt.
 
 !!! info "API Reference"
     For complete configuration options and return types, see the [Extraction API Reference](../api/extraction.md).
@@ -45,10 +45,10 @@ Weights are downloaded from HuggingFace Hub on first use (with confirmation prom
 
 ## WiLoR — 3D Hand Reconstruction
 
-WiLoR produces 21 3D keypoints per hand plus full MANO rotation matrices per frame. This is the primary input for SLTK's sign segmenter.
+WiLoR produces 21 3D keypoints per hand plus full MANO rotation matrices per frame. This is the primary input for VLT's sign segmenter.
 
 ```python
-from sltk.extraction.wilor import WiLoRExtractor, WiLoRConfig
+from vlt.extraction.wilor import WiLoRExtractor, WiLoRConfig
 
 config = WiLoRConfig(
     device="cuda:0",
@@ -103,7 +103,7 @@ Read it back with the single canonical call — `load_detections` — which work
 for *any* extractor and returns a `DetectionSequence`:
 
 ```python
-from sltk.io import load_detections
+from vlt.io import load_detections
 
 det = load_detections("video_wilor.h5")
 print(det.num_frames, det.num_detections, det.keypoint_format)  # T 2 mano_21
@@ -132,7 +132,7 @@ det.counts         # (T,) hands per frame
 NLF produces 55 SMPL-X joints (body + hands + face) per frame, plus full SMPL-X parameters (body pose, hand pose, shape, expression).
 
 ```python
-from sltk.extraction.nlf import NLFExtractor, NLFConfig
+from vlt.extraction.nlf import NLFExtractor, NLFConfig
 
 config = NLFConfig(
     device="cuda:0",
@@ -158,7 +158,7 @@ NLF is used for:
 TEASER (ICLR 2025) extracts FLAME 3D face parameters: jaw pose, expression coefficients, shape, eyelid state, and head pose. This drives NMS detection.
 
 ```python
-from sltk.extraction.teaser import TeaserExtractor, TeaserConfig
+from vlt.extraction.teaser import TeaserExtractor, TeaserConfig
 
 config = TeaserConfig(
     device="cuda:0",
@@ -183,7 +183,7 @@ The TEASER H5 file contains per-frame FLAME parameters that the NMS detectors in
 MediaPipe provides fast CPU-friendly estimation of body (33), hands (21x2), and optionally face (468) landmarks.
 
 ```python
-from sltk.extraction.mediapipe import MediaPipeExtractor, MediaPipeConfig
+from vlt.extraction.mediapipe import MediaPipeExtractor, MediaPipeConfig
 
 config = MediaPipeConfig(
     enable_body=True,
@@ -202,8 +202,8 @@ with MediaPipeExtractor(config) as ext:
 
 !!! warning "Not currently registered"
     `RTMPoseExtractor` ships in-tree but is **not registered** with
-    `sltk.extraction.registry`. Import directly as shown below. Install with
-    `pip install "signlangtk[rtmpose]"` which pulls in `onnxruntime` (CPU) or
+    `vlt.extraction.registry`. Import directly as shown below. Install with
+    `pip install --pre "visual-language-toolkit[rtmpose]"` which pulls in `onnxruntime` (CPU) or
     use `onnxruntime-gpu` for CUDA. No `mmpose`/`mmdet` required — inference
     runs through `rtmlib` (vendored) via ONNX.
 
@@ -211,7 +211,7 @@ RTMPose provides 133 COCO-WholeBody keypoints (17 body + 6 foot + 68 face +
 42 hand) per person, with optional multi-person tracking and filtering.
 
 ```python
-from sltk.extraction.rtmpose import RTMPoseExtractor, RTMPoseConfig
+from vlt.extraction.rtmpose import RTMPoseExtractor, RTMPoseConfig
 
 config = RTMPoseConfig(
     mode="balanced",             # "performance" / "balanced" / "lightweight"
@@ -251,7 +251,7 @@ video_rtmpose.h5
 `(T, N, 133, 3)` and channel 2 is the per-keypoint confidence score:
 
 ```python
-from sltk.io import load_detections
+from vlt.io import load_detections
 import numpy as np
 
 det = load_detections("video_rtmpose.h5")
@@ -288,20 +288,20 @@ SMPL-X body parameters across all frames using a differentiable multi-loss
 fitting pipeline. The result is a temporally-smooth 3D body reconstruction that
 is more accurate than any single extractor alone.
 
-Install: `pip install "signlangtk[smplfx]"`
+Install: `pip install --pre "visual-language-toolkit[smplfx]"`
 
 !!! warning "SMPL-X model files required"
     `SMPLFXFitter` needs `SMPLX_FEMALE.npz` from
     [smpl-x.is.tue.mpg.de](https://smpl-x.is.tue.mpg.de) (license-gated, not
     auto-downloaded). Place it at
-    `~/.cache/sltk/weights/smplfx/smplx/SMPLX_FEMALE.npz` or point to it via
-    `SLTK_SMPLFX_MODEL`. The vertex segmentation JSON needed for mesh
+    `~/.cache/vlt/weights/smplfx/smplx/SMPLX_FEMALE.npz` or point to it via
+    `VLT_SMPLFX_MODEL`. The vertex segmentation JSON needed for mesh
     intersection loss is downloaded automatically.
 
 ### Basic Usage
 
 ```python
-from sltk.extraction.smplfx_fitting import SMPLFXFitter, SMPLFXFittingConfig
+from vlt.extraction.smplfx_fitting import SMPLFXFitter, SMPLFXFittingConfig
 
 config = SMPLFXFittingConfig(
     device="cuda:0",
@@ -360,7 +360,7 @@ and global orientation removed). This is the input expected by downstream
 location classifiers.
 
 ```python
-from sltk.io import load_detections
+from vlt.io import load_detections
 import numpy as np
 
 det = load_detections("video_smplfx.h5")
@@ -389,7 +389,7 @@ result = fitter.export_from_optimised(
 
 ### Depth Supervision
 
-If you have a Video Depth Anything H5 (from `sltk extract depth`), pass it to
+If you have a Video Depth Anything H5 (from `vlt extract depth`), pass it to
 enable an additional per-vertex depth loss:
 
 ```python
@@ -411,7 +411,7 @@ All extractors support batch processing via `process_batch()`:
 
 ```python
 from pathlib import Path
-from sltk.extraction.wilor import WiLoRExtractor
+from vlt.extraction.wilor import WiLoRExtractor
 
 with WiLoRExtractor() as ext:
     ext.load_model()
@@ -437,9 +437,9 @@ Run multiple extractors on the same videos, clearing GPU memory between each:
 ```python
 from pathlib import Path
 import torch
-from sltk.extraction.wilor import WiLoRExtractor
-from sltk.extraction.nlf import NLFExtractor
-from sltk.extraction.teaser import TeaserExtractor
+from vlt.extraction.wilor import WiLoRExtractor
+from vlt.extraction.nlf import NLFExtractor
+from vlt.extraction.teaser import TeaserExtractor
 
 videos = list(Path("videos/").glob("*.mp4"))
 output_dir = Path("poses/")
@@ -471,34 +471,34 @@ for ExtractorClass in [WiLoRExtractor, NLFExtractor, TeaserExtractor]:
 Weights are resolved in this order (first match wins):
 
 1. Explicit path in config (e.g., `WiLoRConfig(checkpoint_path="...")`)
-2. Environment variable (e.g., `SLTK_WILOR_CHECKPOINT`)
-3. Bundled at `sltk/weights/`
-4. HF Hub cache at `~/.cache/sltk/weights/`
+2. Environment variable (e.g., `VLT_WILOR_CHECKPOINT`)
+3. Bundled at `vlt/weights/`
+4. HF Hub cache at `~/.cache/vlt/weights/`
 5. Download from HuggingFace Hub (with interactive confirmation)
 
-Before downloading, SLTK shows the model size and asks for confirmation. To skip the prompt:
+Before downloading, VLT shows the model size and asks for confirmation. To skip the prompt:
 
 ```bash
-export SLTK_AUTO_DOWNLOAD=1       # always download without asking
-export SLTK_WEIGHTS_DIR=/my/cache  # override cache location
+export VLT_AUTO_DOWNLOAD=1       # always download without asking
+export VLT_WEIGHTS_DIR=/my/cache  # override cache location
 ```
 
 Per-model environment variables:
 
 | Variable | Model |
 |----------|-------|
-| `SLTK_WILOR_CHECKPOINT` | WiLoR hand pose (~2.5 GB) |
-| `SLTK_NLF_MODEL` | NLF full-body (~540 MB) |
-| `SLTK_SIGNREP_CHECKPOINT` | SignRep embedder (~350 MB) |
-| `SLTK_SEGMENTOR_V2_CHECKPOINT` | Sign segmenter (~180 MB) |
+| `VLT_WILOR_CHECKPOINT` | WiLoR hand pose (~2.5 GB) |
+| `VLT_NLF_MODEL` | NLF full-body (~540 MB) |
+| `VLT_SIGNREP_CHECKPOINT` | SignRep embedder (~350 MB) |
+| `VLT_SEGMENTOR_V2_CHECKPOINT` | Sign segmenter (~180 MB) |
 
 ## Error Handling
 
 Extraction failures are captured in `ExtractionResult.errors` rather than raised as exceptions. Always check `result.success`:
 
 ```python
-from sltk.extraction.wilor import WiLoRExtractor
-from sltk.exceptions import ConfigurationError
+from vlt.extraction.wilor import WiLoRExtractor
+from vlt.exceptions import ConfigurationError
 
 try:
     with WiLoRExtractor() as ext:

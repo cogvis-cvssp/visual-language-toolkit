@@ -1,8 +1,8 @@
-"""Tests for sltk.utils.time_spec — frame/time spec resolution."""
+"""Tests for vlt.utils.time_spec — frame/time spec resolution."""
 
 import pytest
 
-from sltk.utils.time_spec import _parse_timecode, resolve_frame_range, resolve_frame_spec
+from vlt.utils.time_spec import _parse_timecode, resolve_frame_range, resolve_frame_spec
 
 
 class TestParseTimecode:

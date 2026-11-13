@@ -4,7 +4,7 @@ Pose extraction from video using various models.
 
 ## Overview
 
-SLTK provides wrappers for multiple pose estimation models:
+VLT provides wrappers for multiple pose estimation models:
 
 | Extractor | Output | GPU | Description |
 |-----------|--------|--------------|-------------|
@@ -22,11 +22,11 @@ in-tree but are **not registered** — see the sections below.
 
 !!! tip "Tutorial"
     For a step-by-step guide with full examples, see the [Extraction Tutorial](../tutorials/extraction.md).
-    To add a new backend, see [Extending SLTK](../extending.md).
+    To add a new backend, see [Extending VLT](../extending.md).
 
 All extractors subclass `PoseExtractor`, take a config that extends
 `ExtractionConfig`, and return an `ExtractionResult`. Each is lazily imported, so
-`from sltk.extraction import WiLoRExtractor` does not load torch until you use it.
+`from vlt.extraction import WiLoRExtractor` does not load torch until you use it.
 Whatever backend you run, read its H5 back with the one canonical call,
 [`load_detections`](io.md#unified-detection-schema).
 
@@ -34,7 +34,7 @@ Whatever backend you run, read its H5 back with the one canonical call,
 
 ## Base Classes
 
-::: sltk.extraction.base
+::: vlt.extraction.base
     options:
       members:
         - PoseExtractor
@@ -51,7 +51,7 @@ Whatever backend you run, read its H5 back with the one canonical call,
 CPU-only holistic landmarks (body, hands, face).
 
 ```python
-from sltk.extraction import MediaPipeExtractor
+from vlt.extraction import MediaPipeExtractor
 
 with MediaPipeExtractor() as extractor:
     extractor.load_model()
@@ -61,7 +61,7 @@ with MediaPipeExtractor() as extractor:
         print(f"{result.num_frames} frames, {result.num_detections} detections")
 ```
 
-::: sltk.extraction.mediapipe
+::: vlt.extraction.mediapipe
     options:
       members:
         - MediaPipeExtractor
@@ -76,7 +76,7 @@ with MediaPipeExtractor() as extractor:
 (both hands). See [I/O › Unified Detection Schema](io.md#unified-detection-schema)
 for the on-disk H5 layout and how to read it with `load_detections`.
 
-::: sltk.extraction.wilor
+::: vlt.extraction.wilor
     options:
       members:
         - WiLoRExtractor
@@ -89,7 +89,7 @@ for the on-disk H5 layout and how to read it with `load_detections`.
 
 Full-body SMPL-X parameters via Neural Lifting Fields. Output `(T, 55, 3)`.
 
-::: sltk.extraction.nlf
+::: vlt.extraction.nlf
     options:
       members:
         - NLFExtractor
@@ -104,7 +104,7 @@ FLAME 3D face parameters (jaw, expression, shape, eyelid, head pose). Output
 `PoseSequence` packs the parameters into `(T, 361, 1)`; see the
 [Architecture](../architecture.md) page for the H5 schema and `param_layout`.
 
-::: sltk.extraction.teaser
+::: vlt.extraction.teaser
     options:
       members:
         - TeaserExtractor
@@ -117,11 +117,11 @@ FLAME 3D face parameters (jaw, expression, shape, eyelid, head pose). Output
 
 !!! warning "Not currently registered"
     `RTMPoseExtractor` ships in-tree but is **not registered** in
-    `sltk.extraction.registry`, so it is absent from `list_extractors()`,
-    `get_extractor()`, and the `sltk extract` CLI. Import directly with
-    `from sltk.extraction.rtmpose import RTMPoseExtractor`. Requires
+    `vlt.extraction.registry`, so it is absent from `list_extractors()`,
+    `get_extractor()`, and the `vlt extract` CLI. Import directly with
+    `from vlt.extraction.rtmpose import RTMPoseExtractor`. Requires
     `onnxruntime` (CPU) or `onnxruntime-gpu` (CUDA) — install via
-    `pip install "signlangtk[rtmpose]"`.
+    `pip install --pre "visual-language-toolkit[rtmpose]"`.
 
 133 COCO-WholeBody keypoints (17 body + 6 foot + 68 face + 42 hand) per person
 with optional multi-person tracking. Primary-signer output is `(T, 133, 3)`.
@@ -152,7 +152,7 @@ video_rtmpose.h5
 Read with `load_detections`: returns a `DetectionSequence` where
 `det.keypoints_3d` has shape `(T, N, 133, 3)` — channel 2 is confidence.
 
-::: sltk.extraction.rtmpose
+::: vlt.extraction.rtmpose
     options:
       members:
         - RTMPoseExtractor
@@ -167,14 +167,14 @@ Read with `load_detections`: returns a `DetectionSequence` where
 takes the H5 outputs of WiLoR, NLF, TEASER, and RTMPose and runs a
 multi-frame SMPL-X body-model optimisation that fuses all four modalities into
 a single temporally-smooth 3D body reconstruction. Install via
-`pip install "signlangtk[smplfx]"`.
+`pip install --pre "visual-language-toolkit[smplfx]"`.
 
 !!! note "Requires SMPL-X model files"
     `SMPLFXFitter` needs `SMPLX_FEMALE.npz` from
     [smpl-x.is.tue.mpg.de](https://smpl-x.is.tue.mpg.de) (license-gated;
     cannot be auto-downloaded). Place it at
-    `~/.cache/sltk/weights/smplfx/smplx/SMPLX_FEMALE.npz` or set
-    `SLTK_SMPLFX_MODEL` to the directory containing it. The vertex
+    `~/.cache/vlt/weights/smplfx/smplx/SMPLX_FEMALE.npz` or set
+    `VLT_SMPLFX_MODEL` to the directory containing it. The vertex
     segmentation file (`smplx_vert_segmentation.json`) is downloaded
     automatically from HF Hub as part of the `nlf` weight group.
 
@@ -207,7 +207,7 @@ body_smplfx.h5
 vertices in **body-centred** coordinates (translation and global orientation
 removed). This is the input feature expected by downstream location classifiers.
 
-::: sltk.extraction.smplfx_fitting
+::: vlt.extraction.smplfx_fitting
     options:
       members:
         - SMPLFXFitter
@@ -220,7 +220,7 @@ removed). This is the input feature expected by downstream location classifiers.
 
 Convert 2D poses to 3D using depth estimation.
 
-::: sltk.extraction.uplift
+::: vlt.extraction.uplift
     options:
       members:
         - PoseUplifter
@@ -234,7 +234,7 @@ Convert 2D poses to 3D using depth estimation.
 ### Pipeline with Multiple Extractors
 
 ```python
-from sltk.extraction import WiLoRExtractor, TeaserExtractor, NLFExtractor
+from vlt.extraction import WiLoRExtractor, TeaserExtractor, NLFExtractor
 
 video = "input.mp4"
 with WiLoRExtractor() as wilor:
@@ -255,8 +255,8 @@ problems raise `ConfigurationError`; GPU OOM raises `RuntimeError` (reduce
 `img_batch_size`).
 
 ```python
-from sltk.extraction import WiLoRExtractor
-from sltk.exceptions import ConfigurationError
+from vlt.extraction import WiLoRExtractor
+from vlt.exceptions import ConfigurationError
 
 try:
     with WiLoRExtractor() as extractor:

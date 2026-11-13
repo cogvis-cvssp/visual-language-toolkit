@@ -1,4 +1,4 @@
-"""Tests for sltk.cropping — ROI and lip region cropping."""
+"""Tests for vlt.cropping — ROI and lip region cropping."""
 
 from unittest.mock import MagicMock, patch
 
@@ -39,7 +39,7 @@ class TestLandmarksToBboxes:
     def test_basic(self):
         import torch
 
-        from sltk.cropping.roi import landmarks_to_bboxes
+        from vlt.cropping.roi import landmarks_to_bboxes
 
         # 2 samples, 3 landmarks each
         lm = torch.tensor(
@@ -60,7 +60,7 @@ class TestLandmarksToBboxes:
         """A single point should produce a zero-area bbox."""
         import torch
 
-        from sltk.cropping.roi import landmarks_to_bboxes
+        from vlt.cropping.roi import landmarks_to_bboxes
 
         lm = torch.tensor([[[100.0, 200.0]]])
         bboxes = landmarks_to_bboxes(lm)
@@ -69,7 +69,7 @@ class TestLandmarksToBboxes:
     def test_invalid_shape_raises(self):
         import torch
 
-        from sltk.cropping.roi import landmarks_to_bboxes
+        from vlt.cropping.roi import landmarks_to_bboxes
 
         with pytest.raises(ValueError, match="Expected"):
             landmarks_to_bboxes(torch.zeros(3, 2))  # 2D instead of 3D
@@ -82,7 +82,7 @@ class TestCropROIBatched:
     def test_output_shape(self):
         import torch
 
-        from sltk.cropping.roi import crop_roi_batched
+        from vlt.cropping.roi import crop_roi_batched
 
         images = torch.rand(4, 3, 480, 640)
         bboxes = torch.tensor(
@@ -99,7 +99,7 @@ class TestCropROIBatched:
     def test_empty_batch(self):
         import torch
 
-        from sltk.cropping.roi import crop_roi_batched
+        from vlt.cropping.roi import crop_roi_batched
 
         images = torch.empty(0, 3, 480, 640)
         bboxes = torch.empty(0, 4)
@@ -110,7 +110,7 @@ class TestCropROIBatched:
         """Place a red square and verify the crop captures it."""
         import torch
 
-        from sltk.cropping.roi import crop_roi_batched
+        from vlt.cropping.roi import crop_roi_batched
 
         # Black image with a red square at (100:200, 100:200)
         img = torch.zeros(1, 3, 400, 400)
@@ -127,7 +127,7 @@ class TestCropROIBatched:
         """Larger padding_scale produces crops from a wider source region."""
         import torch
 
-        from sltk.cropping.roi import crop_roi_batched
+        from vlt.cropping.roi import crop_roi_batched
 
         img = torch.zeros(1, 3, 400, 400)
         img[0, 0, 150:250, 150:250] = 1.0
@@ -142,7 +142,7 @@ class TestCropROIBatched:
     def test_preserves_device_dtype(self):
         import torch
 
-        from sltk.cropping.roi import crop_roi_batched
+        from vlt.cropping.roi import crop_roi_batched
 
         images = torch.rand(2, 3, 64, 64, dtype=torch.float32)
         bboxes = torch.tensor([[10.0, 10.0, 50.0, 50.0], [5.0, 5.0, 60.0, 60.0]])
@@ -162,23 +162,23 @@ class TestLipIndices:
     """Tests for lip landmark index constants."""
 
     def test_indices_in_valid_range(self):
-        from sltk.cropping.lips import ALL_LIP_INDICES
+        from vlt.cropping.lips import ALL_LIP_INDICES
 
         for idx in ALL_LIP_INDICES:
             assert 0 <= idx <= 477, f"Index {idx} out of MediaPipe range"
 
     def test_no_duplicates(self):
-        from sltk.cropping.lips import ALL_LIP_INDICES
+        from vlt.cropping.lips import ALL_LIP_INDICES
 
         assert len(ALL_LIP_INDICES) == len(set(ALL_LIP_INDICES))
 
     def test_outer_inner_disjoint(self):
-        from sltk.cropping.lips import INNER_LIP_INDICES, OUTER_LIP_INDICES
+        from vlt.cropping.lips import INNER_LIP_INDICES, OUTER_LIP_INDICES
 
         assert not set(OUTER_LIP_INDICES) & set(INNER_LIP_INDICES)
 
     def test_all_is_union(self):
-        from sltk.cropping.lips import ALL_LIP_INDICES, INNER_LIP_INDICES, OUTER_LIP_INDICES
+        from vlt.cropping.lips import ALL_LIP_INDICES, INNER_LIP_INDICES, OUTER_LIP_INDICES
 
         assert set(ALL_LIP_INDICES) == set(OUTER_LIP_INDICES) | set(INNER_LIP_INDICES)
 
@@ -198,8 +198,8 @@ class TestExtractLipLandmarks:
     def test_output_shape(self, batch, indices_name):
         import torch
 
-        from sltk.cropping import lips as lips_mod
-        from sltk.cropping.lips import extract_lip_landmarks
+        from vlt.cropping import lips as lips_mod
+        from vlt.cropping.lips import extract_lip_landmarks
 
         face_lm = torch.randn(batch, 478, 2)
         if indices_name is None:
@@ -223,7 +223,7 @@ class TestCropLipsFromLandmarks:
     def test_output_shape(self):
         import torch
 
-        from sltk.cropping.lips import LipCropConfig, crop_lips_from_landmarks
+        from vlt.cropping.lips import LipCropConfig, crop_lips_from_landmarks
 
         images = torch.rand(4, 3, 480, 640)
         face_lm = torch.rand(4, 478, 2)
@@ -239,7 +239,7 @@ class TestCropLipsFromLandmarks:
     def test_default_config(self):
         import torch
 
-        from sltk.cropping.lips import crop_lips_from_landmarks
+        from vlt.cropping.lips import crop_lips_from_landmarks
 
         images = torch.rand(2, 3, 240, 320)
         face_lm = torch.rand(2, 478, 2)
@@ -268,7 +268,7 @@ class TestLipCropConfig:
         ids=["defaults", "custom"],
     )
     def test_config_values(self, kwargs, expected_output_size, expected_padding_scale):
-        from sltk.cropping.lips import LipCropConfig
+        from vlt.cropping.lips import LipCropConfig
 
         cfg = LipCropConfig(**kwargs)
         assert cfg.output_size == expected_output_size
@@ -285,7 +285,7 @@ class TestCropLipsFromVideo:
     """Tests for crop_lips_from_video with mocked MediaPipe."""
 
     def test_file_not_found(self):
-        from sltk.cropping.lips import crop_lips_from_video
+        from vlt.cropping.lips import crop_lips_from_video
 
         with pytest.raises(FileNotFoundError, match="Video not found"):
             crop_lips_from_video("/nonexistent/video.mp4")
@@ -294,7 +294,7 @@ class TestCropLipsFromVideo:
         """Random-noise frames with no face return empty arrays."""
         import cv2
 
-        from sltk.cropping.lips import crop_lips_from_video
+        from vlt.cropping.lips import crop_lips_from_video
 
         video_path = tmp_path / "noise.mp4"
         fourcc = cv2.VideoWriter_fourcc(*"mp4v")
@@ -314,7 +314,7 @@ class TestCropLipsFromVideo:
         """End-to-end test with a small synthetic video and real MediaPipe."""
         import cv2
 
-        from sltk.cropping.lips import crop_lips_from_video
+        from vlt.cropping.lips import crop_lips_from_video
 
         video_path = tmp_path / "face.mp4"
         fourcc = cv2.VideoWriter_fourcc(*"mp4v")
@@ -348,10 +348,10 @@ class TestPackageImports:
     """Test that the public API is importable."""
 
     def test_import_roi(self):
-        from sltk.cropping import crop_roi_batched, landmarks_to_bboxes
+        from vlt.cropping import crop_roi_batched, landmarks_to_bboxes
 
     def test_import_lips(self):
-        from sltk.cropping import (
+        from vlt.cropping import (
             ALL_LIP_INDICES,
             INNER_LIP_INDICES,
             OUTER_LIP_INDICES,
@@ -362,8 +362,8 @@ class TestPackageImports:
         )
 
     def test_all_exports(self):
-        import sltk.cropping
+        import vlt.cropping
 
-        assert hasattr(sltk.cropping, "__all__")
-        for name in sltk.cropping.__all__:
-            assert hasattr(sltk.cropping, name), f"Missing export: {name}"
+        assert hasattr(vlt.cropping, "__all__")
+        for name in vlt.cropping.__all__:
+            assert hasattr(vlt.cropping, name), f"Missing export: {name}"
