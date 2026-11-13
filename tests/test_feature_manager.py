@@ -29,29 +29,29 @@ class TestFeatureSource:
     def test_create_feature_source(self):
         """Test creating a feature source."""
         source = FeatureSource(
-            path="/vol/research/features",
+            path="/data/features",
             feature_types=["wilor", "smpl"],
             naming_pattern="{sample_id}_{feature_type}.h5",
         )
-        assert source.path == "/vol/research/features"
+        assert source.path == "/data/features"
         assert source.feature_types == ["wilor", "smpl"]
         assert source.naming_pattern == "{sample_id}_{feature_type}.h5"
 
     def test_to_dict(self):
         """Test serialization to dict."""
         source = FeatureSource(
-            path="/vol/research/features",
+            path="/data/features",
             feature_types=["wilor"],
         )
         d = source.to_dict()
-        assert d["path"] == "/vol/research/features"
+        assert d["path"] == "/data/features"
         assert d["feature_types"] == ["wilor"]
         assert "naming_pattern" in d
 
     def test_from_dict(self):
         """Test deserialization from dict."""
         d = {
-            "path": "/vol/research/features",
+            "path": "/data/features",
             "feature_types": ["smpl"],
             "naming_pattern": "{sample_id}.h5",
         }

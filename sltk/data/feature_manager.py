@@ -256,7 +256,7 @@ class FeatureConnectionManager:
         >>> manager = FeatureConnectionManager()
         >>> # Connect a feature source
         >>> source = FeatureSource(
-        ...     path="/vol/research/SignFeaturePool/features2/BSLCP2/wilor",
+        ...     path="/data/SignFeaturePool/features2/BSLCP2/wilor",
         ...     feature_types=["wilor"],
         ...     naming_pattern="{sample_id}_wilor.h5"
         ... )

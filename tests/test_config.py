@@ -116,7 +116,7 @@ def test_ik_solver_root_env_override(monkeypatch, tmp_path):
 
 
 def test_research_data_root_default():
-    assert config_mod._get_research_data_root() == Path("/vol/research")
+    assert config_mod._get_research_data_root() == Path.home() / "sltk-data"
 
 
 def test_research_data_root_env_override(monkeypatch, tmp_path):

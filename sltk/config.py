@@ -12,7 +12,7 @@ vars are defined here; the model-weight override vars are owned by
 list. See ``ALL_ENV_VARS`` for the machine-readable registry.
 
 Path roots (defaults target the research network):
-    SLTK_RESEARCH_DATA_ROOT  - Base path for research data (default: /vol/research)
+    SLTK_RESEARCH_DATA_ROOT  - Base path for research data (default: ~/sltk-data)
     SLTK_FEATURE_POOL_ROOT   - Base path for feature pool (default: <research>/SignFeaturePool)
     SLTK_DATASETS_ROOT       - Base path for datasets (default: <research>/datasets)
     SLTK_DATASET_ROOT        - General dataset root override (per-dataset subdir)
@@ -89,7 +89,7 @@ ENV_STRICT_CHECKPOINT_LOADING = "SLTK_STRICT_CHECKPOINT_LOADING"
 
 def _get_research_data_root() -> Path:
     """Get the research data root from environment or default."""
-    p = Path(os.environ.get(ENV_RESEARCH_DATA_ROOT, "/vol/research"))
+    p = Path(os.environ.get(ENV_RESEARCH_DATA_ROOT, Path.home() / "sltk-data"))
     if not p.exists() and ENV_RESEARCH_DATA_ROOT not in os.environ:
         logger.debug(
             "Default research data root %s not found; set %s to configure",
@@ -474,7 +474,7 @@ def _build_env_var_registry() -> dict[str, dict[str, str]]:
 
     return {
         "paths": {
-            ENV_RESEARCH_DATA_ROOT: "Base path for research data (default: /vol/research)",
+            ENV_RESEARCH_DATA_ROOT: "Base path for research data (default: ~/sltk-data)",
             ENV_FEATURE_POOL_ROOT: "Base path for feature pool",
             ENV_DATASETS_ROOT: "Base path for datasets",
             ENV_DATASET_ROOT: "General dataset root override (per-dataset subdir)",

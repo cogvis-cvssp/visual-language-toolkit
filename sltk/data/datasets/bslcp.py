@@ -118,7 +118,7 @@ class BSLCPDataset(BaseDataset):
         Initialize BSLCP dataset.
 
         Args:
-            root: Path to BSLCP directory (default: from SLTK_DATASETS_ROOT or /vol/research/datasets/multiview/BSLCP)
+            root: Path to BSLCP directory (default: from SLTK_DATASETS_ROOT or /data/datasets/multiview/BSLCP)
             split: Split name (BSLCP doesn't have official splits, use 'all')
             feature_root: Path to features directory
             load_poses: Whether to load pose features

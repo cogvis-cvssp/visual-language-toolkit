@@ -12,7 +12,7 @@ print(list_datasets())
 # ['wlasl', 'asl_citizen', 'how2sign', 'bslcp', 'bobsl', 'phoenix', 'csl_daily', ...]
 
 # Load a dataset
-dataset = get_dataset("wlasl", root="/vol/research/datasets/singlevideo/wlasl", split="train")
+dataset = get_dataset("wlasl", root="/data/datasets/singlevideo/wlasl", split="train")
 print(f"Loaded {len(dataset)} samples")
 
 # Access a sample
@@ -28,7 +28,7 @@ print(f"Video: {sample.video_path}")
 Loaded 14289 samples
 Sample ID: wlasl_00001
 Glosses: ['BOOK']
-Video: /vol/research/datasets/singlevideo/wlasl/videos/00001.mp4
+Video: /data/datasets/singlevideo/wlasl/videos/00001.mp4
 ```
 
 ## Supported Datasets
@@ -141,7 +141,7 @@ Each dataset has specific parameters. Here are common configurations:
 ```python
 dataset = get_dataset(
     "wlasl",
-    root="/vol/research/datasets/singlevideo/wlasl",
+    root="/data/datasets/singlevideo/wlasl",
     split="train",           # train, val, test
     num_classes=100,         # 100, 300, 1000, or 2000
 )
@@ -152,7 +152,7 @@ dataset = get_dataset(
 ```python
 dataset = get_dataset(
     "bslcp",
-    root="/vol/research/datasets/multiview/bslcp",
+    root="/data/datasets/multiview/bslcp",
     split="train",
     camera="front",          # front, side, or all
 )
@@ -163,7 +163,7 @@ dataset = get_dataset(
 ```python
 dataset = get_dataset(
     "phoenix",
-    root="/vol/research/datasets/singlevideo/phoenix2014t",
+    root="/data/datasets/singlevideo/phoenix2014t",
     split="train",
     include_translation=True,  # Include German translations
 )
@@ -174,7 +174,7 @@ dataset = get_dataset(
 ```python
 dataset = get_dataset(
     "how2sign",
-    root="/vol/research/datasets/singlevideo/how2sign",
+    root="/data/datasets/singlevideo/how2sign",
     split="train",
     view="frontal",          # frontal, side
 )
@@ -187,8 +187,8 @@ For faster loading, use pre-extracted pose features:
 ```python
 dataset = get_dataset(
     "bslcp",
-    root="/vol/research/datasets/multiview/bslcp",
-    feature_root="/vol/research/SignFeaturePool/features2/bslcp/wilor",
+    root="/data/datasets/multiview/bslcp",
+    feature_root="/data/SignFeaturePool/features2/bslcp/wilor",
     load_poses=True,
     pose_format="wilor",
 )

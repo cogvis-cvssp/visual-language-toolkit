@@ -14,17 +14,17 @@ from pathlib import Path
 
 import pytest
 
-# env var -> default location on the Surrey research cluster
+# env var -> example default location (set the env var to your own copy)
 _DATASETS = {
-    "bslcp": ("SLTK_TEST_BSLCP_ROOT", "/vol/research/datasets/multiview/BSLCP"),
+    "bslcp": ("SLTK_TEST_BSLCP_ROOT", "/data/datasets/multiview/BSLCP"),
     "bobsl": (
         "SLTK_TEST_BOBSL_ROOT",
-        "/vol/research/datasets/mixedmode/BOBSL/bobsl-v1-release",
+        "/data/datasets/mixedmode/BOBSL/bobsl-v1-release",
     ),
-    "asldict": ("SLTK_TEST_ASLDICT_ROOT", "/vol/research/datasets/singlevideo/asldict"),
+    "asldict": ("SLTK_TEST_ASLDICT_ROOT", "/data/datasets/singlevideo/asldict"),
     "bslcp_features": (
         "SLTK_TEST_BSLCP_FEATURES",
-        "/vol/research/SignFeaturePool/features2/BSLCP2",
+        "/data/SignFeaturePool/features2/BSLCP2",
     ),
 }
 

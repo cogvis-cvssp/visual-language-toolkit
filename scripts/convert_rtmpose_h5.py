@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Convert BOBSL-style RTMPose H5s into the schema readRTMDetections expects.
 
-Source schema (per file in e.g. /vol/research/SignFeaturePool/features2/bobsl/rtmpose_h5s/):
+Source schema (per file in e.g. /data/SignFeaturePool/features2/bobsl/rtmpose_h5s/):
     attrs:     T (int), fps (int)
     keypoints  (T, 133, 2)  float32, normalized to [0, 1]
     scores     (T, 133)     float32

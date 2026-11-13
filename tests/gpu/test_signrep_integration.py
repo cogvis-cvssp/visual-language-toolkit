@@ -38,13 +38,13 @@ SPOTTING_DICT_DIR = Path(os.environ.get("SLTK_TEST_DICT_DIR", SAMPLE_DIR / "spot
 # Optional pre-built consolidated .pt dictionaries (only a few format-specific tests use these).
 DICT_PT_RACHEL = Path(
     os.environ.get(
-        "SLTK_DICT_RACHEL", "/mnt/fast/nobackup/scratch4weeks/ef0036/SignRepID/bsl_dicts/rachel.pt"
+        "SLTK_DICT_RACHEL", SAMPLE_DIR / "rachel.pt"
     )
 )
 DICT_PT_SIGNBANK = Path(
     os.environ.get(
         "SLTK_DICT_SIGNBANK",
-        "/mnt/fast/nobackup/scratch4weeks/ef0036/SignRepID/bsl_dicts/signbank.pt",
+        SAMPLE_DIR / "signbank.pt",
     )
 )
 

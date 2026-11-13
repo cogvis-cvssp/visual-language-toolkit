@@ -1,20 +1,21 @@
 <p align="center">
   <img src="https://img.shields.io/pypi/v/signlangtk?color=blue&label=PyPI" alt="PyPI">
   <img src="https://img.shields.io/pypi/pyversions/signlangtk" alt="Python">
-  <img src="https://img.shields.io/github/license/ed-fish/Sign-Language-Toolkit" alt="License">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-orange" alt="License"></a>
   <img src="https://img.shields.io/badge/tests-947%20passed-brightgreen" alt="Tests">
   <a href="https://sign-language-toolkit.readthedocs.io/"><img src="https://readthedocs.org/projects/sign-language-toolkit/badge/?version=latest" alt="Docs"></a>
+  <a href="https://discord.gg/naTCFCaf8V"><img src="https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white" alt="Discord"></a>
 </p>
 
 # Sign Language Toolkit (SLTK)
 
-| [Tutorials](https://sign-language-toolkit.readthedocs.io/en/latest/tutorials/full_pipeline/) | [Documentation](https://sign-language-toolkit.readthedocs.io/) | [Notebooks](notebooks/) | [Contributing](https://sign-language-toolkit.readthedocs.io/en/latest/contributing/) | [PyPI](https://pypi.org/project/signlangtk/) |
+| [Tutorials](https://sign-language-toolkit.readthedocs.io/en/latest/tutorials/full_pipeline/) | [Documentation](https://sign-language-toolkit.readthedocs.io/) | [Notebooks](notebooks/) | [Contributing](https://sign-language-toolkit.readthedocs.io/en/latest/contributing/) | [PyPI](https://pypi.org/project/signlangtk/) | [Discord](https://discord.gg/naTCFCaf8V) |
 
 #
 
 ## What SLTK Offers..
 
-- SLTK is an **open-source** Python toolkit that accelerates **sign language research** and makes SOTA computer vision tools and resources easily availble to linguists and other people working in Sign Language and AI. 
+- SLTK is a **source-available**, free-for-non-commercial-use Python toolkit that accelerates **sign language research** and makes SOTA computer vision tools and resources easily availble to linguists and other people working in Sign Language and AI. 
 
 - It provides a complete pipeline for **pose extraction**, **sign segmentation**, **gloss spotting**, **non-manual signal detection**, and **evaluation** — all with a single CLI or Python API.
 
@@ -489,9 +490,19 @@ Full documentation at **[sign-language-toolkit.readthedocs.io](https://sign-lang
 
 #
 
+## Community
+
+Join the development community on **[Discord](https://discord.gg/naTCFCaf8V)** to ask questions, share what you are building, and discuss the toolkit with the developers and other users. Bug reports and feature requests belong in the GitHub issue tracker so they are not lost.
+
+#
+
 ## License
 
-**CC-BY-NC-ND-4.0** (Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International)
+**[PolyForm Noncommercial License 1.0.0](LICENSE)**: free to use, modify and share for non-commercial purposes (personal use, research, teaching, charities, educational and public research institutions). Commercial use is not permitted. This is a source-available licence, not an OSI open-source one.
+
+Contributions are accepted under the same licence and need a DCO sign-off (`git commit -s`); see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+The SignMatch code in `sltk/embedding/signmatch/` keeps its own [non-commercial licence](sltk/embedding/signmatch/LICENSE).
 
 ### Third-Party Licenses
 

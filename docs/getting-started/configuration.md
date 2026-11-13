@@ -34,9 +34,9 @@ export SLTK_ANNOTATION_ROOT="/path/to/annotations"   # locally generated; not di
 export SLTK_VIDEO_ROOT="/path/to/videos"
 
 # Research infrastructure paths
-export SLTK_RESEARCH_DATA_ROOT="/vol/research"
-export SLTK_FEATURE_POOL_ROOT="/vol/research/SignFeaturePool"
-export SLTK_DATASETS_ROOT="/vol/research/datasets"
+export SLTK_RESEARCH_DATA_ROOT="/data"
+export SLTK_FEATURE_POOL_ROOT="/data/SignFeaturePool"
+export SLTK_DATASETS_ROOT="/data/datasets"
 ```
 
 The unified annotation corpus is not distributed with the repository or the pip

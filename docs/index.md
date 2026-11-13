@@ -240,6 +240,6 @@ Step-by-step guides for every part of the toolkit:
 
 ## License
 
-**CC-BY-NC-ND-4.0** — See [LICENSE](https://github.com/ed-fish/Sign-Language-Toolkit/blob/main/LICENSE) for details.
+**PolyForm Noncommercial License 1.0.0** — free for non-commercial use. See [LICENSE](https://github.com/ed-fish/Sign-Language-Toolkit/blob/main/LICENSE) for details.
 
 SLTK bundles models with their own license terms (MANO, SMPL-X, FLAME are non-commercial). See [Contributing](contributing.md) for third-party license details.

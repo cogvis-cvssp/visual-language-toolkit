@@ -35,14 +35,10 @@ import os
 import numpy as np
 import torch
 
-# The five known copies, in preference order. TEASER is already a dependency of this
-# pipeline, so its copy is the natural default.
+# Default location, relative to the working directory. Pass explicit_path or
+# smplfx_assets_path to use another copy (TEASER ships one in its assets).
 DEFAULT_EMBEDDING_PATHS = (
     'assets/mediapipe_landmark_embedding.npz',
-    '/home/mi00475/methods/TEASER/assets/mediapipe_landmark_embedding/mediapipe_landmark_embedding.npz',
-    '/home/mi00475/methods/EHM-Tracker/assets/FLAME/mediapipe_landmark_embedding.npz',
-    '/home/mi00475/methods/emoca/assets/FLAME/geometry/mediapipe_landmark_embedding.npz',
-    '/home/mi00475/methods/GUAVA/assets/FLAME/mediapipe_landmark_embedding.npz',
 )
 
 
