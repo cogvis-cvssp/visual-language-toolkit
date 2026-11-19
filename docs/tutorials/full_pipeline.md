@@ -23,7 +23,7 @@ Starting from a single video, you'll produce an ELAN file with these tiers:
 ## Prerequisites
 
 ```bash
-pip install "visual-language-toolkit[wilor,nlf,teaser]==1.0.0b1"
+pip install "visual-language-toolkit[wilor,nlf,teaser]"
 ```
 
 A GPU (CUDA, or Apple MPS with `VLT_ENABLE_MPS=1`) makes the extraction models much faster, but they also run on CPU. Model weights are downloaded from HuggingFace Hub on first use (with confirmation prompt). Set `VLT_AUTO_DOWNLOAD=1` to skip prompts.
@@ -219,7 +219,7 @@ print(f"Tiers: {[t.name for t in doc.get_tiers()]}")
 
 The NLF and WiLoR files from Step 1 are also the input to index detection,
 which labels each segment from Step 2 as *index* (pointing) or *lexical*. It
-needs `pip install "visual-language-toolkit[indexing]==1.0.0b1"` (torch >= 2.9) and is not part of
+needs `pip install "visual-language-toolkit[indexing]"` (torch >= 2.9) and is not part of
 `vlt pipeline`.
 
 ```python

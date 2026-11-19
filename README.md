@@ -34,16 +34,16 @@
 
 ```bash
 # Core library (ELAN I/O, CLI, dataset loaders) — no GPU needed
-pip install visual-language-toolkit==1.0.0b1
+pip install visual-language-toolkit
 
 # With GPU extraction backends
-pip install "visual-language-toolkit[wilor,nlf,teaser]==1.0.0b1"
+pip install "visual-language-toolkit[wilor,nlf,teaser]"
 
 # Everything
-pip install "visual-language-toolkit[all]==1.0.0b1"
+pip install "visual-language-toolkit[all]"
 ```
 
-> **Package name:** `visual-language-toolkit` on PyPI, `vlt` for Python imports and the command line. Until 1.0.0 the releases are pre-releases, so the commands here pin the exact version. Avoid `pip install --pre`, which also pulls pre-release versions of dependencies. Do not run `pip install vlt`: that is an unrelated project.
+> **Package name:** `visual-language-toolkit` on PyPI, `vlt` for Python imports and the command line. Do not run `pip install vlt`: that is an unrelated project.
 
 <details>
 <summary><b>Development install</b></summary>
@@ -248,7 +248,7 @@ pred.label, pred.probability                      # ("index", 0.97)
 preds = detector.predict_segments("video_nlf.h5", "video_wilor.h5", segments=[(10, 34)])
 ```
 
-Install with `pip install "visual-language-toolkit[indexing]==1.0.0b1"` (requires torch >= 2.9). See the
+Install with `pip install "visual-language-toolkit[indexing]"` (requires torch >= 2.9). See the
 [Indexing API reference](https://visual-language-toolkit.readthedocs.io/en/latest/api/indexing/)
 for details.
 
@@ -549,7 +549,7 @@ The sign segmenter uses the Hands-On model for temporal sign boundary detection 
 
 ### Gloss Spotting — [Wong et al., ICCV 2025](https://arxiv.org/abs/2503.08529)
 
-SignRep provides self-supervised sign language representations used for dictionary-based gloss matching.
+SignRep provides self-supervised sign language representations used for dictionary-based gloss matching. Original code: [ryanwongsa/SignRep](https://github.com/ryanwongsa/SignRep).
 
 ```bibtex
 @inproceedings{wong2025signrep,
@@ -563,7 +563,7 @@ SignRep provides self-supervised sign language representations used for dictiona
 
 ### Face Reconstruction — [Liu et al., ICLR 2025](https://arxiv.org/abs/2502.10982)
 
-TEASER provides FLAME-based face parameter extraction (jaw pose, expression, eyelid) used for non-manual signal detection.
+TEASER provides FLAME-based face parameter extraction (jaw pose, expression, eyelid) used for non-manual signal detection. Original code: [Pixel-Talk/TEASER](https://github.com/Pixel-Talk/TEASER).
 
 ```bibtex
 @inproceedings{liu2025teaser,
@@ -576,7 +576,7 @@ TEASER provides FLAME-based face parameter extraction (jaw pose, expression, eye
 
 ### Hand Reconstruction — [Potamias et al., CVPR 2025](https://arxiv.org/abs/2409.12259)
 
-WiLoR provides end-to-end 3D hand localization and MANO parameter estimation from in-the-wild images.
+WiLoR provides end-to-end 3D hand localization and MANO parameter estimation from in-the-wild images. Original code: [rolpotamias/WiLoR](https://github.com/rolpotamias/WiLoR).
 
 ```bibtex
 @inproceedings{potamias2025wilor,
@@ -589,7 +589,7 @@ WiLoR provides end-to-end 3D hand localization and MANO parameter estimation fro
 
 ### Body Pose — [Sárándi & Pons-Moll, NeurIPS 2024](https://arxiv.org/abs/2407.07532)
 
-NLF estimates continuous 3D human body pose and shape (SMPL-X parameters, including eye gaze).
+NLF estimates continuous 3D human body pose and shape (SMPL-X parameters, including eye gaze). Original code: [isarandi/nlf](https://github.com/isarandi/nlf).
 
 ```bibtex
 @inproceedings{sarandi2024nlf,
@@ -602,7 +602,7 @@ NLF estimates continuous 3D human body pose and shape (SMPL-X parameters, includ
 
 ### Pose Estimation — [Jiang et al., 2023](https://arxiv.org/abs/2303.07399)
 
-RTMPose provides real-time multi-person whole-body keypoint detection (133 COCO-WholeBody landmarks).
+RTMPose provides real-time multi-person whole-body keypoint detection (133 COCO-WholeBody landmarks). Original code: [open-mmlab/mmpose](https://github.com/open-mmlab/mmpose); the bundled inference code is adapted from [Tau-J/rtmlib](https://github.com/Tau-J/rtmlib).
 
 ```bibtex
 @article{jiang2023rtmpose,
@@ -615,7 +615,7 @@ RTMPose provides real-time multi-person whole-body keypoint detection (133 COCO-
 
 ### Parametric Body, Hand and Face Models — SMPL-X, MANO, FLAME
 
-The body, hand and face extractors fit these parametric models; you must obtain the model files yourself from their authors (see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).
+The body, hand and face extractors fit these parametric models; you must obtain the model files yourself from their authors (see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)). Model pages: [SMPL-X](https://smpl-x.is.tue.mpg.de/), [MANO](https://mano.is.tue.mpg.de/), [FLAME](https://flame.is.tue.mpg.de). Original code: [vchoutas/smplx](https://github.com/vchoutas/smplx), [soubhiksanyal/FLAME_PyTorch](https://github.com/soubhiksanyal/FLAME_PyTorch).
 
 ```bibtex
 @inproceedings{SMPL-X:2019,
@@ -649,7 +649,7 @@ The body, hand and face extractors fit these parametric models; you must obtain 
 
 ### Face Refinement — [Qian et al., CVPR 2024](https://arxiv.org/abs/2312.02069)
 
-GaussianAvatars' teeth model is used to refine the face mesh produced by the face extractor.
+GaussianAvatars' teeth model is used to refine the face mesh produced by the face extractor. Original code: [ShenhanQian/GaussianAvatars](https://github.com/ShenhanQian/GaussianAvatars). The eyelid blendshapes come from Pixel3DMM ([SimonGiebenhain/pixel3dmm](https://github.com/SimonGiebenhain/pixel3dmm)).
 
 ```bibtex
 @InProceedings{Qian_2024_CVPR,
@@ -663,7 +663,7 @@ GaussianAvatars' teeth model is used to refine the face mesh produced by the fac
 
 ### Depth Estimation — [Chen et al., 2025](https://arxiv.org/abs/2501.12375)
 
-Video Depth Anything provides temporally consistent monocular depth estimation. It builds on Depth Anything V2 and uses a motion module adapted from AnimateDiff.
+Video Depth Anything provides temporally consistent monocular depth estimation. It builds on Depth Anything V2 and uses a motion module adapted from AnimateDiff. Original code: [DepthAnything/Video-Depth-Anything](https://github.com/DepthAnything/Video-Depth-Anything), [DepthAnything/Depth-Anything-V2](https://github.com/DepthAnything/Depth-Anything-V2), [guoyww/AnimateDiff](https://github.com/guoyww/AnimateDiff).
 
 ```bibtex
 @misc{chen2025videodepthanything,
@@ -691,7 +691,7 @@ Video Depth Anything provides temporally consistent monocular depth estimation. 
 
 ### Vision Backbones — Hiera, MAE, SlowFast
 
-The gloss-spotting backbones build on these architectures.
+The gloss-spotting backbones build on these architectures. Original code: [facebookresearch/hiera](https://github.com/facebookresearch/hiera), [facebookresearch/mae](https://github.com/facebookresearch/mae), [facebookresearch/SlowFast](https://github.com/facebookresearch/SlowFast).
 
 ```bibtex
 @inproceedings{ryali2023hiera,
@@ -732,7 +732,7 @@ SignMatch matches dictionary signs to continuous sign language video. It is bund
 
 ### Index Detection — [Jiang et al., CVPRW 2021](https://arxiv.org/abs/2103.08833)
 
-The Index Proposal Network (IPN) uses an SL-GCN encoder over body and hand keypoints. IPN itself was developed within our research group and has no separate paper.
+The Index Proposal Network (IPN) uses an SL-GCN encoder over body and hand keypoints (original code: [jackyjsy/CVPR21Chal-SLR](https://github.com/jackyjsy/CVPR21Chal-SLR)). IPN itself was developed within our research group and has no separate paper.
 
 ```bibtex
 @inproceedings{jiang2021skeleton,
@@ -746,7 +746,7 @@ The Index Proposal Network (IPN) uses an SL-GCN encoder over body and hand keypo
 
 ### Face and Person Detection — MediaPipe, Ultralytics YOLO
 
-MediaPipe is used for face detection in the TEASER extractor. Ultralytics YOLO provides the person and hand detectors for NLF and WiLoR; it is AGPL-3.0 and is installed separately.
+MediaPipe is used for face detection in the TEASER extractor. Ultralytics YOLO provides the person and hand detectors for NLF and WiLoR; it is AGPL-3.0 and is installed separately. Original code: [google-ai-edge/mediapipe](https://github.com/google-ai-edge/mediapipe), [ultralytics/ultralytics](https://github.com/ultralytics/ultralytics).
 
 ```bibtex
 @article{lugaresi2019mediapipe,
@@ -768,7 +768,7 @@ MediaPipe is used for face detection in the TEASER extractor. Ultralytics YOLO p
 
 ### Other Bundled Code — DWPose, ExPose, GUAVA, PyTorch3D
 
-DWPose is the basis of the whole-body pose annotator, ExPose and smplx supply the SMPL-X code in `ehm_deps/`, the EHM assembler is adapted from EHM-Tracker and GUAVA, and the rotation conversions come from PyTorch3D.
+DWPose is the basis of the whole-body pose annotator, ExPose and smplx supply the SMPL-X code in `ehm_deps/`, the EHM assembler is adapted from EHM-Tracker and GUAVA, and the rotation conversions come from PyTorch3D. Original code: [IDEA-Research/DWPose](https://github.com/IDEA-Research/DWPose), [lllyasviel/ControlNet](https://github.com/lllyasviel/ControlNet) (annotator), [vchoutas/expose](https://github.com/vchoutas/expose), [Pixel-Talk/GUAVA](https://github.com/Pixel-Talk/GUAVA), [Pixel-Talk/EHM-Tracker](https://github.com/Pixel-Talk/EHM-Tracker), [facebookresearch/pytorch3d](https://github.com/facebookresearch/pytorch3d).
 
 ```bibtex
 @inproceedings{yang2023dwpose,

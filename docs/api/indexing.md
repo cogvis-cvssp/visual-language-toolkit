@@ -135,7 +135,7 @@ VLT weights hub, same as the other backends:
 Install the extra dependencies with:
 
 ```bash
-pip install "visual-language-toolkit[indexing]==1.0.0b1"
+pip install "visual-language-toolkit[indexing]"
 ```
 
 The `ipn` backend needs **torch >= 2.9**: its forward pass disables TF32 with

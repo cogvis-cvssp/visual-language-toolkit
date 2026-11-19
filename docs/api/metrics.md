@@ -18,13 +18,13 @@ Metrics are split into install groups to keep the base lightweight:
 
 ```bash
 # Lightweight text metrics (sacrebleu, rouge-score) — no model downloads
-pip install "visual-language-toolkit[metrics]==1.0.0b1"
+pip install "visual-language-toolkit[metrics]"
 
 # Neural metrics (BLEURT, BERTScore) — requires model downloads (~400MB+)
-pip install "visual-language-toolkit[metrics-neural]==1.0.0b1"
+pip install "visual-language-toolkit[metrics-neural]"
 
 # Video quality metrics (SSIM, PSNR, FID) — scikit-image + pytorch-fid
-pip install "visual-language-toolkit[metrics-video]==1.0.0b1"
+pip install "visual-language-toolkit[metrics-video]"
 ```
 
 Production **pose** metrics (MPJPE, PA-MPJPE, PCK, DTW-MJE, APE, FGD) require only

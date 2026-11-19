@@ -121,7 +121,7 @@ FLAME 3D face parameters (jaw, expression, shape, eyelid, head pose). Output
     `get_extractor()`, and the `vlt extract` CLI. Import directly with
     `from vlt.extraction.rtmpose import RTMPoseExtractor`. Requires
     `onnxruntime` (CPU) or `onnxruntime-gpu` (CUDA) — install via
-    `pip install "visual-language-toolkit[rtmpose]==1.0.0b1"`.
+    `pip install "visual-language-toolkit[rtmpose]"`.
 
 133 COCO-WholeBody keypoints (17 body + 6 foot + 68 face + 42 hand) per person
 with optional multi-person tracking. Primary-signer output is `(T, 133, 3)`.
@@ -167,7 +167,7 @@ Read with `load_detections`: returns a `DetectionSequence` where
 takes the H5 outputs of WiLoR, NLF, TEASER, and RTMPose and runs a
 multi-frame SMPL-X body-model optimisation that fuses all four modalities into
 a single temporally-smooth 3D body reconstruction. Install via
-`pip install "visual-language-toolkit[smplfx]==1.0.0b1"`.
+`pip install "visual-language-toolkit[smplfx]"`.
 
 !!! note "Requires SMPL-X model files"
     `SMPLFXFitter` needs `SMPLX_FEMALE.npz` from

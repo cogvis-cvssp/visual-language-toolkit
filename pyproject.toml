@@ -1,6 +1,6 @@
 [project]
 name = "visual-language-toolkit"
-version = "1.0.0b1"
+version = "1.0.0"
 description = "Visual Language Toolkit for sign language research"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -190,7 +190,7 @@ docs = [
 # All pip-installable optional deps (except dev/docs).
 # NOTE: rtmpose and smplfx are intentionally OMITTED here because they require a
 # special mim-based install (`mim install mmcv mmdet`) that pip cannot resolve.
-# Install those backends separately, e.g. `pip install "visual-language-toolkit[rtmpose]==1.0.0b1"` then
+# Install those backends separately, e.g. `pip install "visual-language-toolkit[rtmpose]"` then
 # `mim install mmcv mmdet mmpose`.
 all = ["visual-language-toolkit[mediapipe,torch,metrics,metrics-neural,metrics-video,analysis,signmatch,validation,tables,vis,mesh-viz,teaser,wilor,nlf,indexing]"]
 

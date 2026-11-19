@@ -19,7 +19,7 @@ Dictionary (.npz files, one per gloss) ─────────────�
 ## Prerequisites
 
 ```bash
-pip install "visual-language-toolkit[all]==1.0.0b1"
+pip install "visual-language-toolkit[all]"
 ```
 
 You need:
