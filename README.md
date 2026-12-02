@@ -254,10 +254,26 @@ for details.
 
 ---
 
+## Matching Signs to a Dictionary
+
+Three models match signing to a dictionary of known signs. **Lookup** ranks the glosses closest to
+one isolated clip; **spotting** does it for every segment of a continuous recording.
+
+| | SignRep | SignMatch | SignSeek |
+|---|---|---|---|
+| Input | RGB video | RGB video | RTMPose keypoints (H5) |
+| Spotting (segments from `vlt segment`) | `vlt spot` | `vlt spot --spotter signmatch` | `vlt retrieve --segments` |
+| Lookup of an isolated clip | Python only | `SignMatcher.lookup` | `vlt retrieve` |
+
+`vlt spot` reads video and `vlt retrieve` reads pose files; each points you to the other if given the
+wrong kind of input. See [Matching Signs to a Dictionary](https://visual-language-toolkit.readthedocs.io/en/latest/concepts/sign-matching/).
+
+---
+
 ## Sign Retrieval (SignSeek)
 
 Embed an isolated sign clip of 2D RTMPose whole-body keypoints into a 128-d vector with
-[SignSeek](https://github.com/sobhanasasi/SignSeek) and look it up in a dictionary of
+[SignSeek](https://github.com/elsobhano/SignSeek) and look it up in a dictionary of
 embedded clips: a gloss scores its best-matching clip (cosine similarity).
 
 ```bash
@@ -266,6 +282,15 @@ vlt extract rtmpose clip.mp4 -o clip_rtmpose.h5 --kpt-thr 0.3
 
 # Top-5 glosses per query clip; --store saves the dictionary embeddings for reuse
 vlt retrieve clip_rtmpose.h5 -D dictionary/ --store dict_embeddings.h5 -k 5 -o results.json
+```
+
+To gloss each segment of a continuous video, segment it and pass the segments (this needs WiLoR for
+the boundaries and RTMPose for SignSeek):
+
+```bash
+vlt segment video.mp4 -f json -o video_segments.json
+vlt extract rtmpose video.mp4 -o video_rtmpose.h5 --kpt-thr 0.3
+vlt retrieve video_rtmpose.h5 -D dictionary/ -s video_segments.json --eaf-out video.eaf
 ```
 
 ```python
@@ -435,7 +460,7 @@ vlt index body.h5 hands.h5 -s segments.json -l bsl -o index.json
 # Sign retrieval: top glosses for isolated sign clips (SignSeek)
 vlt retrieve clip_rtmpose.h5 -D dictionary/ -k 5
 
-# Gloss spotting
+# Gloss spotting in video (SignRep or SignMatch); for poses use `vlt retrieve --segments`
 vlt spot video.mp4 --segments segments.json --dictionary dict/
 
 # Evaluation
@@ -848,10 +873,6 @@ DWPose is the basis of the whole-body pose annotator, ExPose and smplx supply th
   year={2020}
 }
 ```
-
-### SMPL-FX and SMPL optim
-
-The SMPL-FX body model (SMPL-X with the full FLAME head) is by Alexandre Symeonidis-Herzig. The mouth interior, neck anchor, linear neck and the 6D and per-call regressor inputs come from Maxim Ivashechkin's SMPL optim. Neither has a separate paper.
 
 ### Sample Data — [Duarte et al., CVPR 2021](https://how2sign.github.io/)
 

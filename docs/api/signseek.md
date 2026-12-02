@@ -5,7 +5,7 @@ Embed an **isolated sign clip** of 2D pose and look it up in a dictionary.
 ## Overview
 
 The `vlt.embedding.signseek` package integrates
-[SignSeek](https://github.com/sobhanasasi/SignSeek):
+[SignSeek](https://github.com/elsobhano/SignSeek):
 a pose encoder that turns one sign clip of **RTMPose COCO-WholeBody-133**
 keypoints (x, y, confidence) into a **128-d** vector. Vectors are L2-normalised,
 so retrieval is cosine similarity against a dictionary of embedded clips; a

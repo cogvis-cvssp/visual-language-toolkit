@@ -159,6 +159,16 @@ def retrieve(
     if segments_json is None and (eaf_out or video_key or segments_person is not None):
         raise click.UsageError("--eaf-out, --video-key and --segments-person need --segments.")
 
+    from vlt.embedding.spotting_core import VIDEO_EXTENSIONS
+
+    for p in map(Path, (*queries, *dictionaries)):
+        if p.is_file() and p.suffix.lower() in VIDEO_EXTENSIONS:
+            raise click.UsageError(
+                f"{p.name} is a video, but SignSeek reads RTMPose pose files. Run "
+                f"`vlt extract rtmpose {p.name} -o {p.stem}_rtmpose.h5 --kpt-thr 0.3` first, "
+                "or use `vlt spot` to match RGB video with SignRep or SignMatch."
+            )
+
     try:
         from vlt.embedding.signseek.retrieval import (
             build_dictionary,

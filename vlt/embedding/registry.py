@@ -195,8 +195,9 @@ def get_spotter(
         raise TypeError(
             f"Spotter {name!r} needs a video embedder (a BaseVideoEmbedder such as "
             f"'signrep'), but {embedder if isinstance(embedder, str) else type(embedder).__name__!r} "
-            "embeds pose clips rather than video. Use it directly (embed_poses / embed_h5) "
-            "or through `vlt retrieve`."
+            "embeds pose clips rather than video. Use it directly (embed_poses / embed_h5), "
+            "or spot per segment with `vlt retrieve POSES.h5 -D DICT --segments SEGMENTS.json` "
+            "(Python: SignRetriever.gloss_segments)."
         )
 
     spotter_cls = get_spotter_class(name)

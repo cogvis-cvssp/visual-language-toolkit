@@ -1,4 +1,4 @@
-# Ported from SignSeek (https://github.com/sobhanasasi/SignSeek, commit e5b5151):
+# Ported from SignSeek (https://github.com/elsobhano/SignSeek, commit e5b5151):
 # utils/retrieval.py (evaluate_retrieval).
 """Dictionary-retrieval metrics (ASL-Citizen protocol).
 

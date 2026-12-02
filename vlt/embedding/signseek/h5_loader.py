@@ -1,4 +1,4 @@
-# Adapted from SignSeek (https://github.com/sobhanasasi/SignSeek, commit e5b5151):
+# Adapted from SignSeek (https://github.com/elsobhano/SignSeek, commit e5b5151):
 # the per-clip H5 layout read by datasets.py (read_compressed_kp_with_index).
 """Read RTMPose-133 pose clips from H5 files for SignSeek.
 

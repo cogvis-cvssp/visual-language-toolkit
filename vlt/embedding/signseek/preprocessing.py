@@ -1,4 +1,4 @@
-# Ported from SignSeek (https://github.com/sobhanasasi/SignSeek, commit e5b5151):
+# Ported from SignSeek (https://github.com/elsobhano/SignSeek, commit e5b5151):
 # datasets.py (load_part_kp, crop_scale, get_face_indices) and
 # run_dir_retrieval.py (_load_part_kp, _crop_scale).
 """SignSeek pose preprocessing: RTMPose COCO-WholeBody-133 keypoints of one clip

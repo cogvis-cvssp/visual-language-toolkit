@@ -218,6 +218,9 @@ and the closest **glosses** are returned (a gloss scores its best-matching clip)
 With `--segments`, gloss each segment of a continuous video instead.
 Needs `pip install "visual-language-toolkit[signseek]"` and the SignSeek weights
 (`VLT_SIGNSEEK_DIR`; see the [SignSeek reference](signseek.md#weights)).
+Queries are pose files: a video is rejected with a pointer to `vlt extract rtmpose`
+(or to [`vlt spot`](#spot) for SignRep and SignMatch). See
+[Matching Signs to a Dictionary](../concepts/sign-matching.md).
 
 ```bash
 vlt retrieve query.h5 -D dictionary/ -k 5
@@ -276,7 +279,12 @@ Segments that cannot be glossed are listed under `skipped` with a reason.
 ## spot
 
 Match detected segments to a dictionary of known signs using SignRep or
-SignMatch embeddings.
+SignMatch embeddings. The input is RGB video. For RTMPose files (SignSeek), use
+[`vlt retrieve --segments`](#retrieve) instead; `vlt spot` rejects an `.h5` input
+and points you there. See [Matching Signs to a Dictionary](../concepts/sign-matching.md).
+
+Segments from `vlt segment --start` are shifted by the `start_frame_offset` recorded
+in the file, so they line up with the whole video.
 
 ```bash
 vlt spot video.mp4 \

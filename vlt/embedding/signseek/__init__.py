@@ -1,6 +1,6 @@
 """SignSeek: embed an isolated sign clip of 2D RTMPose whole-body keypoints.
 
-Ported from `SignSeek <https://github.com/sobhanasasi/SignSeek>`_. A clip of RTMPose
+Ported from `SignSeek <https://github.com/elsobhano/SignSeek>`_. A clip of RTMPose
 COCO-WholeBody-133 keypoints (x, y, confidence) becomes a 128-d vector; L2-normalised vectors are compared by cosine similarity.
 
 Example:

@@ -1,4 +1,4 @@
-# Ported from SignSeek (https://github.com/sobhanasasi/SignSeek, commit e5b5151):
+# Ported from SignSeek (https://github.com/elsobhano/SignSeek, commit e5b5151):
 # models/agcn/model.py (PoseBackbone and its modules) and models/net/encoder.py
 # (build_encoder, the projection-head wrap of ``fc``).
 """SignSeek pose encoder: articulator-wise adaptive-graph-conv + Conformer.

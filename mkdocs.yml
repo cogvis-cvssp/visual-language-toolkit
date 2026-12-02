@@ -66,6 +66,7 @@ nav:
     - Configuration: getting-started/configuration.md
   - Concepts:
     - Core Data Types: concepts/data-types.md
+    - Matching Signs to a Dictionary: concepts/sign-matching.md
     - Runners & the Model Lifecycle: concepts/runners.md
   - Tutorials:
     - End-to-End Pipeline: tutorials/full_pipeline.md

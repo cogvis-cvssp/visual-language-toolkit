@@ -139,6 +139,9 @@ def test_get_spotter_rejects_pose_embedder_before_loading_anything():
     with pytest.raises(TypeError, match="embeds pose clips"):
         get_spotter("signrep", embedder="signseek")
 
+    with pytest.raises(TypeError, match="vlt retrieve"):
+        get_spotter("signseek")
+
 
 # ---------------------------------------------------------------------------
 # Preprocessing
@@ -1283,6 +1286,29 @@ def test_retrieve_warns_about_high_kpt_thr_files(fake_embedder, dict_dir, tmp_pa
     result, err = _invoke(q, "-D", dict_dir)
     assert result.exit_code == 0
     assert "kpt_thr above 0.3" in err and "--kpt-thr 0.3" in err
+
+
+def test_retrieve_rejects_a_video_query_with_a_pointer(fake_embedder, dict_dir, tmp_path):
+    video = tmp_path / "clip.mp4"
+    video.write_bytes(b"not really a video")
+    result, _ = _invoke(video, "-D", dict_dir)
+    assert result.exit_code != 0
+    assert "reads RTMPose pose files" in result.output and "vlt extract rtmpose" in result.output
+    assert "vlt spot" in result.output and "Traceback" not in result.output
+
+
+def test_spot_rejects_a_pose_file_with_a_pointer(tmp_path):
+    from vlt.cli.main import main
+
+    poses = tmp_path / "video_rtmpose.h5"
+    write_rtmpose_h5(poses, T=8)
+    segments = tmp_path / "segments.json"
+    segments.write_text("[]")
+    dictionary = tmp_path / "dict"
+    dictionary.mkdir()
+    raw = CliRunner().invoke(main, ["spot", str(poses), "-s", str(segments), "-D", str(dictionary)])
+    assert raw.exit_code != 0
+    assert "reads RGB video" in raw.output and "vlt retrieve" in raw.output
 
 
 def test_retrieve_duplicate_dictionary_stems_is_a_clean_error(fake_embedder, tmp_path, queries):
