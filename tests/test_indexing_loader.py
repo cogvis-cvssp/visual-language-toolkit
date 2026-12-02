@@ -412,7 +412,7 @@ class TestIndexCLI:
 
         result = self._run(nlf, wilor, "-s", seg_json, "-l", "bsl", "--person-id", 7)
         assert result.exit_code != 0
-        assert "--person-id 7 not found" in result.output
+        assert "Person id 7 not found" in result.output
 
     def test_segment_without_body_is_skipped(self, tmp_path, fake_detector):
         nlf = tmp_path / "v_nlf.h5"

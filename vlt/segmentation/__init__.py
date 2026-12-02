@@ -25,6 +25,7 @@ from vlt.segmentation.registry import (
     list_segmenters,
     register_segmenter,
 )
+from vlt.segmentation.segments_json import VideoSegments, read_segments_json
 
 
 def __getattr__(name):
@@ -86,6 +87,8 @@ __all__ = [
     # Model-agnostic downstream layer
     "OutputFormat",
     "save_predictions",
+    "read_segments_json",
+    "VideoSegments",
     "label_fixes",
     "extract_segments",
     "merge_begin_tags",

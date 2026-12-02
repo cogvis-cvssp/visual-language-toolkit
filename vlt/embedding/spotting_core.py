@@ -19,6 +19,7 @@ from typing import TYPE_CHECKING, Any
 import numpy as np
 
 from vlt.exceptions import FormatError
+from vlt.segmentation.segments_json import _frame_offset
 
 if TYPE_CHECKING:  # pragma: no cover - typing only
     import torch
@@ -313,8 +314,18 @@ def load_segments(json_path):
                     f"Unsupported segments JSON shape for video {video_id!r}: "
                     f"expected list or dict with 'segments' key, got {type(entry).__name__}"
                 )
+            # Frames count from the first segmented frame; ``vlt segment --start``
+            # records where that was, so shift them into the whole video.
+            offset = (
+                _frame_offset(entry, segs, float(entry["fps"]) if entry.get("fps") else None)
+                if isinstance(entry, dict)
+                else 0
+            )
             for i, seg in enumerate(segs):
                 seg = {**seg, "original_video_id": video_id, "segment_id": seg.get("segment_id", i)}
+                if offset:
+                    seg["start_frame"] = int(seg["start_frame"]) + offset
+                    seg["end_frame"] = int(seg["end_frame"]) + offset
                 video_segments[video_id].append(seg)
     else:
         raise FormatError(f"Unsupported segments JSON root type: {type(raw).__name__}")

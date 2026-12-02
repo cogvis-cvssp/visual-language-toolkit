@@ -2,9 +2,9 @@ name: Test
 
 on:
   push:
-    branches: [main, master]
+    branches: [main, master, develop]
   pull_request:
-    branches: [main, master]
+    branches: [main, master, develop]
   # Allow other workflows (e.g. publish.yml) to reuse this suite as a gate.
   workflow_call:
 

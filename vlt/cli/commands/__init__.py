@@ -21,6 +21,7 @@ from vlt.cli.commands.index import index
 from vlt.cli.commands.inspect import convert, formats, info
 from vlt.cli.commands.nms import nms
 from vlt.cli.commands.pipeline import pipeline
+from vlt.cli.commands.retrieve import retrieve
 from vlt.cli.commands.segment import segment, spot
 from vlt.cli.commands.smplfx import smplfx
 from vlt.cli.commands.weights import download_weights
@@ -40,6 +41,7 @@ __all__ = [
     "info",
     "nms",
     "pipeline",
+    "retrieve",
     "segment",
     "smplfx",
     "spot",

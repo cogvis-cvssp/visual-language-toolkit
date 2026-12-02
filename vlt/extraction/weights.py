@@ -59,6 +59,10 @@ ENV_OVERRIDES = {
     # have no per-file overrides: a model is a config.json + model.safetensors
     # pair, resolved together by vlt.indexing.base.resolve_index_weights_dir.
     "ipn": "VLT_IPN_DIR",
+    # SignSeek: same pseudo-key pattern. VLT_SIGNSEEK_DIR is the folder holding
+    # config.json + model.safetensors; no per-file overrides (see
+    # vlt.embedding.signseek.weights.resolve_signseek_weights_dir).
+    "signseek": "VLT_SIGNSEEK_DIR",
     "flame_model": "VLT_FLAME_MODEL",
     "flame_centroids": "VLT_FLAME_CENTROIDS",
     "flame_indices": "VLT_FLAME_INDICES",
@@ -112,6 +116,11 @@ WEIGHT_PATHS_RELATIVE = {
     "ipn_b_weights": "ipn/ipn-b/model.safetensors",
     "ipn_m_config": "ipn/ipn-m/config.json",
     "ipn_m_weights": "ipn/ipn-m/model.safetensors",
+    # SignSeek pose embedder — one config.json + model.safetensors pair.
+    # vlt.embedding.signseek.weights.resolve_signseek_weights_dir resolves the
+    # *folder* (the parent of the config file).
+    "signseek_config": "signseek/signseek-agcn-rtm/config.json",
+    "signseek_weights": "signseek/signseek-agcn-rtm/model.safetensors",
     # EHM asset directories (directories, not files — resolved from env or cache)
     "smplx_assets_dir": "body_models/smplx",
     "flame_assets_dir": "body_models/flame",
@@ -264,6 +273,8 @@ WEIGHT_DESCRIPTIONS = {
     "ipn_b_weights": "Index Proposal Network weights (B model, BSL)",
     "ipn_m_config": "Index Proposal Network config (M model, DGS)",
     "ipn_m_weights": "Index Proposal Network weights (M model, DGS)",
+    "signseek_config": "SignSeek pose embedder config",
+    "signseek_weights": "SignSeek pose embedder weights",
     "flame_model": "FLAME 2020 generic face model (pickle)",
     "flame_centroids": "K-means centroids for expression classification (20 clusters)",
     "flame_indices": "Indices of interest (lower-face vertices) for classification",

@@ -3,8 +3,10 @@ Sign language video embedding and gloss spotting.
 
 Two registry-driven extension points (mirroring pose extraction):
 
-* **Embedders** turn video into vectors — ``BaseVideoEmbedder`` + ``register_embedder``;
-  the reference backend is ``"signrep"`` (``SignRepVideoEmbedder``).
+* **Embedders** turn video (``BaseVideoEmbedder``) or RTMPose pose clips
+  (``BasePoseEmbedder``) into vectors, via ``register_embedder``; the reference
+  backends are ``"signrep"`` (``SignRepVideoEmbedder``) and ``"signseek"``
+  (``SignSeekEmbedder``).
 * **Spotters** match segments against a dictionary — ``BaseSpotter`` +
   ``register_spotter``; the reference backend is ``"signrep"`` (``SignRepSpotter``).
 
@@ -19,10 +21,18 @@ Example:
 
     embedder = get_embedder("signrep")
     vec = embedder.embed_video("clip.mp4")           # duck-typed; drives SimilaritySearch
+
+    pose_embedder = get_embedder("signseek")         # RTMPose poses, not video
+    vec = pose_embedder.embed_poses(keypoints)       # (T, 133, 3) x, y, conf -> (128,)
 """
 
 # Torch-free eager imports (base + registry + signrep config do not import torch).
-from vlt.embedding.base import BaseSpotter, BaseVideoEmbedder, SpotterConfig
+from vlt.embedding.base import (
+    BasePoseEmbedder,
+    BaseSpotter,
+    BaseVideoEmbedder,
+    SpotterConfig,
+)
 from vlt.embedding.registry import (
     EMBEDDERS,
     SPOTTERS,
@@ -43,6 +53,7 @@ from vlt.embedding.signrep import SignRepConfig
 __all__ = [
     # Base classes + registries
     "BaseVideoEmbedder",
+    "BasePoseEmbedder",
     "BaseSpotter",
     "SpotterConfig",
     "register_embedder",
@@ -66,6 +77,8 @@ __all__ = [
     "SignMatchVideoEmbedder",
     "SignMatchSpotter",
     "SignMatcher",
+    "SignSeekEmbedder",
+    "SignSeekEmbedderConfig",
     # Spotting primitives (lazy)
     "DictionaryResult",
     "ContinuousResult",
@@ -99,6 +112,10 @@ def __getattr__(name):
         import vlt.embedding.signmatch as signmatch
 
         return getattr(signmatch, name)
+    if name in ("SignSeekEmbedder", "SignSeekEmbedderConfig"):
+        from vlt.embedding.signseek.embedder import SignSeekEmbedder, SignSeekEmbedderConfig
+
+        return locals()[name]
 
     if name in (
         "POOLING_METHODS",

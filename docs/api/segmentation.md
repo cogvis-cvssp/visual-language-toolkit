@@ -87,5 +87,14 @@ Convert frame-level BIO predictions into clean segments.
         - OutputFormat
         - save_predictions
 
+Read a JSON written by `vlt segment -f json` back in, for example to gloss the segments
+with [SignSeek](signseek.md):
+
+::: vlt.segmentation.segments_json
+    options:
+      members:
+        - read_segments_json
+        - VideoSegments
+
 See the [Segmentation Tutorial](../tutorials/segmentation.md) for an end-to-end
 walkthrough.

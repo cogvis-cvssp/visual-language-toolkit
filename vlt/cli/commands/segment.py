@@ -326,6 +326,11 @@ def spot(video, segments, dictionary, output, top_k, stride, pooling, spotter, e
     from vlt.embedding import get_spotter
 
     video_path = Path(video)
+    if video_path.suffix.lower() in {".h5", ".hdf5"}:
+        raise click.UsageError(
+            f"{video_path.name} is an H5 file, but `vlt spot` reads RGB video. For pose "
+            "files (SignSeek), use `vlt retrieve POSES.h5 -D DICT --segments SEGMENTS.json`."
+        )
     if output is None:
         output = str(video_path.with_name(f"{video_path.stem}_spotted.eaf"))
 

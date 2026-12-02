@@ -254,6 +254,61 @@ for details.
 
 ---
 
+## Matching Signs to a Dictionary
+
+Three models match signing to a dictionary of known signs. **Lookup** ranks the glosses closest to
+one isolated clip; **spotting** does it for every segment of a continuous recording.
+
+| | SignRep | SignMatch | SignSeek |
+|---|---|---|---|
+| Input | RGB video | RGB video | RTMPose keypoints (H5) |
+| Spotting (segments from `vlt segment`) | `vlt spot` | `vlt spot --spotter signmatch` | `vlt retrieve --segments` |
+| Lookup of an isolated clip | Python only | `SignMatcher.lookup` | `vlt retrieve` |
+
+`vlt spot` reads video and `vlt retrieve` reads pose files; each points you to the other if given the
+wrong kind of input. See [Matching Signs to a Dictionary](https://visual-language-toolkit.readthedocs.io/en/latest/concepts/sign-matching/).
+
+---
+
+## Sign Retrieval (SignSeek)
+
+Embed an isolated sign clip of 2D RTMPose whole-body keypoints into a 128-d vector with
+[SignSeek](https://github.com/elsobhano/SignSeek) and look it up in a dictionary of
+embedded clips: a gloss scores its best-matching clip (cosine similarity).
+
+```bash
+# SignSeek expects RTMPose poses extracted with its own 0.3 confidence threshold
+vlt extract rtmpose clip.mp4 -o clip_rtmpose.h5 --kpt-thr 0.3
+
+# Top-5 glosses per query clip; --store saves the dictionary embeddings for reuse
+vlt retrieve clip_rtmpose.h5 -D dictionary/ --store dict_embeddings.h5 -k 5 -o results.json
+```
+
+To gloss each segment of a continuous video, segment it and pass the segments (this needs WiLoR for
+the boundaries and RTMPose for SignSeek):
+
+```bash
+vlt segment video.mp4 -f json -o video_segments.json
+vlt extract rtmpose video.mp4 -o video_rtmpose.h5 --kpt-thr 0.3
+vlt retrieve video_rtmpose.h5 -D dictionary/ -s video_segments.json --eaf-out video.eaf
+```
+
+```python
+from vlt.embedding import get_embedder
+
+embedder = get_embedder("signseek")    # cached; loads the model once
+vec = embedder.embed_poses(keypoints)   # (T, 133, 3) x, y, confidence -> (128,), unit length
+```
+
+Notes: `get_embedder("signseek", dtype="bf16")` (or `vlt retrieve --dtype bf16`) runs the model
+in bf16 as SignSeek's own evaluation does (default fp32); clips are embedded one at a time (batches only group clips of equal length, since
+padding changes SignSeek embeddings); clips over 256 frames are subsampled deterministically
+(the original samples randomly). Install with `pip install "visual-language-toolkit[signseek]"`. Weights come from the HF Hub cache, or
+from a folder made with `scripts/convert_signseek_checkpoint.py` and set as `VLT_SIGNSEEK_DIR`. See the
+[SignSeek API reference](https://visual-language-toolkit.readthedocs.io/en/latest/api/signseek/).
+
+---
+
 ## Gloss Spotting
 
 Match detected segments to a dictionary of known signs using SignRep embeddings (768-dim ViT features).
@@ -402,7 +457,10 @@ vlt nms face.h5 -o nms_output/
 # Index (pointing) vs lexical classification
 vlt index body.h5 hands.h5 -s segments.json -l bsl -o index.json
 
-# Gloss spotting
+# Sign retrieval: top glosses for isolated sign clips (SignSeek)
+vlt retrieve clip_rtmpose.h5 -D dictionary/ -k 5
+
+# Gloss spotting in video (SignRep or SignMatch); for poses use `vlt retrieve --segments`
 vlt spot video.mp4 --segments segments.json --dictionary dict/
 
 # Evaluation
@@ -448,6 +506,7 @@ All weights auto-download from [HuggingFace Hub](https://huggingface.co/cogvis-c
 | SignRep (embedding) | ~350 MB | HF Hub (auto) | `VLT_SIGNREP_CHECKPOINT` |
 | Segmenter | ~180 MB | HF Hub (auto) | `VLT_SEGMENTOR_V2_CHECKPOINT` |
 | IPN (index detection, B + M models) | ~60 MB | HF Hub (auto) | `VLT_IPN_DIR` |
+| SignSeek (sign retrieval) | ~40 MB | HF Hub (auto) | `VLT_SIGNSEEK_DIR` |
 | **MANO** (hand model) | ~6 MB | [mano.is.tue.mpg.de](https://mano.is.tue.mpg.de) ⚠️ | `VLT_MANO_DIR` |
 | **SMPL-X** (body model, NLF) | ~300 MB | [smpl-x.is.tue.mpg.de](https://smpl-x.is.tue.mpg.de) ⚠️ | `VLT_SMPLX_MODEL` |
 | **FLAME** (face model, TEASER) | ~150 MB | [flame.is.tue.mpg.de](https://flame.is.tue.mpg.de) ⚠️ | `VLT_FLAME_ASSETS_DIR` |
@@ -544,6 +603,19 @@ The sign segmenter uses the Hands-On model for temporal sign boundary detection 
   pages={1--5},
   year={2025},
   organization={IEEE}
+}
+```
+
+### Sign Retrieval — [Asasi et al., WACV 2027](https://arxiv.org/abs/2609.03695)
+
+SignSeek provides the pose-based sign representations used for dictionary retrieval (`vlt retrieve`).
+
+```bibtex
+@inproceedings{asasi2027signseek,
+  title={SignSeek: Learning Transferable Representations for Sign Dictionary Retrieval},
+  author={Asasi, Sobhan and Sincan, Ozge Mercanoglu and Bowden, Richard},
+  booktitle={Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)},
+  year={2027}
 }
 ```
 
@@ -801,10 +873,6 @@ DWPose is the basis of the whole-body pose annotator, ExPose and smplx supply th
   year={2020}
 }
 ```
-
-### SMPL-FX and SMPL optim
-
-The SMPL-FX body model (SMPL-X with the full FLAME head) is by Alexandre Symeonidis-Herzig. The mouth interior, neck anchor, linear neck and the 6D and per-call regressor inputs come from Maxim Ivashechkin's SMPL optim. Neither has a separate paper.
 
 ### Sample Data — [Duarte et al., CVPR 2021](https://how2sign.github.io/)
 

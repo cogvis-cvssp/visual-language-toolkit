@@ -40,6 +40,7 @@ from vlt.cli.commands import (
     info,
     nms,
     pipeline,
+    retrieve,
     segment,
     smplfx,
     spot,
@@ -120,6 +121,7 @@ main.add_command(nms)
 main.add_command(smplfx)
 main.add_command(pipeline)
 main.add_command(download_weights)
+main.add_command(retrieve)
 
 
 if __name__ == "__main__":

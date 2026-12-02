@@ -86,6 +86,50 @@ def test_load_segments_rejects_bad_shapes(tmp_path):
         load_segments(_segments_json(tmp_path, 3))
 
 
+def test_load_segments_applies_start_frame_offset(tmp_path):
+    """`vlt segment --start N` counts frames from N; spotting needs whole-video frames."""
+    path = _segments_json(
+        tmp_path,
+        {
+            "a": {
+                "fps": 25,
+                "start_frame_offset": 100,
+                "segments": [
+                    {"start_frame": 0, "end_frame": 9},
+                    {"start_frame": 20, "end_frame": 29},
+                ],
+            }
+        },
+    )
+    spans = [(s["start_frame"], s["end_frame"]) for s in segments_for_video(path, "a.mp4")]
+    assert spans == [(100, 109), (120, 129)]
+
+
+def test_load_segments_recovers_offset_from_start_sec(tmp_path):
+    """Older files carry only start_sec = (start_frame + offset) / fps."""
+    path = _segments_json(
+        tmp_path,
+        {"a": {"fps": 25, "segments": [{"start_frame": 0, "end_frame": 9, "start_sec": 4.0}]}},
+    )
+    seg = load_segments(path)["a"][0]
+    assert (seg["start_frame"], seg["end_frame"]) == (100, 109)
+
+
+def test_load_segments_without_offset_leaves_frames_alone(tmp_path):
+    path = _segments_json(
+        tmp_path,
+        {
+            "a": {
+                "fps": 25,
+                "start_frame_offset": 0,
+                "segments": [{"start_frame": 3, "end_frame": 7}],
+            }
+        },
+    )
+    seg = load_segments(path)["a"][0]
+    assert (seg["start_frame"], seg["end_frame"]) == (3, 7)
+
+
 def test_segments_for_video_prefers_matching_stem(tmp_path):
     path = _segments_json(
         tmp_path,

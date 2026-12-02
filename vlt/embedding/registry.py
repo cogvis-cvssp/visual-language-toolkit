@@ -18,7 +18,7 @@ from dataclasses import dataclass, fields
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:  # pragma: no cover - typing only
-    from vlt.embedding.base import BaseSpotter, BaseVideoEmbedder
+    from vlt.embedding.base import BasePoseEmbedder, BaseSpotter, BaseVideoEmbedder
 
 
 # ---------------------------------------------------------------------------
@@ -31,6 +31,7 @@ class EmbedderSpec:
     module: str
     embedder_class: str
     config_class: str
+    pose: bool = False  # embeds pose clips (a BasePoseEmbedder), not video
 
     def resolve(self) -> tuple[type, type]:
         mod = importlib.import_module(self.module)
@@ -40,21 +41,32 @@ class EmbedderSpec:
 EMBEDDERS: dict[str, EmbedderSpec] = {}
 
 
-def register_embedder(name: str, *, module: str, embedder_class: str, config_class: str):
-    """Register an embedder backend lazily (records strings; imports nothing)."""
-    spec = EmbedderSpec(module=module, embedder_class=embedder_class, config_class=config_class)
+def register_embedder(
+    name: str, *, module: str, embedder_class: str, config_class: str, pose: bool = False
+):
+    """Register an embedder backend lazily (records strings; imports nothing).
+
+    ``pose=True`` marks a pose-clip embedder (a ``BasePoseEmbedder``), so ``get_spotter``
+    can reject it without importing the backend (and torch).
+    """
+    spec = EmbedderSpec(
+        module=module, embedder_class=embedder_class, config_class=config_class, pose=pose
+    )
     EMBEDDERS[name] = spec
     return spec
 
 
-def get_embedder_class(name: str) -> tuple[type, type]:
-    """Resolve a name to ``(EmbedderClass, ConfigClass)`` (imports torch)."""
+def _embedder_spec(name: str) -> EmbedderSpec:
     try:
-        spec = EMBEDDERS[name]
+        return EMBEDDERS[name]
     except KeyError:
         available = ", ".join(sorted(EMBEDDERS))
         raise KeyError(f"Unknown embedder backend {name!r}. Available: {available}") from None
-    return spec.resolve()
+
+
+def get_embedder_class(name: str) -> tuple[type, type]:
+    """Resolve a name to ``(EmbedderClass, ConfigClass)`` (imports torch)."""
+    return _embedder_spec(name).resolve()
 
 
 def list_embedders() -> list[str]:
@@ -106,7 +118,7 @@ def list_spotters() -> list[str]:
 # Cached accessors (replace the former get_pipeline singleton)
 # ---------------------------------------------------------------------------
 
-_embedder_cache: dict[tuple, BaseVideoEmbedder] = {}
+_embedder_cache: dict[tuple, BaseVideoEmbedder | BasePoseEmbedder] = {}
 _spotter_cache: dict[tuple, BaseSpotter] = {}
 _embedder_lock = threading.Lock()
 _spotter_lock = threading.Lock()
@@ -121,8 +133,12 @@ def _scalar_kwargs(cfg_cls, device: str, kwargs: dict) -> dict:
 
 def get_embedder(
     name: str = "signrep", *, device: str = "auto", **config_kwargs
-) -> BaseVideoEmbedder:
+) -> BaseVideoEmbedder | BasePoseEmbedder:
     """Get or create a cached, loaded embedder for ``(name, device, config)``.
+
+    ``"signrep"`` is a :class:`~vlt.embedding.base.BaseVideoEmbedder` (RGB video
+    in); ``"signseek"`` is a :class:`~vlt.embedding.base.BasePoseEmbedder`
+    (RTMPose keypoints in).
 
     Construction failures are not cached, so a transient cause can be retried.
     """
@@ -156,9 +172,8 @@ def get_spotter(
     so ``get_spotter("signmatch")`` uses the SignMatch model. A spotter with no
     same-named embedder falls back to ``"signrep"``.
     """
-    from vlt.embedding.base import BaseVideoEmbedder, SpotterConfig
+    from vlt.embedding.base import BasePoseEmbedder, BaseVideoEmbedder, SpotterConfig
 
-    spotter_cls = get_spotter_class(name)
     if embedder is None:
         embedder = name if name in EMBEDDERS else "signrep"
 
@@ -169,6 +184,23 @@ def get_spotter(
     spotter_fields = {f.name for f in fields(SpotterConfig)}
     spotter_kwargs = {k: v for k, v in config_kwargs.items() if k in spotter_fields}
     embedder_kwargs = {k: v for k, v in config_kwargs.items() if k not in spotter_fields}
+
+    # Reject pose embedders up front (before any model is loaded): spotters consume
+    # video windows, which a pose embedder cannot produce.
+    if isinstance(embedder, str):
+        is_pose = _embedder_spec(embedder).pose
+    else:
+        is_pose = isinstance(embedder, BasePoseEmbedder)
+    if is_pose:
+        raise TypeError(
+            f"Spotter {name!r} needs a video embedder (a BaseVideoEmbedder such as "
+            f"'signrep'), but {embedder if isinstance(embedder, str) else type(embedder).__name__!r} "
+            "embeds pose clips rather than video. Use it directly (embed_poses / embed_h5), "
+            "or spot per segment with `vlt retrieve POSES.h5 -D DICT --segments SEGMENTS.json` "
+            "(Python: SignRetriever.gloss_segments)."
+        )
+
+    spotter_cls = get_spotter_class(name)
 
     emb = (
         embedder
@@ -223,6 +255,13 @@ register_embedder(
     module="vlt.embedding.pipeline",
     embedder_class="SignRepVideoEmbedder",
     config_class="SignRepConfig",
+)
+register_embedder(
+    "signseek",
+    module="vlt.embedding.signseek.embedder",
+    embedder_class="SignSeekEmbedder",
+    config_class="SignSeekEmbedderConfig",
+    pose=True,
 )
 register_spotter(
     "signrep",
