@@ -87,3 +87,31 @@ jobs:
             dist/*
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # Announce the release in Discord. Optional: skipped when the
+      # DISCORD_WEBHOOK_URL secret is not set, and a Discord outage never fails
+      # a release that has already been published.
+      - name: Notify Discord
+        if: steps.check_tag.outputs.exists == 'false'
+        continue-on-error: true
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          VERSION: ${{ needs.build.outputs.version }}
+          REPO: ${{ github.repository }}
+        run: |
+          if [ -z "$DISCORD_WEBHOOK_URL" ]; then
+            echo "DISCORD_WEBHOOK_URL is not set; skipping the Discord notice."
+            exit 0
+          fi
+          payload=$(jq -n \
+            --arg version "$VERSION" \
+            --arg release "https://github.com/${REPO}/releases/tag/v${VERSION}" \
+            --arg pypi "https://pypi.org/project/visual-language-toolkit/${VERSION}/" \
+            '{
+              username: "VLT releases",
+              allowed_mentions: {parse: []},
+              content: "**Visual Language Toolkit v\($version)** is out.\nRelease notes: \($release)\nPyPI: \($pypi)\nInstall: `pip install -U visual-language-toolkit`"
+            }')
+          curl --fail --silent --show-error \
+            -H "Content-Type: application/json" \
+            -d "$payload" \
+            "$DISCORD_WEBHOOK_URL"
