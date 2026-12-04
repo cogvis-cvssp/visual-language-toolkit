@@ -71,6 +71,7 @@ nav:
   - Tutorials:
     - End-to-End Pipeline: tutorials/full_pipeline.md
     - Pose Extraction: tutorials/extraction.md
+    - Person Tracking: tutorials/person_tracking.md
     - Sign Segmentation: tutorials/segmentation.md
     - Index Detection: tutorials/indexing.md
     - Gloss Spotting: tutorials/similarity.md
