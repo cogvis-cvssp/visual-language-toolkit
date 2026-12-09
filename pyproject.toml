@@ -193,10 +193,11 @@ docs = [
 ]
 
 # All pip-installable optional deps (except dev/docs).
-# NOTE: rtmpose and smplfx are intentionally OMITTED here because they require a
-# special mim-based install (`mim install mmcv mmdet`) that pip cannot resolve.
-# Install those backends separately, e.g. `pip install "visual-language-toolkit[rtmpose]"` then
-# `mim install mmcv mmdet mmpose`.
+# NOTE: rtmpose and smplfx are intentionally OMITTED here; install them separately.
+# rtmpose needs a mim-based mmcv stack that pip cannot resolve:
+# `pip install "visual-language-toolkit[rtmpose]"` then `mim install mmcv mmdet mmpose`.
+# smplfx needs no mmcv (`pip install "visual-language-toolkit[smplfx]"`), but it pins
+# smplx==0.1.28 and pulls pykeops, so it stays opt-in.
 all = ["visual-language-toolkit[mediapipe,torch,metrics,metrics-neural,metrics-video,analysis,signmatch,validation,tables,vis,mesh-viz,teaser,wilor,nlf,indexing,signseek]"]
 
 [project.scripts]

@@ -15,7 +15,7 @@ from vlt.cli._helpers import _open_in_elan
     type=click.Path(),
     default=None,
     required=False,
-    help="Output directory (required)",
+    help="Output directory (default: the input H5's directory)",
 )
 @click.option(
     "--format",

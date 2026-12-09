@@ -415,7 +415,7 @@ from vlt.segmentation import get_segmenter, TransformerSegmenterConfig
 seg = get_segmenter("transformer",
                     config=TransformerSegmenterConfig(checkpoint_path="my.ckpt"))
 seg.run_h5("hands.h5")                       # cached per (name, full config)
-# or: export VLT_SEGMENTOR_CHECKPOINT=/path/to/my.ckpt   (used when checkpoint_path is None)
+# or: export VLT_SEGMENTER_CHECKPOINT=/path/to/my.ckpt   (used when checkpoint_path is None)
 ```
 
 **(B) A brand-new boundary model — a new backend.** Subclass

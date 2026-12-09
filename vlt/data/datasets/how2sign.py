@@ -38,7 +38,7 @@ Usage:
     )
 
     sample = dataset[0]
-    print(sample.translation)  # English sentence
+    print(sample.text)  # English sentence
 """
 
 import csv

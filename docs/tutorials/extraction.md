@@ -54,10 +54,9 @@ config = WiLoRConfig(
     device="cuda:0",
     img_batch_size=128,         # frames per GPU batch
     det_batch_size=256,         # detections per batch
-    rescale_factor=2.0,         # upscale input for better detection
+    rescale_factor=2.5,         # enlarge hand boxes before cropping
     detection_confidence=0.3,   # hand detection threshold
     use_amp=True,               # mixed precision
-    use_gpu_decode=True,        # decode video on GPU
 )
 
 with WiLoRExtractor(config) as ext:
@@ -290,13 +289,16 @@ is more accurate than any single extractor alone.
 
 Install: `pip install "visual-language-toolkit[smplfx]"`
 
-!!! warning "SMPL-X model files required"
-    `SMPLFXFitter` needs `SMPLX_FEMALE.npz` from
-    [smpl-x.is.tue.mpg.de](https://smpl-x.is.tue.mpg.de) (license-gated, not
-    auto-downloaded). Place it at
-    `~/.cache/vlt/weights/smplfx/smplx/SMPLX_FEMALE.npz` or point to it via
-    `VLT_SMPLFX_MODEL`. The vertex segmentation JSON needed for mesh
-    intersection loss is downloaded automatically.
+!!! warning "SMPL-X and FLAME model files required"
+    `SMPLFXFitter` needs the license-gated SMPL-X and FLAME models (register at
+    [smpl-x.is.tue.mpg.de](https://smpl-x.is.tue.mpg.de) and
+    [flame.is.tue.mpg.de](https://flame.is.tue.mpg.de)). Run
+    `vlt download-weights smplx flame`: it installs `SMPLX_NEUTRAL.npz` at
+    `~/.cache/vlt/weights/body_models/smplx/`, the FLAME files, and the
+    `smplx_vert_segmentation.json` used by the mesh-intersection loss. To use your
+    own copy, set `VLT_SMPLFX_MODEL` to the directory whose `smplx/` sub-folder
+    holds `SMPLX_NEUTRAL.npz`. See
+    [Installation](../getting-started/installation.md#license-gated-body-models-mano-smpl-x-flame).
 
 ### Basic Usage
 
@@ -490,7 +492,7 @@ Per-model environment variables:
 | `VLT_WILOR_CHECKPOINT` | WiLoR hand pose (~2.5 GB) |
 | `VLT_NLF_MODEL` | NLF full-body (~540 MB) |
 | `VLT_SIGNREP_CHECKPOINT` | SignRep embedder (~350 MB) |
-| `VLT_SEGMENTOR_V2_CHECKPOINT` | Sign segmenter (~180 MB) |
+| `VLT_SEGMENTER_CHECKPOINT` | Sign segmenter (~180 MB) |
 
 ## Error Handling
 

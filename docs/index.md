@@ -20,6 +20,7 @@ VLT is a Python research toolkit that takes sign language video and produces ric
      │
      ├──► Segmenter ────► Sign boundaries (BIO labels)
      ├──► SignRep ──────► Gloss spotting (dictionary matching)
+     ├──► SignSeek ─────► Gloss retrieval from pose (dictionary lookup)
      ├──► IPN ──────────► Index (pointing) vs lexical per segment
      ├──► NMS ──────────► Blinks, nods, shakes, mouth, gaze
      │
@@ -128,12 +129,11 @@ doc.save("recording.eaf")
 
 ## What VLT Produces
 
-Running the full pipeline on a video generates an ELAN file with these tiers:
+Running the full pipeline (`vlt pipeline`) on a video generates an ELAN file with these tiers:
 
 | Tier | Source | Content |
 |------|--------|---------|
 | `Segmentation` | WiLoR + Transformer | Sign boundary regions |
-| `Gloss-Rank1` | SignRep + dictionary | Best-matching gloss per segment |
 | `BLINK` | TEASER eyelid | Eye closures |
 | `HEAD-NOD` | TEASER head pitch | Vertical head oscillation |
 | `HEAD-SHAKE` | TEASER head yaw | Horizontal head oscillation |
@@ -144,15 +144,22 @@ Running the full pipeline on a video generates an ELAN file with these tiers:
 | `EYE-GAZE` | NLF eye pose | Gaze direction |
 | `EYE-SQUINT` | TEASER eyelid | Partial eye closure |
 
-Index detection is a separate step: `vlt index ... --eaf-out video.eaf` adds an
-`Index` tier (`index` / `lexical` per segment). See [Index Detection](tutorials/indexing.md).
+Gloss spotting, gloss retrieval and index detection are separate steps:
+
+- `vlt spot video.mp4 -s segments.json -D dict/` writes an ELAN file with the
+  best-matching dictionary glosses per segment (SignRep or SignMatch). See [Gloss Spotting](tutorials/similarity.md).
+- `vlt retrieve video_rtmpose.h5 -D dict/ -s segments.json --eaf-out video.eaf`
+  adds **Gloss** and **Gloss candidates** tiers (SignSeek). See [Sign Retrieval](tutorials/signseek.md).
+- `vlt index ... --eaf-out video.eaf` adds an `Index` tier (`index` / `lexical`
+  per segment). See [Index Detection](tutorials/indexing.md).
 
 ---
 
 ## Extraction Backends
 
-Four pose estimation backends share the same interface (a fifth, RTMPose, ships
-in-tree but is not currently registered):
+Five pose estimation backends are registered (`list_extractors()`) and share the
+same interface. RTMPose also ships in-tree and runs via `vlt extract rtmpose`,
+but is not in the registry:
 
 | Extractor | Output | GPU | Use Case |
 |-----------|--------|-----|----------|
@@ -160,6 +167,7 @@ in-tree but is not currently registered):
 | **NLF** | 55 SMPL-X body joints + parameters | Yes | Full-body pose, eye gaze (NMS) |
 | **TEASER** | FLAME face params (jaw, expression, eyelid) | Yes | Non-manual signal detection |
 | **MediaPipe** | 33 body + 42 hand + 468 face landmarks | No | Quick prototyping, CPU-only |
+| **EHM** | Whole-body SMPL-X mesh assembled from NLF + WiLoR + TEASER outputs | Optional | Unified body/hand/face mesh |
 
 ```python
 # All extractors follow the same pattern
@@ -202,10 +210,12 @@ Step-by-step guides for every part of the toolkit:
 
 - **[End-to-End Pipeline](tutorials/full_pipeline.md)** — Video to multi-tier ELAN file in 5 steps
 - **[Pose Extraction](tutorials/extraction.md)** — WiLoR hands, NLF body, TEASER face, MediaPipe
+- **[Person Tracking](tutorials/person_tracking.md)** — Stable person IDs and keeping one signer's hands in multi-person video
 - **[Sign Segmentation](tutorials/segmentation.md)** — Automatic sign boundary detection with BIO labels
 - **[Index Detection](tutorials/indexing.md)** — Classify segments as index (pointing) or lexical signs
 - **[Gloss Spotting](tutorials/similarity.md)** — Dictionary matching with SignRep embeddings
 - **[Dictionary Matching](tutorials/signmatch.md)** — Find dictionary signs in continuous video with SignMatch
+- **[Sign Retrieval](tutorials/signseek.md)** — Look up glosses for pose clips with SignSeek
 - **[Non-Manual Signals](tutorials/nms.md)** — Blinks, nods, shakes, mouth, gaze detection
 - **[Feature Processing](tutorials/processing.md)** — Pose features and normalization
 - **[ELAN Files](tutorials/elan.md)** — Reading, writing, and merging annotation files
@@ -221,6 +231,7 @@ Step-by-step guides for every part of the toolkit:
 ## Concepts
 
 - [Core Data Types](concepts/data-types.md) — `PoseSequence`, `Segment`/`SegmentList`, `Sample`, `DetectionSequence`, `ExtractionResult`
+- [Matching Signs to a Dictionary](concepts/sign-matching.md) — SignRep, SignMatch and SignSeek, and when to use each
 - [Runners & the Model Lifecycle](concepts/runners.md) — load-once / run-many: extractors, the segmentation runner, NMS, and embedding
 
 ## API Reference
@@ -230,6 +241,7 @@ Step-by-step guides for every part of the toolkit:
 - [Segmentation](api/segmentation.md) — Segmenter runner and post-processing
 - [Indexing](api/indexing.md) — Index Proposal Network (IPN) detector and H5 adapter
 - [Embedding](api/embedding.md) — SignRep and SignMatch pipelines and similarity search
+- [SignSeek](api/signseek.md) — Pose embedder, gloss retrieval and the dictionary store
 - [Processing](api/processing.md) — Feature computation and normalization
 - [I/O](api/io.md) — ELAN and H5 file handling
 - [Metrics](api/metrics.md) — Evaluation metrics
@@ -242,4 +254,4 @@ Step-by-step guides for every part of the toolkit:
 
 **PolyForm Noncommercial License 1.0.0** — free for non-commercial use. See [LICENSE](https://github.com/cogvis-cvssp/visual-language-toolkit/blob/main/LICENSE) for details.
 
-VLT bundles models with their own license terms (MANO, SMPL-X, FLAME are non-commercial). See [Contributing](contributing.md) for third-party license details.
+VLT bundles models with their own license terms (MANO, SMPL-X, FLAME are non-commercial). See [THIRD_PARTY_NOTICES.md](https://github.com/cogvis-cvssp/visual-language-toolkit/blob/main/THIRD_PARTY_NOTICES.md) for third-party license details.

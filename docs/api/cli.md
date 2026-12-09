@@ -2,9 +2,12 @@
 
 VLT provides a comprehensive CLI for the full pipeline — from pose extraction to ELAN output — without writing any Python.
 
-The subcommand reference below is hand-maintained because the CLI is built with
-`argparse`; the programmatic entry point is `vlt.cli.main:main` (installed as the
-`vlt` console script). To add a subcommand, edit `vlt/cli/main.py`.
+The subcommand reference below is hand-maintained. The CLI is built with
+[Click](https://click.palletsprojects.com/): the top-level group lives in
+`vlt/cli/main.py` and each subcommand in `vlt/cli/commands/*.py`. The
+programmatic entry point is `vlt.cli.main:main` (installed as the `vlt` console
+script). To add a subcommand, see [Extending VLT](../extending.md#new-cli-subcommand).
+`vlt <command> --help` always shows the authoritative option list.
 
 ::: vlt.cli.main
     options:
@@ -20,11 +23,15 @@ pip install visual-language-toolkit
 vlt --version
 ```
 
+**Global options** (before the subcommand): `--log-level [debug|info|warning|error]`
+(default: `warning`) and `-v/--verbose` (`-v` = INFO, `-vv` = DEBUG; overrides
+`--log-level`).
+
 ---
 
 ## pipeline
 
-Run the complete extraction → segmentation → NMS → ELAN pipeline in a single command.
+Run the complete extraction → tracking → segmentation → NMS → ELAN pipeline in a single command.
 
 ```bash
 # Full pipeline: all three extractors + segmentation + NMS
@@ -34,22 +41,38 @@ vlt pipeline video.mp4 -o output/
 # Skip body extraction for speed (hands + face only)
 vlt pipeline video.mp4 -o output/ --skip-nlf
 
-# Skip NMS detection (segmentation only)
+# Skip NMS detection (TEASER is still extracted)
 vlt pipeline video.mp4 -o output/ --skip-nms
 
-# Skip everything except extraction
-vlt pipeline video.mp4 -o output/ --skip-nms --skip-segment
+# Skip TEASER face extraction and NMS entirely
+vlt pipeline video.mp4 -o output/ --skip-teaser
+
+# Only process 0:30–1:00 of the video, with smaller batches for low VRAM
+vlt pipeline video.mp4 --start 0:00:30 --end 0:01:00 -b 32
+
+# One segmentation tier per detected person
+vlt pipeline video.mp4 --no-select-primary
 ```
+
+Segmentation always runs; there is no option to skip it. Gloss spotting is a
+separate step ([`vlt spot`](#spot) or [`vlt retrieve`](#retrieve)).
 
 **Options:**
 
 | Option | Description |
 |--------|-------------|
-| `-o, --output` | Output directory (required) |
-| `--skip-nlf` | Skip NLF body extraction |
-| `--skip-nms` | Skip non-manual signal detection |
-| `--skip-segment` | Skip sign segmentation |
-| `--device` | CUDA device (default: `cuda:0`) |
+| `-o, --output` | Output directory (default: `./output`) |
+| `-d, --device` | Torch device (default: `auto`) |
+| `--skip-nlf` | Skip NLF body extraction (and person tracking) |
+| `--skip-teaser` | Skip TEASER face extraction and NMS |
+| `--skip-nms` | Skip NMS detection (TEASER is still extracted) |
+| `-b, --batch-size` | Override the batch size for all extractors |
+| `--viz` | Visualize each extraction: a frame number (`50`), a range (`10:20`), or `video` |
+| `--min-segment-frames` | Discard segments shorter than this many frames (default: `1`, keep all) |
+| `--start` | Start of a video subset: frame number (`450`) or time code (`0:00:30` or `30.5`) |
+| `--end` | End of the video subset (exclusive): frame number or time code |
+| `--select-primary / --no-select-primary` | With several people in frame, segment only the signer closest to the frame centre (default), or produce one tier per person |
+| `--open` | Open the output `.eaf` in ELAN |
 
 **What it produces:**
 
@@ -77,35 +100,52 @@ vlt extract nlf video.mp4 -o video_nlf.h5
 # TEASER — FLAME face parameters
 vlt extract teaser video.mp4 -o video_teaser.h5
 
-# MediaPipe — lightweight CPU-only holistic
-vlt extract mediapipe video.mp4 -o video_mediapipe.h5
+# RTMPose — 133 COCO-WholeBody keypoints (needs onnxruntime)
+vlt extract rtmpose video.mp4 --mode performance --pose-batch-size 8
 
 # With options
 vlt extract wilor video.mp4 -o video_wilor.h5 \
     --device cuda:1 \
     --batch-size 64
+
+# Visualize frame 50, or only process part of the video
+vlt extract wilor video.mp4 --viz 50
+vlt extract wilor video.mp4 --start 0:00:30 --end 0:01:00
 ```
+
+MediaPipe is available from Python (`vlt.extraction.MediaPipeExtractor`) but not
+from `vlt extract`.
 
 **Positional arguments:**
 
 | Argument | Description |
 |----------|-------------|
-| `backend` | Extraction backend: `wilor`, `nlf`, `teaser`, `mediapipe` |
+| `backend` | Extraction backend: `wilor`, `nlf`, `teaser`, `rtmpose` |
 | `video` | Input video file |
 
 **Options:**
 
 | Option | Description |
 |--------|-------------|
-| `-o, --output` | Output H5 file path (required) |
-| `--device` | CUDA device (default: `cuda:0`) |
-| `--batch-size` | Frames per GPU batch |
+| `-o, --output` | Output H5 path (default: `<video stem>_<backend>.h5` next to the video) |
+| `-d, --device` | Torch device (default: `auto`) |
+| `-b, --batch-size` | Frames per GPU batch |
+| `--compile` | Enable `torch.compile` (slow first run) |
+| `--viz` | Visualize: a frame number (`50`), a range (`10:20`), or `video` for a full overlay |
+| `--start` | Start of a video subset: frame number (`450`) or time code (`0:00:30` or `30.5`) |
+| `--end` | End of the video subset (exclusive): frame number or time code |
+| `--mode` | RTMPose model preset: `performance`, `balanced` (default) or `lightweight` (rtmpose only) |
+| `--filter / --no-filter` | Enable/disable person tracking and bad-detection removal (rtmpose only) |
+| `--pose-batch-size` | RTMPose crops per ONNX call; `0` = the whole image batch at once (rtmpose only) |
+| `--kpt-thr` | Per-keypoint confidence threshold (rtmpose only, default: `0.5`) |
+| `--bbox-thr` | Person detection score threshold (rtmpose only, default: `0.7`) |
 
 ---
 
 ## segment
 
-Detect sign boundaries from WiLoR hand features.
+Detect sign boundaries from WiLoR hand features. `INPUT_PATH` can be a `.h5`
+file, a directory of `.h5` files, or a video (WiLoR extraction then runs first).
 
 ```bash
 # From H5 file → ELAN
@@ -116,16 +156,32 @@ vlt segment video_wilor.h5 -o segments.json -f json
 
 # From video directly (auto-extracts WiLoR first)
 vlt segment video.mp4 -o segments.eaf -f elan
+
+# Multi-person: track people with the NLF body file
+vlt segment video_wilor.h5 --nlf video_nlf.h5 -f elan --no-select-primary
 ```
+
+When an NLF body H5 is found (`--nlf`, or auto-detected next to the input),
+people are tracked with consistent left-to-right IDs and WiLoR hands are
+matched to the right signer.
 
 **Options:**
 
 | Option | Description |
 |--------|-------------|
-| `-o, --output` | Output file path (required) |
-| `-f, --format` | Output format: `elan` or `json` (default: `json`) |
+| `-o, --output` | Output path (default: `<stem>_segments.{json,eaf,pt}` next to the input) |
+| `-f, --format` | Output format: `json` (default), `elan` or `pt` |
 | `--video` | Source video to link in ELAN output |
-| `--fps` | Video frame rate (default: auto-detect from H5) |
+| `--fps` | Video frame rate (default: auto-detected from the video/H5, else 25) |
+| `-d, --device` | Torch device (default: `auto`) |
+| `--segmenter` | Segmenter backend (default: `transformer`; see `list_segmenters()`) |
+| `-b, --batch-size` | WiLoR batch size (video input only) |
+| `--keep-h5 / --no-keep-h5` | Keep the intermediate WiLoR H5 for video input (default: keep) |
+| `--min-segment-frames` | Discard segments shorter than this many frames (default: `1`, keep all) |
+| `--start` / `--end` | Video subset (video input only): frame number or time code; `--end` is exclusive |
+| `--nlf` | NLF body H5 file (or directory) for multi-person tracking |
+| `--select-primary / --no-select-primary` | Segment only the most central signer (default), or one output per person |
+| `--open` | Open the output `.eaf` in ELAN |
 
 ---
 
@@ -138,28 +194,30 @@ Detect non-manual signals (blinks, head nods, mouth movements, etc.) from TEASER
 vlt nms video_teaser.h5 -o nms_output/
 
 # With NLF data for gaze detection
-vlt nms video_teaser.h5 -o nms_output/ --smpl video_nlf.h5
+vlt nms video_teaser.h5 -o nms_output/ --nlf video_nlf.h5
 
-# Specific detectors only
-vlt nms video_teaser.h5 -o nms_output/ --detectors blink,nod,shake
+# Specific detectors only, JSON and CSV output
+vlt nms video_teaser.h5 -o nms_output/ --detectors blink,nod,shake -f json -f csv
 ```
 
 **Options:**
 
 | Option | Description |
 |--------|-------------|
-| `-o, --output` | Output directory (required) |
-| `--smpl` | NLF H5 file for gaze detection |
-| `--detectors` | Comma-separated detector list (default: all) |
-| `--format` | Output formats: `elan`, `json`, `csv` (default: `elan`) |
+| `-o, --output` | Output directory (default: the directory of the TEASER H5) |
+| `-f, --format` | Output format: `eaf` (default), `json` or `csv`; repeat for several |
 | `--video` | Source video to link in ELAN output |
+| `--nlf` | NLF H5 file for gaze detection |
+| `--detectors` | Comma-separated detector names, or `all` (default). Valid names: `blink`, `nod`, `shake`, `tilt`, `mouth`, `eyebrow`, `gaze`, `squint`, `lips` |
+| `--no-adaptive` | Disable adaptive thresholds |
+| `--open` | Open the output `.eaf` in ELAN |
 
 **Output:**
 
 ```
 nms_output/
 ├── video_teaser_nms.eaf   # ELAN file with NMS tiers
-└── video_teaser_nms.json  # JSON with blink and NMS event details
+└── video_teaser_nms.json  # JSON with blink and NMS event details (-f json)
 ```
 
 ---
@@ -297,19 +355,96 @@ vlt spot video.mp4 \
 
 | Option | Description |
 |--------|-------------|
-| `--segments` | JSON file with segment boundaries |
-| `--dictionary` | Directory of .npz dictionary files, or of dictionary videos (embedded on the fly) |
-| `-o, --output` | Output ELAN file |
-| `--top-k` | Number of top matches per segment (default: 10) |
+| `-s, --segments` | JSON file with segment boundaries (required) |
+| `-D, --dictionary` | Directory of .npz dictionary files, or of dictionary videos (embedded on the fly); repeatable (required) |
+| `-o, --output` | Output ELAN file (default: `<video stem>_spotted.eaf` next to the video) |
+| `-k, --top-k` | Number of top matches per segment (default: 10) |
 | `--spotter` | Spotter backend: `signrep` (default) or `signmatch` |
 | `--embedder` | Embedder backend (default: the spotter's own) |
 | `--stride` | Frames between windows (default: 4 for signrep, 16 for signmatch) |
+| `--pooling` | Segment pooling strategy: `max` (default) or `mean` |
+| `-d, --device` | Torch device (default: `auto`) |
 
 ```bash
 vlt spot video.mp4 -s segments.json -D dictionary_videos/ --spotter signmatch
 ```
 
 See [Matching Dictionary Signs with SignMatch](../tutorials/signmatch.md).
+
+---
+
+## smplfx
+
+Fit SMPL-X body parameters by fusing NLF, WiLoR, TEASER and RTMPose outputs in a
+differentiable multi-frame optimisation. The output H5 holds camera-space SMPL-X
+joints, the optimised parameters and body-centred location features. Needs
+`pip install "visual-language-toolkit[smplfx]"` and the license-gated SMPL-X and
+FLAME files (`vlt download-weights smplx flame`; see
+[Installation](../getting-started/installation.md#license-gated-body-models-mano-smpl-x-flame)).
+
+```bash
+vlt smplfx --nlf body_nlf.h5 --wilor hands_wilor.h5 \
+    --teaser face_teaser.h5 --rtm body_rtmpose.h5 -o results/body_smplfx.h5
+
+# With depth supervision and hand optimisation
+vlt smplfx --nlf body_nlf.h5 --wilor hands_wilor.h5 \
+    --teaser face_teaser.h5 --rtm body_rtmpose.h5 \
+    --depth depth.h5 --max-iters 200 --optimize-hands
+```
+
+**Options:**
+
+| Option | Description |
+|--------|-------------|
+| `--nlf`, `--wilor`, `--teaser`, `--rtm` | NLF body, WiLoR hands, TEASER face and RTMPose wholebody H5 files (all required) |
+| `--depth` | Video Depth Anything H5 for depth supervision (optional) |
+| `-o, --output` | Output H5 path or directory (default: `<nlf stem>_smplfx.h5` next to the NLF file) |
+| `-d, --device` | Torch device (default: `auto`) |
+| `--max-iters` | Optimisation iterations per chunk (default: `350`) |
+| `--chunk-size` | Frames per optimisation chunk (default: `700`) |
+| `--lr` | Initial learning rate (default: `0.01`) |
+| `--optimize-hands` | Include hand pose in the optimisation |
+| `--optimize-shape` | Include body shape (betas) in the optimisation |
+| `--no-faces` | Disable face parameter optimisation |
+| `--no-body-pose` | Disable body pose optimisation |
+| `--depth-weight` | Depth loss weight, ignored without `--depth` (default: `20.0`) |
+| `--mesh-intersection-weight` | Body-part collision penalty weight (default: `20.0`) |
+| `--nlf-person` | NLF person to fit: `largest` (default), `confidence`, or an integer track index |
+| `--verbose / --quiet` | Print per-iteration loss (default: verbose) |
+
+---
+
+## download-weights
+
+Download the license-gated parametric models (`smplx`, `mano`, `flame`) into the
+weights cache. Each model sits behind its own portal with a separate
+registration and license, so you are asked to log in once per model; credentials
+are sent only to that model's download URL. The HF-hosted models (WiLoR, NLF,
+TEASER, …) download automatically on first use and do not need this command.
+
+```bash
+vlt download-weights --list              # gated models and their link status
+vlt download-weights smplx
+vlt download-weights smplx mano flame
+vlt download-weights --all
+vlt download-weights flame --archive flame_pkl=/path/to/FLAME2020.zip
+```
+
+**Options:**
+
+| Option | Description |
+|--------|-------------|
+| `--all` | Download every gated model that has a configured download link |
+| `-f, --links-file` | YAML file mapping model names to download URLs (default: the bundled file or `$VLT_WEIGHTS_LINKS_FILE`) |
+| `-u, --username` | Portal username/email (or `VLT_MPI_USERNAME`) |
+| `-p, --password` | Portal password (prompted if omitted; or `VLT_MPI_PASSWORD`) |
+| `--cache-dir` | Weights cache root (default: `$VLT_WEIGHTS_DIR` or `~/.cache/vlt/weights`) |
+| `--force` | Re-download even if the files already exist |
+| `--archive KEY=PATH` | Use a local archive instead of downloading it (repeatable) |
+| `--list` | List gated models and their link status, then exit |
+
+`-u/-p` apply to every requested model, so they only make sense when
+downloading a single model.
 
 ---
 
@@ -350,8 +485,8 @@ vlt evaluate predictions.txt references.txt --task translation
 vlt evaluate preds.txt refs.txt --task translation -m bleu4 -m chrf -m ter -m meteor
 
 # Production (pose) evaluation
-vlt evaluate pred.h5 ref.h5 --task production
-vlt evaluate pred.h5 ref.h5 --task production -m mpjpe -m pck --pck-threshold 0.1
+vlt evaluate pred.h5 ref.h5 --task production --pose-format wilor
+vlt evaluate pred.h5 ref.h5 --task production --pose-format wilor -m mpjpe -m pck --pck-threshold 0.1
 
 # Save results to JSON
 vlt evaluate preds.eaf refs.eaf --task segmentation -o results.json
@@ -369,6 +504,9 @@ vlt evaluate preds.eaf refs.eaf --task segmentation --tolerance 0.2
 | `-o, --output` | Output JSON file for results |
 | `--tolerance` | Boundary tolerance in seconds (segmentation only, default: 0.1) |
 | `--pck-threshold` | PCK distance threshold (production only, default: 0.05) |
+| `--pose-format` | Pose format of the prediction/reference files (required for `--task production`) |
+| `--fps` | Frames per second for pose files (production only, default: 25.0) |
+| `--lang` | Language of the reference text (translation only). `en` (default) uses standard English tokenization; use `zh`/`ja`/`ko` for CJK or another ISO code for international tokenization. Needed for correct non-English BLEU/WER/TER |
 | `--encoding` | File encoding for text files (default: utf-8) |
 
 **Available metric names:**
@@ -629,9 +767,16 @@ export VLT_WEIGHTS_DIR=/path/to/weights
 export VLT_WILOR_CHECKPOINT=/path/to/wilor_final.ckpt
 export VLT_NLF_MODEL=/path/to/nlf_model.torchscript
 export VLT_SIGNREP_CHECKPOINT=/path/to/signrep.pt
-export VLT_SEGMENTOR_V2_CHECKPOINT=/path/to/segmentor.ckpt
+export VLT_SEGMENTER_CHECKPOINT=/path/to/segmentor_v2.ckpt
 export VLT_IPN_DIR=/path/to/ipn            # contains ipn-b/ and ipn-m/
+export VLT_SIGNSEEK_DIR=/path/to/signseek-agcn-rtm
+
+# Credentials for `vlt download-weights`
+export VLT_MPI_USERNAME=you@example.org
 ```
+
+See [Configuration](../getting-started/configuration.md) and `.env.example` for
+the full list.
 
 ---
 

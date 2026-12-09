@@ -10,7 +10,7 @@ This directory contains (or links to) model weights used by VLT extractors.
 | `wilor/detector.pt` | YOLO Hand | ~51 MB | Hand detection model for WiLoR |
 | `wilor/model_config.yaml` | WiLoR Config | ~2 KB | Model configuration |
 | `nlf/yolov8x.pt` | YOLOv8x | ~131 MB | Body detection model for NLF |
-| `segmentor/segmentor.ckpt` | SignSegmentor | ~varies | Sign boundary detection model |
+| `segmenter/segmentor_v2.ckpt` | Sign segmenter | ~180 MB | Sign boundary detection model |
 | `signmatch/signmatch_rgb_v1.pt` | SignMatch | ~250 MB | Dictionary-to-video sign matching (non-commercial) |
 
 ## Environment Variable Overrides

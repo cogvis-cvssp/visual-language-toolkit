@@ -146,21 +146,26 @@ with WiLoRExtractor(config) as ext:
     result = ext.extract_from_video("video.mp4", "video_wilor.h5")
 ```
 
-**Output H5:**
+**Output H5** (dense detection schema v2: `T` frames × 2 hand slots, with a `valid` mask):
 ```
 video_wilor.h5
-├── attrs: fps, num_frames, resolution
-├── img_idx        (M,)              # frame index per detection
-├── kpts_3d        (M, 21, 3)       # 3D hand keypoints
-├── kpts_2d        (M, 21, 2)       # 2D projections
-├── right          (M,)             # True = right hand
-├── confidence     (M,)             # detection score
-├── bboxes         (M, 4)           # hand bounding boxes
-└── mano/
-    ├── hand_pose      (M, 15, 3, 3)   # joint rotations
-    ├── global_orient  (M, 1, 3, 3)    # wrist rotation
-    └── betas          (M, 10)          # shape parameters
+├── attrs: schema_version=2, extractor, fps, num_frames, num_detections=2,
+│          keypoint_format="mano_21", resolution
+├── valid          (T, 2)              # real (True) vs zero-padded slot
+├── keypoints_3d   (T, 2, 21, 3)       # 3D hand keypoints
+├── keypoints_2d   (T, 2, 21, 2)       # 2D projections
+├── handedness     (T, 2)  int8        # 0=left, 1=right, -1=n/a
+├── box_scores     (T, 2)              # detection score
+├── boxes          (T, 2, 4)           # hand bounding boxes (xyxy)
+└── params/
+    ├── cam                (T, 2, 3)          # predicted camera parameters
+    └── mano/
+        ├── hand_pose      (T, 2, 15, 3, 3)   # joint rotations
+        ├── global_orient  (T, 2, 1, 3, 3)    # wrist rotation
+        └── betas          (T, 2, 10)         # shape parameters
 ```
+
+Read any extractor's output with `vlt.io.load_detections("video_wilor.h5")`.
 
 
 ### NLF — Full-Body SMPL-X
@@ -487,9 +492,12 @@ See the full [CLI documentation](https://visual-language-toolkit.readthedocs.io/
 | 02 | [Segmentation & Spotting](https://visual-language-toolkit.readthedocs.io/en/latest/tutorials/segmentation/) | [Notebook](notebooks/02_segmentation_and_spotting.ipynb) | Sign boundaries, dictionary matching |
 | 03 | [NMS & ELAN](https://visual-language-toolkit.readthedocs.io/en/latest/tutorials/nms/) | [Notebook](notebooks/03_nms_and_elan.ipynb) | Non-manual signals, ELAN file assembly |
 | 04 | [Evaluation Metrics](https://visual-language-toolkit.readthedocs.io/en/latest/tutorials/metrics/) | [Notebook](notebooks/04_evaluation_metrics.ipynb) | Translation, production, segmentation metrics |
-| 05 | [ELAN Files](https://visual-language-toolkit.readthedocs.io/en/latest/tutorials/elan/) | — | Reading, writing, merging annotation files |
-| 06 | [Datasets](https://visual-language-toolkit.readthedocs.io/en/latest/tutorials/datasets/) | — | Loading and exploring sign language corpora |
-| 07 | [Feature Processing](https://visual-language-toolkit.readthedocs.io/en/latest/tutorials/processing/) | [Notebook](notebooks/08_pose_processing.ipynb) | Pose features and normalization |
+| 05 | — | [Notebook](notebooks/05_roi_and_lip_cropping.ipynb) | ROI and lip cropping |
+| 06 | [Datasets](https://visual-language-toolkit.readthedocs.io/en/latest/tutorials/datasets/) | [Notebook](notebooks/06_datasets_and_dataloading.ipynb) | Loading and exploring sign language corpora |
+| 07 | — | [Notebook](notebooks/07_visualization_and_overlay.ipynb) | Skeleton, mesh and video overlays |
+| 08 | [Feature Processing](https://visual-language-toolkit.readthedocs.io/en/latest/tutorials/processing/) | [Notebook](notebooks/08_pose_processing.ipynb) | Pose features and normalization |
+| 09 | [CLI Reference](https://visual-language-toolkit.readthedocs.io/en/latest/api/cli/) | [Notebook](notebooks/09_cli_and_pipeline.ipynb) | The `vlt` CLI and the one-command pipeline |
+| — | [ELAN Files](https://visual-language-toolkit.readthedocs.io/en/latest/tutorials/elan/) | — | Reading, writing, merging annotation files |
 | 10 | [Extending VLT](https://visual-language-toolkit.readthedocs.io/en/latest/extending/) | [Notebook](notebooks/10_extending_vlt.ipynb) | Add a segmenter, spotter, extractor, metric, format, detector, … |
 
 #
@@ -502,9 +510,10 @@ All weights auto-download from [HuggingFace Hub](https://huggingface.co/cogvis-c
 |-------|------|--------|-------------|
 | WiLoR (hands) | ~2.5 GB | HF Hub (auto) | `VLT_WILOR_CHECKPOINT` |
 | NLF (body) | ~540 MB | HF Hub (auto) | `VLT_NLF_MODEL` |
-| TEASER (face) | ~350 MB | HF Hub (auto) | `VLT_TEASER_CHECKPOINT` |
+| TEASER (face) | ~520 MB | HF Hub (auto) | `VLT_TEASER_CHECKPOINT` |
 | SignRep (embedding) | ~350 MB | HF Hub (auto) | `VLT_SIGNREP_CHECKPOINT` |
-| Segmenter | ~180 MB | HF Hub (auto) | `VLT_SEGMENTOR_V2_CHECKPOINT` |
+| SignMatch (dictionary matching) | ~250 MB | HF Hub (auto) | `VLT_SIGNMATCH_CHECKPOINT` |
+| Segmenter | ~180 MB | HF Hub (auto) | `VLT_SEGMENTER_CHECKPOINT` |
 | IPN (index detection, B + M models) | ~60 MB | HF Hub (auto) | `VLT_IPN_DIR` |
 | SignSeek (sign retrieval) | ~40 MB | HF Hub (auto) | `VLT_SIGNSEEK_DIR` |
 | **MANO** (hand model) | ~6 MB | [mano.is.tue.mpg.de](https://mano.is.tue.mpg.de) ⚠️ | `VLT_MANO_DIR` |
@@ -512,7 +521,7 @@ All weights auto-download from [HuggingFace Hub](https://huggingface.co/cogvis-c
 | **FLAME** (face model, TEASER) | ~150 MB | [flame.is.tue.mpg.de](https://flame.is.tue.mpg.de) ⚠️ | `VLT_FLAME_ASSETS_DIR` |
 | **SMPL-X assets dir** (EHM / viz) | ~500 MB | [smpl-x.is.tue.mpg.de](https://smpl-x.is.tue.mpg.de) ⚠️ | `VLT_SMPLX_ASSETS_DIR` |
 
-⚠️ MANO, SMPL-X, and FLAME require registration on the authors' websites and cannot be auto-downloaded. See the [Installation Guide](https://visual-language-toolkit.readthedocs.io/en/latest/getting-started/installation/#mano-and-smpl-x-models-license-gated) for step-by-step setup instructions.
+⚠️ MANO, SMPL-X, and FLAME require registration on the authors' websites and are not on HuggingFace Hub. After registering, `vlt download-weights mano smplx flame` logs in and installs them. See the [Installation Guide](https://visual-language-toolkit.readthedocs.io/en/latest/getting-started/installation/#license-gated-body-models-mano-smpl-x-flame) for step-by-step setup instructions.
 
 Set `VLT_AUTO_DOWNLOAD=1` to skip the confirmation prompt for HF models. Set `VLT_WEIGHTS_DIR` to override the cache location.
 

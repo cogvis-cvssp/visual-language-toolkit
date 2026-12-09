@@ -39,7 +39,7 @@ Usage:
     )
 
     sample = dataset[0]
-    print(sample.translation)  # Caption text
+    print(sample.text)  # Caption text
 """
 
 import csv

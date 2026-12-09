@@ -6,15 +6,15 @@
 |---------|----------------|
 | `vlt.data` | Core data structures (`PoseSequence`, `Sample`, `Segment`, `SegmentList`), dataset loaders and pose formats |
 | `vlt.io` | Reading and writing HDF5, ELAN (`.eaf`), annotation JSON and other formats |
-| `vlt.extraction` | Pose extractors (MediaPipe, WiLoR, NLF, TEASER, RTMPose, EHM and others) behind one registry |
+| `vlt.extraction` | Pose extractors (MediaPipe, WiLoR, NLF, TEASER, EHM) behind one registry, plus RTMPose (run directly, not registered) and SMPLFX fitting |
 | `vlt.segmentation` | Per-frame sign segmentation from hand features, and conversion to segments, ELAN and JSON |
-| `vlt.embedding` | Video embeddings and gloss spotting (SignRep, SignMatch) |
+| `vlt.embedding` | Video and pose embeddings, gloss spotting and retrieval (SignRep, SignMatch, SignSeek) |
 | `vlt.indexing` | Index Proposal Network: classify segments as index or lexical |
 | `vlt.nms` | Non-manual-signal detection from face parameters (**Experimental**) |
 | `vlt.tracking` | Person tracking for multi-person videos (**Experimental**) |
 | `vlt.processing` | Pose normalisation and feature computation |
 | `vlt.cropping` | Region-of-interest and lip cropping |
-| `vlt.metrics` | Translation, production and segmentation metrics |
+| `vlt.metrics` | Translation, production, segmentation and retrieval metrics |
 | `vlt.visualization` | Skeleton and mesh overlays on video frames |
 | `vlt.weights` | Model-weight download and cache management |
 | `vlt.cli` | The `vlt` command-line interface |

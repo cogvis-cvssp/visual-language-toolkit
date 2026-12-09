@@ -145,7 +145,7 @@ seg = get_segmenter("transformer", config=TransformerSegmenterConfig(
 ```
 
 The checkpoint is resolved (when `checkpoint_path` is `None`) by the config's
-`__post_init__` from `VLT_SEGMENTOR_CHECKPOINT` or the bundled weights
+`__post_init__` from `VLT_SEGMENTER_CHECKPOINT` or the bundled weights
 directory. The segmenter runs on a single `.h5` file (or a directory of them)
 and pairs with `save_predictions` for file output:
 
@@ -171,7 +171,7 @@ spans = extract_segments(labels)   # [(start_frame, end_frame), ...]
     The `"transformer"` backend wraps the `Transformer_Encoder` architecture, so
     a *new* checkpoint of the same architecture needs **no code** — just point
     `TransformerSegmenterConfig(checkpoint_path=...)` (or
-    `VLT_SEGMENTOR_CHECKPOINT`) at it. A *different* architecture is a new
+    `VLT_SEGMENTER_CHECKPOINT`) at it. A *different* architecture is a new
     backend: subclass `BaseSegmenter` and `register_segmenter(...)`; see
     [Extending VLT › New segmenter](../extending.md#new-segmenter).
 

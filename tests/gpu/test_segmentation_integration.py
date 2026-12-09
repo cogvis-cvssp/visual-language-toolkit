@@ -3,12 +3,13 @@ GPU integration tests for the segmentation v2 pipeline.
 
 These tests require:
 - A CUDA-capable GPU
-- The segmentor v2 checkpoint at vlt/weights/segmentor/segmentor_v2.ckpt
+- The segmenter checkpoint, from VLT_SEGMENTER_CHECKPOINT or the weights cache
+  (segmenter/segmentor_v2.ckpt under ~/.cache/vlt/weights/ or VLT_WEIGHTS_DIR)
 - Example WiLoR H5 file at tests/fixtures/example_wilor.h5
 
 Run with:
-    pytest tests/test_segmentation_integration.py -v -m gpu
-    pytest tests/test_segmentation_integration.py -v -m "gpu and not slow"
+    pytest tests/gpu/test_segmentation_integration.py -v -m gpu
+    pytest tests/gpu/test_segmentation_integration.py -v -m "gpu and not slow"
 """
 
 from __future__ import annotations
@@ -21,11 +22,17 @@ import pytest
 torch = pytest.importorskip("torch")
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-CHECKPOINT = Path(
-    os.environ.get(
-        "VLT_SEGMENTOR_CKPT", REPO_ROOT / "vlt" / "weights" / "segmentor" / "segmentor_v2.ckpt"
-    )
-)
+
+
+def _default_checkpoint() -> Path:
+    # Mirror get_weight_path("segmenter") without its auto-download/migration side
+    # effects, which should not run at collection time.
+    from vlt.weights.hub import get_cache_dir
+
+    return get_cache_dir() / "segmenter" / "segmentor_v2.ckpt"
+
+
+CHECKPOINT = Path(os.environ.get("VLT_SEGMENTER_CHECKPOINT") or _default_checkpoint())
 EXAMPLE_H5 = Path(
     os.environ.get("VLT_TEST_WILOR_H5", REPO_ROOT / "tests" / "fixtures" / "example_wilor.h5")
 )

@@ -32,7 +32,7 @@ Usage:
     )
 
     sample = dataset[0]
-    print(sample.translation)  # Chinese sentence
+    print(sample.text)  # Chinese sentence
 """
 
 import json

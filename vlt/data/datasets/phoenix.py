@@ -29,7 +29,7 @@ Usage:
 
     sample = dataset[0]
     print(sample.glosses)  # ['WOLKEN', 'SONNE', ...]
-    print(sample.translation)  # German sentence
+    print(sample.text)  # German sentence
 """
 
 import csv

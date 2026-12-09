@@ -9,7 +9,7 @@ from vlt.data.datasets import get_dataset, list_datasets
 
 # See all available datasets
 print(list_datasets())
-# ['wlasl', 'asl_citizen', 'how2sign', 'bslcp', 'bobsl', 'phoenix', 'csl_daily', ...]
+# ['asl_citizen', 'asldict', 'bobsl', 'bslcp', 'csl_daily', 'how2sign', ...]
 
 # Load a dataset
 dataset = get_dataset("wlasl", root="/data/datasets/singlevideo/wlasl", split="train")
@@ -24,10 +24,10 @@ print(f"Video: {sample.video_path}")
 
 **Expected output:**
 ```
-['wlasl', 'asl_citizen', 'how2sign', 'bslcp', 'bobsl', 'phoenix', 'csl_daily', 'ytsl', 'asldict']
+['asl_citizen', 'asldict', 'bobsl', 'bslcp', 'csl_daily', 'how2sign', 'phoenix2014t', 'wlasl', 'yt_asl', 'ytsl25']
 Loaded 14289 samples
 Sample ID: wlasl_00001
-Glosses: ['BOOK']
+Glosses: ['book']
 Video: /data/datasets/singlevideo/wlasl/videos/00001.mp4
 ```
 
@@ -95,7 +95,8 @@ sample.video_path   # Path to video file
 sample.poses        # Pose data (if loaded)
 sample.segments     # Timed annotation segments
 sample.glosses      # List of gloss labels
-sample.translation  # Text translation (if available)
+sample.text         # Sentence-level translation (if available)
+sample.signer_id    # Signer identifier (if available)
 sample.dataset      # Dataset name
 sample.split        # Data split (train/val/test)
 sample.metadata     # Additional metadata dict
@@ -120,17 +121,29 @@ if sample.poses is not None:
 
 ## Filtering and Selection
 
+Every dataset supports `len()`, indexing, iteration, `sample_ids` and
+`get_by_id()`. Vocabulary and signer helpers are defined per dataset, and the
+filtering helpers return **sample IDs**; pass them to `get_by_id()` to load the
+samples:
+
 ```python
-# Get vocabulary
+# Vocabulary (a list of gloss strings)
 vocab = dataset.get_vocabulary()
 
-# Get specific samples
-samples = dataset.get_samples_by_gloss("HELLO")
-
-# Filter by signer
-signers = dataset.get_signers()
-signer_samples = dataset.filter_by_signer(signers[0])
+# WLASL: all sample IDs for one gloss
+ids = dataset.get_class_samples("book")
+samples = [dataset.get_by_id(i) for i in ids]
 ```
+
+| Helper | Datasets |
+|--------|----------|
+| `get_vocabulary()` | WLASL, ASL-Citizen, ASLDict, BSLCP, BOBSL, Phoenix-2014T, CSL-Daily |
+| `get_signers()` | ASL-Citizen, How2Sign, BSLCP, Phoenix-2014T |
+| `get_samples_by_signer(signer_id)` | ASL-Citizen, How2Sign |
+| `get_signer_samples(signer_id)` | WLASL |
+| `filter_by_signer(signer)` | BSLCP |
+| `get_class_samples(gloss)` | WLASL |
+| `filter_by_word(word)` / `filter_by_source(source)` | ASLDict |
 
 ## Dataset-Specific Loading
 
@@ -153,8 +166,8 @@ dataset = get_dataset(
 dataset = get_dataset(
     "bslcp",
     root="/data/datasets/multiview/bslcp",
-    split="train",
-    camera="front",          # front, side, or all
+    split="all",             # BSLCP has no official splits
+    signer_filter=["BF", "BM"],  # optional: only these signers
 )
 ```
 
@@ -162,10 +175,10 @@ dataset = get_dataset(
 
 ```python
 dataset = get_dataset(
-    "phoenix",
+    "phoenix2014t",
     root="/data/datasets/singlevideo/phoenix2014t",
-    split="train",
-    include_translation=True,  # Include German translations
+    split="train",           # train, dev/val, test
+    use_text=True,           # include German translations in sample.text
 )
 ```
 
@@ -176,7 +189,7 @@ dataset = get_dataset(
     "how2sign",
     root="/data/datasets/singlevideo/how2sign",
     split="train",
-    view="frontal",          # frontal, side
+    view="front",            # camera view: front (default) or side
 )
 ```
 
@@ -201,18 +214,17 @@ if sample.poses is not None:
 ## Statistics and Exploration
 
 ```python
-# Dataset statistics
-stats = dataset.get_statistics()
-print(f"Total samples: {stats['total_samples']}")
-print(f"Vocabulary size: {stats['vocabulary_size']}")
-print(f"Unique signers: {stats['num_signers']}")
+from collections import Counter
 
-# Vocabulary
-vocab = dataset.get_vocabulary()
-print(f"Top 10 glosses: {vocab.most_common(10)}")
+print(f"Total samples: {len(dataset)}")
+print(f"Vocabulary size: {len(dataset.get_vocabulary())}")
 
-# Duration distribution
-durations = [s.duration for s in dataset]
+# Gloss frequencies
+counts = Counter(g for s in dataset for g in (s.glosses or []))
+print(f"Top 10 glosses: {counts.most_common(10)}")
+
+# Duration distribution (None when a sample has neither poses nor segments)
+durations = [s.duration for s in dataset if s.duration is not None]
 print(f"Mean duration: {sum(durations)/len(durations):.2f}s")
 ```
 
@@ -220,7 +232,6 @@ print(f"Mean duration: {sum(durations)/len(durations):.2f}s")
 ```
 Total samples: 14289
 Vocabulary size: 2000
-Unique signers: 119
-Top 10 glosses: [('BOOK', 45), ('DRINK', 42), ('COMPUTER', 41), ...]
+Top 10 glosses: [('book', 45), ('drink', 42), ('computer', 41), ...]
 Mean duration: 2.34s
 ```

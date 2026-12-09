@@ -95,7 +95,7 @@ Pose production metrics (MPJPE, PA-MPJPE, PCK, etc.) use only numpy/scipy and ne
 pip install "visual-language-toolkit[analysis]"
 ```
 
-Adds: scikit-learn, albumentations (required by the SignRep embedding model).
+Adds: albumentations (required by the SignRep embedding model).
 
 ### With SignMatch Dictionary Matching
 
@@ -112,7 +112,14 @@ Adds: torch, timm, albumentations and OpenCV for
 pip install "visual-language-toolkit[all]"
 ```
 
-Installs everything except `rtmpose` and `smplfx` (which require mmcv, installed separately via `mim install mmcv mmdet`). Note that the `rtmpose` backend is currently experimental and not registered — see the [Extraction API](../api/extraction.md#rtmpose-extractor).
+Installs everything except `rtmpose` and `smplfx`, which are installed separately:
+
+- `pip install "visual-language-toolkit[rtmpose]"`, then `mim install mmcv mmdet mmpose`
+  (the mmcv stack cannot be resolved by pip alone). `vlt extract rtmpose` runs the ONNX
+  models and also needs `onnxruntime` (or `onnxruntime-gpu`). RTMPose is experimental and
+  is not in the extractor registry; see the [Extraction API](../api/extraction.md#rtmpose-extractor).
+- `pip install "visual-language-toolkit[smplfx]"` for [`vlt smplfx`](../api/cli.md#smplfx)
+  (no mmcv needed).
 
 ### Development Installation
 
@@ -227,7 +234,7 @@ try:
     from vlt.extraction.wilor import WiLoRExtractor
     print("WiLoR extraction: Available")
 except ImportError:
-    print("WiLoR extraction: Not installed (pip install "visual-language-toolkit[wilor]")")
+    print('WiLoR extraction: Not installed (pip install "visual-language-toolkit[wilor]")')
 ```
 
 ### Verify GPU Setup
@@ -238,7 +245,7 @@ If you plan to use the GPU-accelerated extractors (WiLoR, NLF, TEASER):
 import torch
 print(f"CUDA available: {torch.cuda.is_available()}")
 print(f"GPU: {torch.cuda.get_device_name(0)}")
-print(f"VRAM: {torch.cuda.get_device_properties(0).total_mem / 1e9:.1f} GB")
+print(f"VRAM: {torch.cuda.get_device_properties(0).total_memory / 1e9:.1f} GB")
 ```
 
 !!! warning "Minimum VRAM"
@@ -255,13 +262,16 @@ print(f"VRAM: {torch.cuda.get_device_properties(0).total_mem / 1e9:.1f} GB")
 
 Model weights are downloaded from [HuggingFace Hub](https://huggingface.co/cogvis-cvssp/vltk) on first use and cached at `~/.cache/vlt/weights/`. VLT will **prompt for confirmation** before downloading, showing the model size and cache location.
 
-| Model | Approx. Size | Cache Path |
-|-------|-------------|------------|
-| WiLoR (hands) | ~2.5 GB | `~/.cache/vlt/weights/wilor/` |
-| NLF (body) | ~540 MB | `~/.cache/vlt/weights/nlf/` |
-| SignRep (embedding) | ~350 MB | `~/.cache/vlt/weights/signrep/` |
-| SignMatch (dictionary matching) | ~250 MB | `~/.cache/vlt/weights/signmatch/` |
-| Segmenter | ~180 MB | `~/.cache/vlt/weights/segmentor/` |
+| Model | Approx. Size | Cache Path | Env Override |
+|-------|-------------|------------|--------------|
+| WiLoR (hands) | ~2.5 GB | `~/.cache/vlt/weights/wilor/` | `VLT_WILOR_CHECKPOINT` |
+| NLF (body) | ~540 MB | `~/.cache/vlt/weights/nlf/` | `VLT_NLF_MODEL` |
+| TEASER (face) | ~520 MB | `~/.cache/vlt/weights/teaser/` | `VLT_TEASER_CHECKPOINT` |
+| SignRep (embedding) | ~350 MB | `~/.cache/vlt/weights/signrep/` | `VLT_SIGNREP_CHECKPOINT` |
+| SignMatch (dictionary matching) | ~250 MB | `~/.cache/vlt/weights/signmatch/` | `VLT_SIGNMATCH_CHECKPOINT` |
+| Segmenter | ~180 MB | `~/.cache/vlt/weights/segmenter/` | `VLT_SEGMENTER_CHECKPOINT` |
+| IPN (index detection) | ~60 MB | `~/.cache/vlt/weights/ipn/` | `VLT_IPN_DIR` |
+| SignSeek (sign retrieval) | ~40 MB | `~/.cache/vlt/weights/signseek/` | `VLT_SIGNSEEK_DIR` |
 
 !!! tip "Offline / Air-gapped machines"
     Download weights once on a connected machine with `VLT_AUTO_DOWNLOAD=1`,
@@ -282,170 +292,86 @@ Or point to individual model weights directly:
 ```bash
 export VLT_WILOR_CHECKPOINT=/path/to/wilor_final.ckpt
 export VLT_NLF_MODEL=/path/to/nlf_model.torchscript
+export VLT_TEASER_CHECKPOINT=/path/to/Teaser.pt
 export VLT_SIGNREP_CHECKPOINT=/path/to/signrep.pt
 export VLT_SIGNMATCH_CHECKPOINT=/path/to/signmatch_rgb_v1.pt
-export VLT_SEGMENTOR_V2_CHECKPOINT=/path/to/segmentor.ckpt
+export VLT_SEGMENTER_CHECKPOINT=/path/to/segmentor_v2.ckpt
 ```
 
-### MANO and SMPL-X Models (License-Gated)
+### License-Gated Body Models (MANO, SMPL-X, FLAME)
 
-The MANO hand model and SMPL-X body model have their own license terms and **cannot be auto-downloaded**. You must register on their respective websites and download the files manually.
+The MANO hand model, SMPL-X body model and FLAME face model have their own
+non-commercial licenses and are **not** on HuggingFace Hub. Register on each
+site first:
 
-#### MANO (required for WiLoR hand extraction)
+| Model | Register at | Needed for |
+|-------|-------------|------------|
+| MANO | [mano.is.tue.mpg.de](https://mano.is.tue.mpg.de) | WiLoR hand extraction, EHM |
+| SMPL-X | [smpl-x.is.tue.mpg.de](https://smpl-x.is.tue.mpg.de) | NLF body extraction, SMPLFX, EHM |
+| FLAME | [flame.is.tue.mpg.de](https://flame.is.tue.mpg.de) | TEASER face extraction, SMPLFX, EHM |
 
-1. Register and download from **[mano.is.tue.mpg.de](https://mano.is.tue.mpg.de)**
-2. Obtain: `MANO_LEFT.pkl`, `MANO_RIGHT.pkl`, `mano_mean_params.npz`
-3. Either drop the files in the default location (no env var needed):
-
-```
-~/.cache/vlt/weights/wilor/mano_data/
-├── MANO_LEFT.pkl
-├── MANO_RIGHT.pkl
-└── mano_mean_params.npz
-```
-
-Or point to a custom directory:
+Then let `vlt download-weights` log in with your account and place the files:
 
 ```bash
-export VLT_MANO_DIR=/path/to/mano_data/
+vlt download-weights mano smplx flame   # asks for each portal's login in turn
+vlt download-weights --list             # check what is configured
 ```
 
-#### SMPL-X (required for NLF body extraction)
+See the [CLI reference](../api/cli.md#download-weights) for the options
+(`-u/-p` or `VLT_MPI_USERNAME`/`VLT_MPI_PASSWORD`, `--archive` to use a zip you
+already downloaded). `smplx` also fetches the SMPL-X ↔ MANO/FLAME correspondence
+files and `smplx_vert_segmentation.json`; `flame` also fetches the FLAME masks,
+eyelid blendshapes and landmark embeddings.
 
-1. Register and download from **[smpl-x.is.tue.mpg.de](https://smpl-x.is.tue.mpg.de)**
-2. Obtain: `SMPLX_NEUTRAL.npz`
-3. Either place it in the default location (no env var needed):
-
-```
-~/.cache/vlt/weights/nlf/SMPLX_NEUTRAL.npz
-```
-
-Or set the path to a custom location:
-
-```bash
-export VLT_SMPLX_MODEL=/path/to/SMPLX_NEUTRAL.npz
-# or equivalently:
-export VLT_NLF_SMPLX=/path/to/SMPLX_NEUTRAL.npz
-```
-
-#### FLAME (required for TEASER face extraction)
-
-1. Register and download from **[flame.is.tue.mpg.de](https://flame.is.tue.mpg.de)**
-2. Obtain the FLAME 2020 model archive. Extract into a directory that contains:
+All three land under `body_models/` in the weights cache:
 
 ```
-<flame_assets_dir>/
-├── FLAME2020/
-│   └── generic_model.pkl     # FLAME 2020 generic model
-├── landmark_embedding.npy    # 68-point landmark embedding
-├── mediapipe_landmark_embedding.npz
-├── l_eyelid.npy              # left eyelid blend shapes
-└── r_eyelid.npy              # right eyelid blend shapes
+~/.cache/vlt/weights/body_models/
+├── mano/       # MANO_LEFT.pkl, MANO_RIGHT.pkl
+│               #   (+ mano_mean_params.npz, selected_hand_ver.npy, auto-downloaded with WiLoR)
+├── smplx/      # SMPLX_NEUTRAL.npz, SMPLX_NEUTRAL.pkl (+ SMPLX_to_J14.pkl, auto-downloaded with NLF)
+├── flame/      # generic_model.pkl (also copied to FLAME_NEUTRAL.pkl), FLAME_masks.pkl,
+│               #   l_eyelid.npy, r_eyelid.npy, landmark_embedding.npy, ...
+└── shared/     # MANO_SMPLX_vertex_ids.pkl, SMPL-X__FLAME_vertex_ids.npy,
+                #   smplx_vert_segmentation.json, mediapipe_landmark_embedding.npz
 ```
 
-3. Either place the directory at the default cache path:
+To download by hand instead, put the files at the paths above, or point the
+environment variables at your own copies:
 
-```
-~/.cache/vlt/weights/teaser/flame_assets/
-```
+| Variable | Points to |
+|----------|-----------|
+| `VLT_MANO_DIR` | Directory holding `MANO_LEFT.pkl` and `MANO_RIGHT.pkl` |
+| `VLT_SMPLX_MODEL` (or `VLT_NLF_SMPLX` for NLF only) | `SMPLX_NEUTRAL.npz` |
+| `VLT_FLAME_ASSETS_DIR` | FLAME directory (as `body_models/flame/`) |
+| `VLT_SMPLX_ASSETS_DIR` | SMPL-X directory used by EHM (as `body_models/smplx/`) |
+| `VLT_SHARED_ASSETS_DIR` | Correspondence/shared directory (as `body_models/shared/`) |
+| `VLT_SMPLFX_MODEL` | Directory whose `smplx/` sub-folder holds `SMPLX_NEUTRAL.npz` (SMPLFX only) |
 
-Or point to a custom location:
+!!! note "Caches from older VLT versions"
+    Older releases kept these files under `wilor/mano_data/`, `nlf/`,
+    `teaser/flame_assets/` and `smplfx/smplx/`. Those paths are still found, so
+    an existing cache keeps working without re-downloading.
 
-```bash
-export VLT_FLAME_ASSETS_DIR=/path/to/flame_assets/
-```
-
-If the FLAME files cannot be found, TEASER extraction will raise `FileNotFoundError` with the expected path.
-
----
-
-### EHM Whole-Body Mesh (SMPL-X + MANO + FLAME asset directories)
-
-The EHM module (`EHMExtractor`, `get_ehm_keypoints`, EHM mesh rendering in NB07)
-fuses body, hand, and face models into a single seamless mesh.  It requires **all
-three** model asset directories, each containing multiple files.
-
-#### SMPL-X assets directory (`VLT_SMPLX_ASSETS_DIR`)
-
-This is a single directory holding SMPL-X *and* FLAME model files co-located
-(required by the EHM SMPLX class):
-
-```
-<smplx_assets_dir>/
-├── SMPLX_NEUTRAL_2020.npz       # SMPL-X neutral model (2020 release)
-├── flame_generic_model.pkl      # FLAME generic model (for head substitution)
-├── SMPL-X__FLAME_vertex_ids.npy # SMPL-X → FLAME vertex correspondence
-├── MANO_SMPLX_vertex_ids.pkl    # SMPL-X → MANO vertex correspondence
-├── smplx_extra_joints.yaml      # extra joint definitions
-├── SMPLX_to_J14.pkl             # J14 joint regressor (optional)
-├── mediapipe_landmark_embedding.npz
-├── 203_landmark_embeding.npz    # optional
-├── flame_l_eyelid.npy           # optional
-├── flame_r_eyelid.npy           # optional
-└── selected_lowerhead.npy       # optional
-```
-
-These files come from the **SMPL-X** download page at
-[smpl-x.is.tue.mpg.de](https://smpl-x.is.tue.mpg.de) (the `SMPL-X Models`
-archive) and supplementary FLAME files from [flame.is.tue.mpg.de](https://flame.is.tue.mpg.de).
-
-Default cache location (no env var needed if files are present):
-
-```
-~/.cache/vlt/weights/nlf/
-```
-
-Or point to a custom directory:
-
-```bash
-export VLT_SMPLX_ASSETS_DIR=/path/to/smplx_assets/
-```
-
-#### FLAME assets directory (`VLT_FLAME_ASSETS_DIR`)
-
-```
-<flame_assets_dir>/
-├── FLAME2020/
-│   └── generic_model.pkl
-├── landmark_embedding.npy
-├── mediapipe_landmark_embedding.npz
-├── l_eyelid.npy
-├── r_eyelid.npy
-├── 203_landmark_embeding.npz   # optional
-└── selected_lowerhead.npy      # optional
-```
-
-Default cache location:
-
-```
-~/.cache/vlt/weights/teaser/flame_assets/
-```
-
-Or:
-
-```bash
-export VLT_FLAME_ASSETS_DIR=/path/to/flame_assets/
-# Falls back to VLT_SMPLX_ASSETS_DIR when unset (use if files are co-located)
-```
-
-#### MANO assets directory (`VLT_MANO_DIR`)
-
-Same as the WiLoR MANO setup above — reused automatically by EHM.
+If a required file cannot be found, VLT prints the expected path and the
+download page.
 
 #### Verify EHM asset resolution
+
+The EHM whole-body mesh (`EHMExtractor`, `get_ehm_keypoints`, EHM mesh rendering in
+NB07) needs all three models. Check that every directory resolves:
 
 ```python
 from vlt.extraction.weights import get_weight_path
 
-print("smplx_assets_dir:", get_weight_path("smplx_assets_dir"))
-print("flame_assets_dir:", get_weight_path("flame_assets_dir"))
-print("mano_dir        :", get_weight_path("wilor_mano_dir"))
+print("smplx_assets_dir :", get_weight_path("smplx_assets_dir"))
+print("flame_assets_dir :", get_weight_path("flame_assets_dir"))
+print("shared_assets_dir:", get_weight_path("shared_assets_dir"))
+print("mano_dir         :", get_weight_path("wilor_mano_dir"))
 ```
 
-All three should print a path (not `None`) before using `get_ehm_keypoints` or
+All four should print a path (not `None`) before using `get_ehm_keypoints` or
 any EHM visualization function.
-
-If the files cannot be found in any of these locations, VLT will print instructions pointing to the download pages.
 
 ## Troubleshooting
 

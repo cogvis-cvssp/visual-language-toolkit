@@ -20,7 +20,7 @@ export VLT_WILOR_CHECKPOINT="/path/to/wilor_final.ckpt"
 export VLT_NLF_MODEL="/path/to/nlf_model.torchscript"
 export VLT_SIGNREP_CHECKPOINT="/path/to/signrep.pt"
 export VLT_SIGNMATCH_CHECKPOINT="/path/to/signmatch_rgb_v1.pt"
-export VLT_SEGMENTOR_CHECKPOINT="/path/to/segmentor.ckpt"
+export VLT_SEGMENTER_CHECKPOINT="/path/to/segmentor.ckpt"
 export VLT_IPN_DIR="/path/to/ipn"   # index detection: folder with ipn-b/ and ipn-m/
 export VLT_SIGNSEEK_DIR="/path/to/signseek-agcn-rtm"   # sign retrieval: config.json + model.safetensors
 ```
@@ -68,11 +68,10 @@ config = WiLoRConfig(
     checkpoint_path=None,         # auto-resolved if None
     img_batch_size=128,           # frames per GPU batch
     det_batch_size=256,           # detections per batch
-    rescale_factor=2.0,           # upscale for better detection
+    rescale_factor=2.5,           # enlarge hand boxes before cropping
     detection_confidence=0.3,
     use_compile=False,            # opt-in torch.compile (slow first run)
     use_amp=True,                 # mixed precision
-    use_gpu_decode=True,          # decode video on GPU
 )
 
 with WiLoRExtractor(config) as ext:
