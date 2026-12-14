@@ -646,3 +646,27 @@ class TestLoadDetectionsRTMPose:
         det = load_detections(tmp_path / "rtm.h5")
         assert det.keypoint_scores is not None
         np.testing.assert_allclose(det.keypoint_scores, 0.6)
+
+
+class TestResolveOnnxruntimeDevice:
+    """CUDA requested without CUDAExecutionProvider must warn and run on CPU."""
+
+    def _resolve(self, device, providers):
+        from vlt.extraction.rtmpose_deps.rtmpose_processor import _resolve_onnxruntime_device
+
+        fake_ort = SimpleNamespace(get_available_providers=lambda: providers)
+        with patch.dict("sys.modules", {"onnxruntime": fake_ort}):
+            return _resolve_onnxruntime_device(device)
+
+    def test_cuda_available(self):
+        assert self._resolve("cuda", ["CUDAExecutionProvider", "CPUExecutionProvider"]) == "cuda"
+
+    def test_cuda_missing_warns_and_uses_cpu(self, caplog):
+        with caplog.at_level("WARNING"):
+            assert (
+                self._resolve("cuda", ["AzureExecutionProvider", "CPUExecutionProvider"]) == "cpu"
+            )
+        assert "onnxruntime-gpu" in caplog.text
+
+    def test_cpu_untouched(self):
+        assert self._resolve("cpu", []) == "cpu"

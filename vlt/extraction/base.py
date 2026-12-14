@@ -521,7 +521,7 @@ def decode_video_frames(
         video_path: Path to the input video file.
         start_frame: First frame to decode (inclusive, 0-based).
         end_frame: Last frame to decode (exclusive).  ``None`` decodes to end.
-        show_progress: Display a decode tqdm bar (and the decord notice).
+        show_progress: Print a decode notice (or show the OpenCV fallback's tqdm bar).
             Disable when the caller drives its own progress bar (e.g. a chunked
             extract loop) so the decode bar does not spam the terminal per chunk.
 
@@ -534,19 +534,21 @@ def decode_video_frames(
         raise FileNotFoundError(f"Video file not found: {video_path}")
 
     try:
-        if show_progress:
-            print(
-                "Using decord for video decoding.  If you encounter errors, try installing decord with `pip install decord`."
-            )
-
         import decord
-        from tqdm import tqdm
+    except ImportError:
+        logger.info("decord not installed; decoding %s with OpenCV.", video_path.name)
+        return read_video_array(
+            video_path, start_frame=start_frame, end_frame=end_frame, show_progress=show_progress
+        )
 
+    try:
         vr = decord.VideoReader(str(video_path), ctx=decord.cpu(0))
         total = len(vr)
         frame_end = total if end_frame is None else min(end_frame, total)
         frame_indices = list(range(start_frame, frame_end))
-        batch = vr.get_batch(tqdm(frame_indices, disable=not show_progress))
+        if show_progress:
+            print(f"Decoding {len(frame_indices)} frames with decord...")
+        batch = vr.get_batch(frame_indices)
         # Robust to whichever global decord bridge is active (native vs torch).
         if hasattr(batch, "asnumpy"):
             frames = batch.asnumpy()

@@ -112,14 +112,28 @@ Adds: torch, timm, albumentations and OpenCV for
 pip install "visual-language-toolkit[all]"
 ```
 
-Installs everything except `rtmpose` and `smplfx`, which are installed separately:
+Installs everything except `smplfx`, which is installed separately with
+`pip install "visual-language-toolkit[smplfx]"` for [`vlt smplfx`](../api/cli.md#smplfx).
 
-- `pip install "visual-language-toolkit[rtmpose]"`, then `mim install mmcv mmdet mmpose`
-  (the mmcv stack cannot be resolved by pip alone). `vlt extract rtmpose` runs the ONNX
-  models and also needs `onnxruntime` (or `onnxruntime-gpu`). RTMPose is experimental and
-  is not in the extractor registry; see the [Extraction API](../api/extraction.md#rtmpose-extractor).
-- `pip install "visual-language-toolkit[smplfx]"` for [`vlt smplfx`](../api/cli.md#smplfx)
-  (no mmcv needed).
+### RTMPose
+
+```bash
+pip install "visual-language-toolkit[rtmpose]"
+```
+
+`vlt extract rtmpose` runs the bundled ONNX models (no mmpose/mmcv needed). The extra
+installs `onnxruntime-gpu` (plain `onnxruntime` on macOS). For a CPU-only machine install
+`onnxruntime` instead, but never both: they share one module and the CPU package hides the
+CUDA provider. Check that the GPU is visible with:
+
+```bash
+python -c "import onnxruntime as ort; print(ort.get_available_providers())"
+```
+
+The list should include `CUDAExecutionProvider`. If it does not, the CUDA/cuDNN libraries
+that `onnxruntime-gpu` was built against were not found; `pip install "onnxruntime-gpu[cuda,cudnn]"`
+pulls in matching ones. RTMPose is experimental and is not in the extractor registry;
+see the [Extraction API](../api/extraction.md#rtmpose-extractor).
 
 ### Development Installation
 

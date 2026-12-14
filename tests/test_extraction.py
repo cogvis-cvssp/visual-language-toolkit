@@ -520,3 +520,58 @@ class TestTeaserExtractor:
 
         assert config.checkpoint_path == str(ckpt)
         ensure.assert_called_once_with("teaser")  # flame assets fetched alongside
+
+
+class TestDecodeVideoFramesDecord:
+    """decode_video_frames must use decord when it is installed, not fall back."""
+
+    @staticmethod
+    def _fake_decord(n_frames: int = 5):
+        class _Batch:
+            def __init__(self, idx):
+                self._idx = idx
+
+            def asnumpy(self):
+                return np.stack([np.full((2, 3, 3), i, np.uint8) for i in self._idx])
+
+        class _VideoReader:
+            def __init__(self, path, ctx=None):
+                pass
+
+            def __len__(self):
+                return n_frames
+
+            def get_batch(self, indices):
+                # Real decord needs a list of ints; a tqdm wrapper made it raise.
+                if not isinstance(indices, list):
+                    raise TypeError(f"not {type(indices).__name__}")
+                return _Batch(indices)
+
+        return MagicMock(VideoReader=_VideoReader, cpu=lambda i: None)
+
+    def test_decord_path_does_not_fall_back(self, tmp_path):
+        from vlt.extraction import base
+
+        video = tmp_path / "v.mp4"
+        video.write_bytes(b"")
+        with (
+            patch.dict("sys.modules", {"decord": self._fake_decord()}),
+            patch.object(base, "read_video_array") as fallback,
+        ):
+            frames = base.decode_video_frames(video, start_frame=1, end_frame=4)
+        fallback.assert_not_called()
+        assert frames.shape == (3, 2, 3, 3)
+        assert frames[:, 0, 0, 0].tolist() == [1, 2, 3]
+
+    def test_missing_decord_falls_back_to_opencv(self, tmp_path):
+        from vlt.extraction import base
+
+        video = tmp_path / "v.mp4"
+        video.write_bytes(b"")
+        sentinel = np.zeros((1, 2, 3, 3), np.uint8)
+        with (
+            patch.dict("sys.modules", {"decord": None}),
+            patch.object(base, "read_video_array", return_value=sentinel) as fallback,
+        ):
+            assert base.decode_video_frames(video, show_progress=False) is sentinel
+        fallback.assert_called_once()

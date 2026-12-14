@@ -1,7 +1,8 @@
 """RTMPose whole-body keypoint processor.
 
 Wraps rtmlib's YOLOX + RTMPose ONNX pipeline to extract 133 COCO-WholeBody
-keypoints per person per frame.  Requires only onnxruntime (or opencv-dnn),
+keypoints per person per frame.  Requires only onnxruntime-gpu / onnxruntime
+(or opencv-dnn),
 no mmpose/mmcv/mmengine needed.
 """
 
@@ -26,6 +27,31 @@ def _torch_device_to_rtmlib(device: str) -> str:
     """Convert a torch-style device string to a rtmlib device string."""
     if device.startswith("cuda"):
         return "cuda"
+    return "cpu"
+
+
+def _resolve_onnxruntime_device(rtmlib_device: str) -> str:
+    """Return the device onnxruntime can actually run on.
+
+    onnxruntime silently falls back to CPU when ``CUDAExecutionProvider`` is
+    missing (the CPU-only ``onnxruntime`` package is installed, or the CUDA/cuDNN
+    libraries are not found).  Detect that up front and warn loudly instead.
+    """
+    if rtmlib_device != "cuda":
+        return rtmlib_device
+    import onnxruntime as ort
+
+    available = ort.get_available_providers()
+    if "CUDAExecutionProvider" in available:
+        return "cuda"
+    logger.warning(
+        "CUDA was requested for RTMPose but onnxruntime has no CUDAExecutionProvider "
+        "(available: %s), so inference will run on CPU and be much slower.  Install "
+        "the GPU build: `pip uninstall -y onnxruntime && pip install onnxruntime-gpu` "
+        "(if the provider is still missing, the CUDA/cuDNN libraries it was built "
+        "against are not found; `pip install \"onnxruntime-gpu[cuda,cudnn]\"` bundles them).",
+        ", ".join(available),
+    )
     return "cpu"
 
 
@@ -63,6 +89,8 @@ class RTMPoseProcessor:
         self.device = device
 
         rtmlib_device = _torch_device_to_rtmlib(device)
+        if config.backend == "onnxruntime":
+            rtmlib_device = _resolve_onnxruntime_device(rtmlib_device)
         mode_cfg = _WHOLEBODY_MODES[config.mode]
 
         self._det_model = YOLOX(

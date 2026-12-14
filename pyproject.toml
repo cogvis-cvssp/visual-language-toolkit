@@ -55,24 +55,31 @@ wilor = [
     "ultralytics>=8.0.0",
     "timm>=0.9.0",
     "dill>=0.3.0",
+    # decord ships wheels for x86_64 only; elsewhere decoding falls back to OpenCV.
+    "decord>=0.6.0; platform_machine == 'x86_64' or platform_machine == 'AMD64'",
 ]
 nlf = [
     "visual-language-toolkit[torch-base]",
     "ultralytics>=8.0.0",
+    # decord ships wheels for x86_64 only; elsewhere decoding falls back to OpenCV.
+    "decord>=0.6.0; platform_machine == 'x86_64' or platform_machine == 'AMD64'",
 ]
 teaser = [
     "visual-language-toolkit[torch-base]",
     "mediapipe>=0.10.20",
     "timm>=0.9.0",
 ]
+# RTMPose runs the bundled rtmlib ONNX pipeline: no mmpose/mmcv needed.
+# onnxruntime-gpu provides the CUDA provider (and the CPU one); macOS has no GPU
+# wheel, so it gets plain onnxruntime. Never install both packages together:
+# they share the `onnxruntime` module and the CPU one can shadow the GPU one.
 rtmpose = [
     "visual-language-toolkit[torch-base]",
-    "mmpose>=1.1.0",
-    "mmdet>=3.0.0",
-    "mmengine>=0.7.0",
-    "mmcv>=2.0.0",
-    "openmim>=0.3.0",
-    "decord>=0.6.0",
+    "onnxruntime-gpu>=1.17.0; sys_platform != 'darwin'",
+    "onnxruntime>=1.17.0; sys_platform == 'darwin'",
+    "opencv-python>=4.8.0",
+    # decord ships wheels for x86_64 only; elsewhere decoding falls back to OpenCV.
+    "decord>=0.6.0; platform_machine == 'x86_64' or platform_machine == 'AMD64'",
 ]
 indexing = [
     # The IPN forward pass uses the per-op fp32_precision API (torch >= 2.9),
@@ -193,12 +200,10 @@ docs = [
 ]
 
 # All pip-installable optional deps (except dev/docs).
-# NOTE: rtmpose and smplfx are intentionally OMITTED here; install them separately.
-# rtmpose needs a mim-based mmcv stack that pip cannot resolve:
-# `pip install "visual-language-toolkit[rtmpose]"` then `mim install mmcv mmdet mmpose`.
+# NOTE: smplfx is intentionally OMITTED here; install it separately.
 # smplfx needs no mmcv (`pip install "visual-language-toolkit[smplfx]"`), but it pins
 # smplx==0.1.28 and pulls pykeops, so it stays opt-in.
-all = ["visual-language-toolkit[mediapipe,torch,metrics,metrics-neural,metrics-video,analysis,signmatch,validation,tables,vis,mesh-viz,teaser,wilor,nlf,indexing,signseek]"]
+all = ["visual-language-toolkit[mediapipe,torch,metrics,metrics-neural,metrics-video,analysis,signmatch,validation,tables,vis,mesh-viz,teaser,wilor,nlf,rtmpose,indexing,signseek]"]
 
 [project.scripts]
 vlt = "vlt.cli.main:main"
