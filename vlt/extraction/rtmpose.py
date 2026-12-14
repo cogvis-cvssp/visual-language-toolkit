@@ -129,7 +129,7 @@ class RTMPoseExtractor(PoseExtractor):
         """Lazy-load the rtmlib ONNX inferencer.
 
         ONNX weights are auto-downloaded from openmmlab on first use.
-        Requires ``onnxruntime-gpu`` for CUDA (or ``onnxruntime`` for CPU).
+        Requires ``onnxruntime-gpu`` (installed by the ``[rtmpose]`` extra).
         """
         try:
             from vlt.extraction.rtmpose_deps import (
@@ -140,7 +140,6 @@ class RTMPoseExtractor(PoseExtractor):
             raise ImportError(
                 f"RTMPose dependencies not found.  Install with:\n"
                 f'  pip install "visual-language-toolkit[rtmpose]"\n'
-                f"(or onnxruntime instead of onnxruntime-gpu for CPU only)\n"
                 f"Error: {e}"
             ) from e
 

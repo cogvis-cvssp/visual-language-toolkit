@@ -70,9 +70,9 @@ teaser = [
     "timm>=0.9.0",
 ]
 # RTMPose runs the bundled rtmlib ONNX pipeline: no mmpose/mmcv needed.
-# onnxruntime-gpu provides the CUDA provider (and the CPU one); macOS has no GPU
-# wheel, so it gets plain onnxruntime. Never install both packages together:
-# they share the `onnxruntime` module and the CPU one can shadow the GPU one.
+# VLT assumes a GPU, so this installs onnxruntime-gpu; macOS has no GPU wheel and
+# gets plain onnxruntime. Never install both packages together: they share the
+# `onnxruntime` module and the CPU one can shadow the GPU one.
 rtmpose = [
     "visual-language-toolkit[torch-base]",
     "onnxruntime-gpu>=1.17.0; sys_platform != 'darwin'",

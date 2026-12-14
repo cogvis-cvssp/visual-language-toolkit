@@ -120,11 +120,10 @@ FLAME 3D face parameters (jaw, expression, shape, eyelid, head pose). Output
     `vlt.extraction.registry`, so it is absent from `list_extractors()`,
     `get_extractor()`, and the `vlt extract` CLI. Import directly with
     `from vlt.extraction.rtmpose import RTMPoseExtractor`. Requires
-    `onnxruntime-gpu` (CUDA) or `onnxruntime` (CPU), never both. The
-    `pip install "visual-language-toolkit[rtmpose]"` extra installs `onnxruntime-gpu`
-    (plain `onnxruntime` on macOS). If a CUDA device is requested but
-    `CUDAExecutionProvider` is unavailable, inference falls back to CPU and a
-    warning is logged.
+    `onnxruntime-gpu`, installed by `pip install "visual-language-toolkit[rtmpose]"`
+    (plain `onnxruntime` on macOS). Do not also install the CPU-only `onnxruntime`
+    package. If `CUDAExecutionProvider` is unavailable, inference falls back to
+    CPU and a warning is logged.
 
 133 COCO-WholeBody keypoints (17 body + 6 foot + 68 face + 42 hand) per person
 with optional multi-person tracking. Primary-signer output is `(T, 133, 3)`.

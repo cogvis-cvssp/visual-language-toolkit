@@ -1,8 +1,7 @@
 """RTMPose whole-body keypoint processor.
 
 Wraps rtmlib's YOLOX + RTMPose ONNX pipeline to extract 133 COCO-WholeBody
-keypoints per person per frame.  Requires only onnxruntime-gpu / onnxruntime
-(or opencv-dnn),
+keypoints per person per frame.  Requires only onnxruntime-gpu (or opencv-dnn);
 no mmpose/mmcv/mmengine needed.
 """
 

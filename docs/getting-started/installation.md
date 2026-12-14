@@ -121,10 +121,10 @@ Installs everything except `smplfx`, which is installed separately with
 pip install "visual-language-toolkit[rtmpose]"
 ```
 
-`vlt extract rtmpose` runs the bundled ONNX models (no mmpose/mmcv needed). The extra
-installs `onnxruntime-gpu` (plain `onnxruntime` on macOS). For a CPU-only machine install
-`onnxruntime` instead, but never both: they share one module and the CPU package hides the
-CUDA provider. Check that the GPU is visible with:
+`vlt extract rtmpose` runs the bundled ONNX models on the GPU (no mmpose/mmcv needed). The
+extra installs `onnxruntime-gpu` (plain `onnxruntime` on macOS, which has no GPU build). Do
+not also install the CPU-only `onnxruntime` package: the two share one module, and the CPU
+one hides the CUDA provider so inference silently runs on CPU. Check that the GPU is visible with:
 
 ```bash
 python -c "import onnxruntime as ort; print(ort.get_available_providers())"
