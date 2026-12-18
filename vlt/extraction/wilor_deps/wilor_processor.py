@@ -9,7 +9,6 @@ Architecture:
 
 Key Features:
     - Full GPU pipeline with minimal CPU transfers
-    - CUDA streams for overlapped execution
     - torch.compile optimization for model inference
     - Memory-efficient batched processing
     - Support for multi-worker processing
@@ -20,7 +19,6 @@ Target Hardware: NVIDIA H200 (141GB HBM3)
 
 import logging
 import warnings
-from contextlib import nullcontext
 
 # Suppress YOLO false positive warnings
 warnings.filterwarnings("ignore", message=".*torch.Tensor inputs should be normalized.*")
@@ -155,13 +153,11 @@ class WiLORProcessorOptimized:
         self.bbox_shape = getattr(self.model_cfg.MODEL, "BBOX_SHAPE", None)
         self.num_betas = self.model.mano.num_betas
 
-        # Create CUDA streams for overlapped execution (skip on non-CUDA)
-        if device.type == "cuda":
-            self.detection_stream = torch.cuda.Stream(device=device)
-            self.inference_stream = torch.cuda.Stream(device=device)
-        else:
-            self.detection_stream = None
-            self.inference_stream = None
+        # Everything runs on the current CUDA stream. Side streams here once ran
+        # YOLO and the pose model without waiting for the kernels that prepared
+        # their input, so they could read it half-written and silently lose a
+        # whole batch (vlt-internal#27). They were synchronised straight after
+        # each call, so they never overlapped any work anyway.
 
         logger.info("WiLoR processor initialized on %s", device)
         logger.info("WiLoR batch sizes: img=%d, det=%d", config.img_batch_size, config.det_batch_size)
@@ -240,16 +236,11 @@ class WiLORProcessorOptimized:
         )
 
         # Run detection
-        with torch.cuda.stream(self.detection_stream) if self.detection_stream else nullcontext():
-            detections = self.detector(
-                frames_padded,
-                conf=self.config.detection_confidence,
-                verbose=False,
-            )
-
-        # Synchronize detection stream
-        if self.detection_stream:
-            self.detection_stream.synchronize()
+        detections = self.detector(
+            frames_padded,
+            conf=self.config.detection_confidence,
+            verbose=False,
+        )
 
         # Collect all detections and scale boxes back to original coordinates
         all_boxes = []
@@ -430,16 +421,11 @@ class WiLORProcessorOptimized:
             )
 
             # Run WiLoR inference with AMP
-            with torch.cuda.stream(self.inference_stream) if self.inference_stream else nullcontext():
-                if self.config.use_amp and self.device.type != "mps":
-                    with torch.amp.autocast(self.device.type):
-                        model_out = self.model(batch, output_mano=False)
-                else:
+            if self.config.use_amp and self.device.type != "mps":
+                with torch.amp.autocast(self.device.type):
                     model_out = self.model(batch, output_mano=False)
-
-            # Wait for inference to complete
-            if self.inference_stream:
-                self.inference_stream.synchronize()
+            else:
+                model_out = self.model(batch, output_mano=False)
 
             # Post-process outputs
             results = self._postprocess_batch(batch, model_out)
@@ -653,83 +639,3 @@ class WiLORProcessorOptimized:
         )
 
         return results
-
-
-class WiLORProcessorOptimizedStreamed(WiLORProcessorOptimized):
-    """
-    Streaming variant with overlapped detection and inference.
-
-    Uses CUDA streams to overlap:
-    - Frame batch N detection with batch N-1 WiLoR inference
-
-    This provides ~15-20% throughput improvement for dense videos.
-    """
-
-    @torch.no_grad()
-    def process_video_streamed(
-        self,
-        frame_iterator,
-        total_frames: int,
-    ) -> list[dict]:
-        """
-        Process video with overlapped pipeline.
-
-        Args:
-            frame_iterator: Iterator yielding (frames_tensor, base_idx) tuples
-            total_frames: Total number of frames for progress tracking
-
-        Returns:
-            List of result dictionaries per batch
-        """
-        all_results = []
-
-        # Pipeline state
-        prev_detection = None
-        prev_frames = None
-        prev_base_idx = None
-
-        for frames, base_idx in frame_iterator:
-            # Start detection for current batch (async)
-            with torch.cuda.stream(self.detection_stream) if self.detection_stream else nullcontext():
-                current_detection = self.detect_hands(frames, base_idx)
-
-            # Process previous batch's detections while detecting current
-            if prev_detection is not None and prev_detection[0] is not None:
-                # Wait for previous detection to complete
-                if self.detection_stream:
-                    self.detection_stream.synchronize()
-
-                boxes, is_right, img_indices, confidences = prev_detection
-                results = self.process_detections(
-                    prev_frames,
-                    boxes,
-                    is_right,
-                    img_indices,
-                    confidences,
-                    base_frame_idx=prev_base_idx,
-                )
-                all_results.append(results)
-
-            # Store current for next iteration
-            prev_detection = current_detection
-            prev_frames = frames
-            prev_base_idx = base_idx
-
-            # Sync detection stream before next iteration
-            if self.detection_stream:
-                self.detection_stream.synchronize()
-
-        # Process final batch
-        if prev_detection is not None and prev_detection[0] is not None:
-            boxes, is_right, img_indices, confidences = prev_detection
-            results = self.process_detections(
-                prev_frames,
-                boxes,
-                is_right,
-                img_indices,
-                confidences,
-                base_frame_idx=prev_base_idx,
-            )
-            all_results.append(results)
-
-        return all_results
