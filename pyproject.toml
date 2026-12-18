@@ -141,6 +141,8 @@ production-eval = [
     "visual-language-toolkit[metrics,torch-base]",
     "smplx==0.1.28",
     "Pillow>=9.0.0",
+    "torch>=2.6",  # SiCLIP: safe_globals stand-ins
+    "transformers>=4.51",
 ]
 
 # Embedding model augmentation (albumentations for SignRep)
@@ -462,6 +464,7 @@ omit = [
     "vlt/metrics/dtw_pa.py",
     "vlt/metrics/face.py",
     "vlt/metrics/reconstruction.py",
+    "vlt/metrics/siclip.py",
     # Mesh / skeleton overlay rendering (torch + trimesh/opencv)
     "vlt/visualization/frames/*",
     "vlt/visualization/mesh.py",
@@ -534,6 +537,7 @@ omit = [
     "vlt/metrics/dtw_pa.py",
     "vlt/metrics/face.py",
     "vlt/metrics/reconstruction.py",
+    "vlt/metrics/siclip.py",
     # Mesh / skeleton overlay rendering (torch + trimesh/opencv)
     "vlt/visualization/frames/*",
     "vlt/visualization/mesh.py",

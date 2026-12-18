@@ -30,6 +30,9 @@ _DATASETS = {
     "eval_bt": ("VLT_TEST_EVAL_BT_ROOT", "/data/eval_bt"),
     # Hugging Face LionelLow/SignSparK_BT
     "slt_bt_models": ("VLT_TEST_SLT_BT_MODELS", "/data/signspark_bt_models"),
+    # SiCLIP: the public weights folder, and ground-truth clips (not distributed)
+    "siclip": ("VLT_SICLIP_ROOT", "/data/siclip"),
+    "siclip_gt": ("VLT_TEST_SICLIP_GT", "/data/siclip_gt"),
 }
 
 
@@ -73,3 +76,13 @@ def eval_bt_root() -> Path:
 @pytest.fixture(scope="session")
 def slt_bt_models() -> Path:
     return require_dataset("slt_bt_models")
+
+
+@pytest.fixture(scope="session")
+def siclip_root() -> Path:
+    return require_dataset("siclip")
+
+
+@pytest.fixture(scope="session")
+def siclip_gt() -> Path:
+    return require_dataset("siclip_gt")

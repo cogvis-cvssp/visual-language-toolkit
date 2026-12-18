@@ -11,6 +11,7 @@ giving the same numbers as the original evaluation code.
 | Reconstruction (J14 / hands / vertices) | `vlt.metrics.reconstruction` | equal-length pairs of posed joints and vertices | `production-eval` extra, SMPL-X model |
 | SLT back-translation (SignSparK BT) | `vlt.metrics.backtranslation.slt` | (T, 184) features | `production-eval` extra, public SignSparK BT weights |
 | BT text scores, paired bootstrap | `vlt.metrics.backtranslation` | sentences | `metrics` extra ([Back-Translation Scoring](metrics.md#back-translation-scoring)) |
+| SiCLIP text-to-motion retrieval (R@1 / R@5 / R@10) | `vlt.metrics.siclip` | (T, 184) features and texts | `production-eval` extra, MaDiS SiCLIP weights, SMPL-X model |
 
 ## Install
 
@@ -114,6 +115,33 @@ Pass `native_fps` for How2Sign only: SOKE resamples its clips back to their nati
     Some How2Sign 6D exports hold rotations that are not orthonormal. To compare `_ref` with a run
     that used them, pass the same (T, >= 240) 6D arrays as `reference`.
 
+## SiCLIP retrieval
+
+SiCLIP is the text-to-motion evaluator of MaDiS / SEEL, re-implemented here. Its weights are not
+redistributed; download them from [2000zrl/MaDiS](https://huggingface.co/2000zrl/MaDiS) (licence on
+that page):
+
+```bash
+huggingface-cli download 2000zrl/MaDiS siclip.ckpt mean.pt std.pt Qwen3-0.6B-Base-en-zh-de.zip --local-dir siclip
+unzip siclip/Qwen3-0.6B-Base-en-zh-de.zip -d siclip && export VLT_SICLIP_ROOT=$PWD/siclip
+```
+
+```python
+from vlt.metrics import siclip
+
+stats, hand_mean = siclip.load_stats(), siclip.smplx_hand_mean()
+raw = [siclip.features_to_soke133(f, hand_mean) for f in features_184]  # How2Sign: then resample_to_24fps
+motions = [siclip.prepare_motion(m, *stats) for m in raw]
+similarities = siclip.batch_similarities(siclip.build_model(device="cuda"), texts, motions)
+siclip.retrieval_recalls(siclip.retrieval_ranks(similarities))  # {"R@1": ..., "R@5": ..., "R@10": ...} in %
+```
+
+Report it beside a ground-truth row from the same clips in the same order, because the release's
+protocol (kept here) makes scores depend on the batch:
+
+- batches of 45 in dataset order; the smaller last batch is slightly easier;
+- each candidate pose is averaged over the clip length of the querying text, not its own.
+
 ## Tests
 
 Default tier: `test_soke_motion.py`, `test_smplfx_features.py`, `test_evaluate_production_cli.py`.
@@ -126,3 +154,6 @@ Back-translation: `test_backtranslation_scoring.py` (default), `tests/gpu/test_s
 `tests/integration/test_slt_bt.py -k public` (`gpu` + `integration`, public weights in
 `VLT_TEST_SLT_BT_MODELS`). Expected values come from public references: `scripts/make_bt_scoring_reference.py`
 (sacrebleu, pycocoevalcap) and `scripts/make_slt_bt_reference.py` (upstream SignSparK BT).
+
+SiCLIP: `test_siclip_helpers.py` (default) and `tests/integration/test_siclip.py -k synthetic` (`gpu` +
+`integration`, needs `VLT_SICLIP_ROOT`; `scripts/make_siclip_reference.py`).

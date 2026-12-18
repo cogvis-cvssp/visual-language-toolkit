@@ -108,6 +108,10 @@ Inputs, protocols and model files: [Evaluating Sign Production](../tutorials/pro
 ::: vlt.metrics.reconstruction
 ::: vlt.metrics.backtranslation.slt
 
+::: vlt.metrics.siclip
+    options:
+      filters: ["!^_", "!^[A-Z]"]
+
 ---
 
 ## Segmentation Metrics

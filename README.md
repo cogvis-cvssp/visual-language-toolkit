@@ -696,6 +696,19 @@ WiLoR provides end-to-end 3D hand localization and MANO parameter estimation fro
 }
 ```
 
+### Text-to-Motion Retrieval — [Zuo et al., 2026](https://arxiv.org/abs/2601.19577)
+
+`vlt.metrics.siclip` re-implements the SiCLIP evaluator of MaDiS (R@1 / R@5 / R@10) and loads its released checkpoint, which you download yourself. Weights: [2000zrl/MaDiS](https://huggingface.co/2000zrl/MaDiS).
+
+```bibtex
+@article{zuo2026madis,
+  title   = {MaDiS: Taming Masked Diffusion Language Models for Sign Language Generation},
+  author  = {Zuo, Ronglai and Potamias, Rolandos Alexandros and Sun, Qi and Ververas, Evangelos and Deng, Jiankang and Zafeiriou, Stefanos},
+  journal = {arXiv preprint arXiv:2601.19577},
+  year    = {2026}
+}
+```
+
 ### Body Pose — [Sárándi & Pons-Moll, NeurIPS 2024](https://arxiv.org/abs/2407.07532)
 
 NLF estimates continuous 3D human body pose and shape (SMPL-X parameters, including eye gaze). Original code: [isarandi/nlf](https://github.com/isarandi/nlf).
