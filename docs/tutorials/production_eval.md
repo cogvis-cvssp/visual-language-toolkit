@@ -1,6 +1,6 @@
 # Evaluating Sign Production
 
-Motion and face metrics of the SOKE (Zuo et al.) evaluation protocol for SMPL-FX sign production,
+Motion, face and back-translation metrics of the SOKE (Zuo et al.) evaluation protocol for SMPL-FX sign production,
 giving the same numbers as the original evaluation code.
 
 | Family | Module | Input | Needs |
@@ -9,6 +9,8 @@ giving the same numbers as the original evaluation code.
 | The same, from poses | `vlt.metrics.body_adapters.evaluate_clip`, `vlt evaluate-production` | SMPL-FX fits or (T, 184) features | `production-eval` extra, SMPL-X model |
 | Face (FACEVPE, face DTW, VPE_all) | `vlt.metrics.face` | (T, 184) features | `production-eval` extra, SMPL-X and FLAME models |
 | Reconstruction (J14 / hands / vertices) | `vlt.metrics.reconstruction` | equal-length pairs of posed joints and vertices | `production-eval` extra, SMPL-X model |
+| SLT back-translation (SignSparK BT) | `vlt.metrics.backtranslation.slt` | (T, 184) features | `production-eval` extra, public SignSparK BT weights |
+| BT text scores, paired bootstrap | `vlt.metrics.backtranslation` | sentences | `metrics` extra ([Back-Translation Scoring](metrics.md#back-translation-scoring)) |
 
 ## Install
 
@@ -82,6 +84,36 @@ true native `fps` for array inputs (H5 fits carry theirs).
 frame scored. `vlt.metrics.reconstruction.score_reconstruction` takes equal-length pairs of
 `features_to_joints` outputs and averages SOKE's `MRMetrics` over frames.
 
+## Back-translation (SLT BT)
+
+The public SignSparK BT models (`How2Sign`, `CSL-Daily`, `PHOENIX-2014T`) translate generated and
+reference poses to text; both are scored against the reference sentences with `SLT_BLEU`.
+
+```bash
+huggingface-cli download LionelLow/SignSparK_BT --local-dir bt_models
+```
+
+```python
+from vlt.metrics.backtranslation.slt import SLTBackTranslator, evaluate_slt
+
+translator = SLTBackTranslator("bt_models/How2Sign")
+# clip id -> (T, 184) features (generated at 25 fps, reference at the native rate), sentence, fps
+scores, clips = evaluate_slt(translator, generated, reference, texts, native_fps=fps)
+```
+
+| Output | Meaning |
+|---|---|
+| `bleu1..4`, `chrf`, `rouge` + `_rst` / `_ref` | generated poses / reference poses (the ceiling), 0-100 |
+| `bleu4_norm` | BLEU-4 `_rst` / `_ref`; SOKE's `BT_BLEU4_norm` is its mean over languages |
+| `fid` | Fréchet distance of the mean-pooled encoder features |
+| `clips[id]` | `reference` sentence, `rst` and `ref` back-translations |
+
+Pass `native_fps` for How2Sign only: SOKE resamples its clips back to their native rate.
+
+!!! warning "How2Sign reference scores"
+    Some How2Sign 6D exports hold rotations that are not orthonormal. To compare `_ref` with a run
+    that used them, pass the same (T, >= 240) 6D arrays as `reference`.
+
 ## Tests
 
 Default tier: `test_soke_motion.py`, `test_smplfx_features.py`, `test_evaluate_production_cli.py`.
@@ -89,3 +121,8 @@ Default tier: `test_soke_motion.py`, `test_smplfx_features.py`, `test_evaluate_p
 (SMPL-X and FLAME files). Inputs are seeded (`tests/_soke_synthetic.py`); expected values are written by
 `scripts/make_soke_{motion,posed}_reference.py` (`--check` compares). The `real` integration tests
 compare with SOKE's outputs on real clips kept outside the repository (`tests/_soke_reference.py`).
+
+Back-translation: `test_backtranslation_scoring.py` (default), `tests/gpu/test_slt_bt_helpers.py` (`gpu`),
+`tests/integration/test_slt_bt.py -k public` (`gpu` + `integration`, public weights in
+`VLT_TEST_SLT_BT_MODELS`). Expected values come from public references: `scripts/make_bt_scoring_reference.py`
+(sacrebleu, pycocoevalcap) and `scripts/make_slt_bt_reference.py` (upstream SignSparK BT).

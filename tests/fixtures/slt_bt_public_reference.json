@@ -1,0 +1,32 @@
+{
+ "upstream": "8dd7cdf",
+ "languages": {
+  "asl": {
+   "store": "How2Sign",
+   "checkpoint_sha256": "acf8794c594f9b58701c85c390264cf30807d89f399960768f30c7a9e637e01f",
+   "hypotheses": {
+    "syn0": "283f922d987e09529fedc93022f0653c0453c59abbeaa4b9bf73f283812bc19d",
+    "syn1": "283f922d987e09529fedc93022f0653c0453c59abbeaa4b9bf73f283812bc19d",
+    "syn2": "efdc33b22ec3e4a711e17f4351eb246c207f79bc25e34f0d0ab5256754f78f52"
+   }
+  },
+  "csl": {
+   "store": "CSL-Daily",
+   "checkpoint_sha256": "5ea787537b11d7b3e14e6a5c3ae711931b8abf939f6a7f25e5a9b8dd3e91a2c0",
+   "hypotheses": {
+    "syn0": "631157c15452e8cefd925437a26f1d016b1a5d7575f9234fd0bf7aff0369e63d",
+    "syn1": "ffb83cae3fd569c273d5c31ede8189a7e5d507cb5081bfc2582b9ccc42f4ec83",
+    "syn2": "ffb83cae3fd569c273d5c31ede8189a7e5d507cb5081bfc2582b9ccc42f4ec83"
+   }
+  },
+  "dgs": {
+   "store": "PHOENIX-2014T",
+   "checkpoint_sha256": "80c67168ddadcc6f0517ea995dd9340da6c4f3e424bb667197d9282ce4774279",
+   "hypotheses": {
+    "syn0": "1db8bcb9599ae508460a79f4f856c7bb3a5ad66907b821cabeebf497ac2bc61b",
+    "syn1": "bb576c7b80ec2c5696e91134985ef7d919ce7f6c5613ae1db6883483bdb617fc",
+    "syn2": "ea7d1f37eb03d70c2194d2d4beaed31e62b58f7cb76fd925379f5a3adf16aabc"
+   }
+  }
+ }
+}

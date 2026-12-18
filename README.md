@@ -668,6 +668,21 @@ TEASER provides FLAME-based face parameter extraction (jaw pose, expression, eye
 }
 ```
 
+### Sign Back-Translation — [Low et al., ECCV 2026](https://github.com/JianHe0628/SignSparK_BT)
+
+SignSparK BT provides the SLT back-translation models and inference code bundled in `vlt.metrics.backtranslation` (`signspark_deps/`, Apache-2.0). It derives from [Sign Language Transformers](https://github.com/neccam/slt) (Camgoz et al., CVPR 2020) and [JoeyNMT](https://github.com/joeynmt/joeynmt). The released BT models are retrained on the re-optimised SignSparK data, so their scores differ from the paper's. Original code: [JianHe0628/SignSparK_BT](https://github.com/JianHe0628/SignSparK_BT).
+
+```bibtex
+@inproceedings{low2026signspark,
+  title={SignSparK: Efficient Multilingual Sign Language Production via Sparse Keyframe Learning},
+  author={Low, Jianhe and Symeonidis-Herzig, Alexandre and Ivashechkin, Maksym and Sincan, Ozge Mercanoglu and Bowden, Richard},
+  booktitle={European Conference on Computer Vision},
+  pages={648--670},
+  year={2026},
+  organization={Springer}
+}
+```
+
 ### Hand Reconstruction — [Potamias et al., CVPR 2025](https://arxiv.org/abs/2409.12259)
 
 WiLoR provides end-to-end 3D hand localization and MANO parameter estimation from in-the-wild images. Original code: [rolpotamias/WiLoR](https://github.com/rolpotamias/WiLoR).

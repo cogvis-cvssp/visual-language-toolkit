@@ -41,6 +41,7 @@ The following directories contain vendored third-party code and are excluded fro
 - `vlt/extraction/rtmpose_deps/`
 - `vlt/extraction/teaser_deps/`
 - `vlt/embedding/signrep_models/backbones/`
+- `vlt/metrics/backtranslation/signspark_deps/`
 
 Do not modify these unless updating the upstream dependency.
 

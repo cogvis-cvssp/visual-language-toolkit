@@ -10,7 +10,7 @@ VLT provides metrics for three evaluation tasks:
 |------|---------|----------|
 | **Translation** | BLEU, ROUGE, chrF, TER, METEOR, BLEURT, BERTScore, WER | Evaluate sign-to-text translation |
 | **Production** | MPJPE, PA-MPJPE, PCK, DTW-MJE, APE, FGD, SSIM, PSNR, FID | Evaluate sign language generation (pose & video) |
-| **Sign production (SOKE protocol)** | DTW-JPE, DTW-PA-JPE, MPJPE, ACCEL, FACEVPE, reconstruction MPJPE / MPVPE | Paper-comparable evaluation of SMPL-FX sign production |
+| **Sign production (SOKE protocol)** | DTW-JPE, DTW-PA-JPE, MPJPE, ACCEL, FACEVPE, reconstruction MPJPE / MPVPE, SLT back-translation BLEU | Paper-comparable evaluation of SMPL-FX sign production |
 | **Segmentation** | Boundary F1, IoU, frame accuracy, label P/R/F1, confusion matrix | Evaluate sign boundary detection |
 
 ### Dependency Tiers
@@ -90,6 +90,10 @@ rendered outputs.
         - psnr_video
         - fid
 
+### Back-translation
+
+::: vlt.metrics.backtranslation.scoring
+
 ---
 
 ## Sign Production Evaluation (SOKE protocol)
@@ -102,6 +106,7 @@ Inputs, protocols and model files: [Evaluating Sign Production](../tutorials/pro
 ::: vlt.metrics.body_adapters
 ::: vlt.metrics.face
 ::: vlt.metrics.reconstruction
+::: vlt.metrics.backtranslation.slt
 
 ---
 

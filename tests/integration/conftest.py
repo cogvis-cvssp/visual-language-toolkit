@@ -28,6 +28,8 @@ _DATASETS = {
     ),
     # Real-clip parity references of the sign production metrics (vlt_refs/, not distributed)
     "eval_bt": ("VLT_TEST_EVAL_BT_ROOT", "/data/eval_bt"),
+    # Hugging Face LionelLow/SignSparK_BT
+    "slt_bt_models": ("VLT_TEST_SLT_BT_MODELS", "/data/signspark_bt_models"),
 }
 
 
@@ -61,3 +63,13 @@ def asldict_root() -> Path:
 @pytest.fixture(scope="session")
 def bslcp_features() -> Path:
     return require_dataset("bslcp_features")
+
+
+@pytest.fixture(scope="session")
+def eval_bt_root() -> Path:
+    return require_dataset("eval_bt")
+
+
+@pytest.fixture(scope="session")
+def slt_bt_models() -> Path:
+    return require_dataset("slt_bt_models")

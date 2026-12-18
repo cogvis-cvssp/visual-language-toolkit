@@ -77,6 +77,30 @@ results = translation_metrics(predictions, references, metrics=["bleu4", "chrf",
 - **METEOR** when synonym/paraphrase matching matters
 - **BERTScore** for best correlation with human judgments (requires GPU for speed)
 
+### Back-Translation Scoring
+
+Back-translation (BT) evaluates sign production by translating generated poses back to text.
+`vlt.metrics.backtranslation` scores the sentences and compares two systems on the same clips:
+
+```python
+from vlt.metrics.backtranslation import bt_scores, paired_bootstrap, sentence_bleu_stats
+
+scores = bt_scores(hyps_a, refs, "de")             # bleu1..4, chrf, rouge (coco ROUGE-L), all 0-100
+stats_a = sentence_bleu_stats(hyps_a, refs, "de")  # per-clip BLEU-4 statistics
+stats_b = sentence_bleu_stats(hyps_b, refs, "de")
+result = paired_bootstrap([stats_a], [stats_b])    # ΔBLEU-4: delta, low, high (95% CI), p_value
+```
+
+| `protocol=` (pass the same one to all three) | BLEU tokens | Smoothing | BLEU as in |
+|---|---|---|---|
+| `DEFAULT_BLEU` | sacrebleu `13a` | exp | sacrebleu defaults, Uni-Sign |
+| `SLT_BLEU` | whitespace | none | SignSparK BT, SOKE |
+
+The protocol sets BLEU only. `rouge` is always coco ROUGE-L (β = 1.2), as SignSparK BT computes it;
+Uni-Sign (the `rouge` package) and SOKE (β = P / R) compute ROUGE-L differently, about 4 points apart,
+so compare `rouge` only with SignSparK BT's numbers. Chinese (`"zh"`) is scored per character. A side may hold several sets (seeds), which are averaged;
+`macro_bootstrap` averages over languages.
+
 ---
 
 ## Production Evaluation (Pose)
