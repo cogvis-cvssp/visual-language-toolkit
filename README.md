@@ -722,6 +722,19 @@ NLF estimates continuous 3D human body pose and shape (SMPL-X parameters, includ
 }
 ```
 
+### Pose Back-Translation — [Li et al., ICLR 2025](https://arxiv.org/abs/2501.15187)
+
+`vlt.metrics.backtranslation.unisign` back-translates generated poses with pose-only models fine-tuned from Uni-Sign, run from your own clone of the upstream code. Original code: [ZechengLi19/Uni-Sign](https://github.com/ZechengLi19/Uni-Sign).
+
+```bibtex
+@article{li2025uni,
+  title={Uni-Sign: Toward Unified Sign Language Understanding at Scale},
+  author={Li, Zecheng and Zhou, Wengang and Zhao, Weichao and Wu, Kepeng and Hu, Hezhen and Li, Houqiang},
+  journal={arXiv preprint arXiv:2501.15187},
+  year={2025}
+}
+```
+
 ### Pose Estimation — [Jiang et al., 2023](https://arxiv.org/abs/2303.07399)
 
 RTMPose provides real-time multi-person whole-body keypoint detection (133 COCO-WholeBody landmarks). Original code: [open-mmlab/mmpose](https://github.com/open-mmlab/mmpose); the bundled inference code is adapted from [Tau-J/rtmlib](https://github.com/Tau-J/rtmlib).

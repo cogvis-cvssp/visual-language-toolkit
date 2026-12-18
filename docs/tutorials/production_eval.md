@@ -10,6 +10,7 @@ giving the same numbers as the original evaluation code.
 | Face (FACEVPE, face DTW, VPE_all) | `vlt.metrics.face` | (T, 184) features | `production-eval` extra, SMPL-X and FLAME models |
 | Reconstruction (J14 / hands / vertices) | `vlt.metrics.reconstruction` | equal-length pairs of posed joints and vertices | `production-eval` extra, SMPL-X model |
 | SLT back-translation (SignSparK BT) | `vlt.metrics.backtranslation.slt` | (T, 184) features | `production-eval` extra, public SignSparK BT weights |
+| Uni-Sign back-translation | `vlt.metrics.backtranslation.unisign` | (T, 184) features | `production-eval` extra, SMPL-X and FLAME models, a Uni-Sign clone, checkpoints and a kit |
 | BT text scores, paired bootstrap | `vlt.metrics.backtranslation` | sentences | `metrics` extra ([Back-Translation Scoring](metrics.md#back-translation-scoring)) |
 | SiCLIP text-to-motion retrieval (R@1 / R@5 / R@10) | `vlt.metrics.siclip` | (T, 184) features and texts | `production-eval` extra, MaDiS SiCLIP weights, SMPL-X model |
 
@@ -142,6 +143,39 @@ protocol (kept here) makes scores depend on the batch:
 - batches of 45 in dataset order; the smaller last batch is slightly easier;
 - each candidate pose is averaged over the clip length of the querying text, not its own.
 
+## Back-translation (Uni-Sign BT)
+
+Uni-Sign BT poses the generated features with each test clip's body and face shape, projects
+COCO-WholeBody keypoints through the dataset's typical camera, weights them with a typical detector
+confidence profile and translates them with a pose-only Uni-Sign model fine-tuned per language.
+
+| Needs | Where from |
+|---|---|
+| Uni-Sign code | clone [Uni-Sign](https://github.com/ZechengLi19/Uni-Sign) at `eed438b`, install its requirements, put mT5-base in `pretrained_weight/mt5-base`; pass `unisign_root` or set `VLT_UNISIGN_ROOT`. It has no licence, so VLT does not ship it |
+| Fine-tuned checkpoints and kit base per language (`unisign_bt.pth`, `view.json` camera, `profile.json` confidence, `shape.json` mean shape) | `huggingface-cli download as03095/vlt-unisign-bt --local-dir unisign_bt` (private for now: needs an HF token with access); derived from Uni-Sign, CC BY-NC 4.0 |
+| FLAME landmarks | `flame/landmark_embedding.npy` (`vlt download-weights flame`) or `flame/landmark_embedding_with_eyes.npy` in the SMPL-FX assets |
+
+Kit base JSON: `view.json` holds `orient` (3,) axis-angle, `transl` (3,), `K` (3, 3), `RT` (3, 4) and
+`image_size` (2,) in pixels; `profile.json` is (133,); `shape.json` holds `betas` (10,) and `face_shape` (300,).
+
+```python
+from vlt.metrics.backtranslation.unisign import (
+    UniSignBackTranslator, back_translate, build_kit, load_kit, score_back_translations)
+
+translator = UniSignBackTranslator("unisign_bt/dgs/unisign_bt.pth", "dgs")  # first: see below
+kit = build_kit("dgs", texts, native_fps, "unisign_bt/dgs", "kit", fits_dir="fits/")  # later: load_kit("dgs", "kit")
+results = back_translate(poses, kit, translator)   # poses: {test id: (T, 184) at 25 fps}, sorted by id
+scores = score_back_translations(results, "dgs")   # bleu1..4, chrf, rouge with DEFAULT_BLEU
+```
+
+- `fits_dir` (VLT `*_smplfx.h5` fits of the test clips) gives each clip its own shape, the protocol
+  of stored runs. Without it every clip takes the dataset mean shape, which gives slightly different
+  numbers: say which one you used.
+- Uni-Sign's top-level modules are named `config`, `datasets`, `models` and `utils`: build the
+  translator before anything imports modules of those names (e.g. Hugging Face `datasets`), or in a
+  fresh process.
+- Batch composition changes bf16 results slightly: pass clips sorted by id to reproduce stored runs.
+
 ## Tests
 
 Default tier: `test_soke_motion.py`, `test_smplfx_features.py`, `test_evaluate_production_cli.py`.
@@ -157,3 +191,6 @@ Back-translation: `test_backtranslation_scoring.py` (default), `tests/gpu/test_s
 
 SiCLIP: `test_siclip_helpers.py` (default) and `tests/integration/test_siclip.py -k synthetic` (`gpu` +
 `integration`, needs `VLT_SICLIP_ROOT`; `scripts/make_siclip_reference.py`).
+
+Uni-Sign: `test_unisign_bt_helpers.py` (default), `tests/integration/test_unisign_bt.py` (internal parity with a
+stored run: `VLT_UNISIGN_ROOT`, `VLT_TEST_EVAL_BT_ROOT`).

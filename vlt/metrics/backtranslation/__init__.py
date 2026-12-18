@@ -1,4 +1,5 @@
-"""Back-translation (BT) evaluation: text scores in :mod:`.scoring`, the SignSparK SLT model in :mod:`.slt` (torch)."""
+"""Back-translation (BT) evaluation: text scores in :mod:`.scoring`; SignSparK SLT (:mod:`.slt`) and Uni-Sign
+(:mod:`.unisign`) back-translators (torch)."""
 
 from vlt.metrics.backtranslation.scoring import (
     DEFAULT_BLEU,

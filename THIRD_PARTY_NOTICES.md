@@ -49,6 +49,7 @@ next to the code they cover.
 |---|---|---|---|
 | Ultralytics (YOLO) | `wilor` and `nlf` extras; NLF and WiLoR person and hand detectors | **AGPL-3.0** ([ultralytics/ultralytics](https://github.com/ultralytics/ultralytics)) | Not shipped with this repository: the `wilor`, `nlf` and `all` extras install it, and it is imported only when the WiLoR and NLF extractors run. AGPL terms apply to your use of it; Ultralytics sells a separate commercial licence. |
 | MediaPipe | `mediapipe`, `teaser` extras | Apache-2.0 |
+| Uni-Sign | `vlt.metrics.backtranslation.unisign` (Uni-Sign BT) | No licence upstream ([ZechengLi19/Uni-Sign](https://github.com/ZechengLi19/Uni-Sign)); the authors keep their rights. Released weights CC BY-NC 4.0 | Not bundled: you clone it at `eed438b` (`VLT_UNISIGN_ROOT`). The fine-tuned BT checkpoints derive from its weights. |
 | PyTorch, timm, h5py, numpy, scipy and others | core and extras | Permissive (BSD, MIT, Apache-2.0) | Standard; see each package. |
 
 ## Models and data you obtain yourself

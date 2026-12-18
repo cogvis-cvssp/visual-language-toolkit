@@ -438,8 +438,9 @@ omit = [
     "vlt/embedding/signrep.py",
     "vlt/embedding/signrep_models/*",
     "vlt/embedding/signrep_models/**/*",
-    # SignSparK back-translation model (torch + weights)
+    # SignSparK and Uni-Sign back-translation models (torch + weights)
     "vlt/metrics/backtranslation/slt.py",
+    "vlt/metrics/backtranslation/unisign.py",
     # Sign segmentation neural model (torch + weights)
     "vlt/segmentation/model.py",
     "vlt/segmentation/transformer_segmenter.py",
@@ -511,8 +512,9 @@ omit = [
     "vlt/embedding/signrep.py",
     "vlt/embedding/signrep_models/*",
     "vlt/embedding/signrep_models/**/*",
-    # SignSparK back-translation model (torch + weights)
+    # SignSparK and Uni-Sign back-translation models (torch + weights)
     "vlt/metrics/backtranslation/slt.py",
+    "vlt/metrics/backtranslation/unisign.py",
     # Sign segmentation neural model (torch + weights)
     "vlt/segmentation/model.py",
     "vlt/segmentation/transformer_segmenter.py",

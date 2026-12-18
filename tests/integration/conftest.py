@@ -33,6 +33,8 @@ _DATASETS = {
     # SiCLIP: the public weights folder, and ground-truth clips (not distributed)
     "siclip": ("VLT_SICLIP_ROOT", "/data/siclip"),
     "siclip_gt": ("VLT_TEST_SICLIP_GT", "/data/siclip_gt"),
+    # Clone of github.com/ZechengLi19/Uni-Sign @ eed438b with pretrained_weight/mt5-base
+    "unisign": ("VLT_UNISIGN_ROOT", "/data/Uni-Sign"),
 }
 
 
@@ -86,3 +88,8 @@ def siclip_root() -> Path:
 @pytest.fixture(scope="session")
 def siclip_gt() -> Path:
     return require_dataset("siclip_gt")
+
+
+@pytest.fixture(scope="session")
+def unisign_root() -> Path:
+    return require_dataset("unisign")
