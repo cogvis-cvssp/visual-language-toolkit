@@ -25,9 +25,12 @@ restrictions apply to you as well.
 | MAE-derived code | `vlt/embedding/signrep_models/backbones/` | CC BY-NC 4.0 ([facebookresearch/mae](https://github.com/facebookresearch/mae)) |
 | SlowFast-derived code | `vlt/embedding/signrep_models/backbones/` | Apache-2.0 ([facebookresearch/SlowFast](https://github.com/facebookresearch/SlowFast)) |
 | timm-derived code | `vlt/extraction/depth_anything_deps/`, backbones | Apache-2.0 ([huggingface/pytorch-image-models](https://github.com/huggingface/pytorch-image-models)) |
+| SOKE evaluation protocol | `vlt/metrics/dtw.py`, `dtw_pa.py`, `sign_production.py`, `body_adapters.py`, `face.py`, `reconstruction.py` | Reproduces the evaluation of SOKE (Zuo et al., [2000ZRL/SOKE](https://github.com/2000ZRL/SOKE), upstream CC BY-NC-ND 4.0): metric definitions, joint index sets, render shape and dataset frame protocol, kept numerically identical. |
 | SignMatch | `vlt/embedding/signmatch/` | SignMatch Non-Commercial License (see `vlt/embedding/signmatch/LICENSE`) |
 | Index Proposal Network ("ipn") | `vlt/indexing/` | Ported from an internal repository of the same research group |
 | Sign segmenter ("segmenterv2") | `vlt/segmentation/` | Ported from an internal repository; method from He et al., FG 2025 |
+
+SOKE: DTW-JPE, DTW-PA-JPE, the reconstruction errors, joint sets, render shape and frame protocol follow SOKE's evaluation code. The per-part MPJPE / ACCEL, DTWNORM / DTWGT, UBFIT and face columns are VLT extensions with no SOKE counterpart, and VLT's `MPVPE_all` does not reproduce a running-total bug in SOKE's.
 
 ## Licence texts
 

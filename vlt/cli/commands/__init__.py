@@ -16,6 +16,7 @@ from vlt.cli.commands.annotate import (
     validate_annotations,
 )
 from vlt.cli.commands.evaluate import evaluate
+from vlt.cli.commands.evaluate_production import evaluate_production
 from vlt.cli.commands.extract import extract
 from vlt.cli.commands.index import index
 from vlt.cli.commands.inspect import convert, formats, info
@@ -33,6 +34,7 @@ __all__ = [
     "convert_annotations",
     "download_weights",
     "evaluate",
+    "evaluate_production",
     "extract",
     "formats",
     "from_elan",

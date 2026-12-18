@@ -82,6 +82,7 @@ nav:
     - ELAN Annotation Files: tutorials/elan.md
     - Working with Datasets: tutorials/datasets.md
     - Evaluation Metrics: tutorials/metrics.md
+    - Evaluating Sign Production: tutorials/production_eval.md
   - API Reference:
     - Overview: api/overview.md
     - Data Structures: api/data.md

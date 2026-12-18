@@ -642,6 +642,19 @@ SignRep provides self-supervised sign language representations used for dictiona
 }
 ```
 
+### Sign Production Evaluation — [Zuo et al., ICCV 2025](https://arxiv.org/abs/2411.17799)
+
+The SOKE evaluation protocol underlies `vlt evaluate-production`: DTW-JPE, DTW-PA-JPE, reconstruction errors, the joint sets, render shape and dataset frame protocol (`vlt.metrics.sign_production`, `dtw`, `dtw_pa`, `body_adapters`, `reconstruction`). The other columns (per-part MPJPE / ACCEL, DTWNORM / DTWGT, UBFIT, the face errors) are VLT extensions in the same style. Original code: [2000ZRL/SOKE](https://github.com/2000ZRL/SOKE).
+
+```bibtex
+@inproceedings{zuo2025soke,
+    title={Signs as Tokens: A Retrieval-Enhanced Multilingual Sign Language Generator},
+    author={Zuo, Ronglai and Potamias, Rolandos Alexandros and Ververas, Evangelos and Deng, Jiankang and Zafeiriou, Stefanos},
+    booktitle={ICCV},
+    year={2025}
+}
+```
+
 ### Face Reconstruction — [Liu et al., ICLR 2025](https://arxiv.org/abs/2502.10982)
 
 TEASER provides FLAME-based face parameter extraction (jaw pose, expression, eyelid) used for non-manual signal detection. Original code: [Pixel-Talk/TEASER](https://github.com/Pixel-Talk/TEASER).

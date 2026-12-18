@@ -67,7 +67,10 @@ def evaluate(
     fps,
     lang,
 ):
-    """Evaluate predictions against references."""
+    """Evaluate predictions against references.
+
+    For SMPL-FX sign production scored with the SOKE protocol, see ``vlt evaluate-production``.
+    """
     # Validate files exist
     pred_path = Path(predictions)
     ref_path = Path(references)

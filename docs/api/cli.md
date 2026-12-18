@@ -537,6 +537,18 @@ Results:
 
 ---
 
+## evaluate-production
+
+SOKE-protocol motion (and face) errors of generated SMPL-FX fits or (T, 184) `.npy` features, per
+file pair or per directory pair matched by stem. Options: `--help` and
+[Evaluating Sign Production](../tutorials/production_eval.md).
+
+```bash
+vlt evaluate-production generated/ reference/ --dataset how2sign --face -o scores.json
+```
+
+---
+
 ## to-elan
 
 Export segments to ELAN format.

@@ -26,6 +26,8 @@ _DATASETS = {
         "VLT_TEST_BSLCP_FEATURES",
         "/data/SignFeaturePool/features2/BSLCP2",
     ),
+    # Real-clip parity references of the sign production metrics (vlt_refs/, not distributed)
+    "eval_bt": ("VLT_TEST_EVAL_BT_ROOT", "/data/eval_bt"),
 }
 
 

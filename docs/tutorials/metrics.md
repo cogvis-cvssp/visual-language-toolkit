@@ -81,7 +81,9 @@ results = translation_metrics(predictions, references, metrics=["bleu4", "chrf",
 
 ## Production Evaluation (Pose)
 
-Evaluate sign language generation systems that produce 3D pose sequences.
+Evaluate sign language generation systems that produce 3D pose sequences. For the SOKE (Zuo et al.)
+evaluation protocol of SMPL-FX models (DTW-JPE, face errors) see
+[Evaluating Sign Production](production_eval.md).
 
 ### Quick Start
 

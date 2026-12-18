@@ -136,6 +136,13 @@ metrics-video = [
     "pytorch-fid>=0.3.0",
 ]
 
+# Sign production evaluation (SMPL-FX posing; Pillow for the vendored layer). Pins smplx: not in `all`.
+production-eval = [
+    "visual-language-toolkit[metrics,torch-base]",
+    "smplx==0.1.28",
+    "Pillow>=9.0.0",
+]
+
 # Embedding model augmentation (albumentations for SignRep)
 analysis = ["albumentations>=1.3.0"]
 
@@ -185,6 +192,7 @@ test = [
 # runner and by contributors running `pytest -m gpu` on a CUDA machine.
 test-gpu = [
     "visual-language-toolkit[test,torch,indexing,signseek]",
+    "visual-language-toolkit[production-eval]",  # tests/gpu/test_soke_*.py
     "smplx==0.1.28",  # as the smplfx extra: smplfx_deps/smpl_fx subclasses its model classes
     # smplfx_deps/utils.py imports matplotlib and pykeops at module load.
     "matplotlib>=3.5.0",
@@ -440,6 +448,10 @@ omit = [
     # retrieval.py, weights.py and vlt/metrics/retrieval.py stay covered (torch-free).
     "vlt/embedding/signseek/model.py",
     "vlt/embedding/signseek/embedder.py",
+    "vlt/metrics/body_adapters.py",  # sign production metrics that need torch
+    "vlt/metrics/dtw_pa.py",
+    "vlt/metrics/face.py",
+    "vlt/metrics/reconstruction.py",
     # Mesh / skeleton overlay rendering (torch + trimesh/opencv)
     "vlt/visualization/frames/*",
     "vlt/visualization/mesh.py",
@@ -504,6 +516,10 @@ omit = [
     # retrieval.py, weights.py and vlt/metrics/retrieval.py stay covered (torch-free).
     "vlt/embedding/signseek/model.py",
     "vlt/embedding/signseek/embedder.py",
+    "vlt/metrics/body_adapters.py",  # sign production metrics that need torch
+    "vlt/metrics/dtw_pa.py",
+    "vlt/metrics/face.py",
+    "vlt/metrics/reconstruction.py",
     # Mesh / skeleton overlay rendering (torch + trimesh/opencv)
     "vlt/visualization/frames/*",
     "vlt/visualization/mesh.py",

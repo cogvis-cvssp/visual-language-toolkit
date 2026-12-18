@@ -11,6 +11,7 @@ vlt nms <teaser.h5> [--nlf nlf.h5] [--video video.mp4]
 vlt pipeline <video> [-o output_dir/]
 vlt convert <input> <output> --from <format> --to <format>
 vlt evaluate <predictions> <references> --task <task>
+vlt evaluate-production <generated> <reference>
 vlt to-elan <input> --output <output.eaf>
 vlt from-elan <input.eaf> --output <output.json>
 ```
@@ -32,6 +33,7 @@ from vlt.cli.commands import (
     convert_annotations,
     download_weights,
     evaluate,
+    evaluate_production,
     extract,
     formats,
     from_elan,
@@ -104,6 +106,7 @@ def main(ctx, log_level, verbose):
 # unchanged from when these were defined with @main.command(...).
 main.add_command(convert)
 main.add_command(evaluate)
+main.add_command(evaluate_production)
 main.add_command(to_elan)
 main.add_command(from_elan)
 main.add_command(info)
