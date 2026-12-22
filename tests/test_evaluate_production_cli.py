@@ -42,13 +42,13 @@ def dirs(tmp_path):
 def test_directories_are_matched_by_name_and_averaged(tmp_path, dirs, fake_scores):
     np.save(dirs[0] / "only_generated.npy", np.zeros((3, 184)))
     out = tmp_path / "new" / "scores.json"
-    result = _run(*dirs, "-o", out, "--target-fps", 30, "--dataset", "csl", "--no-pa", "--face",
+    result = _run(*dirs, "-o", out, "--target-fps", 30, "--ref-fps", 50, "--dataset", "csl", "--no-pa", "--face",
                   "--smplx-dir", tmp_path, "--smplfx-assets", tmp_path)  # fmt: skip
     assert result.exit_code == 0, result.output
     assert "2 clips" in result.output and "no counterpart for 1 clips" in result.output
     scores = json.loads(out.read_text())
     assert scores["n"] == 2 and scores["mean"]["DTW_JPE_body"] == 6.0
-    assert fake_scores[0] == {"fps": 25.0, "target_fps": 30.0, "dataset": "csl", "pa": False,
+    assert fake_scores[0] == {"fps": 25.0, "ref_fps": 50.0, "target_fps": 30.0, "dataset": "csl", "pa": False,
                               "face": True, "model_dir": tmp_path, "smplfx_assets": tmp_path,
                               "device": "cpu"}  # fmt: skip
 

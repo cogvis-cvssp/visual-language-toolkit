@@ -27,6 +27,7 @@ def _clips(path: Path) -> dict[str, Path]:
 @click.argument("generated", type=click.Path(exists=True, path_type=Path))
 @click.argument("reference", type=click.Path(exists=True, path_type=Path))
 @click.option("--fps", default=25.0, help="Frame rate of .npy inputs (H5 fits carry theirs)")
+@click.option("--ref-fps", type=float, help="Frame rate of .npy references, if not --fps")
 @click.option(
     "--target-fps",
     default=25.0,
@@ -66,7 +67,7 @@ def evaluate_production(generated, reference, no_pa, smplx_dir, soke_names, outp
     for cid in ids:
         cols = evaluate_clip(
             *(p if p.suffix == ".h5" else np.load(p) for p in (gen[cid], ref[cid])),
-            pa=not no_pa, model_dir=smplx_dir, **options,  # fps, target_fps, dataset, face, ...
+            pa=not no_pa, model_dir=smplx_dir, **options,  # fps, ref_fps, target_fps, dataset, face, ...
         )  # fmt: skip
         per_clip[cid] = {names.get(k, k): v for k, v in cols.items()}
     mean = {c: sum(clip[c] for clip in per_clip.values()) / len(ids) for c in per_clip[ids[0]]}

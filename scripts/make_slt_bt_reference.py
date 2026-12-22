@@ -6,7 +6,7 @@ hypothesis, so that the tests can check VLT's vendored copy against upstream.
 Usage (an env with torch; --check compares instead of writing)::
 
     git clone https://github.com/JianHe0628/SignSparK_BT && git -C SignSparK_BT checkout 8dd7cdf
-    huggingface-cli download LionelLow/SignSparK_BT --local-dir bt_models
+    hf download LionelLow/SignSparK_BT --local-dir bt_models
     PYTHONPATH=.:SignSparK_BT python scripts/make_slt_bt_reference.py bt_models [--check]
 """
 

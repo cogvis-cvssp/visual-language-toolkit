@@ -49,7 +49,7 @@ from vlt.metrics.body_adapters import evaluate_clip  # CLI: vlt evaluate-product
 from vlt.metrics.sign_production import score_clip
 
 cols = evaluate_clip("generated_smplfx.h5", "reference_smplfx.h5")        # or (T, 184) arrays + fps=
-cols = evaluate_clip(gen, ref, fps=25.0, dataset="how2sign", face=True)   # SOKE paper protocol + face
+cols = evaluate_clip(gen, ref, fps=25.0, ref_fps=30.0, dataset="how2sign", face=True)   # SOKE paper protocol + face
 cols = score_clip({"body_rst": ..., "body_ref": ..., "lhand_rst": ...})   # joints, metres: no posing
 ```
 
@@ -70,7 +70,9 @@ SOKE names `DTW_JPE_<part>` `DTW_MPJPE_PA_<part>` though it is not Procrustes-al
 `SOKE_COLUMN_NAMES`). Set numbers are per-clip means. `dataset=` (`--dataset`) applies SOKE's frame protocol
 to the joint columns at each side's native rate, with no resampling: How2Sign above 24 fps is subsampled once
 to 24 fps, CSL and Phoenix keep every frame, GT 40..400 frames in multiples of 4, output up to 400. Pass the
-true native `fps` for array inputs (H5 fits carry theirs).
+true native rates of array inputs: `fps`, and `ref_fps` (`--ref-fps`) when the reference differs, e.g. 25 fps
+output against a 30 fps How2Sign reference (H5 fits carry theirs). The CLI applies one rate to every `.npy`
+file of a side; How2Sign rates differ per clip, so use H5 fits or one `evaluate_clip` call per clip.
 
 !!! warning "Same name, different metric"
     `dtw_mje` and `pa_mpjpe` in `vlt.metrics.production` are not the SOKE metrics: `dtw_mje` is a
@@ -92,7 +94,8 @@ The public SignSparK BT models (`How2Sign`, `CSL-Daily`, `PHOENIX-2014T`) transl
 reference poses to text; both are scored against the reference sentences with `SLT_BLEU`.
 
 ```bash
-huggingface-cli download LionelLow/SignSparK_BT --local-dir bt_models
+# hf needs huggingface_hub >= 0.34
+hf download LionelLow/SignSparK_BT --local-dir bt_models
 ```
 
 ```python
@@ -123,7 +126,7 @@ redistributed; download them from [2000zrl/MaDiS](https://huggingface.co/2000zrl
 that page):
 
 ```bash
-huggingface-cli download 2000zrl/MaDiS siclip.ckpt mean.pt std.pt Qwen3-0.6B-Base-en-zh-de.zip --local-dir siclip
+hf download 2000zrl/MaDiS siclip.ckpt mean.pt std.pt Qwen3-0.6B-Base-en-zh-de.zip --local-dir siclip
 unzip siclip/Qwen3-0.6B-Base-en-zh-de.zip -d siclip && export VLT_SICLIP_ROOT=$PWD/siclip
 ```
 
@@ -152,7 +155,7 @@ confidence profile and translates them with a pose-only Uni-Sign model fine-tune
 | Needs | Where from |
 |---|---|
 | Uni-Sign code | clone [Uni-Sign](https://github.com/ZechengLi19/Uni-Sign) at `eed438b`, install its requirements, put mT5-base in `pretrained_weight/mt5-base`; pass `unisign_root` or set `VLT_UNISIGN_ROOT`. It has no licence, so VLT does not ship it |
-| Fine-tuned checkpoints and kit base per language (`unisign_bt.pth`, `view.json` camera, `profile.json` confidence, `shape.json` mean shape) | `huggingface-cli download as03095/vlt-unisign-bt --local-dir unisign_bt` (private for now: needs an HF token with access); derived from Uni-Sign, CC BY-NC 4.0 |
+| Fine-tuned checkpoints and kit base per language (`unisign_bt.pth`, `view.json` camera, `profile.json` confidence, `shape.json` mean shape) | not publicly available: contact the authors for access, then `hf auth login` and `hf download as03095/vlt-unisign-bt --local-dir unisign_bt`; derived from Uni-Sign, CC BY-NC 4.0 |
 | FLAME landmarks | `flame/landmark_embedding.npy` (`vlt download-weights flame`) or `flame/landmark_embedding_with_eyes.npy` in the SMPL-FX assets |
 
 Kit base JSON: `view.json` holds `orient` (3,) axis-angle, `transl` (3,), `K` (3, 3), `RT` (3, 4) and
@@ -175,6 +178,9 @@ scores = score_back_translations(results, "dgs")   # bleu1..4, chrf, rouge with 
   translator before anything imports modules of those names (e.g. Hugging Face `datasets`), or in a
   fresh process.
 - Batch composition changes bf16 results slightly: pass clips sorted by id to reproduce stored runs.
+- The `transformers` version changes the translations: between 4.46.3 and 4.51.3, 5% (dgs) to 25% (asl) of
+  them differ and BLEU-1 moves by up to 0.6. Score every system you compare with one version, and report it
+  (Uni-Sign pins 4.40.0, the `production-eval` extra needs 4.51 or later).
 
 ## Tests
 

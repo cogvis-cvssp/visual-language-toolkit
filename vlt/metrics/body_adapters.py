@@ -167,6 +167,7 @@ def evaluate_clip(
     model_dir: str | Path | None = None,
     smplfx_assets: str | Path | None = None,
     device: str = "cpu",
+    ref_fps: float | None = None,
 ) -> dict[str, float]:
     """Motion (and ``face``) columns of a generated / reference pair of SMPL-FX fit H5s or (T, 184) arrays.
 
@@ -179,12 +180,13 @@ def evaluate_clip(
             with no resampling, as SOKE does; face columns score every frame.
         model_dir: SMPL-X directory (:func:`resolve_smplx_dir`).
         smplfx_assets: SMPL-FX root (:func:`~vlt.metrics.face.resolve_smplfx_assets`).
+        ref_fps: Frame rate of an array ``reference`` when it differs from ``fps``.
     """
     from vlt.metrics.smplfx_features import load_smplfx_features
 
     sides = [
-        (x, fps) if isinstance(x, np.ndarray) else load_smplfx_features(x)
-        for x in (generated, reference)
+        (x, rate) if isinstance(x, np.ndarray) else load_smplfx_features(x)
+        for x, rate in ((generated, fps), (reference, fps if ref_fps is None else ref_fps))
     ]
     gen, ref = (resample_to_fps(feats, rate, target_fps) for feats, rate in sides)
     if dataset is None:

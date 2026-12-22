@@ -1308,13 +1308,13 @@ class TestDTWMJE:
         assert dtw_err <= raw_err + 1e-10
 
     def test_skewed_length_matches_full_dtw(self):
-        """Banded DTW must equal full (unbanded) DTW even for skewed lengths.
+        """Banded DTW equals full (unbanded) DTW on these skewed-length random pairs.
 
         Regression for the Sakoe-Chiba band bug: a band of max(T1,T2)//4+1
         excluded the optimal monotonic path when |T1-T2| exceeded the band
         (length ratios beyond ~1.4x), over-estimating the distance. The fixed
         band = max(max(T1,T2)//4+1, |T1-T2|) makes the destination corner always
-        reachable, so the banded result equals the full-DTW optimum exactly.
+        reachable. Equality is not general: a best path outside the band costs more.
         Reference-verified: previously 50-vs-120 was ~36% too high.
         """
         from vlt.metrics.production import dtw_mje

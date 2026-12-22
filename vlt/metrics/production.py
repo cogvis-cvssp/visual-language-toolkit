@@ -690,8 +690,9 @@ def _dtw_path(cost: np.ndarray) -> list[tuple[int, int]]:
     ``(T1 - 1, T2 - 1)`` becomes unreachable whenever the length difference
     exceeds the band (length ratios beyond ~1.4x), which forces the path through
     high-cost off-diagonal cells and over-estimates the distance. Including
-    ``abs(T1 - T2)`` guarantees the optimal monotonic warping path is always
-    inside the band, so the banded result matches full (unbanded) DTW exactly.
+    ``abs(T1 - T2)`` keeps that corner reachable. The path is optimal within the
+    band only: where the best unconstrained warp leaves it, the cost is higher
+    than full (unbanded) DTW (:func:`vlt.metrics.dtw.dtw_accumulate`).
 
     Args:
         cost: Cost matrix of shape (T1, T2)

@@ -113,6 +113,24 @@ def test_evaluate_clip_scores_soke_protocol_at_native_rate(monkeypatch, dataset,
     assert out["body_ref"] == ref_len
 
 
+@pytest.mark.parametrize("dataset, num_frames", [(None, 250), ("how2sign", 240)])
+def test_evaluate_clip_takes_a_separate_reference_rate(monkeypatch, dataset, num_frames):
+    """A 10 s output at 25 fps and its 10 s reference at 30 fps keep the same duration."""
+    from vlt.metrics import body_adapters
+
+    monkeypatch.setattr(
+        body_adapters,
+        "clip_from_features",
+        lambda gen, ref, *_: {"body_rst": gen[:, 0], "body_ref": ref[:, 0]},
+    )
+    monkeypatch.setattr(
+        body_adapters, "score_clip", lambda clip, **_: {k: len(v) for k, v in clip.items()}
+    )
+    feats = np.zeros((300, 184), np.float32)
+    out = body_adapters.evaluate_clip(feats[:250], feats, fps=25.0, ref_fps=30.0, dataset=dataset)
+    assert out == {"body_rst": num_frames, "body_ref": num_frames}
+
+
 def test_resample_to_fps_keeps_duration():
     feats = np.arange(60.0)[:, None]
     out = resample_to_fps(feats, fps=59.94, target_fps=25.0)
