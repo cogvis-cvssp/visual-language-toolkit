@@ -79,6 +79,27 @@ _WILOR_SUFFIXES = ("_wilor", "_hands", "_hand_pose", "_hand")
 _NLF_SUFFIXES = ("_nlf", "_body", "_smpl", "_smplx", "_nlf_body", "")
 
 
+def _is_nlf_companion(candidate: Path, wilor_file: Path) -> bool:
+    """True if *candidate* exists, is not *wilor_file*, and is not tagged as another extractor.
+
+    Legacy files with no ``extractor`` attribute are accepted.
+    """
+    if not candidate.is_file():
+        return False
+    if candidate.resolve() == wilor_file.resolve():
+        return False
+    try:
+        import h5py
+
+        with h5py.File(candidate, "r") as f:
+            extractor = f.attrs.get("extractor")
+    except OSError:
+        return False
+    if isinstance(extractor, bytes):
+        extractor = extractor.decode()
+    return extractor is None or str(extractor).lower() == "nlf"
+
+
 def _resolve_nlf_path(wilor_file: Path, nlf_hint: Path) -> Path | None:
     """Return the NLF H5 file to pair with *wilor_file*, or ``None``.
 
@@ -87,9 +108,16 @@ def _resolve_nlf_path(wilor_file: Path, nlf_hint: Path) -> Path | None:
     - A directory → searched with two strategies:
         1. Exact filename match (``nlf_hint / wilor_file.name``).
         2. Strip a known WiLoR suffix from the stem, then try NLF suffixes.
+
+    A candidate is never *wilor_file* itself, nor a file whose ``extractor``
+    attribute names another extractor, so a WiLoR file in the same folder as
+    its NLF companion is not paired with itself or another WiLoR file.
     """
     if nlf_hint.is_file():
-        return nlf_hint
+        if _is_nlf_companion(nlf_hint, wilor_file):
+            return nlf_hint
+        logger.warning("%s is not an NLF file for %s — skipping NLF.", nlf_hint, wilor_file.name)
+        return None
 
     if not nlf_hint.is_dir():
         logger.warning("nlf_dir %s is neither a file nor a directory — skipping NLF.", nlf_hint)
@@ -97,7 +125,7 @@ def _resolve_nlf_path(wilor_file: Path, nlf_hint: Path) -> Path | None:
 
     # Strategy 1: exact filename
     candidate = nlf_hint / wilor_file.name
-    if candidate.exists():
+    if _is_nlf_companion(candidate, wilor_file):
         return candidate
 
     # Strategy 2: strip WiLoR suffix, try NLF suffix variants
@@ -107,7 +135,7 @@ def _resolve_nlf_path(wilor_file: Path, nlf_hint: Path) -> Path | None:
             base = stem[: -len(wsuf)]
             for nsuf in _NLF_SUFFIXES:
                 candidate = nlf_hint / f"{base}{nsuf}.h5"
-                if candidate.exists():
+                if _is_nlf_companion(candidate, wilor_file):
                     return candidate
             break  # found the WiLoR suffix; no need to try others
 

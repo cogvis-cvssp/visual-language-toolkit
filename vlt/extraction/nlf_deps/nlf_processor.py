@@ -638,8 +638,12 @@ class NLFProcessorOptimized:
             "trans": clean_outputs["trans"],
         }
 
+        # NLF's detector returns [x, y, w, h, conf]; the detection schema stores xyxy.
+        boxes = clean_outputs["boxes"].astype(np.float32, copy=True)
+        boxes[:, 2:4] += boxes[:, 0:2]
+
         return {
-            "boxes": clean_outputs["boxes"],
+            "boxes": boxes,
             "joints3d": clean_outputs["joints3d"],
             "joints2d": clean_outputs["joints2d"],
             "joint_uncertainties": clean_outputs["joint_uncertainties"],

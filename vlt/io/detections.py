@@ -25,7 +25,8 @@ slots zero-filled, and the boolean ``valid`` mask says which slots are real::
 H5 attrs: ``schema_version``, ``extractor``, ``fps``, ``num_frames``,
 ``num_detections``, ``keypoint_format`` (e.g. ``"mano_21"``, ``"smplx_55"``,
 ``"flame"``, ``"coco_wholebody_133"``, ``"mediapipe_holistic_75"``), and
-optionally ``resolution``.
+optionally ``resolution`` and ``box_format`` (always ``"xyxy"``, written with
+``boxes``; NLF files without it predate the fix and are read as xywh).
 
 Usage
 -----
@@ -493,6 +494,8 @@ def save_detections(
             )
         if boxes is not None:
             f.create_dataset("boxes", data=_check("boxes", boxes, 3).astype(np.float32), **ck)
+            # Marks the file as written with xyxy boxes; see _fix_nlf_xywh_boxes.
+            f.attrs["box_format"] = "xyxy"
         if box_scores is not None:
             f.create_dataset(
                 "box_scores", data=_check("box_scores", box_scores, 2).astype(np.float32), **ck
@@ -552,8 +555,26 @@ def load_detections(path: str | Path) -> DetectionSequence:
     path = Path(path)
     with h5py.File(path, "r") as f:
         if float(f.attrs.get("schema_version", 0)) >= 2:
-            return _load_v2(f)
-        return _load_legacy(f, path)
+            det = _load_v2(f)
+        else:
+            det = _load_legacy(f, path)
+        _fix_nlf_xywh_boxes(det, f.attrs.get("box_format"))
+        return det
+
+
+def _fix_nlf_xywh_boxes(det: DetectionSequence, box_format: Any) -> None:
+    """Convert boxes in NLF files written before the xyxy fix from xywh to xyxy.
+
+    Older NLF extraction stored the detector's ``[x, y, w, h]`` boxes as they
+    were, although the schema says xyxy. Files written since carry a
+    ``box_format`` attribute, so an NLF file without one has xywh boxes.
+    """
+    if det.extractor != "nlf" or det.boxes is None or box_format is not None:
+        return
+    boxes = det.boxes.astype(np.float32, copy=True)
+    boxes[..., 2:4] += boxes[..., 0:2]
+    det.boxes = boxes
+    logger.debug("Converted xywh boxes in an older NLF file to xyxy")
 
 
 def _load_v2(f: h5py.File) -> DetectionSequence:

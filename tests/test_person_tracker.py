@@ -242,6 +242,34 @@ class TestFindPersonForHand:
         )
         assert slot == 1
 
+    def test_overlap_goes_to_nearest_person_not_leftmost(self):
+        # Both people's padded hand regions contain the hand; person 1's is nearer.
+        kp2d = np.zeros((2, 55, 2), dtype=float)
+        kp2d[0, 20:37, :] = [[60.0, 100.0], [100.0, 100.0]] * 8 + [[80.0, 100.0]]
+        kp2d[1, 20:37, :] = [[95.0, 100.0], [135.0, 100.0]] * 8 + [[115.0, 100.0]]
+        hand_box = np.array([108.0, 95.0, 118.0, 105.0])  # centre (113, 100)
+        for order in ([0, 1], [1, 0]):
+            slot = _find_person_for_hand(
+                hand_box=hand_box,
+                hand_side=0,
+                kp2d_frame=kp2d,
+                body_boxes_frame=None,
+                active_slots=order,
+            )
+            assert slot == 1
+
+    def test_body_bbox_overlap_goes_to_nearest_person(self):
+        body_boxes = np.array([[300.0, 100.0, 500.0, 500.0], [420.0, 100.0, 620.0, 500.0]])
+        hand_box = np.array([475.0, 295.0, 485.0, 305.0])  # inside both, nearer person 1
+        slot = _find_person_for_hand(
+            hand_box=hand_box,
+            hand_side=1,
+            kp2d_frame=None,
+            body_boxes_frame=body_boxes,
+            active_slots=[0, 1],
+        )
+        assert slot == 1
+
     def test_no_spatial_returns_none(self):
         hand_box = np.array([95.0, 95.0, 105.0, 105.0])
         slot = _find_person_for_hand(

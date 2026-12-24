@@ -265,3 +265,51 @@ def test_from_extractor_results_real_wilor_shape(tmp_path):
     assert rt.boxes.shape == (T, rt.num_detections, 4)  # (M,2,2) normalised to xyxy
     assert "cam" in rt.params  # extra per-detection array preserved
     assert "num_detections" not in rt.params  # scalar not swept
+
+
+def test_save_marks_boxes_as_xyxy(tmp_path):
+    p = tmp_path / "d.h5"
+    save_detections(
+        p, valid=np.ones((2, 1), bool), fps=25.0, extractor="nlf", boxes=np.ones((2, 1, 4))
+    )
+    with h5py.File(p, "r") as f:
+        assert f.attrs["box_format"] == "xyxy"
+
+
+def _drop_box_format(path):
+    with h5py.File(path, "a") as f:
+        del f.attrs["box_format"]
+
+
+def test_older_nlf_boxes_are_read_as_xywh(tmp_path):
+    # NLF extraction used to store the detector's [x, y, w, h] boxes unchanged.
+    boxes = np.array([[[10, 20, 30, 40]], [[0, 0, 0, 0]]], dtype=np.float32)
+    p = tmp_path / "old_nlf.h5"
+    save_detections(p, valid=np.array([[1], [0]], bool), fps=25.0, extractor="nlf", boxes=boxes)
+    _drop_box_format(p)
+
+    det = load_detections(p)
+    np.testing.assert_array_equal(det.boxes[0, 0], [10, 20, 40, 60])
+    np.testing.assert_array_equal(det.boxes[1, 0], [0, 0, 0, 0])  # padding stays zero
+
+
+def test_marked_nlf_and_unmarked_other_boxes_are_not_converted(tmp_path):
+    boxes = np.array([[[10, 20, 30, 40]]], dtype=np.float32)
+    nlf = tmp_path / "new_nlf.h5"
+    save_detections(nlf, valid=np.ones((1, 1), bool), fps=25.0, extractor="nlf", boxes=boxes)
+    wilor = tmp_path / "old_wilor.h5"
+    save_detections(wilor, valid=np.ones((1, 1), bool), fps=25.0, extractor="wilor", boxes=boxes)
+    _drop_box_format(wilor)
+
+    np.testing.assert_array_equal(load_detections(nlf).boxes, boxes)
+    np.testing.assert_array_equal(load_detections(wilor).boxes, boxes)
+
+
+def test_converted_nlf_boxes_survive_a_resave(tmp_path):
+    boxes = np.array([[[10, 20, 30, 40]]], dtype=np.float32)
+    p = tmp_path / "old_nlf.h5"
+    save_detections(p, valid=np.ones((1, 1), bool), fps=25.0, extractor="nlf", boxes=boxes)
+    _drop_box_format(p)
+
+    resaved = load_detections(p).save(tmp_path / "resaved.h5")
+    np.testing.assert_array_equal(load_detections(resaved).boxes[0, 0], [10, 20, 40, 60])

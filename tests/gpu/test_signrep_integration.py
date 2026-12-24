@@ -3,13 +3,18 @@ GPU integration tests for the SignRep inference pipeline.
 
 These tests require:
 - A CUDA-capable GPU
-- The SignRep checkpoint at vlt/weights/signrep/ckpt.pt
-- The bundled example video + spotting-dictionary clips under sample-data/
-- (A few format-specific tests) optional pre-built dictionary .pt files
+- The SignRep checkpoint, found like any other weight (``VLT_SIGNREP_CHECKPOINT``
+  or the weights cache; ``VLT_AUTO_DOWNLOAD=1`` downloads it). ``VLT_SIGNREP_CKPT``
+  points the tests at a specific file
+- The bundled example video under sample-data/
+
+Tests marked ``integration`` also need the spotting-dictionary clips
+(``VLT_TEST_DICT_DIR``) or the pre-built .pt dictionaries (``VLT_DICT_RACHEL``,
+``VLT_DICT_SIGNBANK``), which are not in the repository.
 
 Run with:
-    pytest tests/test_signrep_integration.py -v -m gpu
-    pytest tests/test_signrep_integration.py -v -m "gpu and not slow"
+    pytest tests/gpu/test_signrep_integration.py -m gpu
+    pytest tests/gpu/test_signrep_integration.py -m "gpu or integration"
 """
 
 from __future__ import annotations
@@ -23,16 +28,11 @@ import pytest
 
 torch = pytest.importorskip("torch")
 
-pytest.skip("SignRep integration tests temporarily disabled", allow_module_level=True)
-
 REPO_ROOT = Path(__file__).resolve().parents[2]
 SAMPLE_DIR = REPO_ROOT / "sample-data"
 
 # Bundled sample assets (overridable via env vars to point at a larger corpus).
 EXAMPLE_VIDEO = Path(os.environ.get("VLT_TEST_VIDEO", SAMPLE_DIR / "example.mp4"))
-CHECKPOINT = Path(
-    os.environ.get("VLT_SIGNREP_CKPT", REPO_ROOT / "vlt" / "weights" / "signrep" / "ckpt.pt")
-)
 SPOTTING_DICT_DIR = Path(os.environ.get("VLT_TEST_DICT_DIR", SAMPLE_DIR / "spotting_dictionary"))
 
 # Optional pre-built consolidated .pt dictionaries (only a few format-specific tests use these).
@@ -44,15 +44,32 @@ DICT_PT_SIGNBANK = Path(
     )
 )
 
-# ---------------------------------------------------------------------------
-# Module-level skip conditions
-# ---------------------------------------------------------------------------
+pytestmark = [pytest.mark.gpu, pytest.mark.slow]
 
-pytestmark = [
-    pytest.mark.gpu,
-    pytest.mark.slow,
-    pytest.mark.skip(reason="SignRep integration tests temporarily disabled"),
-]
+
+def _require(path: Path, env_var: str) -> Path:
+    """Fail (never skip, see docs/testing.md) when test data is missing."""
+    if not path.exists():
+        pytest.fail(f"{path} not found: set {env_var} to its location", pytrace=False)
+    return path
+
+
+@pytest.fixture(scope="module")
+def checkpoint() -> Path:
+    """The SignRep checkpoint: ``VLT_SIGNREP_CKPT``, else the normal weight lookup."""
+    env = os.environ.get("VLT_SIGNREP_CKPT")
+    if env:
+        return _require(Path(env), "VLT_SIGNREP_CKPT")
+    from vlt.extraction.weights import get_weight_path
+
+    path = get_weight_path("signrep_checkpoint")
+    if path is None:
+        pytest.fail(
+            "SignRep checkpoint not found: set VLT_AUTO_DOWNLOAD=1 to download it, or "
+            "VLT_SIGNREP_CHECKPOINT to its path",
+            pytrace=False,
+        )
+    return Path(path)
 
 
 # ---------------------------------------------------------------------------
@@ -61,14 +78,14 @@ pytestmark = [
 
 
 @pytest.fixture(scope="module")
-def pipeline():
+def pipeline(checkpoint):
     """Load the real SignRep spotter on GPU (once per module)."""
     from vlt.embedding.pipeline import SignRepSpotter, SignRepVideoEmbedder
     from vlt.embedding.signrep import SignRepConfig
 
     emb = SignRepVideoEmbedder(
         SignRepConfig(
-            checkpoint_path=str(CHECKPOINT),
+            checkpoint_path=str(checkpoint),
             device="cuda",
             amp=True,
             batch_size=4,
@@ -82,8 +99,7 @@ def pipeline():
 @pytest.fixture(scope="module")
 def sample_dict_feat_dir(pipeline, tmp_path_factory):
     """Extract dictionary features (.npz) from the bundled spotting clips (once)."""
-    if not SPOTTING_DICT_DIR.is_dir():
-        pytest.skip(f"Spotting dictionary clips not found: {SPOTTING_DICT_DIR}")
+    _require(SPOTTING_DICT_DIR, "VLT_TEST_DICT_DIR")
     feat_dir = tmp_path_factory.mktemp("sample_dict_feats")
     pipeline.extract_dictionary_batch(
         str(SPOTTING_DICT_DIR), str(feat_dir), method="middle", stride=1
@@ -206,34 +222,27 @@ class TestContinuousExtraction:
 # ---------------------------------------------------------------------------
 
 
+@pytest.mark.integration
 class TestDictionaryLoading:
-    """Test loading pre-built dictionaries."""
+    """Test loading pre-built dictionaries (real data: integration tier)."""
 
-    @pytest.mark.skipif(
-        not DICT_PT_RACHEL.exists(),
-        reason=f"Rachel dictionary not found: {DICT_PT_RACHEL}",
-    )
     def test_load_rachel_pt(self, pipeline):
+        _require(DICT_PT_RACHEL, "VLT_DICT_RACHEL")
         dictionary = pipeline.load_dictionary([str(DICT_PT_RACHEL)])
         assert len(dictionary) > 0
         assert dictionary.features.shape[1] == 768
         # Rachel dictionary should have ~28k entries
         assert len(dictionary) > 20000, f"Rachel dictionary unexpectedly small: {len(dictionary)}"
 
-    @pytest.mark.skipif(
-        not DICT_PT_SIGNBANK.exists(),
-        reason=f"Signbank dictionary not found: {DICT_PT_SIGNBANK}",
-    )
     def test_load_signbank_pt(self, pipeline):
+        _require(DICT_PT_SIGNBANK, "VLT_DICT_SIGNBANK")
         dictionary = pipeline.load_dictionary([str(DICT_PT_SIGNBANK)])
         assert len(dictionary) > 0
         assert dictionary.features.shape[1] == 768
 
-    @pytest.mark.skipif(
-        not (DICT_PT_RACHEL.exists() and DICT_PT_SIGNBANK.exists()),
-        reason="Both dictionaries required for combined test",
-    )
     def test_load_combined_dictionaries(self, pipeline):
+        _require(DICT_PT_RACHEL, "VLT_DICT_RACHEL")
+        _require(DICT_PT_SIGNBANK, "VLT_DICT_SIGNBANK")
         dict_r = pipeline.load_dictionary([str(DICT_PT_RACHEL)])
         dict_s = pipeline.load_dictionary([str(DICT_PT_SIGNBANK)])
         dict_combined = pipeline.load_dictionary([str(DICT_PT_RACHEL), str(DICT_PT_SIGNBANK)])
@@ -264,6 +273,7 @@ class TestDictionaryLoading:
 # ---------------------------------------------------------------------------
 
 
+@pytest.mark.integration
 class TestSpotting:
     """Test end-to-end spotting with real model and dictionary."""
 
@@ -437,12 +447,12 @@ class TestSignRepEmbedderIntegration:
     """Test the SignRepVideoEmbedder embed_video contract with a real model."""
 
     @pytest.fixture(scope="class")
-    def embedder(self):
+    def embedder(self, checkpoint):
         from vlt.embedding.pipeline import SignRepVideoEmbedder
         from vlt.embedding.signrep import SignRepConfig
 
         config = SignRepConfig(
-            checkpoint_path=str(CHECKPOINT),
+            checkpoint_path=str(checkpoint),
             device="cuda",
             batch_size=4,
             num_workers=0,
@@ -500,6 +510,7 @@ class TestSignRepEmbedderIntegration:
 class TestEndToEnd:
     """Full pipeline: extract continuous -> build dictionary -> spot."""
 
+    @pytest.mark.integration
     def test_spot_from_video(self, pipeline, sample_dict_feat_dir, tmp_path):
         """End-to-end spot_from_video with a segments JSON file."""
         # Create a segments file covering the whole video

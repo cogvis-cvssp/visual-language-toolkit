@@ -26,13 +26,9 @@ except ImportError:
 
 logger = logging.getLogger(__name__)
 
-# Slot must be active in at least this fraction of frames to count as a real person.
-_PERSON_PRESENCE_THRESHOLD = 0.05
-
-
-# SMPLX-55 joint indices for each hand (kept for h5_loader internal use).
-_SMPLX_LEFT_HAND_IDXS: list[int] = [20] + list(range(22, 37))
-_SMPLX_RIGHT_HAND_IDXS: list[int] = [21] + list(range(37, 52))
+# Warn about an untagged file when more than this fraction of frames has more
+# than two hands: the extra hands are usually other people's.
+_EXTRA_HANDS_WARN_FRACTION = 0.01
 
 
 # ---------------------------------------------------------------------------
@@ -54,88 +50,6 @@ def matrix_to_rotation_6d(matrix: np.ndarray) -> np.ndarray:
 
 
 # ---------------------------------------------------------------------------
-# Spatial helpers
-# ---------------------------------------------------------------------------
-
-
-def _box_center(box_xyxy: np.ndarray) -> tuple[float, float]:
-    return (float(box_xyxy[0]) + float(box_xyxy[2])) / 2, (
-        float(box_xyxy[1]) + float(box_xyxy[3])
-    ) / 2
-
-
-def _center_in_box(cx: float, cy: float, box: np.ndarray, padding: float = 0.0) -> bool:
-    x1, y1, x2, y2 = float(box[0]), float(box[1]), float(box[2]), float(box[3])
-    bw, bh = x2 - x1, y2 - y1
-    return (
-        x1 - padding * bw <= cx <= x2 + padding * bw
-        and y1 - padding * bh <= cy <= y2 + padding * bh
-    )
-
-
-def _find_person_for_hand(
-    hand_box: np.ndarray,
-    hand_side: int,
-    kp2d_frame: np.ndarray,
-    active_in_frame: list[int],
-    kpt_bbox_padding: float = 0.35,
-) -> int | None:
-    """Find which person owns this WiLoR hand detection using NLF 2D keypoints.
-
-    Builds a padded bounding box from the person's projected wrist + finger
-    keypoints (same side as *hand_side*) and checks whether the WiLoR hand
-    centre falls inside it.  Side-aware: a WiLoR left hand is tested against
-    the NLF left-hand keypoints of each person, never the right — this prevents
-    cross-assignment when two persons' hands are close together.
-
-    Args:
-        hand_box: WiLoR hand bounding box ``(4,)`` xyxy.
-        hand_side: 0 = left, 1 = right.
-        kp2d_frame: NLF 2D keypoints for this frame, ``(D_body, 55, 2)``.
-        active_in_frame: Person slots that are persistent **and** detected in
-            this frame.
-        kpt_bbox_padding: Fractional padding added around the keypoint envelope
-            before the containment test.  0.35 gives ~35% extra space on each
-            side to absorb NLF projection error and extended arm poses.
-
-    Returns:
-        Person slot index, or ``None`` if the hand centre lies outside every
-        person's hand region (hand is discarded by the caller).
-    """
-    cx, cy = _box_center(hand_box)
-    idxs = _SMPLX_LEFT_HAND_IDXS if hand_side == 0 else _SMPLX_RIGHT_HAND_IDXS
-    for p in active_in_frame:
-        kpts = kp2d_frame[p, idxs]  # (16, 2)  — wrist + 15 finger joints
-        x1, y1 = float(kpts[:, 0].min()), float(kpts[:, 1].min())
-        x2, y2 = float(kpts[:, 0].max()), float(kpts[:, 1].max())
-        bw, bh = max(x2 - x1, 1.0), max(y2 - y1, 1.0)  # guard against degenerate kpts
-        if (
-            x1 - kpt_bbox_padding * bw <= cx <= x2 + kpt_bbox_padding * bw
-            and y1 - kpt_bbox_padding * bh <= cy <= y2 + kpt_bbox_padding * bh
-        ):
-            return p
-    return None
-
-
-def _find_containing_person(
-    hand_box: np.ndarray,
-    body_boxes: np.ndarray,
-    active_in_frame: list[int],
-    padding: float = 0.15,
-) -> int | None:
-    """Fallback: find person whose body bbox contains the hand centre.
-
-    Used when NLF 2D keypoints are unavailable.  Returns ``None`` if the hand
-    centre falls outside every active body box.
-    """
-    cx, cy = _box_center(hand_box)
-    for p in active_in_frame:
-        if _center_in_box(cx, cy, body_boxes[p], padding):
-            return p
-    return None
-
-
-# ---------------------------------------------------------------------------
 # Multi-person feature extraction
 # ---------------------------------------------------------------------------
 
@@ -151,10 +65,15 @@ def h5_to_features_multi_person(
     --------
     Person identity is established by :func:`~vlt.tracking.track_persons`:
     slots active in ≥5 % of frames are kept, then sorted left-to-right so
-    person_id 0 is always the leftmost signer.
+    person_id 0 is always the leftmost signer.  Hands are then assigned with
+    :func:`~vlt.tracking.match_wilor_hands`, so segmentation and a file tagged
+    by :func:`~vlt.tracking.write_person_ids` keep the same hands.  Hands that
+    match nobody are dropped, even when only one person is tracked.
 
-    For each WiLoR hand, side-aware 2D keypoint containment (or body bbox
-    fallback) assigns it to the correct person.
+    If the WiLoR file already has a ``person_id`` dataset (written by
+    :func:`vlt.tracking.write_person_ids`), that assignment and its
+    ``primary_person_id`` are used as they are, via
+    :func:`h5_to_features_multi_person_wilor`, and the NLF file is not read.
 
     When ``select_primary=True`` and multiple persons are present, only the
     person closest to the frame centre is returned — as a bare ``{"": tensor}``
@@ -174,9 +93,22 @@ def h5_to_features_multi_person(
         when ``select_primary=False``, person_ids are left-to-right.
     """
     from vlt.io.detections import load_detections
-    from vlt.tracking.person_tracker import _find_person_for_hand, track_persons
+    from vlt.tracking.person_tracker import match_wilor_hands, track_persons
 
+    wilor_path = Path(wilor_path)
+    nlf_path = Path(nlf_path)
     wilor_det = load_detections(wilor_path)
+
+    # A WiLoR file already tagged by tracking.write_person_ids carries the
+    # caller's assignment (and chosen signer); re-tracking would discard it.
+    if wilor_det.person_id is not None:
+        logger.info(
+            "%s carries person_id; using its stored person assignment instead of %s.",
+            wilor_path.name,
+            nlf_path.name,
+        )
+        return h5_to_features_multi_person_wilor(wilor_path, select_primary=select_primary)
+
     nlf_det = load_detections(nlf_path)
 
     T = wilor_det.num_frames
@@ -205,36 +137,23 @@ def h5_to_features_multi_person(
         tracking.primary_person_id,
     )
 
-    if tracking.num_persons <= 1:
+    if tracking.num_persons == 0:
+        logger.warning(
+            "%s: no person tracked in %s; using every hand.", wilor_path.name, nlf_path.name
+        )
         return {"": h5_to_features(wilor_path)}
 
-    # ---- Resolve effective primary person -----------------------------------
-    # When select_primary=True we always want a single output regardless of
-    # whether frame dimensions are available for centre-distance ranking.
-    # Fall back to person_id=0 (leftmost) when no centre can be computed.
-    if select_primary:
-        effective_pid = (
-            tracking.primary_person_id
-            if tracking.primary_person_id is not None
-            else tracking.tracks[0].person_id  # leftmost as default
-        )
-    else:
-        effective_pid = None  # build all persons
+    pids = [t.person_id for t in tracking.tracks]
 
-    persons_to_build: list[int] = (
-        [effective_pid] if effective_pid is not None else [t.person_id for t in tracking.tracks]
-    )
-
-    # ---- MANO params --------------------------------------------------------
     if wilor_det.boxes is None:
         logger.warning(
             "%s: WiLoR H5 has no bounding boxes — cannot spatially assign hands.",
             wilor_path.name,
         )
         feat = h5_to_features(wilor_path)
-        if effective_pid is not None:
+        if select_primary or len(pids) == 1:
             return {"": feat}
-        return {f"__person_{t.person_id}": feat for t in tracking.tracks}
+        return {f"__person_{pid}": feat for pid in pids}
 
     go_all = wilor_det.params.get("mano/global_orient")  # (T, D_w, 1, 3, 3)
     hp_all = wilor_det.params.get("mano/hand_pose")  # (T, D_w, 15, 3, 3)
@@ -245,80 +164,65 @@ def h5_to_features_multi_person(
             wilor_path.name,
         )
         zero = torch.zeros((T, 192), dtype=torch.float32)
-        if effective_pid is not None:
+        if select_primary or len(pids) == 1:
             return {"": zero}
-        return {f"__person_{t.person_id}": zero for t in tracking.tracks}
+        return {f"__person_{pid}": zero for pid in pids}
 
-    kp2d = nlf_det.keypoints_2d  # (T, D_body, 55, 2) or None
-    if kp2d is None:
+    if nlf_det.keypoints_2d is None:
         logger.warning(
             "%s: NLF file has no 2D keypoints; falling back to body bbox "
             "containment for hand assignment.",
             nlf_path.name,
         )
 
-    # Map person_id → slot_idx for quick lookup.
-    pid_to_slot = {t.person_id: t.slot_idx for t in tracking.tracks}
+    wilor_det.person_id = match_wilor_hands(wilor_det, nlf_det, tracking)
+    return _split_by_person(
+        wilor_det,
+        go_all,
+        hp_all,
+        pids=pids,
+        primary_pid=tracking.primary_person_id,
+        select_primary=select_primary,
+        name=wilor_path.name,
+    )
 
-    feat_arrays: dict[int, np.ndarray] = {
-        pid: np.zeros((T, 2, 96), dtype=np.float32) for pid in persons_to_build
-    }
 
-    # ---- Per-frame assignment -----------------------------------------------
-    for t in range(T_eff):
-        valid_p = nlf_det.valid[t]
+def _split_by_person(
+    det,
+    go_all: np.ndarray,
+    hp_all: np.ndarray,
+    pids: list[int],
+    primary_pid: int | None,
+    select_primary: bool,
+    name: str,
+) -> dict[str, torch.Tensor]:
+    """Build the feature dict from a WiLoR detection tagged with ``person_id``.
 
-        if effective_pid is not None:
-            # Single-person path: only assign hands to the selected person's slot.
-            p_slot = pid_to_slot[effective_pid]
-            if not valid_p[p_slot]:
-                continue
-            active_in_frame = [p_slot]
-        else:
-            active_in_frame = [
-                pid_to_slot[pid] for pid in persons_to_build if valid_p[pid_to_slot[pid]]
-            ]
+    Only hands tagged with the chosen person are used; ``-1`` (unmatched) hands
+    are never used.  ``pids`` lists the people, left to right.  With
+    ``select_primary=True`` the output is ``primary_pid``'s hands (the leftmost
+    person when ``primary_pid`` is None), even if that person has no hands.
+    """
+    T = det.num_frames
 
-        if not active_in_frame:
-            continue
+    def build(pid: int) -> torch.Tensor:
+        feat = _fill_hand_features(det, go_all, hp_all, person_id=pid)
+        return torch.tensor(feat, dtype=torch.float32).reshape(T, -1)
 
-        filled: dict[int, set[int]] = {s: set() for s in active_in_frame}
-
-        for d in range(wilor_det.num_detections):
-            if not wilor_det.valid[t, d]:
-                continue
-            hand_slot = int(wilor_det.handedness[t, d])
-            if hand_slot not in (0, 1):
-                continue
-
-            person_slot = _find_person_for_hand(
-                wilor_det.boxes[t, d],
-                hand_slot,
-                kp2d[t] if kp2d is not None else None,
-                nlf_det.boxes[t] if nlf_det.boxes is not None else None,
-                active_in_frame,
+    if select_primary or len(pids) <= 1:
+        target = primary_pid if select_primary and primary_pid is not None else None
+        if target is None and pids:
+            target = pids[0]
+        if target is None:
+            logger.warning("%s: no hand belongs to a person; features will be all zeros.", name)
+            return {"": torch.zeros((T, 192), dtype=torch.float32)}
+        if not np.any(det.valid & (det.person_id == target)):
+            logger.warning(
+                "%s: person %d has no matched hands; features will be all zeros.", name, target
             )
+        return {"": build(target)}
 
-            if person_slot is None or hand_slot in filled[person_slot]:
-                continue
-
-            filled[person_slot].add(hand_slot)
-            pid = int(tracking.slot_to_id[person_slot])
-            if pid not in feat_arrays:
-                continue
-
-            go_6d = matrix_to_rotation_6d(go_all[t, d].squeeze(0))
-            hp_6d = matrix_to_rotation_6d(hp_all[t, d].reshape(15, 3, 3)).reshape(15, 6)
-            feat_arrays[pid][t, hand_slot] = np.concatenate([hp_6d.reshape(-1), go_6d])
-
-    # ---- Return -------------------------------------------------------------
-    if effective_pid is not None:
-        return {"": torch.tensor(feat_arrays[effective_pid], dtype=torch.float32).reshape(T, -1)}
-
-    return {
-        f"__person_{pid}": torch.tensor(arr, dtype=torch.float32).reshape(T, -1)
-        for pid, arr in sorted(feat_arrays.items())
-    }
+    return {f"__person_{pid}": build(pid) for pid in pids}
 
 
 # ---------------------------------------------------------------------------
@@ -400,8 +304,29 @@ def h5_to_features(file_path: Path, person_id: int | None = None) -> torch.Tenso
         )
         return torch.zeros((num_frames, 192), dtype=torch.float32)
 
+    if person_id is None:
+        _warn_extra_hands(det, Path(file_path).name)
     features = _fill_hand_features(det, go_all, hp_all, person_id=person_id)
     return torch.tensor(features, dtype=torch.float32).reshape(num_frames, -1)
+
+
+def _warn_extra_hands(det, name: str) -> None:
+    """Warn when many frames have more than two hands and nothing says whose they are."""
+    if det.num_frames == 0 or det.handedness is None:
+        return
+    hands = det.valid & np.isin(det.handedness, (0, 1))
+    if det.person_id is not None:
+        hands &= det.person_id >= 0
+    frac = float((hands.sum(axis=1) > 2).mean())
+    if frac > _EXTRA_HANDS_WARN_FRACTION:
+        logger.warning(
+            "%s: %.1f%% of frames have more than two hands, probably from other people. "
+            "Only the first hand of each side per frame is used, so the wrong hands can get "
+            "in. Pass an NLF file or tag the hands with vlt.tracking.write_person_ids "
+            "(see docs/tutorials/person_tracking.md).",
+            name,
+            100 * frac,
+        )
 
 
 def h5_to_features_multi_person_wilor(
@@ -427,7 +352,9 @@ def h5_to_features_multi_person_wilor(
         wilor_path: WiLoR hand-pose H5 file (ideally patched with ``person_id``).
         select_primary: Return only the primary signer when multiple persons are
             present.  The primary is taken from the ``primary_person_id`` H5
-            attr, falling back to the lowest (leftmost) person_id.
+            attr, falling back to the lowest (leftmost) person_id when the attr
+            is missing.  If the primary has no matched hands, the features are
+            zero (with a warning) rather than another person's hands.
     """
     from vlt.io.detections import load_detections
 
@@ -445,26 +372,17 @@ def h5_to_features_multi_person_wilor(
     if det.person_id is None:
         return {"": h5_to_features(wilor_path)}
 
-    pids = sorted(int(p) for p in np.unique(det.person_id) if p >= 0)
-    if len(pids) <= 1:
-        # 0 persons (all unmatched) or 1 person → single-person tensor, but still
-        # honour the person filter so unmatched hands don't leak in.
-        only = pids[0] if pids else None
-        feat = _fill_hand_features(det, go_all, hp_all, person_id=only)
-        return {"": torch.tensor(feat, dtype=torch.float32).reshape(T, -1)}
-
-    if select_primary:
-        primary = det.attrs.get("primary_person_id")
-        primary_pid = int(primary) if primary is not None and int(primary) in pids else pids[0]
-        feat = _fill_hand_features(det, go_all, hp_all, person_id=primary_pid)
-        return {"": torch.tensor(feat, dtype=torch.float32).reshape(T, -1)}
-
-    return {
-        f"__person_{pid}": torch.tensor(
-            _fill_hand_features(det, go_all, hp_all, person_id=pid), dtype=torch.float32
-        ).reshape(T, -1)
-        for pid in pids
-    }
+    pids = sorted(int(p) for p in np.unique(det.person_id[det.valid]) if p >= 0)
+    primary = det.attrs.get("primary_person_id")
+    return _split_by_person(
+        det,
+        go_all,
+        hp_all,
+        pids=pids,
+        primary_pid=int(primary) if primary is not None else None,
+        select_primary=select_primary,
+        name=wilor_path.name,
+    )
 
 
 def load_h5_directory(dir_path: Path, recursive: bool = True) -> dict[str, torch.Tensor]:

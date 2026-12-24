@@ -163,7 +163,10 @@ vlt segment video_wilor.h5 --nlf video_nlf.h5 -f elan --no-select-primary
 
 When an NLF body H5 is found (`--nlf`, or auto-detected next to the input),
 people are tracked with consistent left-to-right IDs and WiLoR hands are
-matched to the right signer.
+matched to the right signer. If the WiLoR file already has saved person IDs
+(from `write_person_ids`), those IDs and its `primary_person_id` are used
+instead, and the NLF file is not needed. Hands that match no tracked person are
+dropped.
 
 **Options:**
 

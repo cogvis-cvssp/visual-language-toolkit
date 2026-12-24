@@ -192,6 +192,9 @@ def test_embedder_without_weights_raises_a_helpful_error(tmp_path, monkeypatch):
     monkeypatch.delenv("VLT_SIGNSEEK_DIR", raising=False)
     monkeypatch.setenv("VLT_WEIGHTS_DIR", str(tmp_path / "empty"))
     monkeypatch.setenv("VLT_AUTO_DOWNLOAD", "0")
+    # The resolver also looks in the default cache (~/.cache/vlt/weights), which
+    # gpu tests keep (see tests/conftest.py); hide it so cached weights don't load.
+    monkeypatch.setattr("vlt.weights.hub._DEFAULT_CACHE_DIR", tmp_path / "empty")
     with pytest.raises(FileNotFoundError, match="VLT_SIGNSEEK_DIR"):
         SignSeekEmbedder(SignSeekEmbedderConfig(device="cpu")).load()
     with pytest.raises(FileNotFoundError, match="missing"):
@@ -351,7 +354,11 @@ def test_similarity_search_works_with_a_pose_embedder(random_dir, tmp_path):
     for name in ("HOUSE-1", "CAT-1"):
         search.index_video(tmp_path / f"{name}.h5", gloss=name.split("-")[0], dataset="d")
     own = search.find_similar(tmp_path / "HOUSE-1.h5", top_k=2, exclude_self=False)
-    assert own[0].video_id == "HOUSE-1" and own[0].similarity == pytest.approx(1.0, abs=1e-5)
+    # A random-weight encoder barely responds to its input, so both clips score 1.0
+    # to float32 precision and their order is a tie: check the self-match by id.
+    sims = {m.video_id: m.similarity for m in own}
+    assert set(sims) == {"HOUSE-1", "CAT-1"}
+    assert sims["HOUSE-1"] == pytest.approx(1.0, abs=1e-5)
     others = search.find_similar(tmp_path / "HOUSE-1.h5", top_k=2)
     assert [m.video_id for m in others] == ["CAT-1"]
 

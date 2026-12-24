@@ -18,7 +18,7 @@ WiLoR H5 (hand detections) + tracked persons
 ```
 
 1. **`track_persons`** finds the people in the NLF output. Each persistent body detection becomes a track, numbered left to right by its mean horizontal position, so person 0 is the leftmost person. Detections present in fewer than 5% of frames (`min_presence`) are discarded as noise.
-2. **`match_wilor_hands`** assigns each WiLoR hand to the tracked person it belongs to. It checks whether the hand lies within that person's NLF 2D keypoints for the matching side (left or right), and falls back to the person's body box. Each person can own at most one left and one right hand per frame, so extra detections are not attributed to the same person.
+2. **`match_wilor_hands`** assigns each WiLoR hand to the tracked person it belongs to. It checks whether the hand lies within that person's NLF 2D keypoints for the matching side (left or right), and falls back to the person's body box. Each person can own at most one left and one right hand per frame, so extra detections are not attributed to the same person. If a hand lies within more than one person's region, it goes to the person whose region centre is nearest.
 3. **`write_person_ids`** (optional) saves the IDs into the H5 file so downstream tools, such as segmentation, can reuse them without re-running tracking.
 
 ## Prerequisites
@@ -154,6 +154,10 @@ wilor.person_id                                # (T, D) int32
 signer_hands = wilor.valid & (wilor.person_id == 0)
 ```
 
+Segmenting a WiLoR file that has saved IDs uses them as they are. With `select_primary=True`, the segmenter keeps only the hands of `primary_person_id`, even when an NLF file is also found.
+
+Hands tagged `-1` are never used. If `primary_person_id` has no matched hands, the signer's features are zero rather than another person's hands. Segmenting an untagged WiLoR file with an NLF file runs `match_wilor_hands` itself, so it keeps the same hands as a tagged file. Without either, the segmenter uses the first hand of each side in every frame, and it logs a warning when more than 1% of frames have more than two hands.
+
 The CLI does this for you. `vlt pipeline` tracks people after extraction and writes IDs into both the NLF and WiLoR files. Pass `--no-select-primary` to get one result per person rather than only the primary signer:
 
 ```bash
@@ -162,6 +166,11 @@ vlt pipeline video.mp4 --no-select-primary    # multi-person output
 ```
 
 `vlt segment` has the same flag. For classifying signs in a multi-person recording, see [Multi-person recordings](indexing.md#multi-person-recordings).
+
+## Limitations
+
+- `track_persons` averages each NLF detection slot over the whole video and does not match people from frame to frame. NLF orders the people in each frame by detector confidence, so if two people are detected with similar confidence, they can swap slots between frames and their positions and hands get mixed. When one person is clearly more visible, such as a partner who is mostly out of frame, the order stays stable.
+- People who swap places during the video are mixed up for the same reason.
 
 ## Next Steps
 

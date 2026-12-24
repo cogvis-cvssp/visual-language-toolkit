@@ -225,7 +225,9 @@ def _find_person_for_hand(
 
     Side-aware: a WiLoR *left* hand is tested against the NLF left-hand
     keypoints of each candidate, never the right — preventing cross-assignment
-    when two people's hands overlap.  Returns ``None`` if no match.
+    when two people's hands overlap.  When several people's regions contain the
+    hand, the one whose region centre is nearest wins, so the result does not
+    depend on the order of ``active_slots``.  Returns ``None`` if no match.
 
     Strategy (in preference order):
     1. NLF 2-D keypoints — build a padded bbox from wrist + finger joints.
@@ -234,34 +236,27 @@ def _find_person_for_hand(
     cx = (float(hand_box[0]) + float(hand_box[2])) / 2
     cy = (float(hand_box[1]) + float(hand_box[3])) / 2
 
+    regions: list[tuple[int, float, float, float, float, float]] = []
     if kp2d_frame is not None:
         idxs = _SMPLX_LEFT_HAND_IDXS if hand_side == 0 else _SMPLX_RIGHT_HAND_IDXS
         for p in active_slots:
             kpts = kp2d_frame[p, idxs]  # (16, 2)
             x1, y1 = float(kpts[:, 0].min()), float(kpts[:, 1].min())
             x2, y2 = float(kpts[:, 0].max()), float(kpts[:, 1].max())
-            bw = max(x2 - x1, 1.0)
-            bh = max(y2 - y1, 1.0)
-            if (
-                x1 - kpt_bbox_padding * bw <= cx <= x2 + kpt_bbox_padding * bw
-                and y1 - kpt_bbox_padding * bh <= cy <= y2 + kpt_bbox_padding * bh
-            ):
-                return p
-        return None
-
-    if body_boxes_frame is not None:
+            regions.append((p, x1, y1, max(x2 - x1, 1.0), max(y2 - y1, 1.0), kpt_bbox_padding))
+    elif body_boxes_frame is not None:
         for p in active_slots:
-            box = body_boxes_frame[p]
-            x1, y1, x2, y2 = float(box[0]), float(box[1]), float(box[2]), float(box[3])
-            bw = x2 - x1
-            bh = y2 - y1
-            if (
-                x1 - body_bbox_padding * bw <= cx <= x2 + body_bbox_padding * bw
-                and y1 - body_bbox_padding * bh <= cy <= y2 + body_bbox_padding * bh
-            ):
-                return p
+            x1, y1, x2, y2 = (float(v) for v in body_boxes_frame[p][:4])
+            regions.append((p, x1, y1, x2 - x1, y2 - y1, body_bbox_padding))
 
-    return None
+    best: int | None = None
+    best_dist = float("inf")
+    for p, x1, y1, bw, bh, pad in regions:
+        if x1 - pad * bw <= cx <= x1 + bw + pad * bw and y1 - pad * bh <= cy <= y1 + bh + pad * bh:
+            dist = (cx - (x1 + bw / 2)) ** 2 + (cy - (y1 + bh / 2)) ** 2
+            if dist < best_dist:
+                best, best_dist = p, dist
+    return best
 
 
 # ---------------------------------------------------------------------------
